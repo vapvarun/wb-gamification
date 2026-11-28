@@ -60,7 +60,7 @@ Awards that land together become one summary toast. With BuddyNext 1.3.0 (the bu
 ## Fixed
 
 - Saving the Points settings could switch every earning action off.
-- With Jetonomy and no BuddyNext, points toasts on forum pages showed "[object Object]".
+- With Jetonomy and no BuddyNext, points toasts on forum pages showed a broken placeholder instead of the points earned.
 - A fresh install with several plugins activated together could log database errors.
 - Accent buttons inside BuddyNext now meet text contrast, and the gold #1 badge is readable in dark mode.
 - Streak and challenge bonus points now appear in the toast, so it agrees with the points history.
