@@ -9,7 +9,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-11-27T18:40:10+00:00\n"
+"POT-Creation-Date: 2026-12-02T15:19:56+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: wb-gamification\n"
@@ -1222,7 +1222,7 @@ msgstr ""
 #: src/Admin/SettingsPage.php:574
 #: src/Admin/StreaksPage.php:52
 #: src/Admin/StreaksPage.php:53
-#: src/Admin/StreaksPage.php:150
+#: src/Admin/StreaksPage.php:152
 #: src/Engine/ModuleToggles.php:97
 msgid "Streaks"
 msgstr ""
@@ -1492,7 +1492,7 @@ msgstr ""
 #: src/Admin/AnalyticsDashboard.php:900
 #: src/Admin/MembersPage.php:91
 #: src/Admin/RedemptionStorePage.php:536
-#: src/Admin/StreaksPage.php:167
+#: src/Admin/StreaksPage.php:169
 #: src/Admin/SubmissionsPage.php:148
 #: src/CLI/EmailCommand.php:84
 #: src/Engine/Installer.php:1145
@@ -1655,7 +1655,7 @@ msgstr ""
 #: src/Admin/PointTypesPage.php:132
 #: src/Admin/RedemptionStorePage.php:417
 #: src/Admin/RedemptionStorePage.php:541
-#: src/Admin/StreaksPage.php:174
+#: src/Admin/StreaksPage.php:176
 #: src/Admin/WebhooksAdminPage.php:267
 #: src/Blocks/year-recap/render.php:195
 msgid "Actions"
@@ -1951,7 +1951,7 @@ msgid "Failed to save the badge."
 msgstr ""
 
 #: src/Admin/BadgeAdminPage.php:134
-#: src/Admin/BadgeAdminPage.php:752
+#: src/Admin/BadgeAdminPage.php:744
 #: src/Admin/KudosModerationPage.php:121
 #: src/Admin/ManualAwardPage.php:109
 #: src/Admin/ManualAwardPage.php:245
@@ -2058,7 +2058,7 @@ msgid "Remove this condition"
 msgstr ""
 
 #: src/Admin/BadgeAdminPage.php:304
-#: src/Admin/BadgeAdminPage.php:682
+#: src/Admin/BadgeAdminPage.php:674
 msgid "Badge deleted."
 msgstr ""
 
@@ -2210,166 +2210,166 @@ msgstr ""
 msgid "Closes at"
 msgstr ""
 
-#: src/Admin/BadgeAdminPage.php:539
+#: src/Admin/BadgeAdminPage.php:531
 msgid "Stop awarding this badge after this date. Leave blank for no cutoff."
 msgstr ""
 
 #. translators: %s: WordPress site timezone label
-#: src/Admin/BadgeAdminPage.php:543
+#: src/Admin/BadgeAdminPage.php:535
 #, php-format
 msgid "(Site timezone: %s)"
 msgstr ""
 
-#: src/Admin/BadgeAdminPage.php:551
+#: src/Admin/BadgeAdminPage.php:543
 msgid "Max earners"
 msgstr ""
 
-#: src/Admin/BadgeAdminPage.php:555
+#: src/Admin/BadgeAdminPage.php:547
 msgid "Stop awarding after this many members earn it. Leave blank for unlimited."
 msgstr ""
 
-#: src/Admin/BadgeAdminPage.php:560
+#: src/Admin/BadgeAdminPage.php:552
 msgid "Auto-Award Conditions"
 msgstr ""
 
-#: src/Admin/BadgeAdminPage.php:588
+#: src/Admin/BadgeAdminPage.php:580
 msgid "Award this badge when the member matches"
 msgstr ""
 
-#: src/Admin/BadgeAdminPage.php:592
+#: src/Admin/BadgeAdminPage.php:584
 msgid "ALL of these"
 msgstr ""
 
-#: src/Admin/BadgeAdminPage.php:596
+#: src/Admin/BadgeAdminPage.php:588
 msgid "ANY of these"
 msgstr ""
 
-#: src/Admin/BadgeAdminPage.php:612
+#: src/Admin/BadgeAdminPage.php:604
 msgid "+ Add condition"
 msgstr ""
 
-#: src/Admin/BadgeAdminPage.php:615
+#: src/Admin/BadgeAdminPage.php:607
 msgid "Choose \"Admin awarded\" for a badge you grant by hand. Any other condition awards it automatically."
 msgstr ""
 
-#: src/Admin/BadgeAdminPage.php:633
+#: src/Admin/BadgeAdminPage.php:625
 msgid "Also award this badge to members who already qualify"
 msgstr ""
 
-#: src/Admin/BadgeAdminPage.php:636
+#: src/Admin/BadgeAdminPage.php:628
 msgid "Off by default. Leave it off and the badge is earned from now on. Turn it on and every member who already meets these conditions is awarded it in the background - which on a large community can be a lot of people, and a lot of notifications."
 msgstr ""
 
 #. translators: 1: members checked, 2: total members, 3: badges awarded
-#: src/Admin/BadgeAdminPage.php:644
+#: src/Admin/BadgeAdminPage.php:636
 #, php-format
 msgid "Last retroactive award: checked %1$s of %2$s members, awarded %3$s."
 msgstr ""
 
-#: src/Admin/BadgeAdminPage.php:651
+#: src/Admin/BadgeAdminPage.php:643
 msgid "Still running."
 msgstr ""
 
-#: src/Admin/BadgeAdminPage.php:672
+#: src/Admin/BadgeAdminPage.php:664
 msgid "Create Badge"
 msgstr ""
 
-#: src/Admin/BadgeAdminPage.php:672
+#: src/Admin/BadgeAdminPage.php:664
 #: src/Admin/SettingsPage.php:1484
 #: src/Admin/SettingsPage.php:1972
 msgid "Save Changes"
 msgstr ""
 
-#: src/Admin/BadgeAdminPage.php:681
+#: src/Admin/BadgeAdminPage.php:673
 msgid "Delete this badge and all earned records?"
 msgstr ""
 
-#: src/Admin/BadgeAdminPage.php:683
+#: src/Admin/BadgeAdminPage.php:675
 msgid "Failed to delete badge."
 msgstr ""
 
-#: src/Admin/BadgeAdminPage.php:686
+#: src/Admin/BadgeAdminPage.php:678
 msgid "Delete Badge"
 msgstr ""
 
-#: src/Admin/BadgeAdminPage.php:710
+#: src/Admin/BadgeAdminPage.php:702
 msgid "Award this badge to a user"
 msgstr ""
 
-#: src/Admin/BadgeAdminPage.php:717
+#: src/Admin/BadgeAdminPage.php:709
 msgid "Manually grant this badge to a specific member. Useful for one-off recognition outside the auto-award rule."
 msgstr ""
 
-#: src/Admin/BadgeAdminPage.php:719
+#: src/Admin/BadgeAdminPage.php:711
 msgid "This badge is admin-awarded only. Use the form below to grant it to a specific member."
 msgstr ""
 
-#: src/Admin/BadgeAdminPage.php:728
+#: src/Admin/BadgeAdminPage.php:720
 msgid "Badge awarded."
 msgstr ""
 
-#: src/Admin/BadgeAdminPage.php:729
+#: src/Admin/BadgeAdminPage.php:721
 msgid "Failed to award badge."
 msgstr ""
 
-#: src/Admin/BadgeAdminPage.php:735
+#: src/Admin/BadgeAdminPage.php:727
 #: src/Admin/ImportPage.php:145
 #: src/Admin/ManualAwardPage.php:208
 #: src/Admin/ManualAwardPage.php:397
 msgid "User"
 msgstr ""
 
-#: src/Admin/BadgeAdminPage.php:745
+#: src/Admin/BadgeAdminPage.php:737
 #: src/Admin/KudosModerationPage.php:258
 #: src/Admin/KudosModerationPage.php:276
 #: src/Admin/ManualAwardPage.php:238
 msgid "Search by name, username or email..."
 msgstr ""
 
-#: src/Admin/BadgeAdminPage.php:749
+#: src/Admin/BadgeAdminPage.php:741
 #: src/Admin/ManualAwardPage.php:242
 msgid "Matching members"
 msgstr ""
 
-#: src/Admin/BadgeAdminPage.php:756
+#: src/Admin/BadgeAdminPage.php:748
 msgid "Member who will receive the badge."
 msgstr ""
 
-#: src/Admin/BadgeAdminPage.php:762
+#: src/Admin/BadgeAdminPage.php:754
 msgid "Award Badge"
 msgstr ""
 
 #. translators: %s: number of members who earned this badge
-#: src/Admin/BadgeAdminPage.php:797
+#: src/Admin/BadgeAdminPage.php:789
 #, php-format
 msgid "%s earned"
 msgstr ""
 
-#: src/Admin/BadgeAdminPage.php:803
+#: src/Admin/BadgeAdminPage.php:795
 msgid "Its actions come from a plugin that is not active, so members cannot earn it and do not see it."
 msgstr ""
 
-#: src/Admin/BadgeAdminPage.php:804
+#: src/Admin/BadgeAdminPage.php:796
 msgid "Not earnable here"
 msgstr ""
 
-#: src/Admin/BadgeAdminPage.php:808
+#: src/Admin/BadgeAdminPage.php:800
 msgid "Auto-award"
 msgstr ""
 
-#: src/Admin/BadgeAdminPage.php:808
+#: src/Admin/BadgeAdminPage.php:800
 msgid "Manual"
 msgstr ""
 
-#: src/Admin/BadgeAdminPage.php:817
+#: src/Admin/BadgeAdminPage.php:809
 msgid "No badges yet"
 msgstr ""
 
-#: src/Admin/BadgeAdminPage.php:818
+#: src/Admin/BadgeAdminPage.php:810
 msgid "Badges reward members for milestones, actions, and achievements. Create your first badge to get started."
 msgstr ""
 
-#: src/Admin/BadgeAdminPage.php:821
+#: src/Admin/BadgeAdminPage.php:813
 msgid "Create your first badge"
 msgstr ""
 
@@ -3081,7 +3081,7 @@ msgstr ""
 #: src/Admin/MembersPage.php:126
 #: src/Admin/SettingsPage.php:1029
 #: src/Admin/SetupWizard.php:640
-#: src/Admin/StreaksPage.php:126
+#: src/Admin/StreaksPage.php:128
 #: src/Admin/SubmissionsPage.php:74
 msgid "You do not have permission to access this page."
 msgstr ""
@@ -3137,7 +3137,7 @@ msgstr ""
 #: src/Admin/KudosModerationPage.php:159
 #: src/Admin/KudosModerationPage.php:359
 #: src/Admin/KudosModerationPage.php:360
-#: src/Admin/StreaksPage.php:181
+#: src/Admin/StreaksPage.php:183
 #, php-format
 msgid "User #%d"
 msgstr ""
@@ -3669,7 +3669,7 @@ msgid "Conversion rule saved."
 msgstr ""
 
 #: src/Admin/PointTypeConversionsPage.php:73
-#: src/API/PointTypeConversionsController.php:289
+#: src/API/PointTypeConversionsController.php:294
 msgid "Failed to save the conversion rule."
 msgstr ""
 
@@ -5905,56 +5905,58 @@ msgstr ""
 msgid "Confirm reset"
 msgstr ""
 
-#: src/Admin/StreaksPage.php:151
-msgid "Every member with an activity streak, ranked. Adjust or reset a member's streak here when they report a broken or wrong count - every change is recorded in the audit log. Streak length and grace rules are configured under Settings > Engagement."
-msgstr ""
-
-#: src/Admin/StreaksPage.php:159
-msgid "No streaks yet"
-msgstr ""
-
-#: src/Admin/StreaksPage.php:160
-msgid "Members build a streak by earning points on consecutive days. Once someone is active, they will appear here."
-msgstr ""
-
-#: src/Admin/StreaksPage.php:169
-msgid "Current"
-msgstr ""
-
-#: src/Admin/StreaksPage.php:170
-msgid "Longest"
-msgstr ""
-
-#: src/Admin/StreaksPage.php:171
-msgid "Last active"
-msgstr ""
-
-#: src/Admin/StreaksPage.php:173
-msgid "Grace"
-msgstr ""
-
-#: src/Admin/StreaksPage.php:193
+#: src/Admin/StreaksPage.php:116
+#: src/Admin/StreaksPage.php:195
 msgid "Used"
 msgstr ""
 
-#: src/Admin/StreaksPage.php:195
+#: src/Admin/StreaksPage.php:117
+#: src/Admin/StreaksPage.php:197
 msgid "Available"
 msgstr ""
 
-#: src/Admin/StreaksPage.php:199
+#: src/Admin/StreaksPage.php:153
+msgid "Every member with an activity streak, ranked. Adjust or reset a member's streak here when they report a broken or wrong count - every change is recorded in the audit log. Streak length and grace rules are configured under Settings > Engagement."
+msgstr ""
+
+#: src/Admin/StreaksPage.php:161
+msgid "No streaks yet"
+msgstr ""
+
+#: src/Admin/StreaksPage.php:162
+msgid "Members build a streak by earning points on consecutive days. Once someone is active, they will appear here."
+msgstr ""
+
+#: src/Admin/StreaksPage.php:171
+msgid "Current"
+msgstr ""
+
+#: src/Admin/StreaksPage.php:172
+msgid "Longest"
+msgstr ""
+
+#: src/Admin/StreaksPage.php:173
+msgid "Last active"
+msgstr ""
+
+#: src/Admin/StreaksPage.php:175
+msgid "Grace"
+msgstr ""
+
+#: src/Admin/StreaksPage.php:201
 msgid "Adjust"
 msgstr ""
 
-#: src/Admin/StreaksPage.php:200
+#: src/Admin/StreaksPage.php:202
 msgid "Reset"
 msgstr ""
 
-#: src/Admin/StreaksPage.php:217
+#: src/Admin/StreaksPage.php:219
 msgid "Streak roster pages"
 msgstr ""
 
 #. translators: 1: current page, 2: total pages, 3: total members
-#: src/Admin/StreaksPage.php:219
+#: src/Admin/StreaksPage.php:221
 #, php-format
 msgid "Page %1$d of %2$d (%3$d members)"
 msgstr ""
@@ -6410,16 +6412,16 @@ msgstr ""
 #: src/API/MembersController.php:688
 #: src/API/MembersController.php:717
 #: src/API/MembersController.php:759
-#: src/API/MembersController.php:793
-#: src/API/MembersController.php:830
-#: src/API/MembersController.php:858
-#: src/API/MembersController.php:918
-#: src/API/MembersController.php:1014
-#: src/API/MembersController.php:1073
-#: src/API/MembersController.php:1181
-#: src/API/MembersController.php:1225
-#: src/API/MembersController.php:1247
-#: src/API/MembersController.php:1307
+#: src/API/MembersController.php:794
+#: src/API/MembersController.php:834
+#: src/API/MembersController.php:862
+#: src/API/MembersController.php:922
+#: src/API/MembersController.php:1018
+#: src/API/MembersController.php:1077
+#: src/API/MembersController.php:1185
+#: src/API/MembersController.php:1229
+#: src/API/MembersController.php:1251
+#: src/API/MembersController.php:1311
 #: src/API/PointsController.php:230
 #: src/API/RecapController.php:161
 #: src/API/RecapController.php:192
@@ -6576,7 +6578,7 @@ msgid "You must be logged in to give kudos."
 msgstr ""
 
 #: src/API/KudosController.php:210
-#: src/API/MembersController.php:902
+#: src/API/MembersController.php:906
 msgid "You must be logged in."
 msgstr ""
 
@@ -6609,19 +6611,23 @@ msgid "Failed to create level."
 msgstr ""
 
 #: src/API/LevelsController.php:268
-#: src/API/LevelsController.php:342
+#: src/API/LevelsController.php:352
 msgid "Level not found."
 msgstr ""
 
-#: src/API/LevelsController.php:315
+#: src/API/LevelsController.php:288
+msgid "Only the starting level starts at 0 points. Give this level a number of points above 0."
+msgstr ""
+
+#: src/API/LevelsController.php:325
 msgid "Could not update level."
 msgstr ""
 
-#: src/API/LevelsController.php:350
+#: src/API/LevelsController.php:360
 msgid "The starting level (min_points = 0) cannot be deleted."
 msgstr ""
 
-#: src/API/LevelsController.php:361
+#: src/API/LevelsController.php:371
 msgid "Could not delete level."
 msgstr ""
 
@@ -6633,34 +6639,34 @@ msgstr ""
 msgid "Failed to reset points."
 msgstr ""
 
-#: src/API/MembersController.php:836
+#: src/API/MembersController.php:840
 msgid "This member's profile is not public."
 msgstr ""
 
-#: src/API/MembersController.php:864
+#: src/API/MembersController.php:868
 msgid "You do not have permission to view this member's activity history."
 msgstr ""
 
-#: src/API/MembersController.php:882
+#: src/API/MembersController.php:886
 msgid "You must be logged in to view toasts."
 msgstr ""
 
-#: src/API/MembersController.php:980
+#: src/API/MembersController.php:984
 msgid "Profile visibility is set on your community profile."
 msgstr ""
 
-#: src/API/MembersController.php:1345
+#: src/API/MembersController.php:1349
 msgid "That notification position is not yours to acknowledge."
 msgstr ""
 
 #. translators: %s: new level name
-#: src/API/MembersController.php:1399
+#: src/API/MembersController.php:1403
 #, php-format
 msgid "Level up: %s"
 msgstr ""
 
 #. translators: %d: streak day count.
-#: src/API/MembersController.php:1407
+#: src/API/MembersController.php:1411
 #: src/Engine/NotificationBridge.php:566
 #, php-format
 msgid "%d-day streak!"
@@ -6691,87 +6697,87 @@ msgid "Points row not found."
 msgstr ""
 
 #: src/API/PointsController.php:378
-#: src/API/PointsController.php:389
+#: src/API/PointsController.php:393
 msgid "Could not revoke points."
 msgstr ""
 
-#: src/API/PointsController.php:433
+#: src/API/PointsController.php:440
 msgid "Bulk award points must be positive."
 msgstr ""
 
-#: src/API/PointsController.php:440
+#: src/API/PointsController.php:447
 msgid "Unknown target role."
 msgstr ""
 
-#: src/API/PointsController.php:485
+#: src/API/PointsController.php:492
 msgid "You do not have permission to manage points."
 msgstr ""
 
-#: src/API/PointTypeConversionsController.php:275
+#: src/API/PointTypeConversionsController.php:280
 msgid "Source and destination currencies must differ."
 msgstr ""
 
-#: src/API/PointTypeConversionsController.php:276
+#: src/API/PointTypeConversionsController.php:281
 msgid "One or both point types are unknown."
 msgstr ""
 
-#: src/API/PointTypeConversionsController.php:277
+#: src/API/PointTypeConversionsController.php:282
 msgid "A conversion rule for this pair already exists."
 msgstr ""
 
-#: src/API/PointTypeConversionsController.php:278
+#: src/API/PointTypeConversionsController.php:283
 msgid "Rate amounts must be positive integers."
 msgstr ""
 
-#: src/API/PointTypeConversionsController.php:279
+#: src/API/PointTypeConversionsController.php:284
 msgid "You must be signed in to convert balance."
 msgstr ""
 
-#: src/API/PointTypeConversionsController.php:280
+#: src/API/PointTypeConversionsController.php:285
 msgid "No conversion rule is configured for this pair."
 msgstr ""
 
-#: src/API/PointTypeConversionsController.php:281
+#: src/API/PointTypeConversionsController.php:286
 msgid "Amount is below the minimum allowed for this conversion."
 msgstr ""
 
-#: src/API/PointTypeConversionsController.php:282
+#: src/API/PointTypeConversionsController.php:287
 msgid "Amount is below one full conversion unit."
 msgstr ""
 
-#: src/API/PointTypeConversionsController.php:283
+#: src/API/PointTypeConversionsController.php:288
 msgid "You converted recently. Please wait before converting again."
 msgstr ""
 
-#: src/API/PointTypeConversionsController.php:284
+#: src/API/PointTypeConversionsController.php:289
 msgid "Daily conversion cap reached for this pair."
 msgstr ""
 
-#: src/API/PointTypeConversionsController.php:285
+#: src/API/PointTypeConversionsController.php:290
 msgid "Insufficient balance to perform this conversion."
 msgstr ""
 
-#: src/API/PointTypeConversionsController.php:286
+#: src/API/PointTypeConversionsController.php:291
 msgid "Could not debit the source balance."
 msgstr ""
 
-#: src/API/PointTypeConversionsController.php:287
+#: src/API/PointTypeConversionsController.php:292
 msgid "Could not credit the destination balance."
 msgstr ""
 
-#: src/API/PointTypeConversionsController.php:288
+#: src/API/PointTypeConversionsController.php:293
 msgid "Conversion rule not found."
 msgstr ""
 
-#: src/API/PointTypeConversionsController.php:290
+#: src/API/PointTypeConversionsController.php:295
 msgid "Failed to update the conversion rule."
 msgstr ""
 
-#: src/API/PointTypeConversionsController.php:291
+#: src/API/PointTypeConversionsController.php:296
 msgid "Failed to delete the conversion rule."
 msgstr ""
 
-#: src/API/PointTypeConversionsController.php:295
+#: src/API/PointTypeConversionsController.php:300
 #: src/API/PointTypesController.php:260
 msgid "Unexpected error."
 msgstr ""

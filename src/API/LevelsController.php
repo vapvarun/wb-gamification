@@ -279,6 +279,16 @@ final class LevelsController extends WP_REST_Controller {
 		if ( null !== $request->get_param( 'min_points' ) ) {
 			$updates['min_points'] = (int) $request->get_param( 'min_points' );
 			$formats[]             = '%d';
+			// 0 points is the starting level's place. A second level at 0 could
+			// never be deleted (Basecamp 10555936545), and two starting levels
+			// make the member's level ambiguous.
+			if ( 0 === $updates['min_points'] && 0 !== (int) $current['min_points'] ) {
+				return new WP_Error(
+					'wb_gam_level_second_start',
+					__( 'Only the starting level starts at 0 points. Give this level a number of points above 0.', 'wb-gamification' ),
+					array( 'status' => 400 )
+				);
+			}
 		}
 		if ( null !== $request->get_param( 'icon_url' ) ) {
 			$updates['icon_url'] = (string) $request->get_param( 'icon_url' );

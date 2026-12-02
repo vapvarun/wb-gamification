@@ -888,6 +888,15 @@ final class LeaderboardEngine {
 		);
 		$user_total     = (int) $wpdb->get_var( $user_total_sql ); // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared
 
+		// No points in the period: not on the board, so no rank. Counting
+		// "members above" gave a 0-point member #1 on an empty weekly board
+		// (Basecamp 10556174446). Rank 0 is what every reader treats as unranked.
+		if ( $user_total <= 0 ) {
+			$result = self::unranked();
+			wp_cache_set( $cache_key, $result, 'wb_gamification', 120 );
+			return $result;
+		}
+
 		// THE PAGE MUST NOT SHOW TWO NUMBERS FOR ONE METRIC.
 		//
 		// The board rows come from the snapshot. This strip summed the LEDGER. Between rebuilds the two
@@ -927,6 +936,21 @@ final class LeaderboardEngine {
 	}
 
 	/**
+	 * The standing of a member with no points in the period: rank 0, which
+	 * every reader (hub, board strip, REST /leaderboard/me, nudges, weekly
+	 * email) shows as not ranked.
+	 *
+	 * @return array{rank: int, points: int, points_to_next: null}
+	 */
+	private static function unranked(): array {
+		return array(
+			'rank'           => 0,
+			'points'         => 0,
+			'points_to_next' => null,
+		);
+	}
+
+	/**
 	 * A member's all-time rank, points and gap to the next rank, from the totals table.
 	 *
 	 * Same table, column (`earned`) and eligibility rules as the all-time board
@@ -952,6 +976,10 @@ final class LeaderboardEngine {
 			: 'AND ut.user_id IN (' . implode( ',', array_fill( 0, count( $scope_ids ), '%d' ) ) . ')';
 		$where                         = "FROM {$table} ut WHERE ut.point_type = %s AND ut.earned > %d {$excl_clause} {$scope_clause}";
 		$binds                         = array_merge( array( $point_type, $earned ), $excl_values, $scope_ids );
+
+		if ( $earned <= 0 ) {
+			return self::unranked(); // Not on the all-time board either.
+		}
 
 		$above = (int) $wpdb->get_var( $wpdb->prepare( "SELECT COUNT(*) {$where}", $binds ) ); // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared
 		$next  = $wpdb->get_var( $wpdb->prepare( "SELECT MIN(ut.earned) {$where}", $binds ) ); // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared
