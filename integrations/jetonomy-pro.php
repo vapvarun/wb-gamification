@@ -42,10 +42,12 @@ return array(
 				);
 			},
 			'once_per_object'   => static fn( int $poll_id, int $post_id ): int => $post_id,
-			// Keyed by the forum post that holds the poll; deleting the post takes it back. Jetonomy Pro's admin
-			// poll delete runs raw SQL with no action (card on the Jetonomy board).
+			// Keyed by the forum post that holds the poll; deleting the post takes it back, and so does
+			// deleting the poll from Jetonomy Pro's admin Polls screen (2.1.0+ fires
+			// jetonomy_pro_poll_deleted( $poll_id, $post_id ); Basecamp 10552403697).
 			'reverse_on'        => array(
-				'jetonomy_post_deleted' => static fn( $post_id ): int => (int) $post_id,
+				'jetonomy_post_deleted'     => static fn( $post_id ): int => (int) $post_id,
+				'jetonomy_pro_poll_deleted' => static fn( $poll_id, $post_id = 0 ): int => (int) $post_id,
 			),
 			'async'             => false,
 			'default_points'    => 10,
@@ -77,6 +79,14 @@ return array(
 			'once_per_object'   => static fn( int $poll_id, int $user_id ): int => \WBGam\Engine\Registry::object_key( $user_id, $poll_id ),
 			'reverse_on'        => array(
 				'jetonomy_pro_poll_unvoted' => static fn( $poll_id, $user_id ): int => \WBGam\Engine\Registry::object_key( (int) $user_id, (int) $poll_id ),
+				// A deleted poll takes back every voter's points (owner, 2026-12-02). Jetonomy Pro removes
+				// the votes before the hook fires, so the voters come from our own ledger: each member paid
+				// for voting, keyed for this poll; the engine reverses only awards that exist. Basecamp 10552403697.
+				'jetonomy_pro_poll_deleted' => static function ( $poll_id ): array {
+					global $wpdb;
+					$voters = $wpdb->get_col( $wpdb->prepare( "SELECT DISTINCT user_id FROM {$wpdb->prefix}wb_gam_points WHERE action_id = %s", 'jetonomy_pro_poll_voted' ) );
+					return array_map( static fn( $user_id ): int => \WBGam\Engine\Registry::object_key( (int) $user_id, (int) $poll_id ), $voters );
+				},
 			),
 			'async'             => false,
 			'default_points'    => 2,
