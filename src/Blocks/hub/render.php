@@ -146,7 +146,10 @@ if ( 0 === $wb_gam_user_id ) {
 	return;
 }
 
-$wb_gam_nudge = NudgeEngine::get_nudge( $wb_gam_user_id );
+// A member the owner excluded from earning is told so, calmly, instead of being
+// nudged to earn or shown a rank (Basecamp 10521806629).
+$wb_gam_can_earn = PointsEngine::user_can_earn( $wb_gam_user_id );
+$wb_gam_nudge    = $wb_gam_can_earn ? NudgeEngine::get_nudge( $wb_gam_user_id ) : array();
 
 // Multi-currency: aggregate balance + meta for every active point type.
 // Sites with only the primary type render exactly one tile (same as before).
@@ -211,7 +214,7 @@ $wb_gam_streak     = StreakEngine::get_streak( $wb_gam_user_id );
 $wb_gam_challenges           = ChallengeEngine::get_active_challenges( $wb_gam_user_id );
 $wb_gam_community_challenges = CommunityChallengeEngine::get_visible();
 $wb_gam_rank_data  = LeaderboardEngine::get_user_rank( $wb_gam_user_id, 'week' );
-$wb_gam_rank       = (int) ( $wb_gam_rank_data['rank'] ?? 0 );
+$wb_gam_rank       = $wb_gam_can_earn ? (int) ( $wb_gam_rank_data['rank'] ?? 0 ) : 0;
 $wb_gam_kudos_recv = (int) KudosEngine::get_received_count( $wb_gam_user_id );
 $wb_gam_badge_cnt  = count( $wb_gam_badges );
 
@@ -251,7 +254,7 @@ $wb_gam_cards = array(
 				__( "You're ranked %s this week", 'wb-gamification' ),
 				'#' . number_format_i18n( $wb_gam_rank )
 			)
-			: __( 'Not ranked yet this week', 'wb-gamification' ),
+			: ( $wb_gam_can_earn ? __( 'Not ranked yet this week', 'wb-gamification' ) : __( 'Not on the leaderboard', 'wb-gamification' ) ),
 		'pill'        => $wb_gam_rank
 			? array( 'text' => '#' . number_format_i18n( $wb_gam_rank ), 'class' => 'gam-pill--accent' )
 			: null,
@@ -396,6 +399,34 @@ $wb_gam_wrapper = get_block_wrapper_attributes(
 BlockHooks::before( 'hub', $wb_gam_attrs );
 ?>
 <div <?php echo $wb_gam_wrapper; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>>
+	<?php
+	if ( ! $wb_gam_can_earn ) :
+		/**
+		 * The note an excluded member sees on their Hub. Return '' to show none
+		 * (for example when only staff or bot accounts are excluded).
+		 *
+		 * @since 1.7.1
+		 *
+		 * @param string $message Note text.
+		 * @param int    $user_id Member.
+		 */
+		$wb_gam_excluded_note = (string) apply_filters(
+			'wb_gam_hub_excluded_notice',
+			__( 'Points are not being recorded for your account. Contact the site team if you think this is a mistake.', 'wb-gamification' ),
+			$wb_gam_user_id
+		);
+		if ( '' !== $wb_gam_excluded_note ) :
+			?>
+			<div class="gam-nudge" role="status">
+				<span class="gam-nudge__icon"><i class="icon-info"></i></span>
+				<div class="gam-nudge__body">
+					<span class="gam-nudge__text"><?php echo esc_html( $wb_gam_excluded_note ); ?></span>
+				</div>
+			</div>
+			<?php
+		endif;
+	endif;
+	?>
 	<?php if ( ! empty( $wb_gam_nudge['message'] ) ) :
 		$wb_gam_nudge_icon  = (string) ( $wb_gam_nudge['icon'] ?? 'sparkles' );
 		$wb_gam_nudge_panel = (string) ( $wb_gam_nudge['panel'] ?? '' );
