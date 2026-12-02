@@ -34,19 +34,35 @@
 	}
 
 	/**
-	 * Reflect a new current-streak value in the row.
+	 * Redraw the row from the row the server saved: current, longest, last
+	 * active and grace (Basecamp 10560854335: only current was redrawn, so
+	 * longest, last active and grace showed stale values until a reload).
 	 *
-	 * @param {HTMLElement} tr      Row element.
-	 * @param {number}      current New current streak.
+	 * @param {HTMLElement} tr  Row element.
+	 * @param {Object}      row { current_streak, longest_streak, last_active, grace_used }.
 	 */
-	function updateRow( tr, current ) {
-		var cell = tr.querySelector( '[data-col="current"]' );
-		if ( cell ) {
-			cell.textContent = String( current );
+	function updateRow( tr, row ) {
+		var set = function ( col, text ) {
+			var cell = tr.querySelector( '[data-col="' + col + '"]' );
+			if ( cell ) {
+				cell.textContent = text;
+			}
+		};
+		set( 'current', String( row.current_streak ) );
+		if ( undefined !== row.longest_streak ) {
+			set( 'longest', String( row.longest_streak ) );
+		}
+		set( 'last', row.last_active ? String( row.last_active ) : '-' );
+		var grace = tr.querySelector( '[data-col="grace"]' );
+		if ( grace ) {
+			var badge = document.createElement( 'span' );
+			badge.className   = row.grace_used ? 'wbgam-badge wbgam-badge--warning' : 'wbgam-badge';
+			badge.textContent = row.grace_used ? ( i18n.graceUsed || 'Used' ) : ( i18n.graceFree || 'Available' );
+			grace.replaceChildren( badge );
 		}
 		var adjustBtn = tr.querySelector( '.wb-gam-streak-adjust' );
 		if ( adjustBtn ) {
-			adjustBtn.setAttribute( 'data-current', String( current ) );
+			adjustBtn.setAttribute( 'data-current', String( row.current_streak ) );
 		}
 	}
 
@@ -188,7 +204,7 @@
 		save.removeAttribute( 'aria-busy' );
 
 		if ( res.ok && res.data ) {
-			updateRow( tr, res.data.current_streak );
+			updateRow( tr, res.data );
 			closeEditor( tr );
 			rest.toast && rest.toast( ( 'adjust' === mode ) ? ( i18n.adjusted || 'Streak updated.' ) : ( i18n.reset || 'Streak reset.' ), 'success' );
 		} else {

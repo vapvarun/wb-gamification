@@ -772,6 +772,7 @@ class MembersController extends WP_REST_Controller {
 				'current_streak' => $after['current_streak'],
 				'longest_streak' => $after['longest_streak'],
 				'last_active'    => $after['last_active'],
+				'grace_used'     => $after['grace_used'],
 			),
 			200
 		);
@@ -796,11 +797,14 @@ class MembersController extends WP_REST_Controller {
 		$reason = (string) $request->get_param( 'reason' );
 		$after  = StreakEngine::admin_reset( $id, $reason, get_current_user_id() );
 
+		// The same fields as an adjust, so the admin row redraws every column.
 		return new WP_REST_Response(
 			array(
 				'user_id'        => $id,
 				'current_streak' => $after['current_streak'],
 				'longest_streak' => $after['longest_streak'],
+				'last_active'    => $after['last_active'],
+				'grace_used'     => $after['grace_used'],
 			),
 			200
 		);
