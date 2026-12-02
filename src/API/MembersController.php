@@ -285,6 +285,20 @@ class MembersController extends WP_REST_Controller {
 			)
 		);
 
+		// POST /members/me/toasts/preview - queue a points toast for the admin's own account
+		// without awarding anything (Setup's "Send me a test toast").
+		register_rest_route(
+			$this->namespace,
+			'/' . $this->rest_base . '/me/toasts/preview',
+			array(
+				array(
+					'methods'             => WP_REST_Server::CREATABLE,
+					'callback'            => array( $this, 'preview_toast' ),
+					'permission_callback' => static fn(): bool => current_user_can( 'manage_options' ),
+				),
+			)
+		);
+
 		// POST /members/me/toasts/ack - the page displayed the toasts up to `id`: move the member's
 		// delivery position (until then every reader re-delivers, so a reload loses nothing).
 		register_rest_route(
@@ -1379,6 +1393,22 @@ class MembersController extends WP_REST_Controller {
 			return new \WP_Error( 'wb_gam_bad_ack', __( 'That notification position is not yours to acknowledge.', 'wb-gamification' ), array( 'status' => 400 ) );
 		}
 		return rest_ensure_response( array( 'cursor' => NotificationBridge::cursor( $user_id ) ) );
+	}
+
+	/**
+	 * POST /members/me/toasts/preview - a points toast for the current admin, nothing awarded.
+	 *
+	 * @return WP_REST_Response
+	 */
+	public function preview_toast(): WP_REST_Response {
+		NotificationBridge::preview_points_toast( get_current_user_id(), 10 );
+		return new WP_REST_Response(
+			array(
+				'queued'  => true,
+				'awarded' => 0,
+			),
+			200
+		);
 	}
 
 	/**

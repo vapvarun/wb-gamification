@@ -41,28 +41,21 @@
 
 	// keyboard-accessible: target is a native <button>.
 	button.addEventListener( 'click', function () {
-		const points = parseInt( button.dataset.points || '10', 10 );
-
 		setBusy( true );
 		status.textContent = i18n.sending || 'Awarding…';
 		status.className = 'wbgam-test-event-status wbgam-test-event-status--pending';
 
-		const url = cfg.restUrl + 'points/award';
+		// A preview: the server queues the toast for this account and awards nothing
+		// (Basecamp 10556523122; it used to award 10 real points).
+		const url = cfg.restUrl + 'members/me/toasts/preview';
 		// _locale=user: replies in the admin's language (core apiFetch does the same); rest_url() may already carry ?rest_route=.
 		fetch( url + ( url.includes( '?' ) ? '&' : '?' ) + '_locale=user', {
 			signal: ( typeof AbortSignal !== 'undefined' && AbortSignal.timeout ) ? AbortSignal.timeout( 15000 ) : undefined,
 			method: 'POST',
 			headers: {
-				'Content-Type': 'application/json',
 				'X-WP-Nonce': cfg.nonce,
 			},
 			credentials: 'same-origin',
-			body: JSON.stringify( {
-				user_id: cfg.userId,
-				points: points,
-				reason: 'wizard_test_event',
-				note: i18n.note || 'Sent from the Setup Wizard test-event button.',
-			} ),
 		} )
 			.then( function ( res ) {
 				if ( ! res.ok ) {

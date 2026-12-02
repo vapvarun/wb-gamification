@@ -937,8 +937,8 @@ final class SettingsPage {
 				'userId'  => get_current_user_id(),
 				'hubUrl'  => esc_url_raw( $hub_url ),
 				'i18n'    => array(
-					'sending' => __( 'Awarding…', 'wb-gamification' ),
-					'success' => __( '10 points sent. Open the site to see your toast.', 'wb-gamification' ),
+					'sending' => __( 'Sending…', 'wb-gamification' ),
+					'success' => __( 'Test toast sent. Open the site to see it.', 'wb-gamification' ),
 					'viewHub' => __( 'View as a member', 'wb-gamification' ),
 					'error'   => __( 'Could not send test event. Check the error log.', 'wb-gamification' ),
 					'note'    => __( 'Sent from the Setup Wizard test-event button.', 'wb-gamification' ),

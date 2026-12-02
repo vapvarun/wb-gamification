@@ -460,6 +460,35 @@ final class NotificationBridge {
 	}
 
 	/**
+	 * Show a member the points toast without awarding anything: the Setup
+	 * wizard's "Send me a test toast". It used to award the admin 10 real
+	 * points (Basecamp 10556523122, owner 2026-12-02: a preview). Same
+	 * payload shape as a real award, so it looks exactly like one; nothing is
+	 * written to the ledger.
+	 *
+	 * @since 1.7.1
+	 *
+	 * @param int $user_id Who sees it.
+	 * @param int $points  The amount the preview shows.
+	 */
+	public static function preview_points_toast( int $user_id, int $points = 10 ): void {
+		$pt_service = new \WBGam\Services\PointTypeService();
+		self::push(
+			$user_id,
+			array(
+				'type'      => 'points',
+				'points'    => $points,
+				'action'    => 'wizard_preview',
+				'message'   => $pt_service->format( $points, null, true ),
+				'unit_one'  => $pt_service->name_for( 1 ),
+				'unit_many' => $pt_service->name_for( 2 ),
+				'locale'    => str_replace( '_', '-', get_locale() ),
+				'detail'    => __( 'Preview: no points were added.', 'wb-gamification' ),
+			)
+		);
+	}
+
+	/**
 	 * Queue a badge notification for the user.
 	 *
 	 * BadgeEngine fires: do_action( 'wb_gam_badge_awarded', $user_id, $def, $badge_id )

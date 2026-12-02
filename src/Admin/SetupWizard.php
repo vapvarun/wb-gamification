@@ -918,7 +918,7 @@ final class SetupWizard {
 					</div>
 					<div class="wbgam-setup__card">
 						<h3><?php esc_html_e( 'See it as a member would', 'wb-gamification' ); ?></h3>
-						<p><?php esc_html_e( 'Gives your own account 10 points, so you see the toast on the front of the site.', 'wb-gamification' ); ?></p>
+						<p><?php esc_html_e( 'Shows you the points toast on the front of the site. Nothing is added to your points.', 'wb-gamification' ); ?></p>
 						<button type="button" class="button" data-wb-gam-test-event data-points="10"><?php esc_html_e( 'Send me a test toast', 'wb-gamification' ); ?></button>
 						<span class="wbgam-test-event-status" data-wb-gam-test-event-status role="status" aria-live="polite"></span>
 					</div>
