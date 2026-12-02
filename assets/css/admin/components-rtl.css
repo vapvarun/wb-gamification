@@ -653,6 +653,38 @@
 	font-variant-numeric: tabular-nums;
 }
 
+/*
+ * A sized field sits inline, beside its unit or its partner field: as a block
+ * the "%" after Promotion % and the currency select after a conversion amount
+ * dropped to the next line (Basecamp 10560706753, 10555982594). WordPress's
+ * size classes keep their widths instead of the 100% above.
+ */
+.wbgam-input.wbgam-input--xs,
+.wbgam-input.small-text,
+.wbgam-input.regular-text {
+	display: inline-block;
+	vertical-align: middle;
+	max-width: 100%;
+}
+
+/*
+ * An amount and its select (conversion rules): the same bottom margin on both
+ * keeps them centred side by side, and is the gap when WordPress stacks the
+ * select full-width below 782px.
+ */
+.wbgam-input.wbgam-input--xs,
+.wbgam-input--xs + .wbgam-select {
+	margin-block-end: var(--wbgam-gap-xs);
+}
+
+.wbgam-input.small-text {
+	width: 5rem;
+}
+
+.wbgam-input.regular-text {
+	width: 25em;
+}
+
 /* Inline-edit autosave feedback for per-action override inputs (Settings → Points). */
 .wbgam-input--saved {
 	transition: box-shadow 0.2s ease;
