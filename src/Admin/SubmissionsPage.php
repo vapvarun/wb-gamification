@@ -47,9 +47,16 @@ final class SubmissionsPage {
 			WB_GAM_VERSION
 		);
 		wp_enqueue_script(
+			'wb-gam-admin-rest-utils',
+			plugins_url( 'assets/js/admin-rest-utils.js', WB_GAM_FILE ),
+			array( 'wb-gam-dialog', 'wb-gam-toast-core' ),
+			WB_GAM_VERSION,
+			true
+		);
+		wp_enqueue_script(
 			'wb-gam-submissions-admin',
 			plugins_url( 'assets/js/admin-submissions.js', WB_GAM_FILE ),
-			array( 'wp-api-fetch', 'wp-i18n' ),
+			array( 'wp-api-fetch', 'wp-i18n', 'wb-gam-admin-rest-utils' ),
 			WB_GAM_VERSION,
 			true
 		);
@@ -60,10 +67,11 @@ final class SubmissionsPage {
 				'restUrl' => esc_url_raw( rest_url( 'wb-gamification/v1' ) ),
 				'nonce'   => wp_create_nonce( 'wp_rest' ),
 				'i18n'    => array(
-					'approved' => __( 'Approved.', 'wb-gamification' ),
-					'rejected' => __( 'Rejected.', 'wb-gamification' ),
-					'failed'   => __( 'Could not save.', 'wb-gamification' ),
-					'reason'   => __( 'Reason for rejection (optional)', 'wb-gamification' ),
+					'approved'      => __( 'Approved.', 'wb-gamification' ),
+					'rejected'      => __( 'Rejected.', 'wb-gamification' ),
+					'failed'        => __( 'Could not save.', 'wb-gamification' ),
+					'reason'        => __( 'Reason for rejection (optional)', 'wb-gamification' ),
+					'confirmDelete' => __( 'Delete this submission? The member is not told, and it cannot be undone.', 'wb-gamification' ),
 				),
 			)
 		);
@@ -243,6 +251,10 @@ final class SubmissionsPage {
 											</button>
 											<button type="button" class="wbgam-btn wbgam-btn--sm wbgam-btn--secondary" data-wb-gam-submission-reject>
 												<?php esc_html_e( 'Reject', 'wb-gamification' ); ?>
+											</button>
+											<?php // A spam or mistaken submission can go without a decision (Basecamp 10555933234). ?>
+											<button type="button" class="wbgam-btn wbgam-btn--sm wbgam-btn--danger" data-wb-gam-submission-delete>
+												<?php esc_html_e( 'Delete', 'wb-gamification' ); ?>
 											</button>
 										</td>
 									</tr>

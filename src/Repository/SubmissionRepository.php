@@ -134,6 +134,41 @@ final class SubmissionRepository {
 	}
 
 	/**
+	 * Is the same submission already waiting for review? Same member, activity,
+	 * evidence and link, still pending (Basecamp 10555933202). Uses
+	 * idx_user_status.
+	 *
+	 * @param int    $user_id      Member.
+	 * @param string $action_id    Activity.
+	 * @param string $evidence     Evidence, as stored.
+	 * @param string $evidence_url Link, as stored.
+	 */
+	public function has_pending_duplicate( int $user_id, string $action_id, string $evidence, string $evidence_url ): bool {
+		global $wpdb;
+		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- write-path guard, must read live rows.
+		return (bool) $wpdb->get_var(
+			$wpdb->prepare(
+				"SELECT 1 FROM {$wpdb->prefix}wb_gam_submissions WHERE user_id = %d AND status = 'pending' AND action_id = %s AND COALESCE( evidence, '' ) = %s AND COALESCE( evidence_url, '' ) = %s LIMIT 1",
+				$user_id,
+				$action_id,
+				$evidence,
+				$evidence_url
+			)
+		);
+	}
+
+	/**
+	 * Delete one submission.
+	 *
+	 * @param int $id Submission ID.
+	 */
+	public function delete( int $id ): bool {
+		global $wpdb;
+		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
+		return (bool) $wpdb->delete( $wpdb->prefix . 'wb_gam_submissions', array( 'id' => $id ), array( '%d' ) );
+	}
+
+	/**
 	 * Count submissions a user has filed today (for rate-limiting).
 	 *
 	 * @param int $user_id User ID.

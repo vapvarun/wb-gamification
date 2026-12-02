@@ -83,6 +83,12 @@ final class SubmissionService {
 			);
 		}
 
+		// The same evidence sent twice while the first is still waiting would be
+		// paid twice on approval (Basecamp 10555933202).
+		if ( $this->repo->has_pending_duplicate( $user_id, $action_id, wp_kses_post( $evidence ), esc_url_raw( $evidence_url ) ) ) {
+			return new WP_Error( 'wb_gam_duplicate_submission', __( 'You already sent this for review. It is waiting for a decision.', 'wb-gamification' ), array( 'status' => 409 ) );
+		}
+
 		$id = $this->repo->insert(
 			array(
 				'user_id'      => $user_id,
@@ -134,29 +140,38 @@ final class SubmissionService {
 			return new WP_Error( 'wb_gam_already_reviewed', __( 'Submission already reviewed.', 'wb-gamification' ), array( 'status' => 409 ) );
 		}
 
-		// Award via PointsEngine - uses the default points for this action.
-		// The award MUST succeed before we mark the submission approved:
-		// otherwise the moderator sees "approved" while the member receives
-		// zero points, with no retry and no trace.
+		// Say why an approval cannot pay, before anything is marked: a "please
+		// retry" for something a retry can never fix was all the reviewer got,
+		// and an activity removed since the member submitted was approved with
+		// no points and no word (Basecamp 10555932987). An excluded member stays
+		// excluded (owner, 2026-12-02): the reviewer is told how to proceed.
 		$action = Registry::get_action( (string) $row['action_id'] );
-		if ( $action ) {
-			$points = (int) ( get_option( 'wb_gam_points_' . $row['action_id'], $action['default_points'] ?? 0 ) );
-			if ( $points > 0 && ! PointsEngine::award( (int) $row['user_id'], (string) $row['action_id'], $points ) ) {
-				Log::error(
-					'SubmissionService::approve - points award failed; submission left pending',
-					array(
-						'submission_id' => $id,
-						'user_id'       => (int) $row['user_id'],
-						'action_id'     => (string) $row['action_id'],
-						'points'        => $points,
-					)
-				);
-				return new WP_Error(
-					'wb_gam_award_failed',
-					__( 'Could not award points for this submission. It remains pending - please retry.', 'wb-gamification' ),
-					array( 'status' => 500 )
-				);
-			}
+		if ( ! $action ) {
+			return new WP_Error( 'wb_gam_action_gone', __( 'This activity no longer exists, so approving it cannot award points. Reject it instead.', 'wb-gamification' ), array( 'status' => 409 ) );
+		}
+		if ( ! PointsEngine::user_can_earn( (int) $row['user_id'] ) ) {
+			return new WP_Error( 'wb_gam_member_excluded', __( 'This member is excluded from earning points, so approving cannot award any. Include them under Members first, or reject the submission.', 'wb-gamification' ), array( 'status' => 409 ) );
+		}
+
+		// Award via PointsEngine. The award MUST succeed before we mark the
+		// submission approved: otherwise the moderator sees "approved" while
+		// the member receives zero points, with no retry and no trace.
+		$points = Registry::action_points( (string) $row['action_id'] ); // The owner's setting, else the default: what the engine pays.
+		if ( $points > 0 && ! PointsEngine::award( (int) $row['user_id'], (string) $row['action_id'], $points ) ) {
+			Log::error(
+				'SubmissionService::approve - points award failed; submission left pending',
+				array(
+					'submission_id' => $id,
+					'user_id'       => (int) $row['user_id'],
+					'action_id'     => (string) $row['action_id'],
+					'points'        => $points,
+				)
+			);
+			return new WP_Error(
+				'wb_gam_award_failed',
+				__( 'Could not award points for this submission. It remains pending - please retry.', 'wb-gamification' ),
+				array( 'status' => 500 )
+			);
 		}
 
 		$this->repo->set_status( $id, 'approved', $reviewer_id, $notes );
@@ -222,5 +237,27 @@ final class SubmissionService {
 		 * @param int $cap Default DAILY_CAP.
 		 */
 		return (int) apply_filters( 'wb_gam_submission_daily_cap', self::DAILY_CAP );
+	}
+
+	/**
+	 * Delete a submission that was never paid: pending or rejected (owner,
+	 * 2026-12-02; Basecamp 10555933234). An approved one stays as the record
+	 * of the award; its points are taken back from the member's history.
+	 *
+	 * @param int $id Submission ID.
+	 * @return true|WP_Error
+	 */
+	public function delete( int $id ) {
+		$row = $this->repo->find( $id );
+		if ( ! $row ) {
+			return new WP_Error( 'wb_gam_not_found', __( 'Submission not found.', 'wb-gamification' ), array( 'status' => 404 ) );
+		}
+		if ( 'approved' === $row['status'] ) {
+			return new WP_Error( 'wb_gam_approved_kept', __( 'An approved submission stays as the record of its points. To take the points back, revoke them in the member\'s points history.', 'wb-gamification' ), array( 'status' => 409 ) );
+		}
+		if ( ! $this->repo->delete( $id ) ) {
+			return new WP_Error( 'wb_gam_delete_failed', __( 'Could not delete the submission.', 'wb-gamification' ), array( 'status' => 500 ) );
+		}
+		return true;
 	}
 }
