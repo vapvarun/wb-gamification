@@ -247,6 +247,30 @@
 		toast( msg, 'error' );
 	}
 
+	// <form data-wb-gam-confirm="Question?">: ask before it submits. Nothing listened
+	// for the attribute, so Delete on an automation rule went through at once
+	// (Basecamp 10556255904). requestSubmit() re-sends with the same button, so the
+	// page's own submit handlers still run on the confirmed submit.
+	document.addEventListener( 'submit', function ( event ) {
+		const form = event.target;
+		if ( ! ( form instanceof HTMLFormElement ) || ! form.hasAttribute( 'data-wb-gam-confirm' ) ) {
+			return;
+		}
+		if ( form.dataset.wbGamConfirmed === '1' ) {
+			delete form.dataset.wbGamConfirmed;
+			return;
+		}
+		event.preventDefault();
+		event.stopImmediatePropagation();
+		const submitter = event.submitter || null;
+		confirmAction( form.getAttribute( 'data-wb-gam-confirm' ) ).then( function ( ok ) {
+			if ( ok ) {
+				form.dataset.wbGamConfirmed = '1';
+				form.requestSubmit( submitter );
+			}
+		} );
+	}, true );
+
 	window.wbGamAdminRest = {
 		apiFetch: apiFetch,
 		toast: toast,
