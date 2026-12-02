@@ -37,7 +37,7 @@
 	--wbgam-font: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
 	--wbgam-text: #1e1e1e;
 	--wbgam-text-secondary: #6b7280;
-	--wbgam-text-muted: #9ca3af;
+	--wbgam-text-muted: #6b7280; /* 4.8:1 on white (AA); #9ca3af was 2.5:1, Basecamp 10555854583. */
 	--wbgam-primary: #2563eb;
 	--wbgam-primary-hover: #1d4ed8;
 	--wbgam-primary-light: #eff6ff;
