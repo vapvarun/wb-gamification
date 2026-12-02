@@ -78,7 +78,9 @@
 		// level_up, kudos, etc.) using `event: <type>` lines. EventSource
 		// only fires the `message` handler for unnamed events, so we
 		// also listen on the explicit types our backend writes.
-		[ 'points', 'badge', 'level_up', 'streak_milestone', 'challenge_completed', 'kudos', 'skip', 'unknown' ].forEach( function ( type ) {
+		// Keep in step with every 'type' NotificationBridge pushes (Basecamp 10565475430: challenge was
+		// listened for as challenge_completed, and five types had no listener, so their frames dropped).
+		[ 'points', 'badge', 'level_up', 'streak_milestone', 'challenge', 'kudos', 'welcome', 'submission', 'cohort_promotion', 'community_goal', 'summary', 'skip', 'unknown' ].forEach( function ( type ) {
 			source.addEventListener( type, handleNamedEvent( type ) );
 		} );
 	}

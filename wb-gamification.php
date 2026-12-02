@@ -473,8 +473,19 @@ final class WB_Gamification {
 
 		\WBGam\Engine\MemberPrefs::set( $uid, array( 'notification_mode' => 'none' ) );
 
-		wp_safe_redirect( add_query_arg( 'wb_gam_unsub_done', '1', home_url() ) );
-		exit;
+		// Say it worked, on a page of its own: the old redirect to ?wb_gam_unsub_done=1 landed on the
+		// home page with no message (Basecamp 10566179783). Theme-agnostic, like core's own notices.
+		wp_die(
+			'<h1>' . esc_html__( 'You are unsubscribed', 'wb-gamification' ) . '</h1>'
+			. '<p>' . esc_html__( 'You will no longer get gamification emails, including the weekly recap.', 'wb-gamification' ) . '</p>'
+			. '<p>' . esc_html__( 'To turn them back on, open your profile and change your gamification choices.', 'wb-gamification' ) . '</p>',
+			esc_html__( 'You are unsubscribed', 'wb-gamification' ),
+			array(
+				'response'  => 200,
+				'link_url'  => esc_url( home_url( '/' ) ),
+				'link_text' => esc_html__( 'Back to the site', 'wb-gamification' ),
+			)
+		);
 	}
 
 	// load_textdomain() removed - superseded by WP 4.6+ auto-loader. See

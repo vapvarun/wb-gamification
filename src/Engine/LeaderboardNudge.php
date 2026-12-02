@@ -333,6 +333,32 @@ final class LeaderboardNudge {
 			return;
 		}
 
+		// The setting promises a nudge when a member is CLOSE to overtaking a rival, once a week
+		// (Basecamp 10566179924). The leader has nobody to overtake; a member far behind is not
+		// close. Close = the gap to the next rank is at most a quarter of what they earned this
+		// week (at least 10 points), so it scales with how active the board is.
+		if ( null === $points_to_next || $points_to_next <= 0 ) {
+			return;
+		}
+		/**
+		 * Filter the largest gap to the next rank that still counts as "close to overtaking".
+		 *
+		 * @since 1.7.1
+		 * @param int $gap     Default max( 10, 25% of the member's points this week ).
+		 * @param int $user_id Member.
+		 * @param int $points  Member's points this week.
+		 */
+		$close = (int) apply_filters( 'wb_gam_nudge_close_gap', max( 10, (int) ceil( $points * 0.25 ) ), $user_id, $points );
+		if ( $points_to_next > $close ) {
+			return;
+		}
+
+		// Once a week per member, whatever re-runs the dispatch: the run lock only covers an hour.
+		$week = Clock::site_week();
+		if ( get_user_meta( $user_id, 'wb_gam_nudge_week', true ) === $week ) {
+			return;
+		}
+
 		/**
 		 * Fires before a weekly leaderboard nudge is sent.
 		 * Return false to skip sending for this user.
@@ -368,6 +394,8 @@ final class LeaderboardNudge {
 			$points,
 			$points_to_next
 		);
+
+		update_user_meta( $user_id, 'wb_gam_nudge_week', $week );
 
 		// BuddyPress notification.
 		if ( function_exists( 'bp_notifications_add_notification' ) ) {

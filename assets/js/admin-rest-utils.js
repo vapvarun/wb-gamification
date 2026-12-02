@@ -302,6 +302,23 @@
 		}
 	} );
 
+	// A colour picker shows its hex and, once the admin picks a colour, unticks the "use the
+	// theme default" box beside it, so Save keeps the colour they chose (Basecamp 10566182099).
+	document.addEventListener( 'input', function ( event ) {
+		const picker = event.target;
+		if ( ! ( picker instanceof HTMLInputElement ) || 'color' !== picker.type ) {
+			return;
+		}
+		const readout = picker.dataset.wbGamColorReadout && document.getElementById( picker.dataset.wbGamColorReadout );
+		if ( readout ) {
+			readout.textContent = picker.value;
+		}
+		const clears = picker.dataset.wbGamColorClears && picker.form && picker.form.elements.namedItem( picker.dataset.wbGamColorClears );
+		if ( clears && 'checkbox' === clears.type ) {
+			clears.checked = false;
+		}
+	} );
+
 	window.wbGamAdminRest = {
 		apiFetch: apiFetch,
 		toast: toast,

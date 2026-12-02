@@ -90,6 +90,7 @@ final class MemberData {
 		'wb_gam_login_streak',
 		'wb_gam_login_streak_max',
 		'wb_gam_login_last_award',
+		'wb_gam_nudge_week',
 		'wb_gam_seen_first_earn_toast',
 		'wb_gam_dismissed_welcome',
 		'wb_gam_dismissed_checklist',

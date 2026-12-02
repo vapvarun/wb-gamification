@@ -159,6 +159,26 @@ final class Privacy {
 		return $viewer_id === $target_id || user_can( $viewer_id, 'manage_options' );
 	}
 
+	/**
+	 * May this viewer see the member's level, points and rank?
+	 *
+	 * The member's "Show my level and points on my profile" choice (show_rank) hides them from
+	 * everyone else; the member and admins always see their own (Basecamp 10566180160). Every
+	 * surface that shows standing asks this one question: the standalone profile, the member
+	 * REST endpoint, the BuddyPress profile rank and, through wb_gam_can_view_standing(), hosts.
+	 *
+	 * @since 1.7.1
+	 * @param int      $target_id Member whose standing is shown.
+	 * @param int|null $viewer_id Defaults to the current user.
+	 * @return bool
+	 */
+	public static function can_view_standing( int $target_id, ?int $viewer_id = null ): bool {
+		if ( self::can_view_private_history( $target_id, $viewer_id ) ) {
+			return true;
+		}
+		return MemberPrefs::get( $target_id )['show_rank'] && self::can_view_public_profile( $target_id, $viewer_id );
+	}
+
 	// ── Registration ────────────────────────────────────────────────────────
 
 	/**
@@ -429,6 +449,7 @@ final class Privacy {
 				'wb_gam_login_streak'            => __( 'Login bonus streak (current)', 'wb-gamification' ),
 				'wb_gam_login_streak_max'        => __( 'Login bonus streak (best)', 'wb-gamification' ),
 				'wb_gam_login_last_award'        => __( 'Login bonus last awarded', 'wb-gamification' ),
+				'wb_gam_nudge_week'              => __( 'Week of the last leaderboard nudge', 'wb-gamification' ),
 				'wb_gam_seen_first_earn_toast'   => __( 'Seen first-earn welcome toast', 'wb-gamification' ),
 				'wb_gam_dismissed_welcome'       => __( 'Dismissed admin welcome card', 'wb-gamification' ),
 				'wb_gam_dismissed_checklist'     => __( 'Dismissed admin setup checklist', 'wb-gamification' ),

@@ -115,6 +115,20 @@ function wb_gam_register_challenge_type( array $args ): void {
 }
 
 /**
+ * Whether the current viewer may see a member's level, points and rank (the member's
+ * "Show my level and points" choice, the site's profile privacy). Hosts that show standing
+ * (BuddyNext's Achievements tab) ask this instead of reading preferences themselves.
+ *
+ * @since 1.7.1
+ *
+ * @param int $user_id Member whose standing would be shown.
+ * @return bool
+ */
+function wb_gam_can_view_standing( int $user_id ): bool {
+	return \WBGam\Engine\Privacy::can_view_standing( $user_id );
+}
+
+/**
  * Get total points for a user.
  *
  * @since 1.0.0

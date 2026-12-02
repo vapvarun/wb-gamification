@@ -761,7 +761,9 @@
 		if ( ! opts ) {
 			return SILENT;
 		}
-		var onBn = isBuddyNextToast();
+		// BuddyNext's stack sits bottom-center: hand over only when that is the chosen position, so
+		// an owner's corner or top choice holds on BuddyNext pages too (Basecamp 10565475377).
+		var onBn = 'bottom-center' === position && isBuddyNextToast();
 
 		// Same key while alive: update in place, never stack a second copy (BuddyNext does this itself).
 		if ( ! onBn && opts.key && live[ opts.key ] && ! live[ opts.key ].gone ) {

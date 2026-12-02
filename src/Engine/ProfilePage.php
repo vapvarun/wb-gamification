@@ -412,24 +412,38 @@ final class ProfilePage {
 		echo '<div class="wb-gam-profile-page__avatar">' . wp_kses_post( $avatar ) . '</div>';
 		echo '<div class="wb-gam-profile-page__head">';
 		echo '<h1 class="wb-gam-profile-page__name">' . esc_html( $user->display_name ) . '</h1>';
-		printf(
-			'<p class="wb-gam-profile-page__stats">%s%s</p>',
-			$pt_service->icon( $pt_service->default_slug(), 'wb-gam-profile-page__icon', 18 ), // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Built and escaped in PointTypeService::icon().
-			esc_html(
-				sprintf(
-					/* translators: 1: amount, 2: currency, 3: badge count with label, 4: level */
-					__( '%1$d %2$s · %3$s · %4$s', 'wb-gamification' ),
-					$points,
-					$points_label,
+		// show_rank off: others see the badge count only (Basecamp 10566180160).
+		if ( ! Privacy::can_view_standing( (int) $user->ID ) ) {
+			printf(
+				'<p class="wb-gam-profile-page__stats">%s</p>',
+				esc_html(
 					sprintf(
 						/* translators: %d: number of badges earned. */
 						_n( '%d badge', '%d badges', $badge_count, 'wb-gamification' ),
 						$badge_count
-					),
-					$level['name'] ?? __( 'Newcomer', 'wb-gamification' )
+					)
 				)
-			)
-		);
+			);
+		} else {
+			printf(
+				'<p class="wb-gam-profile-page__stats">%s%s</p>',
+				$pt_service->icon( $pt_service->default_slug(), 'wb-gam-profile-page__icon', 18 ), // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Built and escaped in PointTypeService::icon().
+				esc_html(
+					sprintf(
+					/* translators: 1: amount, 2: currency, 3: badge count with label, 4: level */
+						__( '%1$d %2$s · %3$s · %4$s', 'wb-gamification' ),
+						$points,
+						$points_label,
+						sprintf(
+						/* translators: %d: number of badges earned. */
+							_n( '%d badge', '%d badges', $badge_count, 'wb-gamification' ),
+							$badge_count
+						),
+						$level['name'] ?? __( 'Newcomer', 'wb-gamification' )
+					)
+				)
+			);
+		}
 		echo '</div></header>';
 
 		// Owner-only privacy control - the member-facing write surface for

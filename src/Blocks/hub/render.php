@@ -98,7 +98,9 @@ if ( 0 === $wb_gam_user_id ) {
 	// Owner control, default ON: right for a PUBLIC community (the common case for a gamified hub), and
 	// an owner running a private community turns it off in one place -- or a site gates it per-request
 	// through the filter. One option, one filter, no maze.
-	$wb_gam_show_anon_board = (bool) get_option( 'wb_gam_hub_anon_leaderboard', true );
+	// "Defer to Jetonomy" hides Gamification's board for visitors too, as it does for members
+	// (Basecamp 10566182175).
+	$wb_gam_show_anon_board = (bool) get_option( 'wb_gam_hub_anon_leaderboard', true ) && ! \WBGam\Integrations\Jetonomy\DisplayDefer::defers_leaderboard();
 	/**
 	 * Filter whether the hub shows anonymous visitors a top-3 leaderboard preview.
 	 *

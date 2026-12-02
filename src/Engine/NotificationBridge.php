@@ -914,6 +914,9 @@ final class NotificationBridge {
 			wp_enqueue_script( 'wb-gamification-realtime' );
 			wp_enqueue_script( 'wb-gamification-toast' );
 			wp_enqueue_script( 'wb-gam-celebrate' );
+			if ( wp_script_is( 'wb-gamification-sse', 'registered' ) ) {
+				wp_enqueue_script( 'wb-gamification-sse' ); // Same late isolation strips the SSE reader.
+			}
 		}
 
 		// Always output the markup shell (JS needs the DOM nodes).

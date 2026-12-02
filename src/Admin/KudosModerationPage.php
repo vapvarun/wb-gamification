@@ -214,7 +214,7 @@ final class KudosModerationPage {
 			<header class="wbgam-page-header">
 				<div class="wbgam-page-header__main">
 					<h1 class="wbgam-page-header__title"><?php esc_html_e( 'Kudos Moderation', 'wb-gamification' ); ?></h1>
-					<p class="wbgam-page-header__desc"><?php esc_html_e( 'Browse kudos and revoke abusive or mistaken ones. Revoking reverses the points both members received and hides the kudos from the feed - the row is kept and the change is audited. Kudos limits and point values are set under Settings > Kudos.', 'wb-gamification' ); ?></p>
+					<p class="wbgam-page-header__desc"><?php esc_html_e( 'Browse kudos and revoke abusive or mistaken ones. Revoking reverses the points both members received and hides the kudos from the feed - the row is kept and the change is audited. Kudos limits and point values are set under Members > Kudos settings.', 'wb-gamification' ); ?></p>
 				</div>
 			</header>
 
@@ -387,9 +387,13 @@ final class KudosModerationPage {
 						Pager::render(
 							$paged,
 							$pages,
-							array(
-								'page'   => self::PAGE_SLUG,
-								'status' => $status,
+							// Next and Previous keep the moderator's filters (Basecamp 10565407713).
+							array_merge(
+								array(
+									'page'   => self::PAGE_SLUG,
+									'status' => $status,
+								),
+								array_filter( $filters )
 							),
 							__( 'Kudos pages', 'wb-gamification' ),
 							/* translators: 1: current page, 2: total pages, 3: total kudos */

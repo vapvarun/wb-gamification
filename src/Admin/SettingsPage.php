@@ -425,12 +425,15 @@ final class SettingsPage {
 			update_option( 'wb_gam_streak_milestone_bonus', max( 0, min( 100000, absint( wp_unslash( $_POST['wb_gam_streak_milestone_bonus'] ) ) ) ) );
 		}
 
-		// Weekly recap email - the one switch: the send option and the engine flag together.
-		$weekly_on = isset( $_POST['wb_gam_weekly_email_enabled'] );
-		update_option( 'wb_gam_weekly_email_enabled', $weekly_on ? 1 : 0 );
-		$flags                  = \WBGam\Engine\FeatureFlags::get_all();
-		$flags['weekly_emails'] = $weekly_on;
-		\WBGam\Engine\FeatureFlags::update( $flags );
+		// Weekly recap email - the one switch: the send option and the engine flag together. Not
+		// shown while the community plugin sends its own digest, so its absence is not an "off".
+		if ( ! \WBGam\Engine\WeeklyEmailEngine::defers_to_host() ) {
+			$weekly_on = isset( $_POST['wb_gam_weekly_email_enabled'] );
+			update_option( 'wb_gam_weekly_email_enabled', $weekly_on ? 1 : 0 );
+			$flags                  = \WBGam\Engine\FeatureFlags::get_all();
+			$flags['weekly_emails'] = $weekly_on;
+			\WBGam\Engine\FeatureFlags::update( $flags );
+		}
 		if ( isset( $_POST['wb_gam_weekly_email_subject'] ) ) {
 			$subject = sanitize_text_field( wp_unslash( $_POST['wb_gam_weekly_email_subject'] ) );
 			if ( '' !== $subject ) {
@@ -600,6 +603,9 @@ final class SettingsPage {
 					<p class="wbgam-card-desc"><?php esc_html_e( 'An automated weekly summary of each member\'s points, badges, and streak. Members can opt out individually.', 'wb-gamification' ); ?></p>
 				</div>
 				<div class="wbgam-card-body">
+					<?php if ( \WBGam\Engine\WeeklyEmailEngine::defers_to_host() ) : ?>
+						<p class="description"><?php esc_html_e( 'BuddyNext handles member emails on this site, so this weekly recap is not sent while BuddyNext is active. Members see their points, badges and streak on their BuddyNext profile (Achievements) and in the activity feed.', 'wb-gamification' ); ?></p>
+					<?php else : ?>
 					<label class="wbgam-checkbox-option wbgam-stack-block">
 						<input type="checkbox" name="wb_gam_weekly_email_enabled" value="1" <?php checked( $weekly_enabled ); ?> />
 						<span><?php esc_html_e( 'Send the weekly recap email', 'wb-gamification' ); ?></span>
@@ -608,6 +614,7 @@ final class SettingsPage {
 						<label for="wb-gam-weekly-subject"><strong><?php esc_html_e( 'Subject line', 'wb-gamification' ); ?></strong></label><br />
 						<input type="text" id="wb-gam-weekly-subject" name="wb_gam_weekly_email_subject" class="regular-text" value="<?php echo esc_attr( $weekly_subject ); ?>" />
 					</p>
+					<?php endif; ?>
 				</div>
 			</div>
 
@@ -698,14 +705,17 @@ final class SettingsPage {
 	 */
 	private static function save_realtime_settings(): void {
 		// phpcs:disable WordPress.Security.NonceVerification.Missing
-		$valid = array(
+		$valid    = array(
 			\WBGam\API\SSEController::TRANSPORT_HEARTBEAT,
 			\WBGam\API\SSEController::TRANSPORT_SSE,
 			\WBGam\API\SSEController::TRANSPORT_AUTO,
 		);
-		$raw   = isset( $_POST['wb_gam_realtime_transport'] ) ? sanitize_key( wp_unslash( $_POST['wb_gam_realtime_transport'] ) ) : '';
+		$raw      = isset( $_POST['wb_gam_realtime_transport'] ) ? sanitize_key( wp_unslash( $_POST['wb_gam_realtime_transport'] ) ) : '';
+		$rejected = false;
 		if ( in_array( $raw, $valid, true ) ) {
 			update_option( \WBGam\API\SSEController::TRANSPORT_OPTION, $raw );
+		} elseif ( '' !== $raw ) {
+			$rejected = true;
 		}
 
 		// Toast stack position - validated against the allowed set so the
@@ -713,9 +723,16 @@ final class SettingsPage {
 		$position = isset( $_POST['wb_gam_toast_position'] ) ? sanitize_key( wp_unslash( $_POST['wb_gam_toast_position'] ) ) : '';
 		if ( in_array( $position, \WBGam\Engine\NotificationBridge::TOAST_POSITIONS, true ) ) {
 			update_option( \WBGam\Engine\NotificationBridge::TOAST_POSITION_OPTION, $position );
+		} elseif ( '' !== $position ) {
+			$rejected = true;
 		}
 		// phpcs:enable WordPress.Security.NonceVerification.Missing
 
+		// Only say "saved" when everything sent was saved (Basecamp 10565475456).
+		if ( $rejected ) {
+			add_settings_error( 'wb_gamification', 'realtime_invalid', __( 'Not saved: choose a transport and a toast position from the lists. The previous settings are kept.', 'wb-gamification' ) );
+			return;
+		}
 		add_settings_error( 'wb_gamification', 'saved', __( 'Realtime settings saved.', 'wb-gamification' ), 'success' );
 	}
 
@@ -2512,8 +2529,10 @@ final class SettingsPage {
 							id="wb-gam-accent-color"
 							name="wb_gam_accent_color_field"
 							value="<?php echo esc_attr( $picker_val ); ?>"
+							data-wb-gam-color-readout="wb-gam-accent-hex"
+							data-wb-gam-color-clears="wb_gam_accent_color_reset"
 						/>
-						<code class="wbgam-ms-sm"><?php echo esc_html( $picker_val ); ?></code>
+						<code class="wbgam-ms-sm" id="wb-gam-accent-hex"><?php echo esc_html( $picker_val ); ?></code>
 					</p>
 
 					<?php if ( ! empty( $presets ) ) : ?>
