@@ -10187,6 +10187,15 @@
       ]
     },
     {
+      "name": "wb_gam_display_timezone",
+      "type": "filter",
+      "purpose": "The timezone times are shown in to a person; default the site timezone, return a member's own to show them local times. Storage stays UTC.",
+      "fired_at": [
+        "src/Engine/Clock.php:52"
+      ],
+      "consumed_by": []
+    },
+    {
       "name": "wb_gam_engines_booted",
       "type": "action",
       "purpose": "",
