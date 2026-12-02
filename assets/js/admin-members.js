@@ -159,12 +159,20 @@
 		awardLink.href = cfg.awardUrl + '&user_id=' + encodeURIComponent( m.id ); // Opens the form with this member chosen.
 		actTd.appendChild( awardLink );
 
-		var toggleBtn = el( 'button', 'button button-small', m.excluded ? i18n.include : i18n.exclude );
-		toggleBtn.type = 'button';
-		toggleBtn.addEventListener( 'click', function () {
-			toggleExclude( m, toggleBtn );
-		} );
-		actTd.appendChild( toggleBtn );
+		if ( 'settings' === m.excluded_by ) {
+			// Excluded by role or by name in Settings > Access: only that screen can undo it.
+			var accessLink = el( 'a', 'button button-small', i18n.bySettings );
+			accessLink.href  = cfg.accessUrl;
+			accessLink.title = i18n.bySettingsTip;
+			actTd.appendChild( accessLink );
+		} else {
+			var toggleBtn = el( 'button', 'button button-small', m.excluded ? i18n.include : i18n.exclude );
+			toggleBtn.type = 'button';
+			toggleBtn.addEventListener( 'click', function () {
+				toggleExclude( m, toggleBtn );
+			} );
+			actTd.appendChild( toggleBtn );
+		}
 
 		var resetBtn = el( 'button', 'button button-small button-link-delete', i18n.reset );
 		resetBtn.type = 'button';
@@ -187,7 +195,8 @@
 			rest.toast && rest.toast( next ? i18n.excludedToast : i18n.includedToast, 'success' );
 			load();
 		} else {
-			rest.toast && rest.toast( i18n.actionError, 'error' );
+			rest.toast && rest.toast( ( res && res.data && res.data.message ) || i18n.actionError, 'error' );
+			load();
 		}
 	}
 

@@ -83,10 +83,11 @@ final class MembersPage {
 			'wb-gam-admin-members',
 			'wbGamMembers',
 			array(
-				'restUrl'  => esc_url_raw( rest_url( 'wb-gamification/v1' ) ),
-				'nonce'    => wp_create_nonce( 'wp_rest' ),
-				'awardUrl' => esc_url_raw( admin_url( 'admin.php?page=wb-gamification-award' ) ),
-				'i18n'     => array(
+				'restUrl'   => esc_url_raw( rest_url( 'wb-gamification/v1' ) ),
+				'nonce'     => wp_create_nonce( 'wp_rest' ),
+				'awardUrl'  => esc_url_raw( admin_url( 'admin.php?page=wb-gamification-award' ) ),
+				'accessUrl' => esc_url_raw( admin_url( 'admin.php?page=wb-gamification#access' ) ),
+				'i18n'      => array(
 					'search'        => __( 'Search members by name, username, or email', 'wb-gamification' ),
 					'member'        => __( 'Member', 'wb-gamification' ),
 					// The column shows the default point type's balance: name it, so a member
@@ -114,6 +115,8 @@ final class MembersPage {
 					'pageOf'        => __( 'Page %1$d of %2$d', 'wb-gamification' ),
 					'excludedToast' => __( 'Member excluded from earning.', 'wb-gamification' ),
 					'includedToast' => __( 'Member can earn again.', 'wb-gamification' ),
+					'bySettings'    => __( 'Set in Access', 'wb-gamification' ),
+					'bySettingsTip' => __( 'Excluded by role or by name in Settings > Access. Change it there.', 'wb-gamification' ),
 					'resetToast'    => __( 'Points reset.', 'wb-gamification' ),
 					'actionError'   => __( 'Action failed.', 'wb-gamification' ),
 				),

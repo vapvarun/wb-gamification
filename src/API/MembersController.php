@@ -582,7 +582,10 @@ class MembersController extends WP_REST_Controller {
 				'points'      => PointsEngine::get_total( $uid ),
 				'level'       => $level ? (string) $level['name'] : '',
 				'badges'      => $badge_counts[ $uid ] ?? 0,
-				'excluded'    => PointsEngine::is_excluded_user( $uid ) || (bool) get_user_meta( $uid, 'wb_gam_sandboxed', true ),
+				'excluded'    => PointsEngine::is_excluded_user( $uid ),
+				// 'member' = Members > Exclude (Include undoes it); 'settings' = an excluded role or
+				// account in Settings > Access, which only that screen can undo.
+				'excluded_by' => get_user_meta( $uid, 'wb_gam_sandboxed', true ) ? 'member' : ( PointsEngine::is_excluded_user( $uid ) ? 'settings' : '' ),
 				'off_boards'  => isset( $opted_out[ $uid ] ),
 				'profile_url' => (string) get_edit_user_link( $uid ),
 			);
@@ -713,6 +716,18 @@ class MembersController extends WP_REST_Controller {
 			update_user_meta( $id, 'wb_gam_sandboxed', 1 );
 		} else {
 			delete_user_meta( $id, 'wb_gam_sandboxed' );
+		}
+		// Excluded members leave every board at once, and come back at once.
+		\WBGam\Engine\LeaderboardEngine::invalidate_cache();
+
+		// Include cannot undo an excluded role or account: say where it is set instead of a
+		// success that changed nothing (Basecamp 10565465969).
+		if ( ! $excluded && PointsEngine::is_excluded_user( $id ) ) {
+			return new WP_Error(
+				'wb_gam_excluded_by_settings',
+				__( 'This member is excluded by their role or by name in Settings > Access. Change it there to let them earn.', 'wb-gamification' ),
+				array( 'status' => 409 )
+			);
 		}
 
 		return new WP_REST_Response(
@@ -1093,6 +1108,12 @@ class MembersController extends WP_REST_Controller {
 				: null,
 			'badges_count' => $this->get_badge_count( $user_id ),
 		);
+
+		// The member chose to hide their level and points from others (show_rank off).
+		if ( ! Privacy::can_view_standing( $user_id ) ) {
+			$data['points'] = null;
+			$data['level']  = null;
+		}
 
 		// T2 fields - only when viewer is the owner or admin. Multi-currency
 		// breakdown reveals what currencies the user holds + balances; the
@@ -1519,7 +1540,10 @@ class MembersController extends WP_REST_Controller {
 			'properties' => array(
 				'id'             => array( 'type' => 'integer' ),
 				'display_name'   => array( 'type' => 'string' ),
-				'points'         => array( 'type' => 'integer' ),
+				'points'         => array(
+					'type'        => array( 'integer', 'null' ),
+					'description' => 'Null when the member hides their level and points from this viewer.',
+				),
 				'points_by_type' => array(
 					'type'                 => 'object',
 					'additionalProperties' => array( 'type' => 'integer' ),
