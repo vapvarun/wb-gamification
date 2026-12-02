@@ -22,7 +22,7 @@ Each currency has:
 - **Icon** - optional Lucide icon name; each balance shows its own currency's icon in the members directory, the profile, the leaderboard, the status bar and the Member Points block
 - **Default flag** - exactly one currency is the site default; if action manifests don't specify, this is what they award
 
-The default site has one currency: `points`, named Points / Point. To add more, go to **Gamification → Point Types** and create them. To rename a currency (including the default), use **Rename** on its row.
+The default site has one currency: `points`, named Points / Point. To add more, go to **Gamification → Point Types** and create them. To rename a currency (including the default), or change its description or icon, use **Edit** on its row. The icon shows next to the name in the table.
 
 Once created, you can:
 

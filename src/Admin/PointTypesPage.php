@@ -142,6 +142,7 @@ final class PointTypesPage {
 									<tr>
 										<td><code><?php echo esc_html( $slug ); ?></code></td>
 										<td>
+											<span class="wb-gam-pt-icon icon-<?php echo esc_attr( sanitize_html_class( (string) ( $type['icon'] ?? '' ) ) ?: 'star' ); ?>" aria-hidden="true"></span>
 											<?php echo esc_html( (string) $type['label'] ); ?>
 											<?php if ( '' !== (string) ( $type['label_singular'] ?? '' ) ) : ?>
 												<span class="description">
@@ -178,18 +179,22 @@ final class PointTypesPage {
 										<td><?php echo (int) $type['position']; ?></td>
 										<td><div class="wb-gam-pt-actions">
 											<details class="wb-gam-pt-rename">
-												<summary class="button button-small"><?php esc_html_e( 'Rename', 'wb-gamification' ); ?></summary>
+												<summary class="button button-small"><?php esc_html_e( 'Edit', 'wb-gamification' ); ?></summary>
 												<form method="post" class="wb-gam-pt-rename__form"
 													data-wb-gam-rest-form="wbGamPointTypesSettings"
 													data-wb-gam-rest-method="PUT"
 													data-wb-gam-rest-path="/point-types/<?php echo esc_attr( $slug ); ?>"
-													data-wb-gam-rest-success-toast="<?php esc_attr_e( 'Point type renamed.', 'wb-gamification' ); ?>"
-													data-wb-gam-rest-error-toast="<?php esc_attr_e( 'Could not rename the point type.', 'wb-gamification' ); ?>"
+													data-wb-gam-rest-success-toast="<?php esc_attr_e( 'Point type saved.', 'wb-gamification' ); ?>"
+													data-wb-gam-rest-error-toast="<?php esc_attr_e( 'Could not save the point type.', 'wb-gamification' ); ?>"
 													data-wb-gam-rest-after="reload">
 													<label for="wb-gam-pt-label-<?php echo esc_attr( $slug ); ?>"><?php esc_html_e( 'Label', 'wb-gamification' ); ?></label>
 													<input type="text" id="wb-gam-pt-label-<?php echo esc_attr( $slug ); ?>" name="label" class="wbgam-input" required maxlength="100" value="<?php echo esc_attr( (string) $type['label'] ); ?>">
 													<label for="wb-gam-pt-singular-<?php echo esc_attr( $slug ); ?>"><?php esc_html_e( 'Label for one', 'wb-gamification' ); ?></label>
 													<input type="text" id="wb-gam-pt-singular-<?php echo esc_attr( $slug ); ?>" name="label_singular" class="wbgam-input" maxlength="100" value="<?php echo esc_attr( (string) ( $type['label_singular'] ?? '' ) ); ?>">
+													<label for="wb-gam-pt-desc-<?php echo esc_attr( $slug ); ?>"><?php esc_html_e( 'Description', 'wb-gamification' ); ?></label>
+													<input type="text" id="wb-gam-pt-desc-<?php echo esc_attr( $slug ); ?>" name="description" class="wbgam-input" maxlength="255" value="<?php echo esc_attr( (string) ( $type['description'] ?? '' ) ); ?>">
+													<label for="wb-gam-pt-icon-<?php echo esc_attr( $slug ); ?>"><?php esc_html_e( 'Icon (Lucide name)', 'wb-gamification' ); ?></label>
+													<input type="text" id="wb-gam-pt-icon-<?php echo esc_attr( $slug ); ?>" name="icon" class="wbgam-input" maxlength="60" placeholder="star" value="<?php echo esc_attr( (string) ( $type['icon'] ?? '' ) ); ?>">
 													<button type="submit" class="button button-primary button-small"><?php esc_html_e( 'Save', 'wb-gamification' ); ?></button>
 												</form>
 											</details>

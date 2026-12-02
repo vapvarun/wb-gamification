@@ -186,7 +186,7 @@ foreach ( $wb_gam_pt_catalog as $wb_gam_pt ) {
 	$wb_gam_currencies[] = array(
 		'slug'           => $wb_gam_slug,
 		'label'          => (string) $wb_gam_pt['label'],
-		'icon'           => (string) ( $wb_gam_pt['icon'] ?? 'star' ),
+		'icon'           => (string) ( $wb_gam_pt['icon'] ?? '' ) ?: 'star', // An emptied icon falls back too.
 		'balance'        => (int) ( $wb_gam_balances[ $wb_gam_slug ] ?? 0 ),
 		'is_default'     => (int) $wb_gam_pt['is_default'] === 1,
 		'convert_rules'  => $wb_gam_outbound[ $wb_gam_slug ] ?? array(),

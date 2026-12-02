@@ -298,7 +298,7 @@ final class CommunityChallengesPage {
 							<tr>
 								<th><label for="wb-gam-cc-bonus"><?php esc_html_e( 'Bonus Points', 'wb-gamification' ); ?></label></th>
 								<td>
-									<input type="number" name="bonus_points" id="wb-gam-cc-bonus" class="small-text wbgam-input"
+									<input type="number" name="bonus_points" id="wb-gam-cc-bonus" class="small-text wbgam-input" required
 										value="<?php echo esc_attr( $edit_data['bonus_points'] ?? '100' ); ?>" min="0">
 									<p class="description"><?php esc_html_e( 'Points awarded to every contributor when the challenge is completed. Set to 0 for no bonus.', 'wb-gamification' ); ?></p>
 								</td>

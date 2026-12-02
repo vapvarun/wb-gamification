@@ -46,7 +46,7 @@ Adds a WordPress role to the member's account. This adds the role - it does not 
 
 | Field | Description |
 |-------|-------------|
-| **Role slug** | The lowercase WordPress role slug, e.g. `contributor`, `editor`, or a custom role slug registered by another plugin. |
+| **Role to add** | Pick a role from the list: every role on the site, including roles other plugins add, except Administrator. The member keeps their current role and gains this one. A saved rule whose role no longer exists is marked **Role not found** in the rule list. |
 
 **Use case:** Grant `contributor` access to members who reach the "Regular" level, allowing them to submit posts for review.
 

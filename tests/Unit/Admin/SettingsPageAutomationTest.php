@@ -22,6 +22,14 @@ class SettingsPageAutomationTest extends TestCase {
 		Functions\when( 'sanitize_text_field' )->alias( fn( $v ) => trim( strip_tags( (string) $v ) ) );
 		Functions\when( 'sanitize_textarea_field' )->alias( fn( $v ) => trim( (string) $v ) );
 		Functions\when( 'absint' )->alias( fn( $v ) => abs( (int) $v ) );
+		Functions\when( 'translate_user_role' )->returnArg();
+		Functions\when( 'wp_roles' )->justReturn(
+			new class() {
+				public function get_names(): array {
+					return array( 'administrator' => 'Administrator', 'editor' => 'Editor', 'contributor' => 'Contributor' );
+				}
+			}
+		);
 		Functions\when( 'wp_unslash' )->alias( fn( $v ) => is_array( $v ) ? array_map( 'stripslashes', $v ) : stripslashes( (string) $v ) );
 	}
 
@@ -67,6 +75,17 @@ class SettingsPageAutomationTest extends TestCase {
 		$this->assertSame( 5, $rule['trigger_level_id'] );
 		$this->assertSame( 'change_wp_role', $rule['actions'][0]['type'] );
 		$this->assertSame( 'contributor', $rule['actions'][0]['role'] );
+	}
+
+	/** A role that is not on the site saved but never ran (Basecamp 10556256330). */
+	public function test_normalize_rule_rejects_unknown_role(): void {
+		$this->assertNull( SettingsPage::normalize_automation_rule( array( 'trigger_level_id' => '5', 'action_type' => 'change_wp_role', 'role' => 'zzz_qa_invalid_role' ) ) );
+	}
+
+	/** Earning points never hands out Administrator. */
+	public function test_normalize_rule_rejects_administrator(): void {
+		$this->assertNull( SettingsPage::normalize_automation_rule( array( 'trigger_level_id' => '5', 'action_type' => 'change_wp_role', 'role' => 'administrator' ) ) );
+		$this->assertArrayNotHasKey( 'administrator', SettingsPage::automation_roles() );
 	}
 
 	public function test_normalize_rule_send_bp_message(): void {

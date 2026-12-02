@@ -414,6 +414,18 @@
 	color: var(--wb-gam-text-muted, var(--wbgam-text-secondary));
 }
 
+/* Show-once secret (API key, webhook secret): readable, wraps on phones, Copy beside it. */
+.wbgam-key-display {
+	display: inline-block;
+	max-width: 100%;
+	margin-block: var(--wbgam-gap-xs) 0;
+	margin-inline-end: var(--wbgam-gap-xs);
+	padding: 0.375rem 0.5rem;
+	font-size: var(--wbgam-fs-base);
+	word-break: break-all;
+	vertical-align: middle;
+}
+
 .wbgam-banner__dismiss {
 	flex-shrink: 0;
 	background: none;
@@ -838,6 +850,37 @@
 	align-items: center;
 	gap: 0.5rem;
 	cursor: pointer;
+}
+
+/* Switch row: the switch on the start side, its title and description beside it,
+ * one row per setting (Experience > Emails; Basecamp 10556786029). */
+.wbgam-toggle-row {
+	display: flex;
+	align-items: flex-start;
+	gap: var(--wbgam-gap-sm);
+	padding-block: var(--wbgam-gap-sm);
+}
+
+.wbgam-toggle-row + .wbgam-toggle-row {
+	border-block-start: 1px solid var(--wb-gam-border, var(--wbgam-border));
+}
+
+.wbgam-toggle-row .wbgam-switch {
+	margin-block-start: 0.125rem;
+}
+
+.wbgam-toggle-row__body {
+	flex: 1 1 auto;
+	min-width: 0;
+}
+
+.wbgam-toggle-row__title {
+	display: block;
+}
+
+.wbgam-toggle-row__desc {
+	margin: 0.25rem 0 0;
+	color: var(--wb-gam-text-muted, var(--wbgam-text-secondary));
 }
 
 /* ==========================================================================

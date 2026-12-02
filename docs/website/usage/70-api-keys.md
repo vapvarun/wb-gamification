@@ -17,7 +17,7 @@ Click **Generate Key**.
 
 ### Copy the key immediately
 
-The full API key is shown once in a notice at the top of the page immediately after generation. It will not be shown again. Copy it now and store it securely (a password manager or secrets vault).
+The full API key is shown once in a notice at the top of the page immediately after generation. It will not be shown again. Click **Copy** beside it and store it securely (a password manager or secrets vault).
 
 After you navigate away from the page, the key table shows only the first 12 characters followed by `...` - enough to identify the key but not enough to use it.
 

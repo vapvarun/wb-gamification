@@ -188,6 +188,7 @@
 	// A success toast shown right before a reload is wiped with the page, so the owner
 	// never saw that the save worked. Carry it across the reload and show it after.
 	const FLASH_KEY = 'wbGamAdminFlash';
+	const REVEAL_KEY = 'wbGamAdminReveal';
 
 	function applyAfter( after, button, success ) {
 		if ( after === 'reload' ) {
@@ -247,6 +248,15 @@
 			const body = ( method === 'GET' || method === 'DELETE' ) ? null : readForm( form );
 			const result = await utils.apiFetch( method, path, body, settings );
 			if ( result.ok ) {
+				// data-wb-gam-rest-reveal="secret": a value the server returns only once (a generated
+				// webhook secret) is kept for the reload, shown in the page's [data-wb-gam-reveal]
+				// banner, and removed from storage as soon as it is read.
+				const reveal = form.dataset.wbGamRestReveal;
+				if ( reveal && result.data && result.data[ reveal ] ) {
+					try {
+						window.sessionStorage.setItem( REVEAL_KEY, String( result.data[ reveal ] ) );
+					} catch ( e ) {}
+				}
 				utils.toast( success, 'success' );
 				applyAfter( after, submit, success );
 			} else {
@@ -305,6 +315,15 @@
 		try {
 			const result = await utils.apiFetch( method, path, body, settings );
 			if ( result.ok ) {
+				// data-wb-gam-rest-reveal="secret": a value the server returns only once (a generated
+				// webhook secret) is kept for the reload, shown in the page's [data-wb-gam-reveal]
+				// banner, and removed from storage as soon as it is read.
+				const reveal = form.dataset.wbGamRestReveal;
+				if ( reveal && result.data && result.data[ reveal ] ) {
+					try {
+						window.sessionStorage.setItem( REVEAL_KEY, String( result.data[ reveal ] ) );
+					} catch ( e ) {}
+				}
 				utils.toast( success, 'success' );
 				applyAfter( after, button, success );
 			} else {
@@ -441,10 +460,25 @@
 		}
 	}
 
+	function showReveal() {
+		let value = '';
+		try {
+			value = window.sessionStorage.getItem( REVEAL_KEY ) || '';
+			window.sessionStorage.removeItem( REVEAL_KEY );
+		} catch ( e ) {}
+		const panel = document.querySelector( '[data-wb-gam-reveal]' );
+		const code  = panel && panel.querySelector( '[data-wb-gam-reveal-code]' );
+		if ( value && code ) {
+			code.textContent = value;
+			panel.classList.remove( 'wbgam-is-hidden' );
+		}
+	}
+
 	function onReady() {
 		hydrateUtcDateTimeInputs();
 		liftAdminNotices();
 		showFlash();
+		showReveal();
 	}
 
 	if ( document.readyState === 'loading' ) {

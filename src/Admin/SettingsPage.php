@@ -86,6 +86,8 @@ final class SettingsPage {
 				'saveFailed'   => __( 'Save failed.', 'wb-gamification' ),
 				'actionFailed' => __( 'Action failed.', 'wb-gamification' ),
 				'notLoaded'    => __( 'This screen did not load completely. Reload the page and try again.', 'wb-gamification' ),
+				'copied'       => __( 'Copied.', 'wb-gamification' ),
+				'copyFailed'   => __( 'Could not copy. Select the text and copy it yourself.', 'wb-gamification' ),
 			)
 		);
 	}
@@ -734,6 +736,18 @@ final class SettingsPage {
 	}
 
 	/**
+	 * Roles a rank rule may add: every role on this site except Administrator,
+	 * so earning points can never hand out full control of the site.
+	 *
+	 * @return array<string, string> Role slug => translated name.
+	 */
+	public static function automation_roles(): array {
+		$roles = array_map( 'translate_user_role', wp_roles()->get_names() );
+		unset( $roles['administrator'] );
+		return $roles;
+	}
+
+	/**
 	 * Normalize and validate a single automation rule from POST data.
 	 *
 	 * @param array $raw Raw POST fields for this rule.
@@ -764,7 +778,8 @@ final class SettingsPage {
 
 			case 'change_wp_role':
 				$action['role'] = sanitize_key( $raw['role'] ?? '' );
-				if ( ! $action['role'] ) {
+				// A role that is not on this site would save but never run (Basecamp 10556256330).
+				if ( ! isset( self::automation_roles()[ $action['role'] ] ) ) {
 					return null;
 				}
 				break;
@@ -977,6 +992,8 @@ final class SettingsPage {
 					'restored'    => __( 'Defaults restored.', 'wb-gamification' ),
 					'switchedOff' => __( 'Switched off.', 'wb-gamification' ),
 					'notSaved'    => __( 'Not saved. The previous value is back; try again.', 'wb-gamification' ),
+					/* translators: 1: lowest allowed number, 2: highest allowed number. */
+					'invalidNum'  => __( 'Not saved: enter a whole number from %1$d to %2$d. The previous value is back.', 'wb-gamification' ),
 					'noLimit'     => __( 'No limit', 'wb-gamification' ),
 					/* translators: %d: most awards per day. */
 					'perDay'      => __( '%d a day', 'wb-gamification' ),
@@ -1258,6 +1275,15 @@ final class SettingsPage {
 				<?php
 				$wb_gam_total = count( $actions );
 				?>
+				<?php // Each action saves on its own through REST, which needs JavaScript; say so instead of a "Settings saved" that kept nothing (Basecamp 10555933027). ?>
+				<noscript>
+					<div class="wbgam-banner wbgam-banner--warning wbgam-stack-block" role="status">
+						<span class="wbgam-banner__icon icon-triangle-alert" aria-hidden="true"></span>
+						<div class="wbgam-banner__body">
+							<p class="wbgam-banner__desc"><?php esc_html_e( 'Changes to actions save as you make them, which needs JavaScript. Turn JavaScript on in your browser to change points, limits or switches here.', 'wb-gamification' ); ?></p>
+						</div>
+					</div>
+				</noscript>
 				<div class="wbgam-earn-toolbar" data-wb-gam-earn-toolbar>
 					<label class="screen-reader-text" for="wbgam-earn-search"><?php esc_html_e( 'Find an action', 'wb-gamification' ); ?></label>
 					<input type="search" id="wbgam-earn-search" class="wbgam-input wbgam-earn-toolbar__search" placeholder="<?php esc_attr_e( 'Find an action', 'wb-gamification' ); ?>" data-wb-gam-earn-search>
@@ -1827,7 +1853,12 @@ final class SettingsPage {
 								<tr>
 									<td><?php echo esc_html( $level_name ?: '#' . $trigger ); ?></td>
 									<td><?php echo esc_html( $action_label ); ?></td>
-									<td><code><?php echo esc_html( wp_json_encode( $params ) ); ?></code></td>
+									<td>
+										<code><?php echo esc_html( wp_json_encode( $params ) ); ?></code>
+										<?php if ( 'change_wp_role' === $action_type && ! get_role( (string) ( $action['role'] ?? '' ) ) ) : ?>
+											<p><span class="wbgam-pill wbgam-pill--warning"><?php esc_html_e( 'Role not found', 'wb-gamification' ); ?></span> <?php esc_html_e( 'This role is not on this site, so the rule does nothing. Delete it and add it again with a role from the list.', 'wb-gamification' ); ?></p>
+										<?php endif; ?>
+									</td>
 									<td>
 										<form method="post" action="<?php echo esc_url( $form_url ); ?>" class="wb-gam-form-inline" data-wb-gam-confirm="<?php esc_attr_e( 'Delete this rule?', 'wb-gamification' ); ?>">
 											<?php wp_nonce_field( 'wb_gam_save_settings', 'wb_gam_settings_nonce' ); ?>
@@ -1890,10 +1921,14 @@ final class SettingsPage {
 						</tr>
 						<tr class="wb-gam-auto-field-row" data-for="change_wp_role">
 							<th scope="row">
-								<label for="wb-gam-new-rule-role"><?php esc_html_e( 'Role slug', 'wb-gamification' ); ?></label>
+								<label for="wb-gam-new-rule-role"><?php esc_html_e( 'Role to add', 'wb-gamification' ); ?></label>
 							</th>
-							<td><input type="text" name="wb_gam_new_rule[role]" id="wb-gam-new-rule-role" class="regular-text" value="" placeholder="contributor" />
-							<p class="description"><?php esc_html_e( 'WordPress role slug to add, e.g. "contributor" or "editor".', 'wb-gamification' ); ?></p></td>
+							<td><select name="wb_gam_new_rule[role]" id="wb-gam-new-rule-role" class="wbgam-select">
+								<?php foreach ( self::automation_roles() as $wb_gam_role_slug => $wb_gam_role_name ) : ?>
+									<option value="<?php echo esc_attr( $wb_gam_role_slug ); ?>"><?php echo esc_html( $wb_gam_role_name ); ?></option>
+								<?php endforeach; ?>
+							</select>
+							<p class="description"><?php esc_html_e( 'The member keeps their current role and gains this one. Administrator is not offered.', 'wb-gamification' ); ?></p></td>
 						</tr>
 						<tr class="wb-gam-auto-field-row" data-for="send_bp_message">
 							<th scope="row">
@@ -2603,7 +2638,7 @@ final class SettingsPage {
 						printf(
 							/* translators: %s: link to the realtime-transport doc */
 							esc_html__( 'Host requirements + verification tips: %s', 'wb-gamification' ),
-							'<a href="https://docs.wbcomdesigns.com/wb-gamification/developer-guide/realtime-transport-wbgam/" target="_blank" rel="noopener">' . esc_html__( 'Realtime Transport guide', 'wb-gamification' ) . '</a>'
+							'<a href="https://docs.wbcomdesigns.com/products/wb-gamification/developer-guide/80-realtime-transport/" target="_blank" rel="noopener">' . esc_html__( 'Realtime Transport guide', 'wb-gamification' ) . '</a>'
 						);
 						?>
 					</p>

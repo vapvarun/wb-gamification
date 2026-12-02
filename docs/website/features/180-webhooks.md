@@ -20,7 +20,7 @@ Outbound Webhooks let WB Gamification send real-time event data to external serv
 1. Go to **WB Gamification → Webhooks → Add Webhook**.
 2. Enter the **destination URL** (your Zapier webhook URL, Make webhook, etc.).
 3. Check the **events** you want this endpoint to receive.
-4. Click **Save**. The plugin generates a secret key for this webhook.
+4. Click **Save**. If you left **Secret** blank, the plugin generates one and shows it once at the top of the page with a **Copy** button. Add it to the receiving site straight away: it is not shown again. To change it, delete the webhook and add it again.
 
 The destination must be a public `https://` address. WB Gamification refuses an address that is not https, a host it cannot find, and any address that points at your own server or a private network, and the message tells you which one it is. Deliveries use WordPress's safe request, so a webhook cannot reach internal services.
 

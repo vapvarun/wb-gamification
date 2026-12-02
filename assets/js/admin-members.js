@@ -156,7 +156,7 @@
 		actCell.appendChild( actTd );
 
 		var awardLink = el( 'a', 'button button-small', i18n.award );
-		awardLink.href = cfg.awardUrl;
+		awardLink.href = cfg.awardUrl + '&user_id=' + encodeURIComponent( m.id ); // Opens the form with this member chosen.
 		actTd.appendChild( awardLink );
 
 		var toggleBtn = el( 'button', 'button button-small', m.excluded ? i18n.include : i18n.exclude );

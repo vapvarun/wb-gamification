@@ -271,6 +271,37 @@
 		} );
 	}, true );
 
+	// Show-once secrets (API keys, webhook secrets): a [data-wb-gam-copy] button copies the
+	// <code> in its banner, and [data-wb-gam-banner-dismiss] hides the banner
+	// (Basecamp 10556575231, 10556522551).
+	document.addEventListener( 'click', function ( event ) {
+		const copyBtn = event.target.closest && event.target.closest( '[data-wb-gam-copy]' );
+		if ( copyBtn ) {
+			const code = copyBtn.closest( '.wbgam-banner' ) && copyBtn.closest( '.wbgam-banner' ).querySelector( 'code' );
+			const text = code ? code.textContent : '';
+			const done = function () { toast( i18n().copied || 'Copied.', 'success' ); };
+			const fail = function () {
+				if ( code ) {
+					const range = document.createRange();
+					range.selectNodeContents( code );
+					window.getSelection().removeAllRanges();
+					window.getSelection().addRange( range );
+				}
+				toast( i18n().copyFailed || 'Could not copy. Select the text and copy it yourself.', 'error' );
+			};
+			if ( text && navigator.clipboard && window.isSecureContext ) {
+				navigator.clipboard.writeText( text ).then( done, fail );
+			} else {
+				fail();
+			}
+			return;
+		}
+		const dismiss = event.target.closest && event.target.closest( '[data-wb-gam-banner-dismiss]' );
+		if ( dismiss && dismiss.closest( '.wbgam-banner' ) ) {
+			dismiss.closest( '.wbgam-banner' ).classList.add( 'wbgam-is-hidden' );
+		}
+	} );
+
 	window.wbGamAdminRest = {
 		apiFetch: apiFetch,
 		toast: toast,

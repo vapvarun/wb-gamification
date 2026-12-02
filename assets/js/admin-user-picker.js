@@ -163,7 +163,10 @@
 			}
 		} );
 
-		reset( window.wbGamUserPicker.i18n.typeToSearch );
+		// Keep a member the server already chose (Members > Award opens ?user_id=).
+		if ( '0' === select.value || '' === select.value ) {
+			reset( window.wbGamUserPicker.i18n.typeToSearch );
+		}
 	}
 
 	if ( 'loading' === document.readyState ) {

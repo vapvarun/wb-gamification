@@ -136,7 +136,7 @@
 		const box = document.querySelector( '[data-wb-gam-earn-status]' );
 		clearTimeout( statusTimer );
 		box.querySelector( '[data-wb-gam-earn-status-text]' ).textContent = text;
-		box.toggleAttribute( 'data-error', ! undo && text === s.notSaved );
+		box.toggleAttribute( 'data-error', ! undo && ( text === s.notSaved || text === invalidText ) );
 		if ( undo ) {
 			offerUndo( undoKey, undo );
 		}
@@ -173,10 +173,34 @@
 		);
 	}
 
+	let invalidText = '';
+
+	/**
+	 * A number field the server would refuse: empty points, or out of its min/max/step.
+	 *
+	 * @param {HTMLInputElement} input Field.
+	 * @return {boolean} True when the typed value cannot be saved.
+	 */
+	function isInvalid( input ) {
+		return 'number' === input.type &&
+			( ( 'points' === input.dataset.wbGamActionOverride && '' === input.value ) || ! input.checkValidity() );
+	}
+
+	/**
+	 * Mark a field red while what is typed cannot be saved (Basecamp 10555854585).
+	 *
+	 * @param {HTMLInputElement} input Field.
+	 * @param {boolean}          bad   Invalid now.
+	 */
+	function markInvalid( input, bad ) {
+		input.classList.toggle( 'wbgam-input--error', bad );
+		input.toggleAttribute( 'aria-invalid', bad );
+	}
+
 	function saveField( input ) {
 		const row  = input.closest( '[data-wb-gam-earn-row]' );
 		const name = input.dataset.wbGamActionOverride;
-		if ( 'points' === name && ( '' === input.value || ! input.checkValidity() ) ) {
+		if ( isInvalid( input ) ) {
 			return; // Not a whole number in range: leave the saved amount alone.
 		}
 		const value = read( input );
@@ -212,12 +236,16 @@
 			}
 			input.addEventListener( 'input', () => {
 				clearTimeout( timers.get( input ) );
+				markInvalid( input, isInvalid( input ) );
 				timers.set( input, setTimeout( () => saveField( input ), 600 ) );
 			} );
 			input.addEventListener( 'blur', () => {
 				clearTimeout( timers.get( input ) );
-				if ( 'points' === input.dataset.wbGamActionOverride && ( '' === input.value || ! input.checkValidity() ) ) {
+				if ( isInvalid( input ) ) {
 					write( input, JSON.parse( input.dataset.prev ) );
+					markInvalid( input, false );
+					invalidText = fmt( s.invalidNum, Number( input.min || 0 ), Number( input.max || 0 ) );
+					status( invalidText );
 					return;
 				}
 				saveField( input );
@@ -251,6 +279,26 @@
 		entry.fn();
 	} );
 
+	// The Earning card clips its overflow (rounded corners), so a Limit panel on the last
+	// rows was cut off. Open it upward when there is no room below (Basecamp 10555793297).
+	document.querySelectorAll( 'details.wbgam-earn-limit' ).forEach( ( d ) => {
+		d.addEventListener( 'toggle', () => {
+			d.classList.remove( 'wbgam-earn-limit--up' );
+			if ( ! d.open ) {
+				return;
+			}
+			const panel = d.querySelector( '.wbgam-earn-limit__panel' );
+			const box   = d.closest( '.wbgam-accordion' );
+			if ( panel && box && 'absolute' === getComputedStyle( panel ).position &&
+				panel.getBoundingClientRect().bottom > box.getBoundingClientRect().bottom - 8 ) {
+				d.classList.add( 'wbgam-earn-limit--up' );
+			}
+			if ( panel ) {
+				panel.scrollIntoView( { block: 'nearest' } );
+			}
+		} );
+	} );
+
 	// Toolbar: search + one chip + plugin, over the fixed server-rendered list.
 	const search = document.querySelector( '[data-wb-gam-earn-search]' );
 	const plugin = document.querySelector( '[data-wb-gam-earn-plugin]' );
@@ -258,8 +306,9 @@
 	let chip     = 'all';
 
 	function filter() {
-		const q     = search.value.trim().toLowerCase();
-		const total = rows().length;
+		const q      = search.value.trim().toLowerCase();
+		const total  = rows().length;
+		const active = !! ( q || 'all' !== chip || plugin.value );
 		let shown   = 0;
 		document.querySelectorAll( '[data-wb-gam-earn-group]' ).forEach( ( group ) => {
 			let inGroup = 0;
@@ -274,8 +323,18 @@
 				inGroup   += match ? 1 : 0;
 			} );
 			group.hidden = ! inGroup || ( plugin.value && plugin.value !== group.dataset.wbGamEarnGroup );
-			if ( ! group.hidden && ( q || 'all' !== chip || plugin.value ) ) {
-				group.open = true;
+			// A filter opens the groups it matches; clearing it puts back what the admin had
+			// open or closed before (Basecamp 10555854563).
+			if ( active ) {
+				if ( ! ( 'userOpen' in group.dataset ) ) {
+					group.dataset.userOpen = group.open ? '1' : '0';
+				}
+				if ( ! group.hidden ) {
+					group.open = true;
+				}
+			} else if ( 'userOpen' in group.dataset ) {
+				group.open = '1' === group.dataset.userOpen;
+				delete group.dataset.userOpen;
 			}
 			shown += group.hidden ? 0 : inGroup;
 		} );
