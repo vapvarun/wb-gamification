@@ -114,6 +114,11 @@
 	flex-direction: column;
 	gap: 4px;
 	font-size: 12px;
+}
+
+/* Only the caption is bold: the label wraps the search, select and date inputs,
+   which inherited 600 (Basecamp 10561326015). */
+.wb-gam-kudos-search__field > span {
 	font-weight: 600;
 }
 
