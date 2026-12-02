@@ -350,7 +350,13 @@
 			nonce: wbGamToast.nonce,
 			keepalive: true,
 		} ).then( function ( result ) {
-			if ( result && result.status >= 500 ) {
+			// Only a confirmed ack moves on. A refusal (403 from a security layer
+			// or a stale nonce, 5xx) leaves the server cursor where it was, so the
+			// shown record must stay too, or every page would paint these rows
+			// again (Basecamp 10565113345). The one exception: wb_gam_bad_ack
+			// means the row is already gone, and nothing will re-deliver it.
+			var gone = result && 400 === result.status && result.data && 'wb_gam_bad_ack' === result.data.code;
+			if ( ! result || ( ! result.ok && ! gone ) ) {
 				ackSent = Math.min( ackSent, prev );
 				return;
 			}
