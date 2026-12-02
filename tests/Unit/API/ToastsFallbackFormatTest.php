@@ -92,4 +92,49 @@ class ToastsFallbackFormatTest extends TestCase {
 		$this->assertSame( 3, $response[0]['_id'], 'The queue row id is kept so the page can dedupe and acknowledge.' );
 		$this->assertSame( 3, $response[0]['_ack'] );
 	}
+
+	#[Test]
+	public function a_worded_row_comes_back_as_queued(): void {
+		// Basecamp 10552321414: this path renamed streak_milestone, dropped points and units, and
+		// printed the detail twice. The heartbeat and page seed deliver the row as queued; so does this.
+		$payload         = array(
+			'type'      => 'streak_milestone',
+			'days'      => 7,
+			'points'    => 20,
+			'unit_many' => 'Points',
+			'message'   => '7-day streak!',
+			'detail'    => '+20 Points',
+		);
+		$GLOBALS['wpdb'] = new class( $payload ) {
+			public string $prefix = 'wp_';
+			public function __construct( private array $payload ) {}
+			public function prepare( $sql, ...$args ) {
+				return $sql;
+			}
+			public function get_row( $sql = null, $output = null ) {
+				return null;
+			}
+			public function get_results( $sql, $output = null ) {
+				if ( ! str_contains( (string) $sql, 'notifications_queue' ) ) {
+					return array();
+				}
+				return array(
+					array(
+						'id'           => 9,
+						'event_type'   => 'streak_milestone',
+						'payload_json' => json_encode( $this->payload ),
+					),
+				);
+			}
+		};
+
+		$controller = ( new \ReflectionClass( MembersController::class ) )->newInstanceWithoutConstructor();
+		$row        = $controller->get_toasts( new \stdClass() )->get_data()[0];
+
+		$this->assertSame( 'streak_milestone', $row['type'], 'A type toast.js knows, not "streak".' );
+		$this->assertSame( '7-day streak!', $row['message'], 'The detail is not glued onto the message.' );
+		$this->assertSame( 20, $row['points'] );
+		$this->assertSame( 'Points', $row['unit_many'] );
+		$this->assertSame( 9, $row['_id'] );
+	}
 }

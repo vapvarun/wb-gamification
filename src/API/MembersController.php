@@ -1366,67 +1366,31 @@ class MembersController extends WP_REST_Controller {
 		$user_id = get_current_user_id();
 		$result  = NotificationBridge::read_pending( $user_id );
 
-		// Normalize toast data for frontend consumption.
+		// The same payload the heartbeat and page seed deliver, so toast.js draws
+		// it the same way on every path (Basecamp 10552321414: this path rebuilt
+		// each row, dropping points, units and action, renaming streak_milestone
+		// to an unknown type and printing the detail twice). A row queued without
+		// a ready message gets one here; nothing else is changed.
 		$normalized = array_map(
 			static function ( array $toast ): array {
-				$type    = $toast['type'] ?? 'points';
-				$message = '';
-
-				switch ( $type ) {
-					case 'points':
-						// Currency label is resolved when the toast is queued
-						// (NotificationBridge) and embedded in `message`. This
-						// fallback only triggers for toasts that were pushed
-						// without a pre-formatted message (legacy callers).
-						// Use the primary currency label so "+5 XP" still
-						// reads correctly on multi-currency sites.
-						if ( empty( $toast['message'] ) ) {
-							// The single signed formatter: "+5 Points", "-2 Points" (no plus on a take-back).
-							$message = ( new \WBGam\Services\PointTypeService() )->format( (int) ( $toast['points'] ?? 0 ), null, true );
-						} else {
-							$message = $toast['message'];
-						}
-						if ( ! empty( $toast['detail'] ) ) {
-							$message .= ' ' . $toast['detail'];
-						}
-						break;
-
-					case 'badge':
-					case 'challenge':
-					case 'kudos':
-						$message = $toast['message'] ?? '';
-						break;
-
-					case 'level_up':
-						$message = sprintf(
-							/* translators: %s: new level name */
-							__( 'Level up: %s', 'wb-gamification' ),
-							$toast['levelName'] ?? ''
-						);
-						break;
-
-					case 'streak_milestone':
-						$message = sprintf(
-							/* translators: %d: streak day count. */
-							__( '%d-day streak!', 'wb-gamification' ),
-							$toast['days'] ?? 0
-						);
-						$type = 'streak';
-						break;
-
-					default:
-						$message = $toast['message'] ?? '';
+				if ( ! empty( $toast['message'] ) ) {
+					return $toast;
 				}
-
-				return array(
-					'type'    => $type,
-					'message' => $message,
-					'icon'    => $toast['icon'] ?? null,
-					'detail'  => $toast['detail'] ?? null,
-					// The queue row id (dedupe key) and the position to acknowledge once shown.
-					'_id'     => $toast['_id'] ?? null,
-					'_ack'    => $toast['_ack'] ?? null,
-				);
+				switch ( $toast['type'] ?? 'points' ) {
+					case 'points':
+						// The single signed formatter: "+5 Points", "-2 Points" (no plus on a take-back).
+						$toast['message'] = ( new \WBGam\Services\PointTypeService() )->format( (int) ( $toast['points'] ?? 0 ), null, true );
+						break;
+					case 'level_up':
+						/* translators: %s: new level name */
+						$toast['message'] = sprintf( __( 'Level up: %s', 'wb-gamification' ), $toast['levelName'] ?? '' );
+						break;
+					case 'streak_milestone':
+						/* translators: %d: streak day count. */
+						$toast['message'] = sprintf( __( '%d-day streak!', 'wb-gamification' ), (int) ( $toast['days'] ?? 0 ) );
+						break;
+				}
+				return $toast;
 			},
 			$result
 		);
