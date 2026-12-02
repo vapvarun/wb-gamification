@@ -131,6 +131,26 @@ curl https://example.com/wp-json/wb-gamification/v1/abilities
 }
 ```
 
+#### The abilities
+
+Each ability runs through the REST route named in its `endpoint`, so that route's permission check applies. Run one with `POST /wp-json/wp-abilities/v1/abilities/{name}/run` and `{ "input": { ... } }`, or `GET` for a read with no input.
+
+| Who | Ability | What it does |
+|---|---|---|
+| Anyone | `read-leaderboard`, `read-badges`, `read-actions`, `read-levels`, `list-rewards` | Read the boards and catalogs |
+| Anyone (own data when logged in) | `read-member`, `read-member-points`, `read-member-level`, `read-member-badges`, `read-member-streak`, `read-challenges` | A member's standing. Leave `id` out to read your own |
+| Member | `read-member-history`, `read-my-rank`, `read-my-kudos`, `read-my-redemptions` | Your points history (paged), rank, kudos and redemptions |
+| Member | `manage-my-visibility` | Read or change: show my level and points, stay off leaderboards, notification mode |
+| Member | `give-kudos`, `submit-event` | Recognise another member; report an action |
+| Member | `redeem-reward` | Spend points on a reward (destructive) |
+| Owner (`wb_gam_award_manual`) | `award-points`, `deduct-points` | Give or take points with a reason; recorded in the member's history |
+| Owner (`wb_gam_manage_badges`) | `manage-badges`, `award-badge` | Edit badges; give one by hand |
+| Owner (`wb_gam_manage_rules`) | `set-action` | Switch an action on or off, set its points, type and limits; `DELETE` restores defaults. The answer includes `previous` so the change can be undone |
+| Owner (`wb_gam_manage_challenges`) | `create-challenge`, `end-challenge` | Start or delete a challenge |
+| Administrator | `manage-api-keys` | Create, list, revoke and delete API keys |
+
+Owner abilities follow Staff permissions: a role you grant the capability to can run them too.
+
 ### GET /openapi.json
 
 Auto-generates a full OpenAPI 3.0.3 specification from every registered route on this namespace, including schemas and argument definitions. Public and unauthenticated so Swagger UI, Postman, and AI agents can import the API surface directly. See [Getting Started](00-getting-started.md) for where this fits in the SDK/tooling workflow.

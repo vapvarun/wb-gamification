@@ -7,7 +7,7 @@
     "domainPath": "/languages",
     "requiresWP": "6.5",
     "requiresPHP": "8.1",
-    "description": "Complete gamification plugin for BuddyPress and WordPress. Part of the Reign Stack. Points, badges, levels, leaderboards, challenges, and streaks \u2014 zero config, works out of the box.",
+    "description": "Complete gamification plugin for BuddyPress and WordPress. Part of the Reign Stack. Points, badges, levels, leaderboards, challenges, and streaks — zero config, works out of the box.",
     "author": "Wbcom Designs",
     "pluginURI": "https://wbcomdesigns.com/",
     "network": false
@@ -12144,5 +12144,38 @@
   ],
   "plugin": {
     "version": "1.6.8"
+  },
+  "abilities": {
+    "file": "src/API/AbilitiesRegistration.php",
+    "count": 27,
+    "names": [
+      "wb-gamification/read-leaderboard",
+      "wb-gamification/read-member",
+      "wb-gamification/read-badges",
+      "wb-gamification/read-challenges",
+      "wb-gamification/read-actions",
+      "wb-gamification/read-member-badges",
+      "wb-gamification/read-member-streak",
+      "wb-gamification/submit-event",
+      "wb-gamification/award-points",
+      "wb-gamification/give-kudos",
+      "wb-gamification/read-member-points",
+      "wb-gamification/read-member-level",
+      "wb-gamification/read-member-history",
+      "wb-gamification/read-my-rank",
+      "wb-gamification/read-my-kudos",
+      "wb-gamification/manage-my-visibility",
+      "wb-gamification/list-rewards",
+      "wb-gamification/redeem-reward",
+      "wb-gamification/read-my-redemptions",
+      "wb-gamification/read-levels",
+      "wb-gamification/manage-badges",
+      "wb-gamification/manage-api-keys",
+      "wb-gamification/set-action",
+      "wb-gamification/deduct-points",
+      "wb-gamification/award-badge",
+      "wb-gamification/create-challenge",
+      "wb-gamification/end-challenge"
+    ]
   }
 }

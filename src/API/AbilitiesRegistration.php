@@ -105,7 +105,8 @@ final class AbilitiesRegistration {
 					'permission_callback' => self::make_permission_callback( $ability['auth'] ),
 					'input_schema'        => self::make_input_schema( $ability ),
 					'meta'                => array(
-						'annotations'  => array(
+						// A definition may state its own annotations where the method alone misleads (redeeming is a POST that spends points).
+						'annotations'  => ( $ability['annotations'] ?? array() ) + array(
 							'readonly'    => array( 'GET' ) === $ability['methods'],
 							'destructive' => in_array( 'DELETE', $ability['methods'], true ),
 							'idempotent'  => array( 'GET' ) === $ability['methods'],
@@ -132,7 +133,19 @@ final class AbilitiesRegistration {
 		$properties = array();
 		$required   = array();
 
-		foreach ( (array) ( $ability['parameters'] ?? array() ) as $key => $param ) {
+		$parameters = (array) ( $ability['parameters'] ?? array() );
+		if ( ! empty( $ability['me_default'] ) ) {
+			// Member reads: leave the id out to read your own record.
+			$parameters = array(
+				'id' => array(
+					'type'        => 'integer',
+					'minimum'     => 1,
+					'description' => 'WordPress user ID. Leave out to use the current member.',
+				),
+			) + $parameters;
+		}
+
+		foreach ( $parameters as $key => $param ) {
 			if ( ! empty( $param['required'] ) ) {
 				$required[] = $key;
 			}
@@ -154,6 +167,9 @@ final class AbilitiesRegistration {
 		);
 		if ( array() !== $required ) {
 			$schema['required'] = $required;
+		} else {
+			// Core uses this when a caller sends no input (a plain GET .../run); without it the call is refused as "not an object".
+			$schema['default'] = array();
 		}
 
 		return $schema;
@@ -174,8 +190,11 @@ final class AbilitiesRegistration {
 			// Fill path placeholders like {id} from the input.
 			$route = preg_replace_callback(
 				'/\{([a-z_]+)\}/',
-				static function ( array $matches ) use ( &$input ): string {
+				static function ( array $matches ) use ( &$input, $ability ): string {
 					$value = $input[ $matches[1] ] ?? '';
+					if ( '' === $value && 'id' === $matches[1] && ! empty( $ability['me_default'] ) ) {
+						$value = get_current_user_id();
+					}
 					unset( $input[ $matches[1] ] );
 					return rawurlencode( (string) $value );
 				},
@@ -220,10 +239,17 @@ final class AbilitiesRegistration {
 	 * on execution; this gate mirrors the documented auth level so clients
 	 * get an upfront answer from the Abilities API.
 	 *
-	 * @param string $auth Auth level: 'none', 'optional', 'required', or 'admin'.
+	 * @param string $auth Auth level: 'none', 'optional', 'required', 'admin', or 'cap:<plugin capability>'.
 	 * @return callable
 	 */
 	private static function make_permission_callback( string $auth ): callable {
+		if ( str_starts_with( $auth, 'cap:' ) ) {
+			// The same plugin capability the REST route checks, so a role the owner delegated it to passes here too.
+			$cap = substr( $auth, 4 );
+			return static function () use ( $cap ): bool {
+				return \WBGam\Engine\Capabilities::user_can( $cap );
+			};
+		}
 		switch ( $auth ) {
 			case 'admin':
 				return static function (): bool {
@@ -289,7 +315,7 @@ final class AbilitiesRegistration {
 
 		return array(
 			// === Read abilities ===
-			'wb-gamification/read-leaderboard'   => array(
+			'wb-gamification/read-leaderboard'     => array(
 				'label'       => 'Read gamification leaderboard',
 				'description' => 'Retrieve ranked member lists by points for any period (daily, weekly, monthly, all-time), one page at a time with a cursor and a total. Supports group scoping and currencies.',
 				'endpoint'    => $base . '/leaderboard',
@@ -324,7 +350,7 @@ final class AbilitiesRegistration {
 				'auth'        => 'none',
 				'category'    => 'gamification',
 			),
-			'wb-gamification/read-member'        => array(
+			'wb-gamification/read-member'          => array(
 				'label'       => 'Read member gamification profile',
 				'description' => 'Get a member\'s total points, current level, earned badges, active streak, and rank.',
 				'endpoint'    => $base . '/members/{id}',
@@ -339,7 +365,7 @@ final class AbilitiesRegistration {
 				'auth'        => 'optional',
 				'category'    => 'gamification',
 			),
-			'wb-gamification/read-badges'        => array(
+			'wb-gamification/read-badges'          => array(
 				'label'       => 'List badge definitions',
 				'description' => 'Get all available badges with their name, image, description, and auto-award criteria.',
 				'endpoint'    => $base . '/badges',
@@ -347,7 +373,7 @@ final class AbilitiesRegistration {
 				'auth'        => 'none',
 				'category'    => 'gamification',
 			),
-			'wb-gamification/read-challenges'    => array(
+			'wb-gamification/read-challenges'      => array(
 				'label'       => 'List active challenges',
 				'description' => 'Get current challenges with target action, progress, deadline, and bonus points.',
 				'endpoint'    => $base . '/challenges',
@@ -355,7 +381,7 @@ final class AbilitiesRegistration {
 				'auth'        => 'optional',
 				'category'    => 'gamification',
 			),
-			'wb-gamification/read-actions'       => array(
+			'wb-gamification/read-actions'         => array(
 				'label'       => 'List registered gamification actions',
 				'description' => 'Enumerate all point-earning actions with their values, cooldowns, and categories.',
 				'endpoint'    => $base . '/actions',
@@ -363,25 +389,27 @@ final class AbilitiesRegistration {
 				'auth'        => 'none',
 				'category'    => 'gamification',
 			),
-			'wb-gamification/read-member-badges' => array(
+			'wb-gamification/read-member-badges'   => array(
 				'label'       => 'Get member earned badges',
 				'description' => 'List all badges a specific member has earned with dates.',
 				'endpoint'    => $base . '/members/{id}/badges',
 				'methods'     => array( 'GET' ),
+				'me_default'  => true,
 				'auth'        => 'optional',
 				'category'    => 'gamification',
 			),
-			'wb-gamification/read-member-streak' => array(
+			'wb-gamification/read-member-streak'   => array(
 				'label'       => 'Get member streak data',
 				'description' => 'Current streak count, longest streak, and contribution heatmap.',
 				'endpoint'    => $base . '/members/{id}/streak',
 				'methods'     => array( 'GET' ),
+				'me_default'  => true,
 				'auth'        => 'optional',
 				'category'    => 'gamification',
 			),
 
 			// === Write abilities ===
-			'wb-gamification/submit-event'       => array(
+			'wb-gamification/submit-event'         => array(
 				'label'       => 'Submit a gamification event',
 				'description' => 'Report a user action (e.g. post published, course completed) for point evaluation. The engine applies rules, cooldowns, and multipliers automatically.',
 				'endpoint'    => $base . '/events',
@@ -411,7 +439,7 @@ final class AbilitiesRegistration {
 				'auth'        => 'required',
 				'category'    => 'gamification',
 			),
-			'wb-gamification/award-points'       => array(
+			'wb-gamification/award-points'         => array(
 				'label'       => 'Manually award points',
 				'description' => 'Award points to a user with a custom reason. Bypasses action rules - direct point grant.',
 				'endpoint'    => $base . '/events',
@@ -438,10 +466,10 @@ final class AbilitiesRegistration {
 						),
 					),
 				),
-				'auth'        => 'admin',
+				'auth'        => 'cap:wb_gam_award_manual',
 				'category'    => 'gamification',
 			),
-			'wb-gamification/give-kudos'         => array(
+			'wb-gamification/give-kudos'           => array(
 				'label'       => 'Give kudos to another member',
 				'description' => 'Send peer recognition with a message. Subject to daily limit.',
 				'endpoint'    => $base . '/kudos',
@@ -460,21 +488,272 @@ final class AbilitiesRegistration {
 				'category'    => 'gamification',
 			),
 
+			// === Member outcomes (1.7.1) ===
+			'wb-gamification/read-member-points'   => array(
+				'label'       => 'Get member points',
+				'description' => 'A member\'s balance in each point type. Leave id out for your own.',
+				'endpoint'    => $base . '/members/{id}/points',
+				'methods'     => array( 'GET' ),
+				'me_default'  => true,
+				'auth'        => 'optional',
+				'category'    => 'gamification',
+			),
+			'wb-gamification/read-member-level'    => array(
+				'label'       => 'Get member level and next level',
+				'description' => 'Current level, the next level and the points still needed. Leave id out for your own.',
+				'endpoint'    => $base . '/members/{id}/level',
+				'methods'     => array( 'GET' ),
+				'me_default'  => true,
+				'auth'        => 'optional',
+				'category'    => 'gamification',
+			),
+			'wb-gamification/read-member-history'  => array(
+				'label'       => 'Get member points history',
+				'description' => 'What a member earned or lost and why, newest first, one page at a time. Members read their own; owners read anyone\'s.',
+				'endpoint'    => $base . '/members/{id}/events',
+				'methods'     => array( 'GET' ),
+				'me_default'  => true,
+				'parameters'  => array(
+					'page'     => array(
+						'type'    => 'integer',
+						'minimum' => 1,
+						'default' => 1,
+					),
+					'per_page' => array(
+						'type'    => 'integer',
+						'minimum' => 1,
+						'maximum' => 100,
+						'default' => 20,
+					),
+					'action'   => array(
+						'type'        => 'string',
+						'description' => 'Comma-separated action ids to filter by.',
+					),
+				),
+				'auth'        => 'required',
+				'category'    => 'gamification',
+			),
+			'wb-gamification/read-my-rank'         => array(
+				'label'       => 'Get my leaderboard rank',
+				'description' => 'The current member\'s rank and points on the leaderboard for a period.',
+				'endpoint'    => $base . '/leaderboard/me',
+				'methods'     => array( 'GET' ),
+				'parameters'  => array(
+					'period' => array(
+						'type'    => 'string',
+						'enum'    => array( 'all', 'day', 'week', 'month' ),
+						'default' => 'all',
+					),
+				),
+				'auth'        => 'required',
+				'category'    => 'gamification',
+			),
+			'wb-gamification/read-my-kudos'        => array(
+				'label'       => 'Get my kudos',
+				'description' => 'Kudos the current member gave and received, and how many they can still give today.',
+				'endpoint'    => $base . '/kudos/me',
+				'methods'     => array( 'GET' ),
+				'auth'        => 'required',
+				'category'    => 'gamification',
+			),
+			'wb-gamification/manage-my-visibility' => array(
+				'label'       => 'Read or change my visibility choices',
+				'description' => 'Read (GET) or change (POST) whether the member shows their level and points on their profile, stays off leaderboards, and how they are notified.',
+				'endpoint'    => $base . '/members/{id}/preferences',
+				'methods'     => array( 'GET', 'POST' ),
+				'me_default'  => true,
+				'parameters'  => array(
+					'show_rank'           => array( 'type' => 'boolean' ),
+					'leaderboard_opt_out' => array( 'type' => 'boolean' ),
+					'notification_mode'   => array( 'type' => 'string' ),
+				),
+				'annotations' => array( 'idempotent' => true ),
+				'auth'        => 'required',
+				'category'    => 'gamification',
+			),
+			'wb-gamification/list-rewards'         => array(
+				'label'       => 'List rewards in the store',
+				'description' => 'Rewards members can redeem, with their cost and point type.',
+				'endpoint'    => $base . '/redemptions/items',
+				'methods'     => array( 'GET' ),
+				'auth'        => 'none',
+				'category'    => 'gamification',
+			),
+			'wb-gamification/redeem-reward'        => array(
+				'label'       => 'Redeem a reward',
+				'description' => 'Spend the current member\'s points on one reward. Refused while the member is excluded or suspended, or short of points.',
+				'endpoint'    => $base . '/redemptions',
+				'methods'     => array( 'POST' ),
+				'parameters'  => array(
+					'item_id' => array(
+						'type'     => 'integer',
+						'minimum'  => 1,
+						'required' => true,
+					),
+				),
+				'annotations' => array( 'destructive' => true ),
+				'auth'        => 'required',
+				'category'    => 'gamification',
+			),
+			'wb-gamification/read-my-redemptions'  => array(
+				'label'       => 'Get my redemptions',
+				'description' => 'Rewards the current member redeemed and their status.',
+				'endpoint'    => $base . '/redemptions/me',
+				'methods'     => array( 'GET' ),
+				'auth'        => 'required',
+				'category'    => 'gamification',
+			),
+			'wb-gamification/read-levels'          => array(
+				'label'       => 'List levels',
+				'description' => 'Every level with the points it starts at.',
+				'endpoint'    => $base . '/levels',
+				'methods'     => array( 'GET' ),
+				'auth'        => 'none',
+				'category'    => 'gamification',
+			),
+
 			// === Admin abilities ===
-			'wb-gamification/manage-badges'      => array(
+			'wb-gamification/manage-badges'        => array(
 				'label'       => 'Manage badge definitions',
 				'description' => 'Create, update, and delete badge definitions and their auto-award conditions.',
 				'endpoint'    => $base . '/badges',
 				'methods'     => array( 'GET', 'POST', 'PUT', 'DELETE' ),
-				'auth'        => 'admin',
+				'auth'        => 'cap:wb_gam_manage_badges',
 				'category'    => 'gamification',
 			),
-			'wb-gamification/manage-api-keys'    => array(
+			'wb-gamification/manage-api-keys'      => array(
 				'label'       => 'Manage API keys',
 				'description' => 'Create, list, revoke, and delete API keys for cross-site gamification access.',
 				'endpoint'    => $base . '/api-keys',
 				'methods'     => array( 'GET', 'POST', 'DELETE' ),
 				'auth'        => 'admin',
+				'category'    => 'gamification',
+			),
+			// === Owner outcomes (1.7.1) ===
+			'wb-gamification/set-action'           => array(
+				'label'       => 'Change how an action pays',
+				'description' => 'Switch an earning action on or off and set its points, point type and limits, as on Settings > Earning (POST). DELETE restores its defaults. The response carries the settings before the change under "previous" so it can be undone.',
+				'endpoint'    => $base . '/actions/{action_id}/overrides',
+				'methods'     => array( 'POST', 'DELETE' ),
+				'parameters'  => array(
+					'action_id'  => array(
+						'type'     => 'string',
+						'required' => true,
+					),
+					'enabled'    => array( 'type' => 'boolean' ),
+					'points'     => array(
+						'type'    => 'integer',
+						'minimum' => 0,
+					),
+					'point_type' => array( 'type' => 'string' ),
+					'cooldown'   => array(
+						'type'    => 'integer',
+						'minimum' => 0,
+					),
+					'daily_cap'  => array(
+						'type'    => 'integer',
+						'minimum' => 0,
+					),
+					'weekly_cap' => array(
+						'type'    => 'integer',
+						'minimum' => 0,
+					),
+				),
+				'annotations' => array( 'idempotent' => true ),
+				'auth'        => 'cap:wb_gam_manage_rules',
+				'category'    => 'gamification',
+			),
+			'wb-gamification/deduct-points'        => array(
+				'label'       => 'Deduct points from a member',
+				'description' => 'Take points from a member with a reason. Recorded in their points history; never below zero.',
+				'endpoint'    => $base . '/points/award',
+				'methods'     => array( 'POST' ),
+				'parameters'  => array(
+					'user_id'    => array(
+						'type'     => 'integer',
+						'minimum'  => 1,
+						'required' => true,
+					),
+					'points'     => array(
+						'type'        => 'integer',
+						'minimum'     => -100000,
+						'maximum'     => -1,
+						'description' => 'A negative number: the points to take.',
+						'required'    => true,
+					),
+					'reason'     => array(
+						'type'      => 'string',
+						'minLength' => 1,
+						'required'  => true,
+					),
+					'point_type' => array( 'type' => 'string' ),
+				),
+				'annotations' => array( 'destructive' => true ),
+				'auth'        => 'cap:wb_gam_award_manual',
+				'category'    => 'gamification',
+			),
+			'wb-gamification/award-badge'          => array(
+				'label'       => 'Award a badge to a member',
+				'description' => 'Give a member a badge by hand. A member who already holds it keeps one copy.',
+				'endpoint'    => $base . '/badges/{badge_id}/award',
+				'methods'     => array( 'POST' ),
+				'parameters'  => array(
+					'badge_id' => array(
+						'type'     => 'string',
+						'required' => true,
+					),
+					'user_id'  => array(
+						'type'     => 'integer',
+						'minimum'  => 1,
+						'required' => true,
+					),
+				),
+				'annotations' => array( 'idempotent' => true ),
+				'auth'        => 'cap:wb_gam_manage_badges',
+				'category'    => 'gamification',
+			),
+			'wb-gamification/create-challenge'     => array(
+				'label'       => 'Create a challenge',
+				'description' => 'Start a challenge: an action members repeat to a target for bonus points, with optional start and end.',
+				'endpoint'    => $base . '/challenges',
+				'methods'     => array( 'POST' ),
+				'parameters'  => array(
+					'title'        => array(
+						'type'     => 'string',
+						'required' => true,
+					),
+					'description'  => array( 'type' => 'string' ),
+					'action_id'    => array(
+						'type'     => 'string',
+						'required' => true,
+					),
+					'target'       => array(
+						'type'    => 'integer',
+						'minimum' => 1,
+					),
+					'bonus_points' => array(
+						'type'    => 'integer',
+						'minimum' => 0,
+					),
+					'starts_at'    => array( 'type' => 'string' ),
+					'ends_at'      => array( 'type' => 'string' ),
+				),
+				'auth'        => 'cap:wb_gam_manage_challenges',
+				'category'    => 'gamification',
+			),
+			'wb-gamification/end-challenge'        => array(
+				'label'       => 'Delete a challenge',
+				'description' => 'Remove a challenge. Points members already earned from it stay.',
+				'endpoint'    => $base . '/challenges/{id}',
+				'methods'     => array( 'DELETE' ),
+				'parameters'  => array(
+					'id' => array(
+						'type'     => 'integer',
+						'minimum'  => 1,
+						'required' => true,
+					),
+				),
+				'auth'        => 'cap:wb_gam_manage_challenges',
 				'category'    => 'gamification',
 			),
 		);
