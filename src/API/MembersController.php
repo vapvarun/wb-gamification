@@ -717,26 +717,56 @@ class MembersController extends WP_REST_Controller {
 			return new WP_Error( 'rest_user_invalid', __( 'Member not found.', 'wb-gamification' ), array( 'status' => 404 ) );
 		}
 
-		$type    = (string) $request['type'];
-		$type    = '' !== $type ? $type : null;
-		$balance = PointsEngine::get_total( $id, $type );
+		// A reset starts the member over in every point type they hold (owner,
+		// 2026-12-02; Basecamp 10561229620): resetting only the default left
+		// their XP or coins in place. A `type` still resets just that one.
+		$asked = sanitize_key( (string) $request['type'] );
+		$types = '' !== $asked
+			? array( PointsEngine::resolve_type( $asked ) )
+			: array_values( array_unique( array_merge( array( PointsEngine::resolve_type( null ) ), array_keys( PointsEngine::get_totals_by_type( $id ) ) ) ) );
 
-		if ( $balance > 0 ) {
-			$result = PointsEngine::debit( $id, $balance, 'manual_admin_reset', '', $type );
-			if ( empty( $result['success'] ) ) {
-				return new WP_Error( 'rest_reset_failed', __( 'Failed to reset points.', 'wb-gamification' ), array( 'status' => 500 ) );
+		$by_type = array();
+		foreach ( $types as $type ) {
+			$balance = PointsEngine::get_total( $id, $type );
+			$earned  = PointsEngine::get_earned( $id, $type );
+			if ( $balance > 0 ) {
+				$result = PointsEngine::debit( $id, $balance, 'manual_admin_reset', '', $type );
+				if ( empty( $result['success'] ) ) {
+					return new WP_Error( 'rest_reset_failed', __( 'Failed to reset points.', 'wb-gamification' ), array( 'status' => 500 ) );
+				}
+			} elseif ( $earned > 0 ) {
+				// Nothing to take from the balance, but earned (level, rank) is about
+				// to drop: record who did it, as the debit row does for a balance
+				// (Basecamp 10561229785: a zero-balance reset left no trace).
+				\WBGam\Engine\Engine::persist_event(
+					new \WBGam\Engine\Event(
+						array(
+							'action_id'  => 'manual_admin_reset',
+							'user_id'    => $id,
+							'point_type' => $type,
+							'metadata'   => array(
+								'point_type'    => $type,
+								'earned_before' => $earned,
+								'earned_after'  => 0,
+								'admin_id'      => get_current_user_id(),
+							),
+						)
+					)
+				);
 			}
+			// A reset starts the member over: earned points (level, rank) return to zero too.
+			PointsEngine::reset_earned( $id, $type );
+			$by_type[ $type ] = $balance;
 		}
-
-		// A reset starts the member over: earned points (level, rank) return to zero too.
-		PointsEngine::reset_earned( $id, $type );
 		LevelEngine::maybe_level_up( $id );
+		$balance = (int) ( $by_type[ PointsEngine::resolve_type( '' !== $asked ? $asked : null ) ] ?? 0 );
 
 		return new WP_REST_Response(
 			array(
 				'user_id'     => $id,
 				'reset_from'  => $balance,
 				'new_balance' => 0,
+				'reset_types' => $by_type,
 			),
 			200
 		);
