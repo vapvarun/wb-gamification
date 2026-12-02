@@ -163,6 +163,40 @@ final class CohortEngine {
 
 		// Paged continuation of the above.
 		add_action( self::AS_PROMOTION_HOOK, array( __CLASS__, 'process_promotions' ), 10, 1 );
+
+		add_action( 'wb_gam_module_toggled', array( __CLASS__, 'on_module_toggled' ), 10, 2 );
+	}
+
+	/**
+	 * Switched on mid-week: form this week's cohorts now, in the background.
+	 *
+	 * Cohorts used to form only at the next Monday run, so a league switched on
+	 * on a Tuesday showed every member an empty league for up to six days
+	 * (Basecamp 10560802721, owner 2026-12-02: assign once, in the
+	 * background). assign_cohorts() is idempotent (one row per member and
+	 * week), so it is queued only when this week has no cohorts yet, and never
+	 * run inline: on a large site it reads every active member.
+	 *
+	 * @param string $slug Module slug.
+	 * @param bool   $on   Switched on.
+	 */
+	public static function on_module_toggled( string $slug, bool $on ): void {
+		if ( 'cohort_leagues' !== $slug || ! $on ) {
+			return;
+		}
+		global $wpdb;
+		$table = $wpdb->prefix . 'wb_gam_cohort_members';
+		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- one existence check on our table.
+		if ( $wpdb->get_var( $wpdb->prepare( "SELECT 1 FROM {$table} WHERE week = %s LIMIT 1", Clock::site_week() ) ) ) {
+			return;
+		}
+		if ( function_exists( 'as_enqueue_async_action' ) ) {
+			if ( ! ( function_exists( 'as_has_scheduled_action' ) && as_has_scheduled_action( self::CRON_ASSIGN, array(), 'wb-gamification' ) ) ) {
+				as_enqueue_async_action( self::CRON_ASSIGN, array(), 'wb-gamification' );
+			}
+			return;
+		}
+		wp_schedule_single_event( time(), self::CRON_ASSIGN );
 	}
 
 	/**

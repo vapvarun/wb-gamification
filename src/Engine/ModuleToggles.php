@@ -177,6 +177,16 @@ final class ModuleToggles {
 			$flags[ self::ENGINE_FLAGS[ $slug ] ] = $on;
 			FeatureFlags::update( $flags );
 		}
+
+		/**
+		 * Fires after a module is switched on or off, from any screen or route.
+		 *
+		 * @since 1.7.1
+		 *
+		 * @param string $slug Module slug.
+		 * @param bool   $on   True when switched on.
+		 */
+		do_action( 'wb_gam_module_toggled', $slug, $on );
 	}
 
 	/**
