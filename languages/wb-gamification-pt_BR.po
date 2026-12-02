@@ -4,7 +4,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: WB Gamification 1.7.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/wb-gamification\n"
-"POT-Creation-Date: 2026-12-02T15:49:13+00:00\n"
+"POT-Creation-Date: 2026-12-02T18:15:03+00:00\n"
 "PO-Revision-Date: 2026-11-18T07:34:55+00:00\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: none\n"
@@ -16,8 +16,8 @@ msgstr ""
 "X-Domain: wb-gamification\n"
 "Plural-Forms: nplurals=2; plural=(n > 1);\n"
 
-#: wb-gamification.php src/Admin/SettingsPage.php:98
-#: src/Admin/SettingsPage.php:1052 src/Engine/Privacy.php:172
+#: wb-gamification.php src/Admin/SettingsPage.php:100
+#: src/Admin/SettingsPage.php:1069 src/Engine/Privacy.php:172
 #: src/Engine/Privacy.php:186
 #. Plugin Name of the plugin
 msgid "WB Gamification"
@@ -71,7 +71,7 @@ msgstr "Ter um tópico do fórum fechado"
 msgid "Awarded to the topic author when their topic is closed (resolved)."
 msgstr "Concedido ao autor do tópico quando o tópico é fechado (resolvido)."
 
-#: integrations/buddynext.php:43 src/Engine/Registry.php:836
+#: integrations/buddynext.php:43 src/Engine/Registry.php:838
 msgid "Create a post"
 msgstr "Criar uma publicação"
 
@@ -91,7 +91,7 @@ msgstr ""
 "Concedido quando um membro compartilha uma publicação existente. O limite "
 "diário reduz o acúmulo artificial de pontos."
 
-#: integrations/buddynext.php:112 src/Engine/Registry.php:837
+#: integrations/buddynext.php:112 src/Engine/Registry.php:839
 msgid "Write a comment"
 msgstr "Escrever um comentário"
 
@@ -103,7 +103,7 @@ msgstr ""
 "Concedido quando um membro comenta em uma publicação. O intervalo evita "
 "comentários seguidos só para ganhar pontos."
 
-#: integrations/buddynext.php:154 src/Engine/Registry.php:838
+#: integrations/buddynext.php:154 src/Engine/Registry.php:840
 msgid "Receive a reaction on your content"
 msgstr "Receber uma reação no seu conteúdo"
 
@@ -159,7 +159,7 @@ msgstr "Seguir um membro pela primeira vez"
 msgid "Awarded once when a member follows their first person."
 msgstr "Concedido uma única vez quando um membro segue a primeira pessoa."
 
-#: integrations/buddynext.php:296 src/Engine/Registry.php:839
+#: integrations/buddynext.php:296 src/Engine/Registry.php:841
 msgid "Have a connection request accepted"
 msgstr "Ter um pedido de conexão aceito"
 
@@ -168,7 +168,7 @@ msgid "Awarded to the member who sent a connection request when it is accepted."
 msgstr "Concedido ao membro que enviou o pedido de conexão quando ele é aceito."
 
 #: integrations/buddynext.php:328 integrations/jetonomy.php:227
-#: src/Engine/Registry.php:840
+#: src/Engine/Registry.php:842
 msgid "Join a space"
 msgstr "Entrar em um espaço"
 
@@ -188,7 +188,7 @@ msgstr "Criar um espaço"
 msgid "Awarded when a member creates a new community space."
 msgstr "Concedido quando um membro cria um novo espaço na comunidade."
 
-#: integrations/buddynext.php:385 src/Engine/Registry.php:841
+#: integrations/buddynext.php:385 src/Engine/Registry.php:843
 msgid "Complete your profile"
 msgstr "Concluir seu perfil"
 
@@ -210,7 +210,7 @@ msgstr ""
 "Concedido uma única vez quando um membro conclui o assistente de primeiros "
 "passos do BuddyNext."
 
-#: integrations/buddypress.php:47 src/Engine/Registry.php:842
+#: integrations/buddypress.php:47 src/Engine/Registry.php:844
 msgid "Post an activity update"
 msgstr "Publicar uma atualização de atividade"
 
@@ -218,7 +218,7 @@ msgstr "Publicar uma atualização de atividade"
 msgid "Awarded when a member posts an activity update."
 msgstr "Concedido quando um membro publica uma atualização de atividade."
 
-#: integrations/buddypress.php:72 src/Engine/Registry.php:843
+#: integrations/buddypress.php:72 src/Engine/Registry.php:845
 msgid "Comment on an activity"
 msgstr "Comentar em uma atividade"
 
@@ -226,7 +226,7 @@ msgstr "Comentar em uma atividade"
 msgid "Awarded when a member comments on an activity update."
 msgstr "Concedido quando um membro comenta em uma atualização de atividade."
 
-#: integrations/buddypress.php:106 src/Engine/Registry.php:844
+#: integrations/buddypress.php:106 src/Engine/Registry.php:846
 msgid "Accept a friendship"
 msgstr "Aceitar uma amizade"
 
@@ -234,7 +234,7 @@ msgstr "Aceitar uma amizade"
 msgid "Awarded to the member who accepts a friendship request."
 msgstr "Concedido ao membro que aceita um pedido de amizade."
 
-#: integrations/buddypress.php:128 src/Engine/Registry.php:845
+#: integrations/buddypress.php:128 src/Engine/Registry.php:847
 msgid "Join a group"
 msgstr "Participar de um grupo"
 
@@ -242,7 +242,7 @@ msgstr "Participar de um grupo"
 msgid "Awarded when a member joins a BuddyPress group."
 msgstr "Concedido quando um membro participa de um grupo do BuddyPress."
 
-#: integrations/buddypress.php:149 src/Engine/Registry.php:846
+#: integrations/buddypress.php:149 src/Engine/Registry.php:848
 msgid "Create a group"
 msgstr "Criar um grupo"
 
@@ -250,7 +250,7 @@ msgstr "Criar um grupo"
 msgid "Awarded when a member creates a new BuddyPress group."
 msgstr "Concedido quando um membro cria um novo grupo do BuddyPress."
 
-#: integrations/buddypress.php:170 src/Engine/Registry.php:847
+#: integrations/buddypress.php:170 src/Engine/Registry.php:849
 msgid "Complete extended profile"
 msgstr "Completar o perfil estendido"
 
@@ -258,7 +258,7 @@ msgstr "Completar o perfil estendido"
 msgid "Awarded once when a member saves their extended BuddyPress profile."
 msgstr "Concedido uma vez quando um membro salva o perfil estendido do BuddyPress."
 
-#: integrations/buddypress.php:184 src/Engine/Registry.php:848
+#: integrations/buddypress.php:184 src/Engine/Registry.php:850
 msgid "Receive a reaction"
 msgstr "Receber uma reação"
 
@@ -267,7 +267,7 @@ msgid "Awarded when another member reacts to their content."
 msgstr "Concedido quando outro membro reage ao conteúdo do membro."
 
 #: integrations/buddypress.php:218 integrations/jetonomy-pro.php:31
-#: src/Engine/Registry.php:849
+#: src/Engine/Registry.php:851
 msgid "Create a poll"
 msgstr "Criar uma enquete"
 
@@ -841,7 +841,7 @@ msgstr ""
 "Concedido quando um membro resgata um curso presenteado ou um código de "
 "associação."
 
-#: integrations/learnomy.php:39 src/Engine/Registry.php:850
+#: integrations/learnomy.php:39 src/Engine/Registry.php:852
 msgid "Complete a lesson"
 msgstr "Concluir uma lição"
 
@@ -865,7 +865,7 @@ msgstr ""
 "Concedido uma vez por questionário quando um membro é aprovado. Tentativas "
 "reprovadas e novas tentativas não concedem nada."
 
-#: integrations/learnomy.php:88 src/Engine/Registry.php:851
+#: integrations/learnomy.php:88 src/Engine/Registry.php:853
 msgid "Complete a course"
 msgstr "Concluir um curso"
 
@@ -875,7 +875,7 @@ msgstr ""
 "Concedido quando um membro conclui todas as lições e questionários de um "
 "curso."
 
-#: integrations/learnomy.php:111 src/Engine/Registry.php:852
+#: integrations/learnomy.php:111 src/Engine/Registry.php:854
 msgid "Enrol in a course"
 msgstr "Inscrever-se em um curso"
 
@@ -887,7 +887,7 @@ msgstr ""
 "Concedido quando um membro se inscreve em um curso. O limite diário impede "
 "inscrições em massa para ganhar pontos."
 
-#: integrations/learnomy.php:141 src/Engine/Registry.php:853
+#: integrations/learnomy.php:141 src/Engine/Registry.php:855
 msgid "Earn a certificate"
 msgstr "Ganhar um certificado"
 
@@ -1383,7 +1383,7 @@ msgid "Analytics"
 msgstr "Análises"
 
 #: src/Admin/AdminNav.php:81 src/Admin/MembersPage.php:100
-#: src/Admin/SettingsPage.php:1694 src/Admin/SetupWizard.php:903
+#: src/Admin/SettingsPage.php:1720 src/Admin/SetupWizard.php:903
 msgid "Earning"
 msgstr "Ganhando"
 
@@ -1432,9 +1432,9 @@ msgstr "Emblemas"
 msgid "Challenges"
 msgstr "Desafios"
 
-#: src/Admin/AdminNav.php:134 src/Admin/SettingsPage.php:574
+#: src/Admin/AdminNav.php:134 src/Admin/SettingsPage.php:576
 #: src/Admin/StreaksPage.php:52 src/Admin/StreaksPage.php:53
-#: src/Admin/StreaksPage.php:152 src/Engine/ModuleToggles.php:97
+#: src/Admin/StreaksPage.php:163 src/Engine/ModuleToggles.php:97
 msgid "Streaks"
 msgstr "Sequências"
 
@@ -1452,7 +1452,7 @@ msgstr "Loja de resgate"
 msgid "Members"
 msgstr "Membros"
 
-#: src/Admin/AdminNav.php:162 src/Admin/SettingsPage.php:1553
+#: src/Admin/AdminNav.php:162 src/Admin/SettingsPage.php:1579
 msgid "Award points"
 msgstr "Conceder pontos"
 
@@ -1527,7 +1527,7 @@ msgstr "Chaves de API"
 msgid "Setup"
 msgstr "Configuração"
 
-#: src/Admin/AdminNav.php:518 src/Admin/SettingsPage.php:99
+#: src/Admin/AdminNav.php:518 src/Admin/SettingsPage.php:101
 #: src/API/AbilitiesRegistration.php:78 src/Engine/Installer.php:747
 msgid "Gamification"
 msgstr "Gamificação"
@@ -1538,7 +1538,7 @@ msgstr "Pronto."
 
 #: src/Admin/AnalyticsDashboard.php:152 src/Admin/KudosModerationPage.php:142
 #: src/Admin/MembersPage.php:118 src/Admin/SettingsPage.php:87
-#: src/Admin/StreaksPage.php:112
+#: src/Admin/StreaksPage.php:113
 msgid "Action failed."
 msgstr "A ação falhou."
 
@@ -1636,7 +1636,7 @@ msgstr "Principais ações por pontos"
 #: src/Admin/ChallengeManagerPage.php:290
 #: src/Admin/CommunityChallengesPage.php:262
 #: src/Admin/CommunityChallengesPage.php:334 src/Admin/ImportPage.php:146
-#: src/Admin/SettingsPage.php:1316 src/Admin/SettingsPage.php:1805
+#: src/Admin/SettingsPage.php:1342 src/Admin/SettingsPage.php:1831
 #: src/Admin/SetupWizard.php:813 src/Admin/SubmissionsPage.php:157
 #: src/Engine/Privacy.php:306 src/Engine/Privacy.php:515
 #: src/Engine/Privacy.php:584
@@ -1644,7 +1644,7 @@ msgid "Action"
 msgstr "Ação"
 
 #: src/Admin/AnalyticsDashboard.php:290 src/Admin/AnalyticsDashboard.php:810
-#: src/Admin/WebhooksAdminPage.php:225 src/Admin/WebhooksAdminPage.php:264
+#: src/Admin/WebhooksAdminPage.php:239 src/Admin/WebhooksAdminPage.php:278
 #: src/Engine/Registry.php:503
 msgid "Events"
 msgstr "Eventos"
@@ -1660,7 +1660,7 @@ msgid "Top Earners - Last %d Days"
 msgstr "Maiores pontuadores - Últimos %d dias"
 
 #: src/Admin/AnalyticsDashboard.php:331 src/Admin/BadgeAdminPage.php:492
-#: src/Admin/ImportPage.php:147 src/Admin/SettingsPage.php:1209
+#: src/Admin/ImportPage.php:147 src/Admin/SettingsPage.php:1226
 #: src/Admin/SetupWizard.php:813 src/BuddyPress/ProfileIntegration.php:74
 #: src/CLI/MemberCommand.php:67 src/Engine/DbUpgrader.php:1408
 #: src/Engine/Installer.php:1190 src/Engine/Privacy.php:310
@@ -1671,7 +1671,7 @@ msgstr "Pontos"
 #: src/Admin/AnalyticsDashboard.php:336 src/Admin/AnalyticsDashboard.php:699
 #: src/Admin/AnalyticsDashboard.php:746 src/Admin/AnalyticsDashboard.php:903
 #: src/Admin/MembersPage.php:91 src/Admin/RedemptionStorePage.php:536
-#: src/Admin/StreaksPage.php:169 src/Admin/SubmissionsPage.php:156
+#: src/Admin/StreaksPage.php:192 src/Admin/SubmissionsPage.php:156
 #: src/CLI/EmailCommand.php:84 src/Engine/Installer.php:1145
 msgid "Member"
 msgstr "Membro"
@@ -1845,13 +1845,13 @@ msgstr "Erro"
 msgid "Tries"
 msgstr "Tentativas"
 
-#: src/Admin/AnalyticsDashboard.php:906 src/Admin/ApiKeysPage.php:223
+#: src/Admin/AnalyticsDashboard.php:906 src/Admin/ApiKeysPage.php:224
 #: src/Admin/ChallengeManagerPage.php:293
 #: src/Admin/CommunityChallengesPage.php:337
 #: src/Admin/KudosModerationPage.php:348 src/Admin/MembersPage.php:98
 #: src/Admin/MultipliersPage.php:233 src/Admin/RedemptionStorePage.php:372
 #: src/Admin/RedemptionStorePage.php:416 src/Admin/RedemptionStorePage.php:540
-#: src/Admin/SettingsPage.php:2770 src/Engine/Privacy.php:527
+#: src/Admin/SettingsPage.php:2805 src/Engine/Privacy.php:527
 msgid "Status"
 msgstr "Status"
 
@@ -1859,14 +1859,14 @@ msgstr "Status"
 msgid "Last attempt"
 msgstr "Última tentativa"
 
-#: src/Admin/AnalyticsDashboard.php:908 src/Admin/ApiKeysPage.php:224
+#: src/Admin/AnalyticsDashboard.php:908 src/Admin/ApiKeysPage.php:225
 #: src/Admin/ChallengeManagerPage.php:295
 #: src/Admin/CommunityChallengesPage.php:339
 #: src/Admin/KudosModerationPage.php:349 src/Admin/MembersPage.php:99
 #: src/Admin/MultipliersPage.php:234 src/Admin/PointTypeConversionsPage.php:164
 #: src/Admin/PointTypesPage.php:132 src/Admin/RedemptionStorePage.php:417
-#: src/Admin/RedemptionStorePage.php:541 src/Admin/StreaksPage.php:176
-#: src/Admin/WebhooksAdminPage.php:267 src/Blocks/year-recap/render.php:195
+#: src/Admin/RedemptionStorePage.php:541 src/Admin/StreaksPage.php:199
+#: src/Admin/WebhooksAdminPage.php:281 src/Blocks/year-recap/render.php:195
 msgid "Actions"
 msgstr "Ações"
 
@@ -1928,32 +1928,32 @@ msgstr "%1$s: %2$s pts"
 msgid "peak %s"
 msgstr "pico %s"
 
-#: src/Admin/ApiKeysPage.php:78 src/Admin/ApiKeysPage.php:240
+#: src/Admin/ApiKeysPage.php:78 src/Admin/ApiKeysPage.php:241
 #: src/Admin/ChallengeManagerPage.php:366 src/Admin/KudosModerationPage.php:227
 #: src/Admin/KudosModerationPage.php:367 src/Admin/MultipliersPage.php:264
 #: src/Admin/RedemptionStorePage.php:376 src/Admin/RedemptionStorePage.php:469
-#: src/Admin/SettingsPage.php:2780 src/Admin/WebhooksAdminPage.php:265
-#: src/Admin/WebhooksAdminPage.php:284
+#: src/Admin/SettingsPage.php:2815 src/Admin/WebhooksAdminPage.php:279
+#: src/Admin/WebhooksAdminPage.php:298
 msgid "Active"
 msgstr "Ativo"
 
-#: src/Admin/ApiKeysPage.php:79 src/Admin/ApiKeysPage.php:242
+#: src/Admin/ApiKeysPage.php:79 src/Admin/ApiKeysPage.php:243
 #: src/Admin/KudosModerationPage.php:228 src/Admin/KudosModerationPage.php:365
 msgid "Revoked"
 msgstr "Revogada"
 
-#: src/Admin/ApiKeysPage.php:80 src/Admin/ApiKeysPage.php:247
+#: src/Admin/ApiKeysPage.php:80 src/Admin/ApiKeysPage.php:248
 #: src/Admin/KudosModerationPage.php:375
 msgid "Revoke"
 msgstr "Revogar"
 
-#: src/Admin/ApiKeysPage.php:81 src/Admin/ApiKeysPage.php:249
+#: src/Admin/ApiKeysPage.php:81 src/Admin/ApiKeysPage.php:250
 #: src/Admin/ChallengeManagerPage.php:337
 #: src/Admin/CommunityChallengesPage.php:396 src/Admin/LevelsPage.php:94
 #: src/Admin/LevelsPage.php:186 src/Admin/MultipliersPage.php:289
-#: src/Admin/PointTypeConversionsPage.php:218 src/Admin/PointTypesPage.php:205
-#: src/Admin/RedemptionStorePage.php:487 src/Admin/SettingsPage.php:1837
-#: src/Admin/SubmissionsPage.php:257 src/Admin/WebhooksAdminPage.php:302
+#: src/Admin/PointTypeConversionsPage.php:218 src/Admin/PointTypesPage.php:210
+#: src/Admin/RedemptionStorePage.php:487 src/Admin/SettingsPage.php:1868
+#: src/Admin/SubmissionsPage.php:257 src/Admin/WebhooksAdminPage.php:316
 msgid "Delete"
 msgstr "Excluir"
 
@@ -2108,27 +2108,32 @@ msgstr "Nova chave de API gerada"
 msgid "Copy it now - it will not be shown again."
 msgstr "Copie agora - ela não será mostrada de novo."
 
-#: src/Admin/ApiKeysPage.php:175 src/Admin/SettingsPage.php:1585
+#: src/Admin/ApiKeysPage.php:174 src/Admin/WebhooksAdminPage.php:187
+msgid "Copy"
+msgstr "Copiar"
+
+#: src/Admin/ApiKeysPage.php:176 src/Admin/SettingsPage.php:1611
+#: src/Admin/WebhooksAdminPage.php:189
 #: src/Blocks/redemption-store/render.php:375
 #: src/Engine/NotificationBridge.php:1456 assets/js/toast-core.js:604
 msgid "Dismiss"
 msgstr "Dispensar"
 
-#: src/Admin/ApiKeysPage.php:183
+#: src/Admin/ApiKeysPage.php:184
 msgid "Generate New Key"
 msgstr "Gerar nova chave"
 
-#: src/Admin/ApiKeysPage.php:189 src/Admin/ApiKeysPage.php:218
-#: src/Admin/PointTypesPage.php:128 src/Admin/PointTypesPage.php:189
-#: src/Admin/PointTypesPage.php:242
+#: src/Admin/ApiKeysPage.php:190 src/Admin/ApiKeysPage.php:219
+#: src/Admin/PointTypesPage.php:128 src/Admin/PointTypesPage.php:190
+#: src/Admin/PointTypesPage.php:247
 msgid "Label"
 msgstr "Rótulo"
 
-#: src/Admin/ApiKeysPage.php:191
+#: src/Admin/ApiKeysPage.php:192
 msgid "e.g. MediaVerse Production"
 msgstr "ex.: MediaVerse Produção"
 
-#: src/Admin/ApiKeysPage.php:192
+#: src/Admin/ApiKeysPage.php:193
 msgid ""
 "A human-readable name to identify this key, e.g. the site or application it "
 "belongs to."
@@ -2136,44 +2141,44 @@ msgstr ""
 "Um nome legível para identificar esta chave, por exemplo o site ou o "
 "aplicativo a que ela pertence."
 
-#: src/Admin/ApiKeysPage.php:196 src/Admin/ApiKeysPage.php:219
+#: src/Admin/ApiKeysPage.php:197 src/Admin/ApiKeysPage.php:220
 #: src/Engine/Privacy.php:600
 msgid "Site ID"
 msgstr "ID do site"
 
-#: src/Admin/ApiKeysPage.php:198
+#: src/Admin/ApiKeysPage.php:199
 msgid "e.g. mediaverse-prod"
 msgstr "ex.: mediaverse-prod"
 
-#: src/Admin/ApiKeysPage.php:199
+#: src/Admin/ApiKeysPage.php:200
 msgid "Unique identifier for the remote site. Used for per-site reporting."
 msgstr "Identificador único do site remoto. Usado nos relatórios por site."
 
-#: src/Admin/ApiKeysPage.php:203
+#: src/Admin/ApiKeysPage.php:204
 msgid "Generate Key"
 msgstr "Gerar chave"
 
-#: src/Admin/ApiKeysPage.php:211
+#: src/Admin/ApiKeysPage.php:212
 msgid "Active Keys"
 msgstr "Chaves ativas"
 
-#: src/Admin/ApiKeysPage.php:220
+#: src/Admin/ApiKeysPage.php:221
 msgid "Key (prefix)"
 msgstr "Chave (prefixo)"
 
-#: src/Admin/ApiKeysPage.php:221 src/Admin/WebhooksAdminPage.php:266
+#: src/Admin/ApiKeysPage.php:222 src/Admin/WebhooksAdminPage.php:280
 msgid "Created"
 msgstr "Criação"
 
-#: src/Admin/ApiKeysPage.php:222
+#: src/Admin/ApiKeysPage.php:223
 msgid "Last Used"
 msgstr "Último uso"
 
-#: src/Admin/ApiKeysPage.php:261
+#: src/Admin/ApiKeysPage.php:262
 msgid "No API keys yet"
 msgstr "Nenhuma chave de API ainda"
 
-#: src/Admin/ApiKeysPage.php:262
+#: src/Admin/ApiKeysPage.php:263
 msgid "Generate your first API key above to connect remote sites."
 msgstr "Gere sua primeira chave de API acima para conectar sites remotos."
 
@@ -2196,7 +2201,7 @@ msgstr "Falha ao salvar o emblema."
 
 #: src/Admin/BadgeAdminPage.php:134 src/Admin/BadgeAdminPage.php:744
 #: src/Admin/KudosModerationPage.php:121 src/Admin/ManualAwardPage.php:109
-#: src/Admin/ManualAwardPage.php:245
+#: src/Admin/ManualAwardPage.php:253
 msgid "Type at least 2 characters to search"
 msgstr "Digite pelo menos 2 caracteres para pesquisar"
 
@@ -2350,9 +2355,9 @@ msgid "Display name shown to members when they earn this badge."
 msgstr "Nome exibido aos membros quando conquistam este emblema."
 
 #: src/Admin/BadgeAdminPage.php:453 src/Admin/CommunityChallengesPage.php:246
-#: src/Admin/PointTypesPage.php:129 src/Admin/PointTypesPage.php:256
-#: src/Admin/RedemptionStorePage.php:234 src/Admin/SettingsPage.php:2771
-#: src/Engine/Privacy.php:352
+#: src/Admin/PointTypesPage.php:129 src/Admin/PointTypesPage.php:194
+#: src/Admin/PointTypesPage.php:261 src/Admin/RedemptionStorePage.php:234
+#: src/Admin/SettingsPage.php:2806 src/Engine/Privacy.php:352
 msgid "Description"
 msgstr "Descrição"
 
@@ -2362,7 +2367,7 @@ msgstr ""
 "Explica para que serve este emblema. Aparece nos cartões do emblema e nas "
 "páginas de compartilhamento."
 
-#: src/Admin/BadgeAdminPage.php:460 src/Admin/PointTypesPage.php:262
+#: src/Admin/BadgeAdminPage.php:460 src/Admin/PointTypesPage.php:267
 msgid "Icon"
 msgstr "Ícone"
 
@@ -2405,7 +2410,7 @@ msgstr "Geral"
 msgid "WordPress"
 msgstr "WordPress"
 
-#: src/Admin/BadgeAdminPage.php:494 src/Admin/SettingsPage.php:633
+#: src/Admin/BadgeAdminPage.php:494 src/Admin/SettingsPage.php:635
 #: src/Engine/Registry.php:506
 msgid "BuddyPress"
 msgstr "BuddyPress"
@@ -2537,8 +2542,8 @@ msgstr "Ainda em execução."
 msgid "Create Badge"
 msgstr "Criar emblema"
 
-#: src/Admin/BadgeAdminPage.php:664 src/Admin/SettingsPage.php:1484
-#: src/Admin/SettingsPage.php:1972
+#: src/Admin/BadgeAdminPage.php:664 src/Admin/SettingsPage.php:1510
+#: src/Admin/SettingsPage.php:2007
 msgid "Save Changes"
 msgstr "Salvar alterações"
 
@@ -2583,7 +2588,7 @@ msgid "Failed to award badge."
 msgstr "Falha ao conceder o emblema."
 
 #: src/Admin/BadgeAdminPage.php:727 src/Admin/ImportPage.php:145
-#: src/Admin/ManualAwardPage.php:208 src/Admin/ManualAwardPage.php:397
+#: src/Admin/ManualAwardPage.php:208 src/Admin/ManualAwardPage.php:406
 msgid "User"
 msgstr "Usuário"
 
@@ -2785,7 +2790,7 @@ msgstr "Atualizar desafio"
 #: src/Admin/DeactivationFeedback.php:120 src/Admin/ImportPage.php:122
 #: src/Admin/KudosModerationPage.php:140 src/Admin/MultipliersPage.php:199
 #: src/Admin/RedemptionStorePage.php:393 src/Admin/SettingsPage.php:79
-#: src/Admin/StreaksPage.php:115 src/Blocks/hub/render.php:651
+#: src/Admin/StreaksPage.php:116 src/Blocks/hub/render.php:651
 #: src/Blocks/redemption-store/render.php:350
 msgid "Cancel"
 msgstr "Cancelar"
@@ -2810,7 +2815,7 @@ msgstr "Datas"
 
 #: src/Admin/ChallengeManagerPage.php:324
 #: src/Admin/CommunityChallengesPage.php:383 src/Admin/MultipliersPage.php:268
-#: src/Admin/RedemptionStorePage.php:474
+#: src/Admin/PointTypesPage.php:182 src/Admin/RedemptionStorePage.php:474
 msgid "Edit"
 msgstr "Editar"
 
@@ -2832,7 +2837,7 @@ msgstr "Crie o primeiro desafio acima para envolver a sua comunidade."
 
 #: src/Admin/ChallengeManagerPage.php:367 src/Admin/MultipliersPage.php:264
 #: src/Admin/RedemptionStorePage.php:379 src/Admin/RedemptionStorePage.php:469
-#: src/Admin/SettingsPage.php:2782
+#: src/Admin/SettingsPage.php:2817
 msgid "Inactive"
 msgstr "Inativo"
 
@@ -3134,7 +3139,7 @@ msgstr "Deixou meu site lento"
 msgid "Switching to another plugin"
 msgstr "Trocando para outro plugin"
 
-#: src/Admin/DeactivationFeedback.php:51 src/Admin/SettingsPage.php:1194
+#: src/Admin/DeactivationFeedback.php:51 src/Admin/SettingsPage.php:1211
 #: src/Admin/SetupWizard.php:566
 msgid "Other"
 msgstr "Outro"
@@ -3450,8 +3455,8 @@ msgstr ""
 
 #: src/Admin/ImportPage.php:164 src/Admin/KudosModerationPage.php:169
 #: src/Admin/LevelsPage.php:114 src/Admin/ManualAwardPage.php:145
-#: src/Admin/MembersPage.php:129 src/Admin/SettingsPage.php:1029
-#: src/Admin/SetupWizard.php:640 src/Admin/StreaksPage.php:128
+#: src/Admin/MembersPage.php:129 src/Admin/SettingsPage.php:1046
+#: src/Admin/SetupWizard.php:640 src/Admin/StreaksPage.php:139
 #: src/Admin/SubmissionsPage.php:82
 msgid "You do not have permission to access this page."
 msgstr "Você não tem permissão para acessar esta página."
@@ -3495,7 +3500,7 @@ msgstr "Moderação de kudos"
 msgid "Anyone"
 msgstr "Qualquer pessoa"
 
-#: src/Admin/KudosModerationPage.php:137 src/Admin/StreaksPage.php:108
+#: src/Admin/KudosModerationPage.php:137
 msgid "Reason (recorded in the audit log):"
 msgstr "Motivo (gravado no registro de auditoria):"
 
@@ -3516,7 +3521,7 @@ msgid "Kudos revoked."
 msgstr "Kudos revogado."
 
 #: src/Admin/KudosModerationPage.php:159 src/Admin/KudosModerationPage.php:359
-#: src/Admin/KudosModerationPage.php:360 src/Admin/StreaksPage.php:183
+#: src/Admin/KudosModerationPage.php:360 src/Admin/StreaksPage.php:206
 #. translators: %d: user ID
 #, php-format
 msgid "User #%d"
@@ -3538,7 +3543,7 @@ msgstr ""
 msgid "Filter kudos by status"
 msgstr "Filtrar kudos por status"
 
-#: src/Admin/KudosModerationPage.php:226 src/Admin/SettingsPage.php:1267
+#: src/Admin/KudosModerationPage.php:226 src/Admin/SettingsPage.php:1293
 #: src/Blocks/badge-showcase/render.php:264
 #: src/shared/components/SpacingControl.js:51
 msgid "All"
@@ -3598,7 +3603,7 @@ msgstr "Destinatário"
 msgid "Message"
 msgstr "Mensagem"
 
-#: src/Admin/KudosModerationPage.php:347 src/Admin/ManualAwardPage.php:401
+#: src/Admin/KudosModerationPage.php:347 src/Admin/ManualAwardPage.php:410
 #: src/Engine/Privacy.php:318 src/Engine/Privacy.php:604
 msgid "Date"
 msgstr "Data"
@@ -3728,7 +3733,7 @@ msgid "Failed to award points."
 msgstr "Falha ao conceder pontos."
 
 #: src/Admin/ManualAwardPage.php:128 src/Admin/ManualAwardPage.php:129
-#: src/Admin/ManualAwardPage.php:155 src/Admin/ManualAwardPage.php:336
+#: src/Admin/ManualAwardPage.php:155 src/Admin/ManualAwardPage.php:345
 msgid "Award Points"
 msgstr "Conceder pontos"
 
@@ -3794,52 +3799,52 @@ msgstr ""
 msgid "Award or Deduct Points"
 msgstr "Conceder ou descontar pontos"
 
-#: src/Admin/ManualAwardPage.php:249
+#: src/Admin/ManualAwardPage.php:258
 msgid "Select the member who will receive (or lose) points."
 msgstr "Selecione o membro que vai receber (ou perder) pontos."
 
-#: src/Admin/ManualAwardPage.php:254 src/Admin/ManualAwardPage.php:398
+#: src/Admin/ManualAwardPage.php:263 src/Admin/ManualAwardPage.php:407
 msgid "Amount"
 msgstr "Quantidade"
 
-#: src/Admin/ManualAwardPage.php:271
+#: src/Admin/ManualAwardPage.php:280
 #. translators: %d = max points per action
 #, php-format
 msgid "Positive to award, negative to deduct. Max ±%d per action."
 msgstr "Positivo para conceder, negativo para descontar. Máx. ±%d por ação."
 
-#: src/Admin/ManualAwardPage.php:280 src/Admin/ManualAwardPage.php:399
+#: src/Admin/ManualAwardPage.php:289 src/Admin/ManualAwardPage.php:408
 #: src/Engine/Privacy.php:314 src/Engine/Privacy.php:596
 msgid "Currency"
 msgstr "Moeda"
 
-#: src/Admin/ManualAwardPage.php:299
+#: src/Admin/ManualAwardPage.php:308
 msgid "(default)"
 msgstr "(padrão)"
 
-#: src/Admin/ManualAwardPage.php:309
+#: src/Admin/ManualAwardPage.php:318
 #. translators: %s URL of the Point Types admin page.
 #, php-format
 msgid "Which currency to award. <a href=\"%s\">Manage point types</a>."
 msgstr "Qual moeda conceder. <a href=\"%s\">Gerenciar tipos de pontos</a>."
 
-#: src/Admin/ManualAwardPage.php:320
+#: src/Admin/ManualAwardPage.php:329
 msgid "Reason / Note"
 msgstr "Motivo / Nota"
 
-#: src/Admin/ManualAwardPage.php:328
+#: src/Admin/ManualAwardPage.php:337
 msgid "e.g. Contest winner, Support bonus, Policy violation"
 msgstr "ex.: vencedor do concurso, bônus de suporte, violação de política"
 
-#: src/Admin/ManualAwardPage.php:331
+#: src/Admin/ManualAwardPage.php:340
 msgid "Optional. Visible next to this award in the history below."
 msgstr "Opcional. Aparece ao lado desta concessão no histórico abaixo."
 
-#: src/Admin/ManualAwardPage.php:344
+#: src/Admin/ManualAwardPage.php:353
 msgid "Bulk Award"
 msgstr "Concessão em massa"
 
-#: src/Admin/ManualAwardPage.php:345
+#: src/Admin/ManualAwardPage.php:354
 msgid ""
 "Award the same points to every member of a role, or to all members at once. "
 "Accounts excluded in Settings > Access are skipped automatically. For very "
@@ -3849,27 +3854,27 @@ msgstr ""
 "membros de uma vez. Contas excluídas em Configurações > Acesso são "
 "ignoradas automaticamente. Em comunidades muito grandes, prefira o WP-CLI."
 
-#: src/Admin/ManualAwardPage.php:353
+#: src/Admin/ManualAwardPage.php:362
 msgid "Bulk award queued."
 msgstr "Concessão em massa enfileirada."
 
-#: src/Admin/ManualAwardPage.php:354
+#: src/Admin/ManualAwardPage.php:363
 msgid "Bulk award failed."
 msgstr "Falha na concessão em massa."
 
-#: src/Admin/ManualAwardPage.php:360
+#: src/Admin/ManualAwardPage.php:369
 msgid "Award to"
 msgstr "Conceder a"
 
-#: src/Admin/ManualAwardPage.php:364
+#: src/Admin/ManualAwardPage.php:373
 msgid "All members"
 msgstr "Todos os membros"
 
-#: src/Admin/ManualAwardPage.php:373
+#: src/Admin/ManualAwardPage.php:382
 msgid "Points each"
 msgstr "Pontos por membro"
 
-#: src/Admin/ManualAwardPage.php:377
+#: src/Admin/ManualAwardPage.php:386
 msgid ""
 "Positive only. Bulk deduction is not supported here - use the single award "
 "above for negative adjustments."
@@ -3877,23 +3882,23 @@ msgstr ""
 "Apenas valores positivos. A dedução em massa não está disponível aqui - use "
 "a concessão individual acima para ajustes negativos."
 
-#: src/Admin/ManualAwardPage.php:381
+#: src/Admin/ManualAwardPage.php:390
 msgid "Bulk Award Points"
 msgstr "Conceder pontos em massa"
 
-#: src/Admin/ManualAwardPage.php:390
+#: src/Admin/ManualAwardPage.php:399
 msgid "Recent Manual Awards"
 msgstr "Concessões manuais recentes"
 
-#: src/Admin/ManualAwardPage.php:400
+#: src/Admin/ManualAwardPage.php:409
 msgid "Note"
 msgstr "Nota"
 
-#: src/Admin/ManualAwardPage.php:440
+#: src/Admin/ManualAwardPage.php:449
 msgid "No manual awards yet"
 msgstr "Nenhuma concessão manual ainda"
 
-#: src/Admin/ManualAwardPage.php:441
+#: src/Admin/ManualAwardPage.php:450
 msgid "Use the form above to grant or deduct points from any member."
 msgstr "Use o formulário acima para conceder ou descontar pontos de qualquer membro."
 
@@ -4274,11 +4279,11 @@ msgstr ""
 "Máximo de conversões por usuário por dia para este par de moedas. 0 = "
 "ilimitado (recomendado)."
 
-#: src/Admin/PointTypeConversionsPage.php:292 src/Admin/SettingsPage.php:1916
+#: src/Admin/PointTypeConversionsPage.php:292 src/Admin/SettingsPage.php:1951
 msgid "Add Rule"
 msgstr "Adicionar regra"
 
-#: src/Admin/PointTypesPage.php:73
+#: src/Admin/PointTypesPage.php:73 src/Admin/PointTypesPage.php:187
 msgid "Point type saved."
 msgstr "Tipo de pontos salvo."
 
@@ -4319,28 +4324,28 @@ msgstr ""
 "Adicione acima o primeiro tipo de pontos para usar várias moedas (por "
 "exemplo, moedas e gemas)."
 
-#: src/Admin/PointTypesPage.php:127 src/Admin/PointTypesPage.php:235
+#: src/Admin/PointTypesPage.php:127 src/Admin/PointTypesPage.php:240
 msgid "Slug"
 msgstr "Slug"
 
-#: src/Admin/PointTypesPage.php:130 src/Admin/PointTypesPage.php:158
+#: src/Admin/PointTypesPage.php:130 src/Admin/PointTypesPage.php:159
 #: src/shared/components/TypographyControl.js:11
 #: src/shared/components/TypographyControl.js:24
 #: src/shared/components/TypographyControl.js:61
 msgid "Default"
 msgstr "Padrão"
 
-#: src/Admin/PointTypesPage.php:131 src/Admin/PointTypesPage.php:287
+#: src/Admin/PointTypesPage.php:131 src/Admin/PointTypesPage.php:292
 msgid "Position"
 msgstr "Posição"
 
-#: src/Admin/PointTypesPage.php:150
+#: src/Admin/PointTypesPage.php:151
 #. translators: %s: the point type's singular name, e.g. "Point".
 #, php-format
 msgid "(1 %s)"
 msgstr "(1 %s)"
 
-#: src/Admin/PointTypesPage.php:169
+#: src/Admin/PointTypesPage.php:170
 #. translators: %s: candidate point-type label about to be promoted to default.
 #, php-format
 msgid ""
@@ -4352,61 +4357,57 @@ msgstr ""
 "este tipo daqui em diante. Os saldos existentes NÃO são migrados - cada "
 "linha mantém o registro original."
 
-#: src/Admin/PointTypesPage.php:172
+#: src/Admin/PointTypesPage.php:173
 msgid "Default point type updated."
 msgstr "Tipo de pontos padrão atualizado."
 
-#: src/Admin/PointTypesPage.php:174
+#: src/Admin/PointTypesPage.php:175
 msgid "Make default"
 msgstr "Tornar padrão"
 
-#: src/Admin/PointTypesPage.php:181
-msgid "Rename"
-msgstr "Renomear"
+#: src/Admin/PointTypesPage.php:188
+msgid "Could not save the point type."
+msgstr "Não foi possível salvar o tipo de pontos."
 
-#: src/Admin/PointTypesPage.php:186
-msgid "Point type renamed."
-msgstr "Tipo de pontos renomeado."
-
-#: src/Admin/PointTypesPage.php:187
-msgid "Could not rename the point type."
-msgstr "Não foi possível renomear o tipo de pontos."
-
-#: src/Admin/PointTypesPage.php:191 src/Admin/PointTypesPage.php:249
+#: src/Admin/PointTypesPage.php:192 src/Admin/PointTypesPage.php:254
 msgid "Label for one"
 msgstr "Rótulo no singular"
 
-#: src/Admin/PointTypesPage.php:193 src/Admin/StreaksPage.php:113
+#: src/Admin/PointTypesPage.php:196
+msgid "Icon (Lucide name)"
+msgstr "Ícone (nome no Lucide)"
+
+#: src/Admin/PointTypesPage.php:198 src/Admin/StreaksPage.php:114
 msgid "Save"
 msgstr "Salvar"
 
-#: src/Admin/PointTypesPage.php:202
+#: src/Admin/PointTypesPage.php:207
 msgid "Delete this point type? Existing rows in the ledger will keep this slug."
 msgstr ""
 "Excluir este tipo de pontos? As linhas existentes no registro manterão este "
 "slug."
 
-#: src/Admin/PointTypesPage.php:203
+#: src/Admin/PointTypesPage.php:208
 msgid "Point type deleted."
 msgstr "Tipo de pontos excluído."
 
-#: src/Admin/PointTypesPage.php:208
+#: src/Admin/PointTypesPage.php:213
 msgid "Default - protected"
 msgstr "Padrão - protegido"
 
-#: src/Admin/PointTypesPage.php:223
+#: src/Admin/PointTypesPage.php:228
 msgid "Add New Point Type"
 msgstr "Adicionar novo tipo de pontos"
 
-#: src/Admin/PointTypesPage.php:229
+#: src/Admin/PointTypesPage.php:234
 msgid "Point type created."
 msgstr "Tipo de pontos criado."
 
-#: src/Admin/PointTypesPage.php:230
+#: src/Admin/PointTypesPage.php:235
 msgid "Could not create the point type."
 msgstr "Não foi possível criar o tipo de pontos."
 
-#: src/Admin/PointTypesPage.php:238
+#: src/Admin/PointTypesPage.php:243
 msgid ""
 "Lowercase letters, numbers, dashes, underscores. Immutable after creation. "
 "Used as the API identifier."
@@ -4414,19 +4415,19 @@ msgstr ""
 "Letras minúsculas, números, hífens e sublinhados. Não pode ser alterado "
 "após a criação. Usado como identificador da API."
 
-#: src/Admin/PointTypesPage.php:244
+#: src/Admin/PointTypesPage.php:249
 msgid "XP"
 msgstr "XP"
 
-#: src/Admin/PointTypesPage.php:245
+#: src/Admin/PointTypesPage.php:250
 msgid "Human-readable name shown to members."
 msgstr "Nome exibido aos membros."
 
-#: src/Admin/PointTypesPage.php:251
+#: src/Admin/PointTypesPage.php:256
 msgid "Coin"
 msgstr "Moeda"
 
-#: src/Admin/PointTypesPage.php:252
+#: src/Admin/PointTypesPage.php:257
 msgid ""
 "Shown for an amount of one (\"1 Coin\"). Leave blank when the name reads "
 "the same for any amount, like XP or Karma."
@@ -4434,7 +4435,7 @@ msgstr ""
 "Exibido para a quantidade 1 (\"1 Moeda\"). Deixe em branco quando o nome "
 "não variar conforme a quantidade, como XP ou Karma."
 
-#: src/Admin/PointTypesPage.php:270
+#: src/Admin/PointTypesPage.php:275
 #. translators: %s: link to the Lucide icons site.
 #, php-format
 msgid ""
@@ -4446,11 +4447,11 @@ msgstr ""
 "<code>flame</code>). Veja todos os ícones em <a href=\"%s\" "
 "target=\"_blank\" rel=\"noopener\">lucide.dev/icons</a>."
 
-#: src/Admin/PointTypesPage.php:290
+#: src/Admin/PointTypesPage.php:295
 msgid "Display order in lists. Lower numbers appear first."
 msgstr "Ordem de exibição nas listas. Números menores aparecem primeiro."
 
-#: src/Admin/PointTypesPage.php:296
+#: src/Admin/PointTypesPage.php:301
 msgid "Create Point Type"
 msgstr "Criar tipo de pontos"
 
@@ -4788,8 +4789,8 @@ msgstr ""
 msgid "Confirm"
 msgstr "Confirmar"
 
-#: src/Admin/SettingsPage.php:80 src/Blocks/hub/render.php:604
-#: src/Blocks/redemption-store/render.php:331
+#: src/Admin/SettingsPage.php:80 src/Admin/StreaksPage.php:122
+#: src/Blocks/hub/render.php:604 src/Blocks/redemption-store/render.php:331
 msgid "Close"
 msgstr "Fechar"
 
@@ -4806,7 +4807,7 @@ msgstr "A solicitação expirou. Tente novamente."
 msgid "Network error. Please try again."
 msgstr "Erro de rede. Tente novamente."
 
-#: src/Admin/SettingsPage.php:85 src/Admin/SettingsPage.php:975
+#: src/Admin/SettingsPage.php:85 src/Admin/SettingsPage.php:990
 #: src/Engine/MemberPrefs.php:162
 msgid "Saved."
 msgstr "Salvo."
@@ -4819,41 +4820,49 @@ msgstr "Falha ao salvar."
 msgid "This screen did not load completely. Reload the page and try again."
 msgstr "Esta tela não carregou por completo. Recarregue a página e tente novamente."
 
-#: src/Admin/SettingsPage.php:221
+#: src/Admin/SettingsPage.php:89
+msgid "Copied."
+msgstr "Copiado."
+
+#: src/Admin/SettingsPage.php:90
+msgid "Could not copy. Select the text and copy it yourself."
+msgstr "Não foi possível copiar. Selecione o texto e copie-o manualmente."
+
+#: src/Admin/SettingsPage.php:223
 msgid "Choose your plugins and rewards"
 msgstr "Escolha seus plugins e recompensas"
 
-#: src/Admin/SettingsPage.php:222
+#: src/Admin/SettingsPage.php:224
 msgid "Pick what members earn for, how fast, and what they get."
 msgstr "Defina pelo que os membros ganham pontos, com que rapidez e o que recebem."
 
-#: src/Admin/SettingsPage.php:225 src/Admin/SetupWizard.php:379
+#: src/Admin/SettingsPage.php:227 src/Admin/SetupWizard.php:379
 msgid "Open setup"
 msgstr "Abrir configuração"
 
-#: src/Admin/SettingsPage.php:228
+#: src/Admin/SettingsPage.php:230
 msgid "See a toast as a member"
 msgstr "Veja uma notificação como membro"
 
-#: src/Admin/SettingsPage.php:229
+#: src/Admin/SettingsPage.php:231
 msgid "Give yourself 10 points, then open the site to see what members see."
 msgstr ""
 "Conceda a si mesmo 10 pontos e depois abra o site para ver o que os membros "
 "veem."
 
-#: src/Admin/SettingsPage.php:233 src/Admin/SetupWizard.php:922
+#: src/Admin/SettingsPage.php:235 src/Admin/SetupWizard.php:922
 msgid "Send me a test toast"
 msgstr "Envie-me uma notificação de teste"
 
-#: src/Admin/SettingsPage.php:236
+#: src/Admin/SettingsPage.php:238
 msgid "Add the Gamification page to your menu"
 msgstr "Adicione a página de Gamificação ao seu menu"
 
-#: src/Admin/SettingsPage.php:238
+#: src/Admin/SettingsPage.php:240
 msgid "Members find their points, badges and leaderboard there."
 msgstr "Os membros encontram lá seus pontos, emblemas e ranking."
 
-#: src/Admin/SettingsPage.php:239
+#: src/Admin/SettingsPage.php:241
 msgid ""
 "The Gamification page was removed. Add the Gamification Hub block to any "
 "page."
@@ -4861,75 +4870,75 @@ msgstr ""
 "A página de Gamificação foi removida. Adicione o bloco Hub de gamificação a "
 "qualquer página."
 
-#: src/Admin/SettingsPage.php:244
+#: src/Admin/SettingsPage.php:246
 msgid "Open menus"
 msgstr "Abrir menus"
 
-#: src/Admin/SettingsPage.php:244
+#: src/Admin/SettingsPage.php:246
 msgid "Create page"
 msgstr "Criar página"
 
-#: src/Admin/SettingsPage.php:253
+#: src/Admin/SettingsPage.php:255
 msgid "Create a first challenge"
 msgstr "Crie um primeiro desafio"
 
-#: src/Admin/SettingsPage.php:254
+#: src/Admin/SettingsPage.php:256
 msgid "A goal with a deadline gives members a reason to come back this week."
 msgstr "Um objetivo com prazo dá aos membros um motivo para voltar esta semana."
 
-#: src/Admin/SettingsPage.php:257
+#: src/Admin/SettingsPage.php:259
 msgid "Start one"
 msgstr "Comece um"
 
-#: src/Admin/SettingsPage.php:328
+#: src/Admin/SettingsPage.php:330
 msgid "Automation rule added."
 msgstr "Regra de automação adicionada."
 
-#: src/Admin/SettingsPage.php:330
+#: src/Admin/SettingsPage.php:332
 msgid "The rule was not added. Choose a level, an action and its target."
 msgstr "A regra não foi adicionada. Escolha um nível, uma ação e a meta dela."
 
-#: src/Admin/SettingsPage.php:361 src/Admin/SettingsPage.php:897
+#: src/Admin/SettingsPage.php:363 src/Admin/SettingsPage.php:912
 msgid "Settings saved."
 msgstr "Configurações salvas."
 
-#: src/Admin/SettingsPage.php:388
+#: src/Admin/SettingsPage.php:390
 msgid "Appearance settings saved."
 msgstr "Configurações de aparência salvas."
 
-#: src/Admin/SettingsPage.php:471
+#: src/Admin/SettingsPage.php:473
 msgid "Engagement settings saved."
 msgstr "Configurações de engajamento salvas."
 
-#: src/Admin/SettingsPage.php:529 src/Engine/WeeklyEmailEngine.php:532
+#: src/Admin/SettingsPage.php:531 src/Engine/WeeklyEmailEngine.php:532
 #. translators: %s = site name
 #, php-format
 msgid "Your week in %s"
 msgstr "Sua semana em %s"
 
-#: src/Admin/SettingsPage.php:535 src/Admin/SettingsPage.php:2660
+#: src/Admin/SettingsPage.php:537 src/Admin/SettingsPage.php:2695
 #: src/BuddyPress/Stream/ActivityCard.php:218
 msgid "Badge earned"
 msgstr "Emblema conquistado"
 
-#: src/Admin/SettingsPage.php:536 src/Admin/SettingsPage.php:2664
+#: src/Admin/SettingsPage.php:538 src/Admin/SettingsPage.php:2699
 #: src/BuddyPress/Stream/ActivityCard.php:221
 msgid "Challenge completed"
 msgstr "Desafio concluído"
 
-#: src/Admin/SettingsPage.php:537
+#: src/Admin/SettingsPage.php:539
 msgid "Kudos given"
 msgstr "Kudos enviados"
 
-#: src/Admin/SettingsPage.php:538
+#: src/Admin/SettingsPage.php:540
 msgid "Level changed"
 msgstr "Nível alterado"
 
-#: src/Admin/SettingsPage.php:548 src/Blocks/daily-bonus/edit.js:23
+#: src/Admin/SettingsPage.php:550 src/Blocks/daily-bonus/edit.js:23
 msgid "Daily Login Bonus"
 msgstr "Bônus de login diário"
 
-#: src/Admin/SettingsPage.php:550
+#: src/Admin/SettingsPage.php:552
 msgid ""
 "Reward members for logging in on consecutive days. The tier ladder lists "
 "day thresholds and the points awarded when a member reaches each one."
@@ -4938,11 +4947,11 @@ msgstr ""
 "faixas lista os limites de dias e os pontos concedidos quando um membro "
 "alcança cada um."
 
-#: src/Admin/SettingsPage.php:555
+#: src/Admin/SettingsPage.php:557
 msgid "Show logged-out visitors a top-3 leaderboard on the hub"
 msgstr "Mostrar um ranking dos 3 primeiros no Hub para visitantes desconectados"
 
-#: src/Admin/SettingsPage.php:556
+#: src/Admin/SettingsPage.php:558
 msgid ""
 "Social proof that invites visitors to join. Members who opt out of the "
 "leaderboard never appear. Turn off for a private community."
@@ -4950,15 +4959,15 @@ msgstr ""
 "Prova social que convida os visitantes a participar. Membros que optam por "
 "ficar de fora do ranking nunca aparecem. Desative em uma comunidade privada."
 
-#: src/Admin/SettingsPage.php:560
+#: src/Admin/SettingsPage.php:562
 msgid "Award a daily login bonus"
 msgstr "Conceder um bônus de login diário"
 
-#: src/Admin/SettingsPage.php:563
+#: src/Admin/SettingsPage.php:565
 msgid "Tier ladder"
 msgstr "Escada de faixas"
 
-#: src/Admin/SettingsPage.php:565
+#: src/Admin/SettingsPage.php:567
 msgid ""
 "One tier per line as day:points (e.g. 7:50 = 50 points on a 7-day streak). "
 "Leave blank to restore the default ladder."
@@ -4966,15 +4975,15 @@ msgstr ""
 "Uma faixa por linha, no formato dia:pontos (ex.: 7:50 = 50 pontos em uma "
 "sequência de 7 dias). Deixe em branco para restaurar a escada padrão."
 
-#: src/Admin/SettingsPage.php:576
+#: src/Admin/SettingsPage.php:578
 msgid "Tune how forgiving streaks are and what a milestone is worth."
 msgstr "Ajuste a tolerância das sequências e o valor de cada marco."
 
-#: src/Admin/SettingsPage.php:580
+#: src/Admin/SettingsPage.php:582
 msgid "Grace days"
 msgstr "Dias de tolerância"
 
-#: src/Admin/SettingsPage.php:582
+#: src/Admin/SettingsPage.php:584
 msgid ""
 "Missed days a member can skip before a streak breaks. 0 means the streak "
 "must be unbroken."
@@ -4982,11 +4991,11 @@ msgstr ""
 "Dias que um membro pode perder antes de a sequência quebrar. 0 significa "
 "que a sequência precisa ser contínua."
 
-#: src/Admin/SettingsPage.php:585
+#: src/Admin/SettingsPage.php:587
 msgid "Milestone bonus points"
 msgstr "Pontos de bônus do marco"
 
-#: src/Admin/SettingsPage.php:587
+#: src/Admin/SettingsPage.php:589
 msgid ""
 "Points awarded when a member reaches a streak milestone (7, 30, 100, 365 "
 "days)."
@@ -4994,11 +5003,11 @@ msgstr ""
 "Pontos concedidos quando um membro alcança um marco de sequência (7, 30, "
 "100, 365 dias)."
 
-#: src/Admin/SettingsPage.php:596
+#: src/Admin/SettingsPage.php:598
 msgid "Weekly Recap Email"
 msgstr "E-mail de resumo semanal"
 
-#: src/Admin/SettingsPage.php:598
+#: src/Admin/SettingsPage.php:600
 msgid ""
 "An automated weekly summary of each member's points, badges, and streak. "
 "Members can opt out individually."
@@ -5006,19 +5015,19 @@ msgstr ""
 "Um resumo semanal automático dos pontos, emblemas e da sequência de cada "
 "membro. Os membros podem cancelar o recebimento individualmente."
 
-#: src/Admin/SettingsPage.php:603
+#: src/Admin/SettingsPage.php:605
 msgid "Send the weekly recap email"
 msgstr "Enviar o e-mail de resumo semanal"
 
-#: src/Admin/SettingsPage.php:606
+#: src/Admin/SettingsPage.php:608
 msgid "Subject line"
 msgstr "Assunto"
 
-#: src/Admin/SettingsPage.php:616
+#: src/Admin/SettingsPage.php:618
 msgid "Leaderboard Nudge"
 msgstr "Lembrete do ranking"
 
-#: src/Admin/SettingsPage.php:618
+#: src/Admin/SettingsPage.php:620
 msgid ""
 "When a member is close to overtaking a rival on the leaderboard, nudge them "
 "once a week. With BuddyPress active they get an in-app notification; turn "
@@ -5029,11 +5038,11 @@ msgstr ""
 "aparece no site; ative o e-mail para alcançar membros em qualquer outra "
 "configuração."
 
-#: src/Admin/SettingsPage.php:623
+#: src/Admin/SettingsPage.php:625
 msgid "Also send the nudge by email"
 msgstr "Enviar o lembrete também por e-mail"
 
-#: src/Admin/SettingsPage.php:635
+#: src/Admin/SettingsPage.php:637
 msgid ""
 "Choose which gamification events post to the BuddyPress activity feed, and "
 "what shows on member profiles."
@@ -5041,11 +5050,11 @@ msgstr ""
 "Escolha quais eventos de gamificação são publicados no feed de atividades "
 "do BuddyPress e o que aparece nos perfis dos membros."
 
-#: src/Admin/SettingsPage.php:646
+#: src/Admin/SettingsPage.php:648
 msgid "Show level, points and progress in the profile header"
 msgstr "Mostrar nível, pontos e progresso no cabeçalho do perfil"
 
-#: src/Admin/SettingsPage.php:647
+#: src/Admin/SettingsPage.php:649
 msgid ""
 "Members can still hide it on their own profile. Turn off if your theme "
 "already shows rank there."
@@ -5053,11 +5062,11 @@ msgstr ""
 "Os membros ainda podem ocultar isso no próprio perfil. Desative se o tema "
 "já mostra a posição nesse local."
 
-#: src/Admin/SettingsPage.php:657
+#: src/Admin/SettingsPage.php:659
 msgid "Public Profiles"
 msgstr "Perfis públicos"
 
-#: src/Admin/SettingsPage.php:659
+#: src/Admin/SettingsPage.php:661
 msgid ""
 "Who can see a member's points, badges and rank, and where their public "
 "profile lives."
@@ -5065,7 +5074,7 @@ msgstr ""
 "Quem pode ver os pontos, os emblemas e a posição de um membro, e onde fica "
 "o perfil público."
 
-#: src/Admin/SettingsPage.php:663
+#: src/Admin/SettingsPage.php:665
 msgid ""
 "Your community plugin decides who can see a member's points, badges and "
 "rank: its profile privacy settings apply here too."
@@ -5074,11 +5083,11 @@ msgstr ""
 "posição de um membro: as configurações de privacidade do perfil também se "
 "aplicam aqui."
 
-#: src/Admin/SettingsPage.php:667
+#: src/Admin/SettingsPage.php:669
 msgid "Show members' points, badges and rank to other people"
 msgstr "Mostrar pontos, emblemas e posição dos membros a outras pessoas"
 
-#: src/Admin/SettingsPage.php:669
+#: src/Admin/SettingsPage.php:671
 msgid ""
 "Each member can still hide their own. Turn this off to keep everyone's "
 "private; members always see their own."
@@ -5086,7 +5095,7 @@ msgstr ""
 "Cada membro ainda pode ocultar os próprios. Desative para manter os de "
 "todos privados; os membros sempre veem os seus."
 
-#: src/Admin/SettingsPage.php:672
+#: src/Admin/SettingsPage.php:674
 msgid ""
 "Member profiles live in your community plugin; gamification profile links "
 "open there."
@@ -5094,11 +5103,11 @@ msgstr ""
 "Os perfis dos membros ficam no plugin de comunidade; os links do perfil de "
 "gamificação abrem lá."
 
-#: src/Admin/SettingsPage.php:675
+#: src/Admin/SettingsPage.php:677
 msgid "Slug base"
 msgstr "Base do slug"
 
-#: src/Admin/SettingsPage.php:679
+#: src/Admin/SettingsPage.php:681
 msgid ""
 "After changing this, re-save Permalinks (Settings > Permalinks) so the new "
 "URL takes effect."
@@ -5106,61 +5115,61 @@ msgstr ""
 "Depois de mudar isso, salve de novo os Links permanentes (Configurações > "
 "Links permanentes) para o novo URL entrar em vigor."
 
-#: src/Admin/SettingsPage.php:686
+#: src/Admin/SettingsPage.php:688
 msgid "Save Engagement Settings"
 msgstr "Salvar configurações de engajamento"
 
-#: src/Admin/SettingsPage.php:717
+#: src/Admin/SettingsPage.php:719
 msgid "Realtime settings saved."
 msgstr "Configurações em tempo real salvas."
 
-#: src/Admin/SettingsPage.php:733
+#: src/Admin/SettingsPage.php:735
 msgid "Kudos settings saved."
 msgstr "Configurações de kudos salvas."
 
-#: src/Admin/SettingsPage.php:840
+#: src/Admin/SettingsPage.php:855
 msgid "Preparing export..."
 msgstr "Preparando exportação..."
 
-#: src/Admin/SettingsPage.php:841
+#: src/Admin/SettingsPage.php:856
 msgid "Export failed."
 msgstr "A exportação falhou."
 
-#: src/Admin/SettingsPage.php:842
+#: src/Admin/SettingsPage.php:857
 msgid "Import failed. Check that the file is a WB Gamification settings export."
 msgstr ""
 "A importação falhou. Confira se o arquivo é uma exportação de configurações "
 "do WB Gamification."
 
-#: src/Admin/SettingsPage.php:843
+#: src/Admin/SettingsPage.php:858
 msgid "Import these settings? This overwrites the matching settings on this site."
 msgstr ""
 "Importar estas configurações? Isso substitui as configurações "
 "correspondentes neste site."
 
-#: src/Admin/SettingsPage.php:845
+#: src/Admin/SettingsPage.php:860
 #. translators: 1: applied count, 2: skipped count
 #, php-format
 msgid "Imported %1$d settings (%2$d skipped). Reloading..."
 msgstr "%1$d configurações importadas (%2$d ignoradas). Recarregando..."
 
-#: src/Admin/SettingsPage.php:846
+#: src/Admin/SettingsPage.php:861
 msgid "Choose an export file first."
 msgstr "Escolha um arquivo de exportação primeiro."
 
-#: src/Admin/SettingsPage.php:847
+#: src/Admin/SettingsPage.php:862
 msgid "Rebuilding leaderboard..."
 msgstr "Reconstruindo o ranking..."
 
-#: src/Admin/SettingsPage.php:848
+#: src/Admin/SettingsPage.php:863
 msgid "Leaderboard rebuilt."
 msgstr "Ranking reconstruído."
 
-#: src/Admin/SettingsPage.php:849
+#: src/Admin/SettingsPage.php:864
 msgid "Could not rebuild the leaderboard."
 msgstr "Não foi possível reconstruir o ranking."
 
-#: src/Admin/SettingsPage.php:850
+#: src/Admin/SettingsPage.php:865
 msgid ""
 "Permanently delete ALL member progress (points, badges, streaks, kudos, "
 "leaderboards)? Configuration is kept. This cannot be undone."
@@ -5169,114 +5178,124 @@ msgstr ""
 "sequências, kudos, rankings)? A configuração é mantida. Esta ação não pode "
 "ser desfeita."
 
-#: src/Admin/SettingsPage.php:851
+#: src/Admin/SettingsPage.php:866
 msgid "Resetting member progress..."
 msgstr "Redefinindo o progresso dos membros..."
 
-#: src/Admin/SettingsPage.php:853
+#: src/Admin/SettingsPage.php:868
 #. translators: %d: number of data tables cleared
 #, php-format
 msgid "Member progress reset (%d tables cleared). Reloading..."
 msgstr "Progresso dos membros redefinido (%d tabelas limpas). Recarregando..."
 
-#: src/Admin/SettingsPage.php:854
+#: src/Admin/SettingsPage.php:869
 msgid "Could not reset member progress."
 msgstr "Não foi possível redefinir o progresso dos membros."
 
-#: src/Admin/SettingsPage.php:898
+#: src/Admin/SettingsPage.php:913
 msgid "Failed to save settings."
 msgstr "Falha ao salvar as configurações."
 
-#: src/Admin/SettingsPage.php:940 src/Engine/ShortcodeHandler.php:439
+#: src/Admin/SettingsPage.php:955 src/Engine/ShortcodeHandler.php:439
 msgid "Sending…"
 msgstr "Enviando…"
 
-#: src/Admin/SettingsPage.php:941
+#: src/Admin/SettingsPage.php:956
 msgid "Test toast sent. Open the site to see it."
 msgstr "Notificação de teste enviada. Abra o site para vê-la."
 
-#: src/Admin/SettingsPage.php:942 src/Admin/SettingsPage.php:1558
+#: src/Admin/SettingsPage.php:957 src/Admin/SettingsPage.php:1584
 msgid "View as a member"
 msgstr "Ver como membro"
 
-#: src/Admin/SettingsPage.php:943
+#: src/Admin/SettingsPage.php:958
 msgid "Could not send test event. Check the error log."
 msgstr "Não foi possível enviar o evento de teste. Verifique o log de erros."
 
-#: src/Admin/SettingsPage.php:944
+#: src/Admin/SettingsPage.php:959
 msgid "Sent from the Setup Wizard test-event button."
 msgstr "Enviado pelo botão de evento de teste do assistente de configuração."
 
-#: src/Admin/SettingsPage.php:976
+#: src/Admin/SettingsPage.php:991
 msgid "Change undone."
 msgstr "Alteração desfeita."
 
-#: src/Admin/SettingsPage.php:977
+#: src/Admin/SettingsPage.php:992
 msgid "Defaults restored."
 msgstr "Padrões restaurados."
 
-#: src/Admin/SettingsPage.php:978
+#: src/Admin/SettingsPage.php:993
 msgid "Switched off."
 msgstr "Desativado."
 
-#: src/Admin/SettingsPage.php:979
+#: src/Admin/SettingsPage.php:994
 msgid "Not saved. The previous value is back; try again."
 msgstr "Não foi salvo. O valor anterior foi restaurado; tente novamente."
 
-#: src/Admin/SettingsPage.php:980 src/Admin/SettingsPage.php:1377
+#: src/Admin/SettingsPage.php:996
+#. translators: 1: lowest allowed number, 2: highest allowed number.
+#, php-format
+msgid ""
+"Not saved: enter a whole number from %1$d to %2$d. The previous value is "
+"back."
+msgstr ""
+"Não salvo: digite um número inteiro de %1$d a %2$d. O valor anterior foi "
+"restaurado."
+
+#: src/Admin/SettingsPage.php:997 src/Admin/SettingsPage.php:1403
 #: src/Admin/SetupWizard.php:630
 msgid "No limit"
 msgstr "Sem limite"
 
-#: src/Admin/SettingsPage.php:982 src/Admin/SetupWizard.php:620
+#: src/Admin/SettingsPage.php:999 src/Admin/SetupWizard.php:620
 #. translators: %d: most awards per day.
 #, php-format
 msgid "%d a day"
 msgstr "%d por dia"
 
-#: src/Admin/SettingsPage.php:984 src/Admin/SetupWizard.php:624
+#: src/Admin/SettingsPage.php:1001 src/Admin/SetupWizard.php:624
 #. translators: %d: most awards per week.
 #, php-format
 msgid "%d a week"
 msgstr "%d por semana"
 
-#: src/Admin/SettingsPage.php:986
+#: src/Admin/SettingsPage.php:1003
 #. translators: %s: time between awards, e.g. "30s".
 #, php-format
 msgid "%s apart"
 msgstr "com intervalo de %s"
 
-#: src/Admin/SettingsPage.php:988
+#: src/Admin/SettingsPage.php:1005
 #. translators: %d: seconds.
 #, php-format
 msgid "%ds"
 msgstr "%ds"
 
-#: src/Admin/SettingsPage.php:990
+#: src/Admin/SettingsPage.php:1007
 #. translators: %d: minutes.
 #, php-format
 msgid "%d min"
 msgstr "%d min"
 
-#: src/Admin/SettingsPage.php:992
+#: src/Admin/SettingsPage.php:1009
 #. translators: %d: hours.
 #, php-format
 msgid "%d h"
 msgstr "%d h"
 
-#: src/Admin/SettingsPage.php:994
+#: src/Admin/SettingsPage.php:1011
 #. translators: %d: number of actions.
 #, php-format
 msgid "%d actions"
 msgstr "%d ações"
 
-#: src/Admin/SettingsPage.php:996
+#: src/Admin/SettingsPage.php:1013
 #. translators: 1: actions shown, 2: all actions.
 #, php-format
 msgid "%1$d of %2$d actions"
 msgstr "%1$d de %2$d ações"
 
-#: src/Admin/SettingsPage.php:1056
+#: src/Admin/SettingsPage.php:1073
 msgid ""
 "Points, badges, levels, leaderboards, challenges and streaks - configure "
 "your community gamification engine."
@@ -5284,17 +5303,17 @@ msgstr ""
 "Pontos, emblemas, níveis, rankings, desafios e sequências - configure o "
 "sistema de gamificação da sua comunidade."
 
-#: src/Admin/SettingsPage.php:1072
+#: src/Admin/SettingsPage.php:1089
 msgid "Run Setup Wizard"
 msgstr "Executar assistente de configuração"
 
-#: src/Admin/SettingsPage.php:1229
+#: src/Admin/SettingsPage.php:1246
 #. translators: %s: default currency label (e.g. Points / XP).
 #, php-format
 msgid "Configure %s values for each action."
 msgstr "Configure os valores de %s para cada ação."
 
-#: src/Admin/SettingsPage.php:1236
+#: src/Admin/SettingsPage.php:1253
 msgid ""
 "No gamification actions are registered yet. Triggers load automatically "
 "once BuddyPress or other integrations are active."
@@ -5302,41 +5321,50 @@ msgstr ""
 "Ainda não há ações de gamificação registradas. Os gatilhos são carregados "
 "automaticamente quando o BuddyPress ou outras integrações estão ativos."
 
-#: src/Admin/SettingsPage.php:1262 src/Admin/SettingsPage.php:1263
+#: src/Admin/SettingsPage.php:1283
+msgid ""
+"Changes to actions save as you make them, which needs JavaScript. Turn "
+"JavaScript on in your browser to change points, limits or switches here."
+msgstr ""
+"As alterações nas ações são salvas à medida que você as faz, o que exige "
+"JavaScript. Ative o JavaScript no seu navegador para alterar pontos, "
+"limites ou opções aqui."
+
+#: src/Admin/SettingsPage.php:1288 src/Admin/SettingsPage.php:1289
 msgid "Find an action"
 msgstr "Buscar uma ação"
 
-#: src/Admin/SettingsPage.php:1264 src/Blocks/user-status-bar/edit.js:72
+#: src/Admin/SettingsPage.php:1290 src/Blocks/user-status-bar/edit.js:72
 msgid "Show"
 msgstr "Mostrar"
 
-#: src/Admin/SettingsPage.php:1268 src/Admin/SettingsPage.php:1315
+#: src/Admin/SettingsPage.php:1294 src/Admin/SettingsPage.php:1341
 #: src/Admin/SetupWizard.php:813
 msgid "On"
 msgstr "Ativo"
 
-#: src/Admin/SettingsPage.php:1269
+#: src/Admin/SettingsPage.php:1295
 msgid "Off"
 msgstr "Desativado"
 
-#: src/Admin/SettingsPage.php:1270 src/Admin/SettingsPage.php:1347
+#: src/Admin/SettingsPage.php:1296 src/Admin/SettingsPage.php:1373
 #: src/Admin/SetupWizard.php:821
 msgid "Takes points"
 msgstr "Retirar pontos"
 
-#: src/Admin/SettingsPage.php:1271
+#: src/Admin/SettingsPage.php:1297
 msgid "Has a limit"
 msgstr "Com limite"
 
-#: src/Admin/SettingsPage.php:1277 src/Admin/SettingsPage.php:2769
+#: src/Admin/SettingsPage.php:1303 src/Admin/SettingsPage.php:2804
 msgid "Plugin"
 msgstr "Plugin"
 
-#: src/Admin/SettingsPage.php:1279
+#: src/Admin/SettingsPage.php:1305
 msgid "All plugins"
 msgstr "Todos os plugins"
 
-#: src/Admin/SettingsPage.php:1287 src/Admin/SettingsPage.php:1303
+#: src/Admin/SettingsPage.php:1313 src/Admin/SettingsPage.php:1329
 #: src/Admin/SetupWizard.php:753
 #. translators: %d: number of earning actions.
 #. translators: %d = number of actions for this integration
@@ -5347,21 +5375,21 @@ msgid_plural "%d actions"
 msgstr[0] "%d ação"
 msgstr[1] "%d ações"
 
-#: src/Admin/SettingsPage.php:1292
+#: src/Admin/SettingsPage.php:1318
 msgid "No action matches. Clear the search or choose All."
 msgstr "Nenhuma ação corresponde à busca. Limpe a busca ou escolha Todos."
 
-#: src/Admin/SettingsPage.php:1310
+#: src/Admin/SettingsPage.php:1336
 #. translators: %s: plugin name
 #, php-format
 msgid "Restore %s defaults"
 msgstr "Restaurar padrões de %s"
 
-#: src/Admin/SettingsPage.php:1312
+#: src/Admin/SettingsPage.php:1338
 msgid "Switch all off"
 msgstr "Desativar tudo"
 
-#: src/Admin/SettingsPage.php:1318 src/Admin/SettingsPage.php:1371
+#: src/Admin/SettingsPage.php:1344 src/Admin/SettingsPage.php:1397
 #: src/Admin/SetupWizard.php:813 src/Blocks/kudos-feed/edit.js:35
 #: src/Blocks/leaderboard/edit.js:48 src/Blocks/points-history/edit.js:36
 #: src/Blocks/top-members/edit.js:59
@@ -5369,101 +5397,101 @@ msgstr "Desativar tudo"
 msgid "Limit"
 msgstr "Limite"
 
-#: src/Admin/SettingsPage.php:1319 src/Admin/SettingsPage.php:1389
+#: src/Admin/SettingsPage.php:1345 src/Admin/SettingsPage.php:1415
 msgid "Members can submit"
 msgstr "Membros podem enviar"
 
-#: src/Admin/SettingsPage.php:1333
+#: src/Admin/SettingsPage.php:1359
 msgid "Time between awards (seconds)"
 msgstr "Intervalo entre concessões (segundos)"
 
-#: src/Admin/SettingsPage.php:1334
+#: src/Admin/SettingsPage.php:1360
 msgid "Most per day"
 msgstr "Máximo por dia"
 
-#: src/Admin/SettingsPage.php:1335
+#: src/Admin/SettingsPage.php:1361
 msgid "Most per week"
 msgstr "Máximo por semana"
 
-#: src/Admin/SettingsPage.php:1341 src/Admin/SetupWizard.php:817
+#: src/Admin/SettingsPage.php:1367 src/Admin/SetupWizard.php:817
 #. translators: %s: action label
 #, php-format
 msgid "Pay for %s"
 msgstr "Cobrar por %s"
 
-#: src/Admin/SettingsPage.php:1350
+#: src/Admin/SettingsPage.php:1376
 msgid "Once per member"
 msgstr "Uma vez por membro"
 
-#: src/Admin/SettingsPage.php:1360
+#: src/Admin/SettingsPage.php:1386
 #. translators: %s: action label
 #, php-format
 msgid "Points taken for %s"
 msgstr "%s: pontos retirados"
 
-#: src/Admin/SettingsPage.php:1360
+#: src/Admin/SettingsPage.php:1386
 #. translators: %s: action label
 #, php-format
 msgid "Amount for %s"
 msgstr "Valor para %s"
 
-#: src/Admin/SettingsPage.php:1363
+#: src/Admin/SettingsPage.php:1389
 #. translators: %s: action label
 #, php-format
 msgid "Point type for %s"
 msgstr "Tipo de pontos para %s"
 
-#: src/Admin/SettingsPage.php:1371
+#: src/Admin/SettingsPage.php:1397
 #. translators: %s: action label
 #, php-format
 msgid "Limits for %s"
 msgstr "Limites para %s"
 
-#: src/Admin/SettingsPage.php:1380
+#: src/Admin/SettingsPage.php:1406
 msgid "Leave a field empty for no limit."
 msgstr "Deixe um campo vazio para não definir limite."
 
-#: src/Admin/SettingsPage.php:1385
+#: src/Admin/SettingsPage.php:1411
 msgid "Not for penalties"
 msgstr "Não para penalidades"
 
-#: src/Admin/SettingsPage.php:1390
+#: src/Admin/SettingsPage.php:1416
 #. translators: %s: action label
 #, php-format
 msgid "for %s"
 msgstr "para %s"
 
-#: src/Admin/SettingsPage.php:1402
+#: src/Admin/SettingsPage.php:1428
 msgid "Undo"
 msgstr "Desfazer"
 
-#: src/Admin/SettingsPage.php:1409
+#: src/Admin/SettingsPage.php:1435
 msgid "Log retention"
 msgstr "Retenção de registros"
 
-#: src/Admin/SettingsPage.php:1410
+#: src/Admin/SettingsPage.php:1436
 msgid "Control how long points history is stored."
 msgstr "Defina por quanto tempo o histórico de pontos fica armazenado."
 
-#: src/Admin/SettingsPage.php:1415
+#: src/Admin/SettingsPage.php:1441
 msgid "Keep points history for"
 msgstr "Manter o histórico de pontos por"
 
-#: src/Admin/SettingsPage.php:1426 src/Admin/SettingsPage.php:1444
+#: src/Admin/SettingsPage.php:1452 src/Admin/SettingsPage.php:1470
 msgid "months"
 msgstr "meses"
 
-#: src/Admin/SettingsPage.php:1428
+#: src/Admin/SettingsPage.php:1454
 msgid "Older points-history rows are pruned daily by WP-Cron."
 msgstr ""
 "Registros antigos do histórico de pontos são removidos diariamente pelo "
 "WP-Cron."
 
-#: src/Admin/SettingsPage.php:1433
+#: src/Admin/SettingsPage.php:1459
 msgid "Keep event log for"
 msgstr "Manter o registro de eventos por"
 
-#: src/Admin/SettingsPage.php:1446
+#: src/Admin/SettingsPage.php:1472
 msgid ""
 "The immutable event log is the source of truth points, badges, and levels "
 "are derived from. Events older than this horizon are pruned daily so the "
@@ -5479,11 +5507,11 @@ msgstr ""
 "mantidos até você desfazer essa importação, para que uma nova execução não "
 "adicione o mesmo histórico duas vezes. O padrão é 12 meses."
 
-#: src/Admin/SettingsPage.php:1456
+#: src/Admin/SettingsPage.php:1482
 msgid "Point expiry"
 msgstr "Expiração de pontos"
 
-#: src/Admin/SettingsPage.php:1457
+#: src/Admin/SettingsPage.php:1483
 msgid ""
 "Optionally decay the balance of members who stop earning, to nudge "
 "re-engagement. Off by default. When on, a daily job reduces the "
@@ -5497,31 +5525,31 @@ msgstr ""
 "pontos pelo número de dias escolhido - aplicada uma vez por sequência de "
 "inatividade; depois, o membro precisa ganhar pontos de novo."
 
-#: src/Admin/SettingsPage.php:1462
+#: src/Admin/SettingsPage.php:1488
 msgid "Enable point expiry"
 msgstr "Ativar expiração de pontos"
 
-#: src/Admin/SettingsPage.php:1466
+#: src/Admin/SettingsPage.php:1492
 msgid "Inactive for"
 msgstr "Inativo por"
 
-#: src/Admin/SettingsPage.php:1469
+#: src/Admin/SettingsPage.php:1495
 msgid "days"
 msgstr "dias"
 
-#: src/Admin/SettingsPage.php:1473
+#: src/Admin/SettingsPage.php:1499
 msgid "Decay amount"
 msgstr "Valor da redução"
 
-#: src/Admin/SettingsPage.php:1476
+#: src/Admin/SettingsPage.php:1502
 msgid "% of balance (100 = expire fully)"
 msgstr "% do saldo (100 = expirar tudo)"
 
-#: src/Admin/SettingsPage.php:1513
+#: src/Admin/SettingsPage.php:1539
 msgid "Setup complete - your Gamification Hub is ready"
 msgstr "Configuração concluída - seu Hub de gamificação está pronto"
 
-#: src/Admin/SettingsPage.php:1522
+#: src/Admin/SettingsPage.php:1548
 #. translators: %s: hub page URL.
 #, php-format
 msgid ""
@@ -5533,57 +5561,57 @@ msgstr ""
 "do membro. Compartilhe este link com a sua comunidade - as pessoas podem "
 "ver pontos, emblemas, progresso de nível, ranking e desafios em um só lugar."
 
-#: src/Admin/SettingsPage.php:1532
+#: src/Admin/SettingsPage.php:1558
 msgid "View Hub page"
 msgstr "Ver página do Hub"
 
-#: src/Admin/SettingsPage.php:1537
+#: src/Admin/SettingsPage.php:1563
 msgid "Edit Hub page"
 msgstr "Editar página do Hub"
 
-#: src/Admin/SettingsPage.php:1576
+#: src/Admin/SettingsPage.php:1602
 msgid "Finish setting up"
 msgstr "Concluir a configuração"
 
-#: src/Admin/SettingsPage.php:1580
+#: src/Admin/SettingsPage.php:1606
 #. translators: 1: completed step count, 2: total step count
 #, php-format
 msgid "%1$d of %2$d"
 msgstr "%1$d de %2$d"
 
-#: src/Admin/SettingsPage.php:1614
+#: src/Admin/SettingsPage.php:1640
 msgid "Points awarded, 30 days"
 msgstr "Pontos concedidos, últimos 30 dias"
 
-#: src/Admin/SettingsPage.php:1620
+#: src/Admin/SettingsPage.php:1646
 msgid "Members earning"
 msgstr "Membros ganhando"
 
-#: src/Admin/SettingsPage.php:1624
+#: src/Admin/SettingsPage.php:1650
 #. translators: %s: total member count
 #, php-format
 msgid "of %s members"
 msgstr "de %s membros"
 
-#: src/Admin/SettingsPage.php:1630 src/BuddyPress/Stream/BadgeStream.php:312
+#: src/Admin/SettingsPage.php:1656 src/BuddyPress/Stream/BadgeStream.php:312
 #: src/Engine/CommunityNotifications.php:514
 msgid "Badges earned"
 msgstr "Emblemas ganhos"
 
-#: src/Admin/SettingsPage.php:1637 src/Engine/CommunityNotifications.php:526
+#: src/Admin/SettingsPage.php:1663 src/Engine/CommunityNotifications.php:526
 #: templates/emails/weekly-recap.php:160
 msgid "Challenges completed"
 msgstr "Desafios concluídos"
 
-#: src/Admin/SettingsPage.php:1644
+#: src/Admin/SettingsPage.php:1670
 msgid "Create your first challenge"
 msgstr "Crie seu primeiro desafio"
 
-#: src/Admin/SettingsPage.php:1671
+#: src/Admin/SettingsPage.php:1697
 msgid "Needs a look"
 msgstr "Precisa de atenção"
 
-#: src/Admin/SettingsPage.php:1675
+#: src/Admin/SettingsPage.php:1701
 #. translators: %d: percentage of this month's points awarded by hand.
 #, php-format
 msgid ""
@@ -5593,53 +5621,53 @@ msgstr ""
 "%d%% dos pontos deste mês foram concedidos manualmente. Se isso se deve a "
 "uma migração ou a um caso pontual, não é preciso fazer nada."
 
-#: src/Admin/SettingsPage.php:1677
+#: src/Admin/SettingsPage.php:1703
 msgid "See manual awards"
 msgstr "Ver concessões manuais"
 
-#: src/Admin/SettingsPage.php:1691
+#: src/Admin/SettingsPage.php:1717
 msgid "Top actions, 30 days"
 msgstr "Principais ações, últimos 30 dias"
 
-#: src/Admin/SettingsPage.php:1699
+#: src/Admin/SettingsPage.php:1725
 msgid "Nothing earned yet. Actions appear here as members take part."
 msgstr ""
 "Nenhum ponto ganho ainda. As ações aparecem aqui conforme os membros "
 "participam."
 
-#: src/Admin/SettingsPage.php:1710
+#: src/Admin/SettingsPage.php:1736
 msgid "Awarded by hand"
 msgstr "Concedidos manualmente"
 
-#: src/Admin/SettingsPage.php:1724
+#: src/Admin/SettingsPage.php:1750
 msgid "Top members, 30 days"
 msgstr "Principais membros, últimos 30 dias"
 
-#: src/Admin/SettingsPage.php:1727
+#: src/Admin/SettingsPage.php:1753
 msgid "Open the leaderboard"
 msgstr "Abrir o ranking"
 
-#: src/Admin/SettingsPage.php:1732
+#: src/Admin/SettingsPage.php:1758
 msgid "No one has earned yet. Members appear here as they take part."
 msgstr "Ninguém ganhou pontos ainda. Os membros aparecem aqui conforme participam."
 
-#: src/Admin/SettingsPage.php:1784
+#: src/Admin/SettingsPage.php:1810
 msgid "Add to BuddyPress group"
 msgstr "Adicionar ao grupo do BuddyPress"
 
-#: src/Admin/SettingsPage.php:1785
+#: src/Admin/SettingsPage.php:1811
 msgid "Send BuddyPress message"
 msgstr "Enviar mensagem do BuddyPress"
 
-#: src/Admin/SettingsPage.php:1786
+#: src/Admin/SettingsPage.php:1812
 msgid "Add WordPress role"
 msgstr "Adicionar função do WordPress"
 
-#: src/Admin/SettingsPage.php:1796
+#: src/Admin/SettingsPage.php:1822
 msgid "Rank automation rules"
 msgstr "Regras de automação de posição"
 
-#: src/Admin/SettingsPage.php:1797
+#: src/Admin/SettingsPage.php:1823
 msgid ""
 "Automatically trigger actions when a member reaches a level. One action per "
 "rule."
@@ -5647,92 +5675,106 @@ msgstr ""
 "Dispare ações automaticamente quando um membro alcançar um nível. Uma ação "
 "por regra."
 
-#: src/Admin/SettingsPage.php:1804
+#: src/Admin/SettingsPage.php:1830
 msgid "When member reaches"
 msgstr "Quando o membro alcançar"
 
-#: src/Admin/SettingsPage.php:1806
+#: src/Admin/SettingsPage.php:1832
 msgid "Parameters"
 msgstr "Parâmetros"
 
-#: src/Admin/SettingsPage.php:1832
+#: src/Admin/SettingsPage.php:1859
+msgid "Role not found"
+msgstr "Função não encontrada"
+
+#: src/Admin/SettingsPage.php:1859
+msgid ""
+"This role is not on this site, so the rule does nothing. Delete it and add "
+"it again with a role from the list."
+msgstr ""
+"Esta função não existe neste site, então a regra não faz nada. Exclua-a e "
+"adicione-a novamente escolhendo uma função da lista."
+
+#: src/Admin/SettingsPage.php:1863
 msgid "Delete this rule?"
 msgstr "Excluir esta regra?"
 
-#: src/Admin/SettingsPage.php:1847
+#: src/Admin/SettingsPage.php:1878
 msgid "No automation rules configured yet."
 msgstr "Nenhuma regra de automação configurada ainda."
 
-#: src/Admin/SettingsPage.php:1854
+#: src/Admin/SettingsPage.php:1885
 msgid "Add new rule"
 msgstr "Adicionar nova regra"
 
-#: src/Admin/SettingsPage.php:1855
+#: src/Admin/SettingsPage.php:1886
 msgid "Add multiple rules for the same level to stack actions."
 msgstr "Adicione várias regras para o mesmo nível para acumular ações."
 
-#: src/Admin/SettingsPage.php:1864
+#: src/Admin/SettingsPage.php:1895
 msgid "When member reaches level"
 msgstr "Quando o membro alcançar o nível"
 
-#: src/Admin/SettingsPage.php:1867
+#: src/Admin/SettingsPage.php:1898
 msgid "-- select level --"
 msgstr "-- selecionar nível --"
 
-#: src/Admin/SettingsPage.php:1875
+#: src/Admin/SettingsPage.php:1906
 msgid "Perform action"
 msgstr "Executar ação"
 
-#: src/Admin/SettingsPage.php:1886
+#: src/Admin/SettingsPage.php:1917
 msgid "BuddyPress Group ID"
 msgstr "ID do grupo do BuddyPress"
 
-#: src/Admin/SettingsPage.php:1889
+#: src/Admin/SettingsPage.php:1920
 msgid "The numeric ID of the BP group to add the member to."
 msgstr "ID numérico do grupo do BuddyPress ao qual o membro será adicionado."
 
-#: src/Admin/SettingsPage.php:1893
-msgid "Role slug"
-msgstr "Slug da função"
+#: src/Admin/SettingsPage.php:1924
+msgid "Role to add"
+msgstr "Função a adicionar"
 
-#: src/Admin/SettingsPage.php:1896
-msgid "WordPress role slug to add, e.g. \"contributor\" or \"editor\"."
+#: src/Admin/SettingsPage.php:1931
+msgid ""
+"The member keeps their current role and gains this one. Administrator is "
+"not offered."
 msgstr ""
-"Slug da função do WordPress a adicionar, por exemplo \"contributor\" ou "
-"\"editor\"."
+"O membro mantém a função atual e ganha esta. A função Administrador não é "
+"oferecida."
 
-#: src/Admin/SettingsPage.php:1900
+#: src/Admin/SettingsPage.php:1935
 msgid "Message sender user ID"
 msgstr "ID do usuário remetente"
 
-#: src/Admin/SettingsPage.php:1903
+#: src/Admin/SettingsPage.php:1938
 msgid "User ID of the sender (usually the site admin, ID 1)."
 msgstr "ID do usuário remetente (geralmente o administrador do site, ID 1)."
 
-#: src/Admin/SettingsPage.php:1906
+#: src/Admin/SettingsPage.php:1941
 msgid "Message subject"
 msgstr "Assunto da mensagem"
 
-#: src/Admin/SettingsPage.php:1910
+#: src/Admin/SettingsPage.php:1945
 msgid "Message content"
 msgstr "Conteúdo da mensagem"
 
-#: src/Admin/SettingsPage.php:1941 src/Blocks/hub/render.php:278
+#: src/Admin/SettingsPage.php:1976 src/Blocks/hub/render.php:278
 #: src/Blocks/kudos-feed/render.php:86
 #: src/BuddyPress/Stream/ActivityCard.php:220
 #: src/Engine/CommunityNotifications.php:522 src/Engine/ModuleToggles.php:96
 msgid "Kudos"
 msgstr "Kudos"
 
-#: src/Admin/SettingsPage.php:1942
+#: src/Admin/SettingsPage.php:1977
 msgid "Configure peer-to-peer kudos recognition settings."
 msgstr "Configure as opções de reconhecimento por kudos entre membros."
 
-#: src/Admin/SettingsPage.php:1947
+#: src/Admin/SettingsPage.php:1982
 msgid "Kudos per day that earn points"
 msgstr "Kudos por dia que geram pontos"
 
-#: src/Admin/SettingsPage.php:1950
+#: src/Admin/SettingsPage.php:1985
 msgid ""
 "How many kudos a member can send each day that award points to both people. "
 "Members can keep sending kudos after that; those just earn no points. A "
@@ -5743,31 +5785,31 @@ msgstr ""
 "geram pontos. Um kudos repetido para o mesmo membro dentro de uma hora "
 "também não gera pontos."
 
-#: src/Admin/SettingsPage.php:1954
+#: src/Admin/SettingsPage.php:1989
 msgid "Points per kudos received"
 msgstr "Pontos por kudos recebido"
 
-#: src/Admin/SettingsPage.php:1957
+#: src/Admin/SettingsPage.php:1992
 msgid "Points awarded to the member who receives kudos."
 msgstr "Pontos concedidos ao membro que recebe o kudos."
 
-#: src/Admin/SettingsPage.php:1961
+#: src/Admin/SettingsPage.php:1996
 msgid "Points per kudos given"
 msgstr "Pontos por kudos enviado"
 
-#: src/Admin/SettingsPage.php:1964
+#: src/Admin/SettingsPage.php:1999
 msgid "Points awarded to the member who sends kudos. Encourages giving recognition."
 msgstr "Pontos concedidos ao membro que envia o kudos. Incentiva o reconhecimento."
 
-#: src/Admin/SettingsPage.php:2028
+#: src/Admin/SettingsPage.php:2063
 msgid "Access settings saved."
 msgstr "Configurações de acesso salvas."
 
-#: src/Admin/SettingsPage.php:2084
+#: src/Admin/SettingsPage.php:2119
 msgid "Exclude from earning"
 msgstr "Excluir dos ganhos"
 
-#: src/Admin/SettingsPage.php:2087
+#: src/Admin/SettingsPage.php:2122
 msgid ""
 "Stop chosen roles or accounts from earning points, badges, levels, and "
 "streaks - useful for administrators, staff, support agents, and bots. "
@@ -5779,11 +5821,11 @@ msgstr ""
 "Os membros excluídos mantêm os pontos que já ganharam, mas param de "
 "acumular novos e ficam ocultos nos rankings."
 
-#: src/Admin/SettingsPage.php:2091
+#: src/Admin/SettingsPage.php:2126
 msgid "Excluded roles"
 msgstr "Funções excluídas"
 
-#: src/Admin/SettingsPage.php:2103
+#: src/Admin/SettingsPage.php:2138
 msgid ""
 "Most communities exclude Administrator and any staff role so internal "
 "testing does not skew the leaderboard."
@@ -5791,11 +5833,11 @@ msgstr ""
 "A maioria das comunidades exclui Administrador e qualquer função de equipe "
 "para que testes internos não distorçam o ranking."
 
-#: src/Admin/SettingsPage.php:2112
+#: src/Admin/SettingsPage.php:2147
 msgid "Excluded accounts"
 msgstr "Contas excluídas"
 
-#: src/Admin/SettingsPage.php:2115
+#: src/Admin/SettingsPage.php:2150
 msgid ""
 "Exclude specific accounts regardless of role. Enter usernames, emails, or "
 "user IDs separated by commas or new lines."
@@ -5804,15 +5846,15 @@ msgstr ""
 "usuário, e-mails ou IDs de usuário separados por vírgulas ou quebras de "
 "linha."
 
-#: src/Admin/SettingsPage.php:2120
+#: src/Admin/SettingsPage.php:2155
 msgid "Usernames, emails, or IDs"
 msgstr "Nomes de usuário, e-mails ou IDs"
 
-#: src/Admin/SettingsPage.php:2126
+#: src/Admin/SettingsPage.php:2161
 msgid "e.g. supportbot, qa@example.com, 42"
 msgstr "ex.: supportbot, qa@example.com, 42"
 
-#: src/Admin/SettingsPage.php:2128
+#: src/Admin/SettingsPage.php:2163
 msgid ""
 "Unrecognized entries are dropped on save. The saved list shows the resolved "
 "usernames."
@@ -5820,15 +5862,15 @@ msgstr ""
 "Entradas não reconhecidas são descartadas ao salvar. A lista salva mostra "
 "os nomes de usuário identificados."
 
-#: src/Admin/SettingsPage.php:2136
+#: src/Admin/SettingsPage.php:2171
 msgid "Save Access Settings"
 msgstr "Salvar configurações de acesso"
 
-#: src/Admin/SettingsPage.php:2159
+#: src/Admin/SettingsPage.php:2194
 msgid "Staff permissions"
 msgstr "Permissões da equipe"
 
-#: src/Admin/SettingsPage.php:2162
+#: src/Admin/SettingsPage.php:2197
 msgid ""
 "Let a non-admin role manage part of gamification without full admin. Tick a "
 "capability for a role to grant it. Administrator always has every "
@@ -5839,41 +5881,41 @@ msgstr ""
 "para concedê-la. O Administrador sempre tem todas as capacidades. As "
 "alterações são salvas com este formulário."
 
-#: src/Admin/SettingsPage.php:2171
+#: src/Admin/SettingsPage.php:2206
 msgid "Capability"
 msgstr "Capacidade"
 
-#: src/Admin/SettingsPage.php:2172
+#: src/Admin/SettingsPage.php:2207
 msgid "Administrator"
 msgstr "Administrador"
 
-#: src/Admin/SettingsPage.php:2190
+#: src/Admin/SettingsPage.php:2225
 #. translators: %s: capability label
 #, php-format
 msgid "%s (Administrator, always on)"
 msgstr "%s (Administrador, sempre ativa)"
 
-#: src/Admin/SettingsPage.php:2207
+#: src/Admin/SettingsPage.php:2242
 #. translators: 1: capability, 2: role
 #, php-format
 msgid "%1$s for %2$s"
 msgstr "%1$s para %2$s"
 
-#: src/Admin/SettingsPage.php:2218
+#: src/Admin/SettingsPage.php:2253
 msgid "Reset to defaults (remove all plugin capabilities from non-admin roles)"
 msgstr ""
 "Redefinir para os padrões (remover todas as capacidades do plugin das "
 "funções que não são de administrador)"
 
-#: src/Admin/SettingsPage.php:2269
+#: src/Admin/SettingsPage.php:2304
 msgid "Modules saved."
 msgstr "Módulos salvos."
 
-#: src/Admin/SettingsPage.php:2286
+#: src/Admin/SettingsPage.php:2321
 msgid "Optional modules"
 msgstr "Módulos opcionais"
 
-#: src/Admin/SettingsPage.php:2289
+#: src/Admin/SettingsPage.php:2324
 msgid ""
 "Turn off engagement modules your community does not use. A disabled module "
 "is hidden from members (its blocks and shortcodes render nothing) and its "
@@ -5887,11 +5929,11 @@ msgstr ""
 "reativar um módulo, ele volta exatamente como estava. Pontos, emblemas, "
 "níveis e rankings permanecem sempre ativos."
 
-#: src/Admin/SettingsPage.php:2310
+#: src/Admin/SettingsPage.php:2345
 msgid "Background features"
 msgstr "Recursos em segundo plano"
 
-#: src/Admin/SettingsPage.php:2313
+#: src/Admin/SettingsPage.php:2348
 msgid ""
 "These run on a schedule rather than on a page: emails, nudges, retention "
 "sweeps and badge share cards. Turning one off stops its engine loading at "
@@ -5902,19 +5944,19 @@ msgstr ""
 "um deles impede que o mecanismo seja carregado: sem tarefa agendada, sem "
 "consultas e sem e-mail. Nada é excluído."
 
-#: src/Admin/SettingsPage.php:2331
+#: src/Admin/SettingsPage.php:2366
 msgid "Save Modules"
 msgstr "Salvar módulos"
 
-#: src/Admin/SettingsPage.php:2348
+#: src/Admin/SettingsPage.php:2383
 msgid "Cohort leagues - weekly promotion and relegation between tiers"
 msgstr "Ligas de coortes - promoção e rebaixamento semanais entre divisões"
 
-#: src/Admin/SettingsPage.php:2349
+#: src/Admin/SettingsPage.php:2384
 msgid "Weekly recap email"
 msgstr "E-mail de resumo semanal"
 
-#: src/Admin/SettingsPage.php:2350
+#: src/Admin/SettingsPage.php:2385
 msgid ""
 "Leaderboard nudge email - tell a member when they are close to overtaking "
 "someone"
@@ -5922,27 +5964,27 @@ msgstr ""
 "E-mail de lembrete do ranking - avisa um membro quando ele está perto de "
 "ultrapassar alguém"
 
-#: src/Admin/SettingsPage.php:2351
+#: src/Admin/SettingsPage.php:2386
 msgid "Status retention - warn a member before inactivity costs them their level"
 msgstr ""
 "Retenção de status - avisa um membro antes que a inatividade lhe custe o "
 "nível"
 
-#: src/Admin/SettingsPage.php:2352
+#: src/Admin/SettingsPage.php:2387
 msgid "Community challenges - whole-site goals members contribute to together"
 msgstr ""
 "Desafios da comunidade - metas de todo o site para as quais os membros "
 "contribuem juntos"
 
-#: src/Admin/SettingsPage.php:2353
+#: src/Admin/SettingsPage.php:2388
 msgid "Badge sharing - public share cards for LinkedIn and similar"
 msgstr "Compartilhamento de emblemas - cartões públicos para o LinkedIn e similares"
 
-#: src/Admin/SettingsPage.php:2381 src/Admin/SettingsPage.php:2388
+#: src/Admin/SettingsPage.php:2416 src/Admin/SettingsPage.php:2423
 msgid "Export settings"
 msgstr "Exportar configurações"
 
-#: src/Admin/SettingsPage.php:2384
+#: src/Admin/SettingsPage.php:2419
 msgid ""
 "Download this site's gamification configuration as a JSON file - points "
 "values, enabled actions, currencies, levels config, kudos, automation "
@@ -5957,11 +5999,11 @@ msgstr ""
 "instantâneos) ficam de fora, para o arquivo poder ser importado em outro "
 "lugar com segurança."
 
-#: src/Admin/SettingsPage.php:2396 src/Admin/SettingsPage.php:2407
+#: src/Admin/SettingsPage.php:2431 src/Admin/SettingsPage.php:2442
 msgid "Import settings"
 msgstr "Importar configurações"
 
-#: src/Admin/SettingsPage.php:2399
+#: src/Admin/SettingsPage.php:2434
 msgid ""
 "Apply a settings file exported from another WB Gamification site. Matching "
 "settings are overwritten; your content (badges, members, point ledgers) is "
@@ -5971,15 +6013,15 @@ msgstr ""
 "Gamification. As configurações correspondentes são substituídas; o seu "
 "conteúdo (emblemas, membros e registros de pontos) nunca é alterado."
 
-#: src/Admin/SettingsPage.php:2404 src/Admin/SettingsPage.php:2405
+#: src/Admin/SettingsPage.php:2439 src/Admin/SettingsPage.php:2440
 msgid "Choose a settings file to import"
 msgstr "Escolher um arquivo de configurações para importar"
 
-#: src/Admin/SettingsPage.php:2415
+#: src/Admin/SettingsPage.php:2450
 msgid "Maintenance"
 msgstr "Manutenção"
 
-#: src/Admin/SettingsPage.php:2418
+#: src/Admin/SettingsPage.php:2453
 msgid ""
 "Rebuild the leaderboard snapshot and clear its caches. Use this if the "
 "leaderboard looks stale after a manual award or import - it normally "
@@ -5990,15 +6032,15 @@ msgstr ""
 "importação. Ele normalmente é atualizado por uma tarefa agendada a cada 5 "
 "minutos."
 
-#: src/Admin/SettingsPage.php:2422
+#: src/Admin/SettingsPage.php:2457
 msgid "Rebuild leaderboard"
 msgstr "Reconstruir ranking"
 
-#: src/Admin/SettingsPage.php:2430
+#: src/Admin/SettingsPage.php:2465
 msgid "Reset member progress"
 msgstr "Redefinir progresso dos membros"
 
-#: src/Admin/SettingsPage.php:2433
+#: src/Admin/SettingsPage.php:2468
 msgid ""
 "Permanently delete all accumulated member progress - points, the event log, "
 "earned badges, streaks, kudos, league membership, challenge logs, "
@@ -6015,15 +6057,15 @@ msgstr ""
 "configurações de privacidade dos membros, webhooks e todas as configurações "
 "permanecem. Esta ação não pode ser desfeita."
 
-#: src/Admin/SettingsPage.php:2437
+#: src/Admin/SettingsPage.php:2472
 msgid "Reset all member progress"
 msgstr "Redefinir todo o progresso dos membros"
 
-#: src/Admin/SettingsPage.php:2465
+#: src/Admin/SettingsPage.php:2500
 msgid "Accent Color"
 msgstr "Cor de destaque"
 
-#: src/Admin/SettingsPage.php:2468
+#: src/Admin/SettingsPage.php:2503
 msgid ""
 "Set the accent color for the member-facing gamification UI - badges, the "
 "hub, progress bars, buttons, and toasts. Leave it on your theme default, or "
@@ -6035,19 +6077,19 @@ msgstr ""
 "seu tema ou escolha uma cor que combine com a sua marca. Toda a superfície "
 "de gamificação muda de tom a partir desta única escolha."
 
-#: src/Admin/SettingsPage.php:2474
+#: src/Admin/SettingsPage.php:2509
 msgid "Custom accent"
 msgstr "Destaque personalizado"
 
-#: src/Admin/SettingsPage.php:2486
+#: src/Admin/SettingsPage.php:2521
 msgid "Common choices to type or pick in the color box above:"
 msgstr "Opções comuns para digitar ou escolher na caixa de cor acima:"
 
-#: src/Admin/SettingsPage.php:2494
+#: src/Admin/SettingsPage.php:2529
 msgid "Use my theme default color instead (clears the custom accent above)."
 msgstr "Usar a cor padrão do meu tema (limpa a cor de destaque personalizada acima)."
 
-#: src/Admin/SettingsPage.php:2501
+#: src/Admin/SettingsPage.php:2536
 msgid ""
 "Currently using a custom accent. Untick the box and save to keep it, or "
 "tick it to revert to your theme."
@@ -6055,7 +6097,7 @@ msgstr ""
 "Você está usando uma cor de destaque personalizada. Desmarque a caixa e "
 "salve para mantê-la, ou marque para voltar à cor do seu tema."
 
-#: src/Admin/SettingsPage.php:2502
+#: src/Admin/SettingsPage.php:2537
 msgid ""
 "Currently inheriting your theme color (default indigo when the theme sets "
 "none)."
@@ -6063,15 +6105,15 @@ msgstr ""
 "Você está herdando a cor do seu tema (índigo padrão quando o tema não "
 "define nenhuma cor)."
 
-#: src/Admin/SettingsPage.php:2508
+#: src/Admin/SettingsPage.php:2543
 msgid "Save Appearance"
 msgstr "Salvar aparência"
 
-#: src/Admin/SettingsPage.php:2518
+#: src/Admin/SettingsPage.php:2553
 msgid "Community Leaderboard"
 msgstr "Ranking da comunidade"
 
-#: src/Admin/SettingsPage.php:2521
+#: src/Admin/SettingsPage.php:2556
 msgid ""
 "Choose which leaderboard owns the public community ranking. Gamification "
 "aggregates every points source - forum reputation, tutorials, media, and "
@@ -6084,7 +6126,7 @@ msgstr ""
 "o ranking de reputação do fórum dele seja o único quando o Jetonomy estiver "
 "ativo."
 
-#: src/Admin/SettingsPage.php:2528
+#: src/Admin/SettingsPage.php:2563
 msgid ""
 "Gamification owns the ranking (recommended) - show the unified Gamification "
 "leaderboard."
@@ -6092,7 +6134,7 @@ msgstr ""
 "A Gamificação fica com o ranking (recomendado) - mostrar o ranking "
 "unificado da Gamificação."
 
-#: src/Admin/SettingsPage.php:2532
+#: src/Admin/SettingsPage.php:2567
 msgid ""
 "Defer to Jetonomy when active - hide the Gamification leaderboard block in "
 "favor of Jetonomy."
@@ -6100,35 +6142,35 @@ msgstr ""
 "Deixar com o Jetonomy quando ativo - ocultar o bloco de ranking da "
 "Gamificação em favor do Jetonomy."
 
-#: src/Admin/SettingsPage.php:2538
+#: src/Admin/SettingsPage.php:2573
 msgid "Save Leaderboard"
 msgstr "Salvar ranking"
 
-#: src/Admin/SettingsPage.php:2551
+#: src/Admin/SettingsPage.php:2586
 msgid "Bottom center (recommended)"
 msgstr "Centro inferior (recomendado)"
 
-#: src/Admin/SettingsPage.php:2552 src/Blocks/user-status-bar/edit.js:53
+#: src/Admin/SettingsPage.php:2587 src/Blocks/user-status-bar/edit.js:53
 msgid "Bottom right"
 msgstr "Direita inferior"
 
-#: src/Admin/SettingsPage.php:2553 src/Blocks/user-status-bar/edit.js:54
+#: src/Admin/SettingsPage.php:2588 src/Blocks/user-status-bar/edit.js:54
 msgid "Bottom left"
 msgstr "Esquerda inferior"
 
-#: src/Admin/SettingsPage.php:2554 src/Blocks/user-status-bar/edit.js:51
+#: src/Admin/SettingsPage.php:2589 src/Blocks/user-status-bar/edit.js:51
 msgid "Top right"
 msgstr "Direita superior"
 
-#: src/Admin/SettingsPage.php:2555
+#: src/Admin/SettingsPage.php:2590
 msgid "Top center"
 msgstr "Centro superior"
 
-#: src/Admin/SettingsPage.php:2560
+#: src/Admin/SettingsPage.php:2595
 msgid "Heartbeat (recommended)"
 msgstr "Heartbeat (recomendado)"
 
-#: src/Admin/SettingsPage.php:2561
+#: src/Admin/SettingsPage.php:2596
 msgid ""
 "Shared WP Heartbeat polling. Polls every 15 seconds at rest and briefly "
 "speeds up to ~5 seconds right after the member does something, then eases "
@@ -6141,11 +6183,11 @@ msgstr ""
 "segundo plano quase suspendem a consulta. Funciona em qualquer lugar e "
 "escala para comunidades grandes - sem conexões presas no servidor."
 
-#: src/Admin/SettingsPage.php:2564
+#: src/Admin/SettingsPage.php:2599
 msgid "Auto (SSE where allowed)"
 msgstr "Automático (SSE quando permitido)"
 
-#: src/Admin/SettingsPage.php:2565
+#: src/Admin/SettingsPage.php:2600
 msgid ""
 "Use Server-Sent Events if SSE is permitted on this host, otherwise "
 "Heartbeat. SSE stays OFF until you enable it (see SSE below) because it "
@@ -6155,11 +6197,11 @@ msgstr ""
 "contrário, Heartbeat. O SSE fica desligado até você ativá-lo (veja SSE "
 "abaixo), porque segura um worker PHP por conexão."
 
-#: src/Admin/SettingsPage.php:2568
+#: src/Admin/SettingsPage.php:2603
 msgid "Server-Sent Events"
 msgstr "Server-Sent Events"
 
-#: src/Admin/SettingsPage.php:2569
+#: src/Admin/SettingsPage.php:2604
 msgid ""
 "Sub-second streaming, but each connection pins a PHP worker for its "
 "lifetime - this does NOT scale on a standard PHP-FPM pool. Off by default: "
@@ -6173,11 +6215,11 @@ msgstr ""
 "wb_gam_sse_allowed, em infraestrutura feita para transmissões longas. Sem "
 "esse filtro, volta para o Heartbeat."
 
-#: src/Admin/SettingsPage.php:2580
+#: src/Admin/SettingsPage.php:2615
 msgid "Realtime Transport"
 msgstr "Transporte em tempo real"
 
-#: src/Admin/SettingsPage.php:2583
+#: src/Admin/SettingsPage.php:2618
 msgid ""
 "Choose how members receive realtime notifications (kudos toasts, badge "
 "celebrations, leaderboard updates)."
@@ -6185,21 +6227,21 @@ msgstr ""
 "Escolha como os membros recebem notificações em tempo real (avisos de "
 "kudos, celebrações de emblemas, atualizações do ranking)."
 
-#: src/Admin/SettingsPage.php:2605
+#: src/Admin/SettingsPage.php:2640
 #. translators: %s: link to the realtime-transport doc
 #, php-format
 msgid "Host requirements + verification tips: %s"
 msgstr "Requisitos do servidor e dicas de verificação: %s"
 
-#: src/Admin/SettingsPage.php:2606
+#: src/Admin/SettingsPage.php:2641
 msgid "Realtime Transport guide"
 msgstr "Guia de transporte em tempo real"
 
-#: src/Admin/SettingsPage.php:2617
+#: src/Admin/SettingsPage.php:2652
 msgid "Notification placement"
 msgstr "Posição das notificações"
 
-#: src/Admin/SettingsPage.php:2620
+#: src/Admin/SettingsPage.php:2655
 msgid ""
 "Where reward toasts (points, badges, kudos) appear on screen. Bottom center "
 "is recommended: it matches the BuddyNext notifications and never overlaps "
@@ -6212,36 +6254,36 @@ msgstr ""
 "posição no topo somente se um widget de chat ou de suporte já estiver na "
 "parte de baixo."
 
-#: src/Admin/SettingsPage.php:2625
+#: src/Admin/SettingsPage.php:2660
 msgid "Toast position"
 msgstr "Posição do aviso"
 
-#: src/Admin/SettingsPage.php:2638
+#: src/Admin/SettingsPage.php:2673
 msgid "Save Realtime Settings"
 msgstr "Salvar configurações em tempo real"
 
-#: src/Admin/SettingsPage.php:2656 src/BuddyPress/Stream/ActivityCard.php:219
+#: src/Admin/SettingsPage.php:2691 src/BuddyPress/Stream/ActivityCard.php:219
 #: src/Engine/NotificationBridge.php:578
 msgid "Level up"
 msgstr "Subida de nível"
 
-#: src/Admin/SettingsPage.php:2657
+#: src/Admin/SettingsPage.php:2692
 msgid "Sent when a member reaches a new level."
 msgstr "Enviado quando um membro alcança um novo nível."
 
-#: src/Admin/SettingsPage.php:2661
+#: src/Admin/SettingsPage.php:2696
 msgid "Sent when a member earns a badge."
 msgstr "Enviado quando um membro ganha um emblema."
 
-#: src/Admin/SettingsPage.php:2665
+#: src/Admin/SettingsPage.php:2700
 msgid "Sent when a member finishes a challenge."
 msgstr "Enviado quando um membro conclui um desafio."
 
-#: src/Admin/SettingsPage.php:2668
+#: src/Admin/SettingsPage.php:2703
 msgid "Redemption confirmation"
 msgstr "Confirmação de resgate"
 
-#: src/Admin/SettingsPage.php:2669
+#: src/Admin/SettingsPage.php:2704
 msgid ""
 "Sent when a member redeems a reward - includes the points spent, remaining "
 "balance, and the generated coupon code (if any)."
@@ -6249,11 +6291,11 @@ msgstr ""
 "Enviado quando um membro resgata uma recompensa - inclui os pontos gastos, "
 "o saldo restante e o código do cupom gerado (se houver)."
 
-#: src/Admin/SettingsPage.php:2675
+#: src/Admin/SettingsPage.php:2710
 msgid "Transactional emails"
 msgstr "E-mails transacionais"
 
-#: src/Admin/SettingsPage.php:2676
+#: src/Admin/SettingsPage.php:2711
 msgid ""
 "Toggle which gamification events trigger an email to the member. All emails "
 "respect each member's notification preference and use the theme template at "
@@ -6264,59 +6306,59 @@ msgstr ""
 "usam o modelo do tema em YOUR-THEME/wb-gamification/emails/{slug}.php "
 "quando ele existe."
 
-#: src/Admin/SettingsPage.php:2682
+#: src/Admin/SettingsPage.php:2717
 msgid "Email settings saved."
 msgstr "Configurações de e-mail salvas."
 
-#: src/Admin/SettingsPage.php:2683
+#: src/Admin/SettingsPage.php:2718
 msgid "Could not save email settings."
 msgstr "Não foi possível salvar as configurações de e-mail."
 
-#: src/Admin/SettingsPage.php:2693
+#: src/Admin/SettingsPage.php:2728
 #. translators: %s: email notification name
 #, php-format
 msgid "Enable %s email"
 msgstr "Ativar e-mail: %s"
 
-#: src/Admin/SettingsPage.php:2705
+#: src/Admin/SettingsPage.php:2740
 msgid "Save email settings"
 msgstr "Salvar configurações de e-mail"
 
-#: src/Admin/SettingsPage.php:2712
+#: src/Admin/SettingsPage.php:2747
 #. translators: %s: WP-CLI command
 #, php-format
 msgid "Test any template before enabling: %s"
 msgstr "Teste qualquer modelo antes de ativar: %s"
 
-#: src/Admin/SettingsPage.php:2736
+#: src/Admin/SettingsPage.php:2771
 msgid "Social points, badge notifications, profile display, and activity triggers."
 msgstr ""
 "Pontos sociais, notificações de emblemas, exibição no perfil e ações de "
 "atividade."
 
-#: src/Admin/SettingsPage.php:2741
+#: src/Admin/SettingsPage.php:2776
 msgid "Points for purchases, reviews, and product interactions."
 msgstr "Pontos por compras, avaliações e interações com produtos."
 
-#: src/Admin/SettingsPage.php:2746
+#: src/Admin/SettingsPage.php:2781
 msgid "Points for course completion, lesson progress, and quiz scores."
 msgstr ""
 "Pontos por conclusão de cursos, progresso nas aulas e notas de "
 "questionários."
 
-#: src/Admin/SettingsPage.php:2751
+#: src/Admin/SettingsPage.php:2786
 msgid "Points for forum topics, replies, and helpful answers."
 msgstr "Pontos por tópicos do fórum, respostas e respostas úteis."
 
-#: src/Admin/SettingsPage.php:2756
+#: src/Admin/SettingsPage.php:2791
 msgid "Gamification widgets for Elementor page builder."
 msgstr "Widgets de gamificação para o construtor de páginas Elementor."
 
-#: src/Admin/SettingsPage.php:2762
+#: src/Admin/SettingsPage.php:2797
 msgid "Integration status"
 msgstr "Status da integração"
 
-#: src/Admin/SettingsPage.php:2763
+#: src/Admin/SettingsPage.php:2798
 msgid ""
 "Integrations are auto-detected. Install and activate a plugin to enable its "
 "triggers."
@@ -6732,7 +6774,15 @@ msgstr "Lançar gamificação"
 msgid "New current streak (days):"
 msgstr "Nova sequência atual (dias):"
 
+#: src/Admin/StreaksPage.php:108
+msgid "Reason (shown in the streak history)"
+msgstr "Motivo (exibido no histórico da sequência)"
+
 #: src/Admin/StreaksPage.php:109
+msgid "Reason for the change"
+msgstr "Motivo da alteração"
+
+#: src/Admin/StreaksPage.php:110
 msgid ""
 "Reset this member's current streak to 0? Their longest-streak record is "
 "kept and the change is audited."
@@ -6740,44 +6790,76 @@ msgstr ""
 "Redefinir a sequência atual deste membro para 0? O recorde da sequência "
 "mais longa é mantido e a alteração fica registrada na auditoria."
 
-#: src/Admin/StreaksPage.php:110
+#: src/Admin/StreaksPage.php:111
 msgid "Streak updated."
 msgstr "Sequência atualizada."
 
-#: src/Admin/StreaksPage.php:111
+#: src/Admin/StreaksPage.php:112
 msgid "Streak reset."
 msgstr "Sequência redefinida."
 
-#: src/Admin/StreaksPage.php:114
+#: src/Admin/StreaksPage.php:115
 msgid "Confirm reset"
 msgstr "Confirmar redefinição"
 
-#: src/Admin/StreaksPage.php:116 src/Admin/StreaksPage.php:195
+#: src/Admin/StreaksPage.php:117 src/Admin/StreaksPage.php:219
 msgid "Used"
 msgstr "Usada"
 
-#: src/Admin/StreaksPage.php:117 src/Admin/StreaksPage.php:197
+#: src/Admin/StreaksPage.php:118 src/Admin/StreaksPage.php:221
 msgid "Available"
 msgstr "Disponível"
 
-#: src/Admin/StreaksPage.php:153
-msgid ""
-"Every member with an activity streak, ranked. Adjust or reset a member's "
-"streak here when they report a broken or wrong count - every change is "
-"recorded in the audit log. Streak length and grace rules are configured "
-"under Settings > Engagement."
-msgstr ""
-"Todos os membros com uma sequência de atividade, classificados. Ajuste ou "
-"redefina a sequência de um membro aqui quando ele informar que a contagem "
-"quebrou ou está errada - toda alteração fica no registro de auditoria. A "
-"duração da sequência e as regras de tolerância ficam em Configurações > "
-"Engajamento."
+#: src/Admin/StreaksPage.php:119
+msgid "Streak history"
+msgstr "Histórico da sequência"
 
-#: src/Admin/StreaksPage.php:161
+#: src/Admin/StreaksPage.php:120
+msgid "No admin changes to this streak yet."
+msgstr "Nenhuma alteração feita pelo administrador nesta sequência ainda."
+
+#: src/Admin/StreaksPage.php:121
+msgid "Loading…"
+msgstr "Carregando…"
+
+#: src/Admin/StreaksPage.php:124
+#. translators: 1: streak before, 2: streak after (days).
+#, php-format
+msgid "%1$d → %2$d days"
+msgstr "%1$d → %2$d dias"
+
+#: src/Admin/StreaksPage.php:126
+#. translators: %s: admin display name.
+#, php-format
+msgid "by %s"
+msgstr "por %s"
+
+#: src/Admin/StreaksPage.php:127
+msgid "No reason given"
+msgstr "Nenhum motivo informado"
+
+#: src/Admin/StreaksPage.php:169
+#. translators: %s: link to the Profiles and habits settings.
+#, php-format
+msgid ""
+"Every member with an activity streak, ranked by current streak. Adjust or "
+"reset a member's streak when they report a wrong count; each change is kept "
+"in that member's History. Grace days and the milestone bonus are set in %s."
+msgstr ""
+"Todos os membros com sequência de atividade, ordenados pela sequência "
+"atual. Ajuste ou reinicie a sequência de um membro quando ele informar uma "
+"contagem errada; cada alteração fica registrada no Histórico desse membro. "
+"Os dias de tolerância e o bônus de marcos são definidos em %s."
+
+#: src/Admin/StreaksPage.php:172
+msgid "Experience > Profiles and habits"
+msgstr "Experiência > Perfis e hábitos"
+
+#: src/Admin/StreaksPage.php:183
 msgid "No streaks yet"
 msgstr "Nenhuma sequência ainda"
 
-#: src/Admin/StreaksPage.php:162
+#: src/Admin/StreaksPage.php:184
 msgid ""
 "Members build a streak by earning points on consecutive days. Once someone "
 "is active, they will appear here."
@@ -6785,35 +6867,39 @@ msgstr ""
 "Os membros formam uma sequência ao ganhar pontos em dias consecutivos. "
 "Quando alguém ficar ativo, aparece aqui."
 
-#: src/Admin/StreaksPage.php:171
+#: src/Admin/StreaksPage.php:194
 msgid "Current"
 msgstr "Atual"
 
-#: src/Admin/StreaksPage.php:172
+#: src/Admin/StreaksPage.php:195
 msgid "Longest"
 msgstr "Mais longa"
 
-#: src/Admin/StreaksPage.php:173
+#: src/Admin/StreaksPage.php:196
 msgid "Last active"
 msgstr "Última atividade"
 
-#: src/Admin/StreaksPage.php:175
+#: src/Admin/StreaksPage.php:198
 msgid "Grace"
 msgstr "Tolerância"
 
-#: src/Admin/StreaksPage.php:201
+#: src/Admin/StreaksPage.php:226
 msgid "Adjust"
 msgstr "Ajustar"
 
-#: src/Admin/StreaksPage.php:202
+#: src/Admin/StreaksPage.php:227
 msgid "Reset"
 msgstr "Redefinir"
 
-#: src/Admin/StreaksPage.php:219
+#: src/Admin/StreaksPage.php:228
+msgid "History"
+msgstr "Histórico"
+
+#: src/Admin/StreaksPage.php:246
 msgid "Streak roster pages"
 msgstr "Páginas da lista de sequências"
 
-#: src/Admin/StreaksPage.php:221
+#: src/Admin/StreaksPage.php:248
 #. translators: 1: current page, 2: total pages, 3: total members
 #, php-format
 msgid "Page %1$d of %2$d (%3$d members)"
@@ -6988,12 +7074,12 @@ msgstr "Aprovar"
 msgid "Reject"
 msgstr "Rejeitar"
 
-#: src/Admin/WebhooksAdminPage.php:87 src/Admin/WebhooksAdminPage.php:193
-#: src/Admin/WebhooksAdminPage.php:413
+#: src/Admin/WebhooksAdminPage.php:87 src/Admin/WebhooksAdminPage.php:206
+#: src/Admin/WebhooksAdminPage.php:427
 msgid "Webhook saved."
 msgstr "Webhook salvo."
 
-#: src/Admin/WebhooksAdminPage.php:88 src/Admin/WebhooksAdminPage.php:194
+#: src/Admin/WebhooksAdminPage.php:88 src/Admin/WebhooksAdminPage.php:207
 msgid "Failed to save the webhook."
 msgstr "Não foi possível salvar o webhook."
 
@@ -7053,16 +7139,15 @@ msgstr "Comportamento das novas tentativas:"
 
 #: src/Admin/WebhooksAdminPage.php:152
 msgid ""
-"A non-2xx response (or a network failure) schedules a retry with "
-"exponential backoff (1m → 5m → 30m). After 3 failed attempts the webhook is "
-"automatically paused. Resume by editing the row in the database (set "
-"is_active=1) - admin UI flag in v1.1."
+"A non-2xx response (or a network failure) is retried up to 3 times, after "
+"2, 4 and 8 minutes. If the last retry also fails, the delivery is recorded "
+"as failed in the error log. The webhook stays on and keeps receiving new "
+"events."
 msgstr ""
-"Uma resposta diferente de 2xx (ou uma falha de rede) agenda uma nova "
-"tentativa com espera exponencial (1 min → 5 min → 30 min). Após 3 "
-"tentativas malsucedidas, o webhook é pausado automaticamente. Para retomar, "
-"edite a linha no banco de dados (defina is_active=1) - a opção na interface "
-"de administração fica para a v1.1."
+"Uma resposta diferente de 2xx (ou uma falha de rede) é repetida até 3 "
+"vezes, após 2, 4 e 8 minutos. Se a última tentativa também falhar, a "
+"entrega é registrada como falha no log de erros. O webhook continua ativo e "
+"recebendo novos eventos."
 
 #: src/Admin/WebhooksAdminPage.php:155
 msgid "Payload shape:"
@@ -7088,15 +7173,27 @@ msgstr ""
 "(exclua e recrie o webhook). Entregas malsucedidas são registradas no log "
 "de erros do WordPress com o contexto completo da solicitação e da resposta."
 
-#: src/Admin/WebhooksAdminPage.php:184 src/Admin/WebhooksAdminPage.php:244
+#: src/Admin/WebhooksAdminPage.php:184
+msgid "Signing secret"
+msgstr "Segredo de assinatura"
+
+#: src/Admin/WebhooksAdminPage.php:185
+msgid ""
+"Copy it now and add it to the receiving site. It will not be shown again; "
+"to change it, delete the webhook and add it again."
+msgstr ""
+"Copie-o agora e adicione-o ao site receptor. Ele não será exibido "
+"novamente; para alterá-lo, exclua o webhook e adicione-o novamente."
+
+#: src/Admin/WebhooksAdminPage.php:197 src/Admin/WebhooksAdminPage.php:258
 msgid "Add Webhook"
 msgstr "Adicionar webhook"
 
-#: src/Admin/WebhooksAdminPage.php:200
+#: src/Admin/WebhooksAdminPage.php:214
 msgid "Endpoint URL"
 msgstr "URL do endpoint"
 
-#: src/Admin/WebhooksAdminPage.php:204
+#: src/Admin/WebhooksAdminPage.php:218
 msgid ""
 "HTTPS only in production. Each delivery POSTs JSON with an "
 "X-WB-Gam-Signature HMAC header."
@@ -7104,15 +7201,15 @@ msgstr ""
 "Somente HTTPS em produção. Cada entrega envia um POST em JSON com o "
 "cabeçalho HMAC X-WB-Gam-Signature."
 
-#: src/Admin/WebhooksAdminPage.php:209
+#: src/Admin/WebhooksAdminPage.php:223
 msgid "Secret"
 msgstr "Segredo"
 
-#: src/Admin/WebhooksAdminPage.php:218
+#: src/Admin/WebhooksAdminPage.php:232
 msgid "auto-generated if blank"
 msgstr "gerado automaticamente se estiver em branco"
 
-#: src/Admin/WebhooksAdminPage.php:220
+#: src/Admin/WebhooksAdminPage.php:234
 msgid ""
 "Used to sign every payload via HMAC-SHA256. The receiver computes the same "
 "HMAC over the raw request body and compares against the X-WB-Gam-Signature "
@@ -7124,11 +7221,11 @@ msgstr ""
 "X-WB-Gam-Signature. Se você deixar em branco, um segredo aleatório de 32 "
 "bytes é gerado para você."
 
-#: src/Admin/WebhooksAdminPage.php:228
+#: src/Admin/WebhooksAdminPage.php:242
 msgid "Events to subscribe to"
 msgstr "Eventos para se inscrever"
 
-#: src/Admin/WebhooksAdminPage.php:238
+#: src/Admin/WebhooksAdminPage.php:252
 msgid ""
 "Hover any event for the payload schema. Pick only the events your receiver "
 "knows how to handle - extra events waste delivery attempts."
@@ -7137,65 +7234,65 @@ msgstr ""
 "os eventos que o receptor sabe tratar - eventos extras desperdiçam "
 "tentativas de entrega."
 
-#: src/Admin/WebhooksAdminPage.php:253
+#: src/Admin/WebhooksAdminPage.php:267
 msgid "Configured Webhooks"
 msgstr "Webhooks configurados"
 
-#: src/Admin/WebhooksAdminPage.php:257
+#: src/Admin/WebhooksAdminPage.php:271
 msgid "No webhooks configured yet. Add one above."
 msgstr "Nenhum webhook configurado ainda. Adicione um acima."
 
-#: src/Admin/WebhooksAdminPage.php:263
+#: src/Admin/WebhooksAdminPage.php:277
 msgid "URL"
 msgstr "URL"
 
-#: src/Admin/WebhooksAdminPage.php:286
+#: src/Admin/WebhooksAdminPage.php:300
 msgid "Paused"
 msgstr "Pausado"
 
-#: src/Admin/WebhooksAdminPage.php:297
+#: src/Admin/WebhooksAdminPage.php:311
 msgid ""
 "Delete this webhook? Existing deliveries already in flight will still "
 "complete."
 msgstr "Excluir este webhook? Entregas já em andamento ainda serão concluídas."
 
-#: src/Admin/WebhooksAdminPage.php:298 src/Admin/WebhooksAdminPage.php:415
+#: src/Admin/WebhooksAdminPage.php:312 src/Admin/WebhooksAdminPage.php:429
 msgid "Webhook deleted."
 msgstr "Webhook excluído."
 
-#: src/Admin/WebhooksAdminPage.php:299
+#: src/Admin/WebhooksAdminPage.php:313
 msgid "Failed to delete webhook."
 msgstr "Falha ao excluir o webhook."
 
-#: src/Admin/WebhooksAdminPage.php:340
+#: src/Admin/WebhooksAdminPage.php:354
 msgid "Points awarded to a member"
 msgstr "Pontos concedidos a um membro"
 
-#: src/Admin/WebhooksAdminPage.php:341
+#: src/Admin/WebhooksAdminPage.php:355
 msgid "Member earned a badge"
 msgstr "Membro conquistou um emblema"
 
-#: src/Admin/WebhooksAdminPage.php:342
+#: src/Admin/WebhooksAdminPage.php:356
 msgid "Member crossed a level threshold"
 msgstr "Membro ultrapassou o limite de um nível"
 
-#: src/Admin/WebhooksAdminPage.php:343
+#: src/Admin/WebhooksAdminPage.php:357
 msgid "Streak milestone reached"
 msgstr "Marco da sequência atingido"
 
-#: src/Admin/WebhooksAdminPage.php:344
+#: src/Admin/WebhooksAdminPage.php:358
 msgid "Individual challenge completed"
 msgstr "Desafio individual concluído"
 
-#: src/Admin/WebhooksAdminPage.php:345
+#: src/Admin/WebhooksAdminPage.php:359
 msgid "Peer kudos transaction"
 msgstr "Transação de kudos entre membros"
 
-#: src/Admin/WebhooksAdminPage.php:346
+#: src/Admin/WebhooksAdminPage.php:360
 msgid "Member redeemed points for a reward"
 msgstr "Membro resgatou uma recompensa com pontos"
 
-#: src/Admin/WebhooksAdminPage.php:368
+#: src/Admin/WebhooksAdminPage.php:382
 msgid ""
 "Fires every time PointsEngine::award succeeds. Payload: user_id, points, "
 "point_type, action_id, event_id."
@@ -7203,7 +7300,7 @@ msgstr ""
 "Dispara sempre que PointsEngine::award é bem-sucedido. Payload: user_id, "
 "points, point_type, action_id, event_id."
 
-#: src/Admin/WebhooksAdminPage.php:370
+#: src/Admin/WebhooksAdminPage.php:384
 msgid ""
 "Fires when a member earns a new badge. Payload: user_id, badge_id, "
 "badge_slug, badge_name, earned_at."
@@ -7211,7 +7308,7 @@ msgstr ""
 "Dispara quando um membro conquista um novo emblema. Payload: user_id, "
 "badge_id, badge_slug, badge_name, earned_at."
 
-#: src/Admin/WebhooksAdminPage.php:372
+#: src/Admin/WebhooksAdminPage.php:386
 msgid ""
 "Fires when a member crosses a level threshold (up OR down). Payload: "
 "user_id, old_level_id, new_level_id, new_level_name."
@@ -7219,7 +7316,7 @@ msgstr ""
 "Dispara quando um membro cruza o limite de um nível (subindo OU descendo). "
 "Payload: user_id, old_level_id, new_level_id, new_level_name."
 
-#: src/Admin/WebhooksAdminPage.php:374
+#: src/Admin/WebhooksAdminPage.php:388
 msgid ""
 "Fires at every streak checkpoint (7/14/30/60/100/180/365 days). Payload: "
 "user_id, streak_length, milestone_days."
@@ -7227,7 +7324,7 @@ msgstr ""
 "Dispara em cada marco da sequência (7/14/30/60/100/180/365 dias). Payload: "
 "user_id, streak_length, milestone_days."
 
-#: src/Admin/WebhooksAdminPage.php:376
+#: src/Admin/WebhooksAdminPage.php:390
 msgid ""
 "Fires when a member completes an individual challenge. Payload: user_id, "
 "challenge_id, challenge_slug, completed_at."
@@ -7235,7 +7332,7 @@ msgstr ""
 "Dispara quando um membro conclui um desafio individual. Payload: user_id, "
 "challenge_id, challenge_slug, completed_at."
 
-#: src/Admin/WebhooksAdminPage.php:378
+#: src/Admin/WebhooksAdminPage.php:392
 msgid ""
 "Fires for every peer-to-peer kudos. Payload: giver_id, receiver_id, "
 "kudos_id, message (truncated to 200 chars)."
@@ -7243,7 +7340,7 @@ msgstr ""
 "Dispara para cada kudos entre membros. Payload: giver_id, receiver_id, "
 "kudos_id, message (limitada a 200 caracteres)."
 
-#: src/Admin/WebhooksAdminPage.php:380
+#: src/Admin/WebhooksAdminPage.php:394
 msgid ""
 "Fires when a member spends points on a reward. Payload: user_id, item_id, "
 "item_name, points_spent, redemption_id."
@@ -7251,11 +7348,11 @@ msgstr ""
 "Dispara quando um membro gasta pontos em uma recompensa. Payload: user_id, "
 "item_id, item_name, points_spent, redemption_id."
 
-#: src/Admin/WebhooksAdminPage.php:417
+#: src/Admin/WebhooksAdminPage.php:431
 msgid "A valid URL is required."
 msgstr "Uma URL válida é obrigatória."
 
-#: src/Admin/WebhooksAdminPage.php:419
+#: src/Admin/WebhooksAdminPage.php:433
 msgid "Failed to save the webhook. Check the error log for details."
 msgstr "Falha ao salvar o webhook. Consulte o log de erros para ver os detalhes."
 
@@ -7411,13 +7508,13 @@ msgid "You have not earned this badge."
 msgstr "Você não conquistou este emblema."
 
 #: src/API/BadgeShareController.php:305 src/API/CredentialController.php:267
-#: src/API/MembersController.php:702 src/API/MembersController.php:731
-#: src/API/MembersController.php:803 src/API/MembersController.php:838
-#: src/API/MembersController.php:878 src/API/MembersController.php:906
-#: src/API/MembersController.php:966 src/API/MembersController.php:1062
-#: src/API/MembersController.php:1121 src/API/MembersController.php:1229
-#: src/API/MembersController.php:1273 src/API/MembersController.php:1295
-#: src/API/MembersController.php:1355 src/API/PointsController.php:230
+#: src/API/MembersController.php:708 src/API/MembersController.php:737
+#: src/API/MembersController.php:809 src/API/MembersController.php:844
+#: src/API/MembersController.php:884 src/API/MembersController.php:912
+#: src/API/MembersController.php:972 src/API/MembersController.php:1068
+#: src/API/MembersController.php:1127 src/API/MembersController.php:1235
+#: src/API/MembersController.php:1279 src/API/MembersController.php:1301
+#: src/API/MembersController.php:1376 src/API/PointsController.php:230
 #: src/API/RecapController.php:161 src/API/RecapController.php:192
 msgid "Member not found."
 msgstr "Membro não encontrado."
@@ -7579,7 +7676,7 @@ msgstr "Você não tem permissão para moderar kudos."
 msgid "You must be logged in to give kudos."
 msgstr "Você precisa estar conectado para dar kudos."
 
-#: src/API/KudosController.php:210 src/API/MembersController.php:950
+#: src/API/KudosController.php:210 src/API/MembersController.php:956
 msgid "You must be logged in."
 msgstr "Você precisa estar conectado."
 
@@ -7639,41 +7736,49 @@ msgstr "O nível inicial (min_points = 0) não pode ser excluído."
 msgid "Could not delete level."
 msgstr "Não foi possível excluir o nível."
 
-#: src/API/MembersController.php:488
+#: src/API/MembersController.php:192
+msgid ""
+"Only these event types, comma-separated (for example "
+"streak_adjusted,streak_reset)."
+msgstr ""
+"Somente estes tipos de evento, separados por vírgula (por exemplo, "
+"streak_adjusted,streak_reset)."
+
+#: src/API/MembersController.php:494
 msgid "You do not have permission to manage members."
 msgstr "Você não tem permissão para gerenciar membros."
 
-#: src/API/MembersController.php:749
+#: src/API/MembersController.php:755
 msgid "Failed to reset points."
 msgstr "Falha ao redefinir os pontos."
 
-#: src/API/MembersController.php:884
+#: src/API/MembersController.php:890
 msgid "This member's profile is not public."
 msgstr "O perfil deste membro não é público."
 
-#: src/API/MembersController.php:912
+#: src/API/MembersController.php:918
 msgid "You do not have permission to view this member's activity history."
 msgstr "Você não tem permissão para ver o histórico de atividades deste membro."
 
-#: src/API/MembersController.php:930
+#: src/API/MembersController.php:936
 msgid "You must be logged in to view toasts."
 msgstr "Você precisa estar conectado para ver as notificações."
 
-#: src/API/MembersController.php:1028
+#: src/API/MembersController.php:1034
 msgid "Profile visibility is set on your community profile."
 msgstr "A visibilidade do perfil é definida no seu perfil da comunidade."
 
-#: src/API/MembersController.php:1393
+#: src/API/MembersController.php:1414
 msgid "That notification position is not yours to acknowledge."
 msgstr "Você não pode confirmar essa posição de notificação."
 
-#: src/API/MembersController.php:1446
+#: src/API/MembersController.php:1467
 #. translators: %s: new level name
 #, php-format
 msgid "Level up: %s"
 msgstr "Subiu de nível: %s"
 
-#: src/API/MembersController.php:1450 src/Engine/NotificationBridge.php:595
+#: src/API/MembersController.php:1471 src/Engine/NotificationBridge.php:595
 #. translators: %d: streak day count.
 #, php-format
 msgid "%d-day streak!"
@@ -9747,7 +9852,7 @@ msgstr "Kudos não encontrado."
 msgid "This kudos is already revoked."
 msgstr "Este kudos já foi revogado."
 
-#: src/Engine/LeaderboardEngine.php:1826
+#: src/Engine/LeaderboardEngine.php:1841
 msgid ""
 "The fragment must start with \" AND \" and have one value for each "
 "placeholder. It was ignored."
@@ -10575,76 +10680,84 @@ msgid "Points reset by an admin"
 msgstr "Pontos redefinidos por um administrador"
 
 #: src/Engine/Registry.php:815
+msgid "Streak changed by an admin"
+msgstr "Sequência alterada por um administrador"
+
+#: src/Engine/Registry.php:816
+msgid "Streak reset by an admin"
+msgstr "Sequência reiniciada por um administrador"
+
+#: src/Engine/Registry.php:817
 msgid "Points expired"
 msgstr "Pontos expirados"
 
-#: src/Engine/Registry.php:816 src/Engine/Registry.php:817
+#: src/Engine/Registry.php:818 src/Engine/Registry.php:819
 msgid "Order refunded"
 msgstr "Pedido reembolsado"
 
-#: src/Engine/Registry.php:820
+#: src/Engine/Registry.php:822
 msgid "Send a connection request"
 msgstr "Enviar uma solicitação de conexão"
 
-#: src/Engine/Registry.php:821
+#: src/Engine/Registry.php:823
 msgid "Send a direct message"
 msgstr "Enviar uma mensagem direta"
 
-#: src/Engine/Registry.php:822
+#: src/Engine/Registry.php:824
 msgid "Update your profile"
 msgstr "Atualizar seu perfil"
 
-#: src/Engine/Registry.php:823
+#: src/Engine/Registry.php:825
 msgid "Upload media"
 msgstr "Enviar mídia"
 
-#: src/Engine/Registry.php:824
+#: src/Engine/Registry.php:826
 msgid "Publish a member blog post"
 msgstr "Publicar um post no blog do membro"
 
-#: src/Engine/Registry.php:825
+#: src/Engine/Registry.php:827
 msgid "Make a recurring donation payment"
 msgstr "Fazer um pagamento de doação recorrente"
 
-#: src/Engine/Registry.php:826
+#: src/Engine/Registry.php:828
 msgid "Start a Jetonomy conversation"
 msgstr "Iniciar uma conversa no Jetonomy"
 
-#: src/Engine/Registry.php:827
+#: src/Engine/Registry.php:829
 msgid "Receive a Jetonomy private message"
 msgstr "Receber uma mensagem privada do Jetonomy"
 
-#: src/Engine/Registry.php:828
+#: src/Engine/Registry.php:830
 msgid "Send a Jetonomy private message"
 msgstr "Enviar uma mensagem privada pelo Jetonomy"
 
-#: src/Engine/Registry.php:829
+#: src/Engine/Registry.php:831
 msgid "Apply to teach"
 msgstr "Candidatar-se para ensinar"
 
-#: src/Engine/Registry.php:830
+#: src/Engine/Registry.php:832
 msgid "Favourite a listing"
 msgstr "Favoritar uma listagem"
 
-#: src/Engine/Registry.php:831
+#: src/Engine/Registry.php:833
 msgid "Bookmark a photo"
 msgstr "Salvar uma foto"
 
-#: src/Engine/Registry.php:832
+#: src/Engine/Registry.php:834
 msgid "Follow another member"
 msgstr "Seguir outro membro"
 
-#: src/Engine/Registry.php:833
+#: src/Engine/Registry.php:835
 msgid "Review approved by a moderator"
 msgstr "Avaliação aprovada por um moderador"
 
-#: src/Engine/Registry.php:861
+#: src/Engine/Registry.php:863
 #. translators: %s: the action that earned the points, e.g. "Publish a blog post".
 #, php-format
 msgid "%s (content removed)"
 msgstr "%s (conteúdo removido)"
 
-#: src/Engine/Registry.php:862
+#: src/Engine/Registry.php:864
 #. translators: %s: the action that earned the points, e.g. "Publish a blog post".
 #, php-format
 msgid "%s (content restored)"
@@ -11711,6 +11824,11 @@ msgstr "Espaçamento entre letras"
 msgid "Transform"
 msgstr "Transformação"
 
+#: src/Admin/StreaksPage.php:191
+msgctxt "rank column heading"
+msgid "#"
+msgstr "#"
+
 #: src/Blocks/badge-showcase/render.php:217
 #. translators: short date format for a badge's earned date, see https://www.php.net/manual/datetime.format.php
 msgctxt "badge earned date format"
@@ -12272,6 +12390,47 @@ msgstr "balanço"
 msgctxt "block keyword"
 msgid "summary"
 msgstr "resumo"
+
+#~ msgid "Rename"
+#~ msgstr "Renomear"
+
+#~ msgid "Point type renamed."
+#~ msgstr "Tipo de pontos renomeado."
+
+#~ msgid "Could not rename the point type."
+#~ msgstr "Não foi possível renomear o tipo de pontos."
+
+#~ msgid "Role slug"
+#~ msgstr "Slug da função"
+
+#~ msgid "WordPress role slug to add, e.g. \"contributor\" or \"editor\"."
+#~ msgstr ""
+#~ "Slug da função do WordPress a adicionar, por exemplo \"contributor\" ou "
+#~ "\"editor\"."
+
+#~ msgid ""
+#~ "Every member with an activity streak, ranked. Adjust or reset a member's "
+#~ "streak here when they report a broken or wrong count - every change is "
+#~ "recorded in the audit log. Streak length and grace rules are configured "
+#~ "under Settings > Engagement."
+#~ msgstr ""
+#~ "Todos os membros com uma sequência de atividade, classificados. Ajuste ou "
+#~ "redefina a sequência de um membro aqui quando ele informar que a contagem "
+#~ "quebrou ou está errada - toda alteração fica no registro de auditoria. A "
+#~ "duração da sequência e as regras de tolerância ficam em Configurações > "
+#~ "Engajamento."
+
+#~ msgid ""
+#~ "A non-2xx response (or a network failure) schedules a retry with "
+#~ "exponential backoff (1m → 5m → 30m). After 3 failed attempts the webhook is "
+#~ "automatically paused. Resume by editing the row in the database (set "
+#~ "is_active=1) - admin UI flag in v1.1."
+#~ msgstr ""
+#~ "Uma resposta diferente de 2xx (ou uma falha de rede) agenda uma nova "
+#~ "tentativa com espera exponencial (1 min → 5 min → 30 min). Após 3 "
+#~ "tentativas malsucedidas, o webhook é pausado automaticamente. Para retomar, "
+#~ "edite a linha no banco de dados (defina is_active=1) - a opção na interface "
+#~ "de administração fica para a v1.1."
 
 #~ msgid "Tiers are displayed on member profiles and the leaderboard."
 #~ msgstr "As faixas aparecem nos perfis dos membros e no ranking."
