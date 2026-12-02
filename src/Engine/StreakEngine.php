@@ -331,11 +331,11 @@ final class StreakEngine {
 		$rows = $wpdb->get_results(
 			$wpdb->prepare(
 				// A lapsed row reads 0 here, as it does through get_streak(); ORDER BY resolves
-				// current_streak to this alias.
+				// current_streak to this alias. Ties break on current, longest, most recent, then id, so ranks are stable.
 				'SELECT user_id, CASE WHEN ' . self::live_sql() . " THEN current_streak ELSE 0 END AS current_streak,
 				        longest_streak, last_active, grace_used
 				   FROM {$wpdb->prefix}wb_gam_streaks
-				  ORDER BY {$orderby} {$order}
+				  ORDER BY {$orderby} {$order}, current_streak DESC, longest_streak DESC, last_active DESC, user_id ASC
 				  LIMIT %d OFFSET %d",
 				$per_page,
 				$offset
@@ -610,12 +610,12 @@ final class StreakEngine {
 	/**
 	 * Insert or replace the streak row for a user.
 	 *
-	 * @param int    $user_id        User ID.
-	 * @param int    $current_streak Current consecutive day streak.
-	 * @param int    $longest_streak All-time longest streak.
+	 * @param int     $user_id        User ID.
+	 * @param int     $current_streak Current consecutive day streak.
+	 * @param int     $longest_streak All-time longest streak.
 	 * @param ?string $last_active   Date of last activity (Y-m-d); null for none (stored as NULL, never '').
-	 * @param string $timezone       Timezone string used for date calculations.
-	 * @param int    $grace_used     Whether grace period has been used (0 or 1).
+	 * @param string  $timezone       Timezone string used for date calculations.
+	 * @param int     $grace_used     Whether grace period has been used (0 or 1).
 	 */
 	private static function upsert_row(
 		int $user_id,

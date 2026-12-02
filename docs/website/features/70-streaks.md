@@ -65,3 +65,12 @@ When a streak resets, the previous streak length is saved as the member's **long
 - Add the streak block to the member's profile page or dashboard so they see their streak every time they visit.
 - Set milestone bonus points high enough to feel rewarding. A 30-day streak is a significant commitment and deserves meaningful recognition.
 - Use the heatmap on member profiles to give members a visual record of their activity history.
+
+## Managing Streaks (Admin)
+
+**Gamification > Rewards > Streaks** lists every member with a streak, ranked by current streak. Members with the same current streak are ordered by their longest streak, then by who was active most recently.
+
+- **Adjust** sets a member's current streak, for example when they report a missed day that should have counted.
+- **Reset** sets the current streak to 0. The longest-streak record is kept.
+- **History** shows every adjust and reset for that member: when, the change in days, which admin made it and the reason they gave.
+

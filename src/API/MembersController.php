@@ -188,6 +188,12 @@ class MembersController extends WP_REST_Controller {
 								'maximum'           => 100,
 								'sanitize_callback' => 'absint',
 							),
+							'action'   => array(
+								'description'       => __( 'Only these event types, comma-separated (for example streak_adjusted,streak_reset).', 'wb-gamification' ),
+								'type'              => 'string',
+								'default'           => '',
+								'sanitize_callback' => 'sanitize_text_field',
+							),
 						)
 					),
 				),
@@ -1297,41 +1303,56 @@ class MembersController extends WP_REST_Controller {
 
 		global $wpdb;
 
-		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.NoCaching -- Paginated event log; user-specific, not cacheable generically.
+		// Optional type filter (Streaks history asks for streak_adjusted,streak_reset); served by idx_user_action.
+		$actions = array_values( array_filter( array_map( 'sanitize_key', explode( ',', (string) $request->get_param( 'action' ) ) ) ) );
+		$where   = $wpdb->prepare( 'user_id = %d', $user_id );
+		if ( $actions ) {
+			$where .= $wpdb->prepare( ' AND action_id IN (' . implode( ',', array_fill( 0, count( $actions ), '%s' ) ) . ')', $actions ); // phpcs:ignore WordPress.DB.PreparedSQLPlaceholders.UnfinishedPrepare,WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- placeholders built to match $actions.
+		}
+
+		// phpcs:disable WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.InterpolatedNotPrepared, WordPress.DB.PreparedSQL.NotPrepared -- $where is prepared above; user-specific paginated log.
 		$rows = $wpdb->get_results(
 			$wpdb->prepare(
 				"SELECT id, action_id, object_id, metadata, created_at
 				   FROM {$wpdb->prefix}wb_gam_events
-				  WHERE user_id = %d
+				  WHERE {$where}
 				  ORDER BY created_at DESC
 				  LIMIT %d OFFSET %d",
-				$user_id,
 				$per_page,
 				$offset
 			),
 			ARRAY_A
 		);
 
-		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.NoCaching -- Row count for pagination; not cacheable generically.
-		$total_rows = (int) $wpdb->get_var(
-			$wpdb->prepare(
-				"SELECT COUNT(*) FROM {$wpdb->prefix}wb_gam_events WHERE user_id = %d",
-				$user_id
-			)
-		);
+		$total_rows = (int) $wpdb->get_var( "SELECT COUNT(*) FROM {$wpdb->prefix}wb_gam_events WHERE {$where}" );
+		// phpcs:enable WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.InterpolatedNotPrepared, WordPress.DB.PreparedSQL.NotPrepared
+
+		$rows = $rows ?: array();
+		foreach ( $rows as &$row ) {
+			$row['metadata'] = $row['metadata'] ? json_decode( $row['metadata'], true ) : null;
+		}
+		unset( $row );
+		// Admin-made changes (streak edits, resets) name who made them; one batched user lookup.
+		$actor_ids = array_filter( array_map( static fn( $r ) => (int) ( $r['metadata']['admin_id'] ?? 0 ), $rows ) );
+		if ( $actor_ids ) {
+			cache_users( array_unique( $actor_ids ) );
+		}
 
 		$events = array_map(
 			static function ( array $row ): array {
+				$actor_id = (int) ( $row['metadata']['admin_id'] ?? 0 );
+				$actor    = $actor_id ? get_userdata( $actor_id ) : false;
 				return array(
 					'id'         => $row['id'],
 					'action_id'  => $row['action_id'],
 					'label'      => \WBGam\Engine\Registry::label_for( (string) $row['action_id'] ),
 					'object_id'  => $row['object_id'] ? (int) $row['object_id'] : null,
-					'metadata'   => $row['metadata'] ? json_decode( $row['metadata'], true ) : null,
+					'metadata'   => $row['metadata'],
+					'actor'      => $actor ? $actor->display_name : null,
 					'created_at' => $row['created_at'], // UTC, Y-m-d H:i:s.
 				);
 			},
-			$rows ?: array()
+			$rows
 		);
 
 		$response = rest_ensure_response( $events );
