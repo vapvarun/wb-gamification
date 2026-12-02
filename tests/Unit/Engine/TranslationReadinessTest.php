@@ -49,7 +49,6 @@ class TranslationReadinessTest extends TestCase {
 	 */
 	private function call( string $class, string $method, array $args = array() ) {
 		$m = new \ReflectionMethod( $class, $method );
-		$m->setAccessible( true );
 		return $m->invoke( null, ...$args );
 	}
 
