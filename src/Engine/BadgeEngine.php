@@ -680,7 +680,7 @@ final class BadgeEngine {
 		// short-circuited only when the required count was exactly 1. With 35 rules on the live
 		// site, 12 of them action_count with count > 1, that is twelve pointless COUNT queries on
 		// every single award. The gate deletes them.
-		$signals  = array( 'points', 'action:' . (string) $event->action_id );
+		$signals   = array( 'points', 'action:' . (string) $event->action_id );
 		$wb_gam_as = (string) ( Registry::get_action( (string) $event->action_id )['counts_as'] ?? '' );
 		if ( '' !== $wb_gam_as ) {
 			$signals[] = 'action:' . $wb_gam_as; // e.g. a moderated comment counts toward comment badges.
