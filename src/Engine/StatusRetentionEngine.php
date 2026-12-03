@@ -282,19 +282,8 @@ final class StatusRetentionEngine {
 			)
 		);
 
-		// BP notification (non-blocking).
-		if ( function_exists( 'bp_notifications_add_notification' ) ) {
-			bp_notifications_add_notification(
-				array(
-					'user_id'          => $user_id,
-					'item_id'          => $user_id,
-					'component_name'   => 'wb_gamification',
-					'component_action' => 'retention_nudge',
-					'date_notified'    => bp_core_current_time(),
-					'is_new'           => 1,
-				)
-			);
-		}
+		// BuddyPress bell row, in the member's words.
+		\WBGam\Integrations\BuddyPressNotifications::add( $user_id, 'retention_nudge', $user_id, 0, $message, '' );
 
 		update_user_meta( $user_id, self::NUDGE_META, current_time( 'mysql', true ) );
 

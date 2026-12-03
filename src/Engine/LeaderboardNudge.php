@@ -271,7 +271,7 @@ final class LeaderboardNudge {
 	 * @return bool
 	 */
 	public static function has_delivery_channel(): bool {
-		return function_exists( 'bp_notifications_add_notification' )
+		return \WBGam\Integrations\BuddyPressNotifications::enabled()
 			|| (bool) get_option( 'wb_gam_nudge_email', 0 )
 			|| has_action( 'wb_gam_weekly_nudge_sent' );
 	}
@@ -397,20 +397,8 @@ final class LeaderboardNudge {
 
 		update_user_meta( $user_id, 'wb_gam_nudge_week', $week );
 
-		// BuddyPress notification.
-		if ( function_exists( 'bp_notifications_add_notification' ) ) {
-			bp_notifications_add_notification(
-				array(
-					'user_id'           => $user_id,
-					'item_id'           => $rank,
-					'secondary_item_id' => (int) $points_to_next,
-					'component_name'    => 'wb_gamification',
-					'component_action'  => 'weekly_rank_nudge',
-					'date_notified'     => bp_core_current_time(),
-					'is_new'            => 1,
-				)
-			);
-		}
+		// BuddyPress bell row, in the member's words.
+		\WBGam\Integrations\BuddyPressNotifications::add( $user_id, 'weekly_rank_nudge', $rank, (int) $points_to_next, wp_strip_all_tags( $message ), '' );
 
 		// Optional email.
 		if ( (bool) get_option( 'wb_gam_nudge_email', 0 ) ) {

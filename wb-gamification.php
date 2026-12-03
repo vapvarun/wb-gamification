@@ -363,6 +363,10 @@ final class WB_Gamification {
 
 		// GraphQL extension - registers types + root queries when
 		// WPGraphQL is loaded. No-op otherwise.
+		// BuddyPress bell rows: one writer and one renderer for this plugin's notifications.
+		BootOrder::register( 'bp_notifications', BootOrder::SLOT_INTEGRATIONS, array( 'engine' ) );
+		add_action( 'plugins_loaded', array( \WBGam\Integrations\BuddyPressNotifications::class, 'boot' ), BootOrder::SLOT_INTEGRATIONS );
+
 		BootOrder::register( 'graphql', BootOrder::SLOT_INTEGRATIONS, array( 'engine' ) );
 		add_action( 'plugins_loaded', array( \WBGam\Integrations\GraphQL::class, 'boot' ), BootOrder::SLOT_INTEGRATIONS );
 

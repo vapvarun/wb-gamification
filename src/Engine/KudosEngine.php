@@ -158,7 +158,7 @@ final class KudosEngine {
 	 * @return bool
 	 */
 	public static function earns_points( int $giver_id, int $receiver_id ): bool {
-		if ( self::get_daily_sent_count( $giver_id ) >= self::daily_points_limit() ) {
+		if ( self::points_kudos_sent_today( $giver_id ) >= self::daily_points_limit() ) {
 			return false;
 		}
 
@@ -187,7 +187,36 @@ final class KudosEngine {
 	 * @return int
 	 */
 	public static function points_kudos_remaining( int $giver_id ): int {
-		return max( 0, self::daily_points_limit() - self::get_daily_sent_count( $giver_id ) );
+		return max( 0, self::daily_points_limit() - self::points_kudos_sent_today( $giver_id ) );
+	}
+
+	/**
+	 * Kudos a member sent today that actually earned points.
+	 *
+	 * The daily limit counts these, not every kudos sent: a repeat to the same member inside
+	 * the cooldown earns nothing, so it does not use up the allowance (Basecamp 10572468762).
+	 * Read from the ledger, so the count matches what was awarded.
+	 *
+	 * @param int $giver_id Sender.
+	 * @return int
+	 */
+	public static function points_kudos_sent_today( int $giver_id ): int {
+		global $wpdb;
+
+		return (int) $wpdb->get_var(
+			$wpdb->prepare(
+				"SELECT COUNT(*) FROM {$wpdb->prefix}wb_gam_kudos k
+				  WHERE k.giver_id = %d
+				    AND k.created_at >= %s
+				    AND EXISTS (
+				        SELECT 1 FROM {$wpdb->prefix}wb_gam_points p
+				         WHERE p.action_id IN ( 'receive_kudos', 'give_kudos' )
+				           AND p.object_id = k.id
+				    )",
+				$giver_id,
+				Clock::site_day_start( 'today' )
+			)
+		);
 	}
 
 	/**

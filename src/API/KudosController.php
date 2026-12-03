@@ -315,7 +315,7 @@ class KudosController extends WP_REST_Controller {
 				'received_total'  => KudosEngine::get_received_count( $user_id ),
 				'daily_limit'     => $daily_limit,
 				'sent_today'      => $sent_today,
-				'daily_remaining' => max( 0, $daily_limit - $sent_today ),
+				'daily_remaining' => KudosEngine::points_kudos_remaining( $user_id ),
 				'can_send'        => KudosEngine::can_send( $user_id ),
 			)
 		);

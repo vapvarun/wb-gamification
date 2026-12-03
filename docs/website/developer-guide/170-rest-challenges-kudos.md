@@ -124,7 +124,7 @@ curl -X POST https://example.com/wp-json/wb-gamification/v1/kudos \
 { "success": true, "receiver_id": 55, "daily_remaining": 4, "can_send": true }
 ```
 
-Returns HTTP 201 on success. `daily_remaining` is how many more kudos today will earn points; `can_send` is false once the member reaches the spam ceiling (hide your form then).
+Returns HTTP 201 on success. `daily_remaining` is how many more kudos today will earn points (a repeat that earned nothing does not count against it); `can_send` is false once the member reaches the spam ceiling (hide your form then).
 
 Errors: `wb_gam_kudos_self` and `wb_gam_kudos_invalid_user` (422), `rest_user_invalid` (404, recipient not found), `wb_gam_kudos_daily_ceiling` (429, spam ceiling), `wb_gam_kudos_busy` (429, another send from this member is in flight). Before 1.6.5 a single `wb_gam_kudos_cooldown` code covered the daily limit, the per-recipient window and the in-flight case; none of those refuse a kudos any more except the in-flight case.
 

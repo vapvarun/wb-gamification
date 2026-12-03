@@ -155,6 +155,7 @@ Privacy that holds everywhere, one meaning for exclusion, and a fixed first hour
 * New      - Streaks show a rank column, a per-member history of admin changes and use your site's time zone.
 * New      - The Hub tells an excluded member their points are not recorded, instead of showing an earn nudge.
 * New      - Leagues form this week's groups as soon as the module is switched on.
+* Improve  - BuddyPress notifications now arrive for badges, level-ups, challenges, kudos and streak milestones, each as a full sentence with its own filter on the Notifications screen.
 * Improve  - "Show my level and points" off now hides them everywhere: profiles, the Hub, blocks, the BuddyPress directory, REST, GraphQL and profile share previews.
 * Improve  - Excluding a member means the same thing on every screen: off every leaderboard and count, and no awards from bulk awards, badges, login bonuses or approved submissions.
 * Improve  - Member-facing text uses your site's own name for points.
@@ -166,6 +167,8 @@ Privacy that holds everywhere, one meaning for exclusion, and a fixed first hour
 * Improve  - Admin forms show a refused field's reason next to it, and destructive actions such as Revoke ask first.
 * Improve  - Muted admin text passes WCAG AA contrast, and an invalid amount is announced as invalid to screen readers.
 * Improve  - Toast counts for badges and challenges use a proper plural in every language.
+* Fix      - A repeat kudos to the same member no longer uses up one of the day's points-earning kudos.
+* Fix      - The first-points welcome toast names the badges earned with it.
 * Fix      - The admin, member search and profile pages work on Plain permalinks.
 * Fix      - Profile and badge-share pages use the theme's own header and footer on block themes.
 * Fix      - A comment approved from moderation now counts toward comment badges and challenges, once.

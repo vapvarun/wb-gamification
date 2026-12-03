@@ -190,10 +190,9 @@
 					count.unitMany = sum.unitMany;
 				}
 			}
-			if ( sum.welcome ) {
-				// The welcome is the detail line: at 360px next to its button, "+10 Points. Welcome
-				// aboard!" did not fit one line.
-			} else if ( 1 === extras.length ) {
+			// The welcome greeting is the body line (at 360px it did not fit beside the points), so
+			// the title keeps its badges and other extras, as any summary does (Basecamp 10572469088).
+			if ( 1 === extras.length ) {
 				var e = extras[ 0 ];
 				title += ' ' + fmt( e[ 1 ], 1 === e[ 0 ].length ? e[ 2 ] : e[ 3 ], e[ 0 ].length );
 			} else if ( extras.length > 1 ) {

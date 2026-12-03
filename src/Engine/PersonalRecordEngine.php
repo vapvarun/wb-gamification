@@ -148,23 +148,7 @@ final class PersonalRecordEngine {
 		// The sentence travels with the hook to the member's inbox: build it in their language, not the actor's.
 		$message = RecipientLocale::run_as_user( $user_id, static fn(): string => self::build_message( $period, $current, $previous ) );
 
-		// BuddyPress notification, under the same rule as the community inbox
-		// (CommunityNotifications::on_personal_record): week and month, previous best >= 10.
-		/** This filter is documented in src/Engine/CommunityNotifications.php */
-		$notify = (bool) apply_filters( 'wb_gam_personal_record_notify', 'day' !== $period && $previous >= 10, $user_id, $period, $current, $previous );
-		if ( $notify && function_exists( 'bp_notifications_add_notification' ) ) {
-			bp_notifications_add_notification(
-				array(
-					'user_id'           => $user_id,
-					'item_id'           => $current,
-					'secondary_item_id' => $previous,
-					'component_name'    => 'wb_gamification',
-					'component_action'  => 'personal_record_' . $period,
-					'date_notified'     => bp_core_current_time(),
-					'is_new'            => 1,
-				)
-			);
-		}
+		// The BuddyPress bell row comes from the community notice (CommunityNotifications::on_personal_record).
 
 		/**
 		 * Fires when a member sets a new personal points record for a period.

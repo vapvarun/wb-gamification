@@ -10404,7 +10404,9 @@
       "fired_at": [
         "src/Engine/CommunityNotifications.php:444"
       ],
-      "consumed_by": []
+      "consumed_by": [
+        "src/Integrations/BuddyPressNotifications.php"
+      ]
     },
     {
       "name": "wb_gam_personal_record",
@@ -11734,6 +11736,15 @@
         "integrations/wpmediaverse.php:505"
       ],
       "consumed_by": []
+    },
+    {
+      "name": "wb_gam_bp_notifications_enabled",
+      "type": "filter",
+      "purpose": "Whether WB Gamification writes its own BuddyPress bell rows (default: BP Notifications active and BuddyNext not active).",
+      "fired_at": [
+        "src/Integrations/BuddyPressNotifications.php:77"
+      ],
+      "consumed_by": []
     }
   ],
   "cron": [
@@ -11934,7 +11945,9 @@
       "manifest_version": "1.0.0",
       "detect": "",
       "trigger_count": 12,
-      "adapter_classes": [],
+      "adapter_classes": [
+        "WBGam\\Integrations\\BuddyPressNotifications"
+      ],
       "purpose": ""
     },
     {

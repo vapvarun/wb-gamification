@@ -37,15 +37,21 @@ A toast's title is always one short line; names (a badge, a challenge, a member)
 
 ## BuddyPress Notifications
 
-When BuddyPress is active, every significant gamification event creates a BuddyPress notification. Members see these in their notification bell in the header, just like friend requests and group invites. The following events create BuddyPress notifications:
+When BuddyPress is active, every significant gamification event creates a BuddyPress notification. Members see these in their notification bell in the header, just like friend requests and group invites. Each one reads as a full sentence, such as "You earned a new badge: Active Member." or "Bob gave you kudos.", and links to the member's profile. The following events create BuddyPress notifications:
 
 - Badge earned
 - Level-up
 - Challenge completed
 - Kudos received
 - Streak milestone hit
+- Personal record (weekly and monthly), reward ready, expired credential, league promotion, community goal and submission result
+- The weekly rank nudge and the "close to your next level" nudge, when those features are on
 
-Members can mark these as read from the BuddyPress notifications panel the same way as any other notification.
+Members can mark these as read or delete them from the BuddyPress notifications panel the same way as any other notification, and filter the list by each kind (for example **Badges earned** or **Kudos**).
+
+A member who sets their notifications to **None** gets no bell rows, and an excluded member gets none either. A badge you delete takes its notifications with it.
+
+When BuddyNext is active, these events show in the BuddyNext bell instead, so members never see the same notice twice. Developers can switch the BuddyPress rows on or off with the `wb_gam_bp_notifications_enabled` filter.
 
 ## Activity Feed Events
 
