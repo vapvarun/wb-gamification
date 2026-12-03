@@ -4,6 +4,50 @@ All notable changes to **WB Gamification** are documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.7.1] - 2026-12-03
+
+### Added
+
+- Abilities for every member and owner action (read standing, award, deduct, badges, challenges, actions), so AI tools on WordPress can use the plugin through its own permission checks.
+- Streaks show a rank column, a per-member history of admin changes and use your site's time zone.
+- The Hub tells an excluded member their points are not recorded, instead of showing an earn nudge.
+- Leagues form this week's groups as soon as the module is switched on.
+
+### Changed
+
+- "Show my level and points" off now hides them everywhere: profiles, the Hub, blocks, the BuddyPress directory, REST, GraphQL and profile share previews.
+- Excluding a member means the same thing on every screen: off every leaderboard and count, and no awards from bulk awards, badges, login bonuses or approved submissions.
+- Member-facing text uses your site's own name for points.
+- Hand awards and deductions keep their note in the member's points history, and both are limited to 10,000 per member.
+- The setup review lists the daily login bonus and the real badge count.
+- The Hub guest card offers Sign up when registration is open.
+- Submissions refuse exact duplicates, explain refused approvals and can delete unpaid ones.
+- Multipliers explain how they stack and show Condition only when a rule has one.
+- Admin forms show a refused field's reason next to it, and destructive actions such as Revoke ask first.
+- Muted admin text passes WCAG AA contrast, and an invalid amount is announced as invalid to screen readers.
+- Toast counts for badges and challenges use a proper plural in every language.
+- New actions: wb_gam_module_toggled. New filters: wb_gam_nudge_close_gap, wb_gam_hub_excluded_notice.
+- One shared REST URL helper and field-error helper for admin scripts, and one counts_as helper in the action registry.
+
+### Fixed
+
+- The admin, member search and profile pages work on Plain permalinks.
+- Profile and badge-share pages use the theme's own header and footer on block themes.
+- A comment approved from moderation now counts toward comment badges and challenges, once.
+- The leaderboard member count follows opt-outs and suspensions at once, and Access exclusions refresh the boards.
+- Switching a module on from the Modules screen runs everything switching it on should.
+- Rank automation never grants a role that can manage the site, its people or the plugin's staff tools.
+- Resetting points covers every point type and records the reset even at a zero balance.
+- Revoking a spend no longer adds its amount to earned, and the convert preview shows what a conversion really gives.
+- A badge's closing date is kept on save and shown in the site time zone.
+- Deleting a Jetonomy poll or its topic takes its voters' points back.
+- The first API key shows at once, deleting the last row shows the empty state, and row actions remove their row in place.
+- The Setup test toast is a preview and awards nothing.
+
+### Security
+
+- REST argument limits are enforced on every route, and a hidden member's standing is never returned to another viewer.
+
 ## [1.7.0] - 2026-11-26
 
 ### Changed

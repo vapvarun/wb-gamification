@@ -4,7 +4,7 @@ Tags: gamification, points, badges, leaderboard, buddypress
 Requires at least: 6.5
 Tested up to: 7.1
 Requires PHP: 8.1
-Stable tag: 1.7.0
+Stable tag: 1.7.1
 License: GPL-2.0+
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -21,7 +21,7 @@ The engine awards points automatically when members perform actions on your site
 * **Zero config** - Setup finds every plugin on your site with gamification actions. Pick the ones to reward, choose a pace, and launch.
 * **Universal** - Works with plain WordPress, BuddyPress, WooCommerce, LearnDash, bbPress and 18 more plugins. Auto-detects what you have installed.
 * **Scalable** - Async award pipeline, snapshot-cached leaderboards, object caching everywhere. Built for 100K+ members.
-* **API-first** - 80 REST endpoints, outbound webhooks, WP Abilities API. Mobile apps, headless frontends, and AI agents are first-class consumers. Admin UI is REST-driven internally - what the admin saves is what the API exposes (no parallel form-post surface).
+* **API-first** - 83 REST endpoints, outbound webhooks, WP Abilities API. Mobile apps, headless frontends, and AI agents are first-class consumers. Admin UI is REST-driven internally - what the admin saves is what the API exposes (no parallel form-post surface).
 * **No add-on model** - Every integration, every advanced engagement mechanic, every admin surface ships free. No paid extensions for BuddyPress support, cohort leagues, redemption store, or webhooks.
 
 = Core Features (Free) =
@@ -35,7 +35,7 @@ The engine awards points automatically when members perform actions on your site
 * **Peer Kudos** - Members recognize each other with kudos. Configurable daily limits and point awards for both sender and receiver.
 * **19 Gutenberg Blocks** - Leaderboard, member points, badge showcase, level progress, challenges, streak, top members, kudos feed, year recap, points history, earning guide, hub, redemption store, community challenges, cohort rank, daily bonus, give kudos, submit achievement, user status bar. Every block follows the Wbcom Block Quality Standard (apiVersion 3, per-side spacing × 3 breakpoints, hover/focus states, design tokens, per-instance scoped CSS).
 * **18 Shortcodes** - Every customer-facing block is also available as a shortcode for classic editor and page builders (Elementor, Beaver Builder, Bricks).
-* **REST API** - 80 endpoints across 28 controllers. Full CRUD for all resources. API key authentication for cross-site setups. Admin UI consumes the same REST API as 3rd-party integrations.
+* **REST API** - 83 endpoints across 28 controllers. Full CRUD for all resources. API key authentication for cross-site setups. Admin UI consumes the same REST API as 3rd-party integrations.
 * **BuddyPress Integration** - Profile rank display, activity feed events, member directory badges, notification bridge.
 * **Toast Notifications** - Real-time popups (bottom-center by default, placement set in Settings > Realtime) when members earn points, badges, or level up. 6 notification types with auto-dismiss. Promise-based confirm modals replace native browser dialogs (a11y-friendly).
 * **Analytics Dashboard** - 6 KPI cards, top actions, top earners, daily points sparkline. Period selector (7/30/90 days).
@@ -146,6 +146,41 @@ Daily caps, weekly caps and per-action cooldowns are enforced silently. A member
 Since 1.6.4 a badge is private until the member shares it, so links published before the upgrade stop resolving until the member presses Share on their badge board. That is what stops strangers enumerating badge pages by guessing IDs. If you deliberately run an open community and want the old links working again, `wp wb-gamification share grandfather` publishes every existing badge in one pass, and `wp wb-gamification share reset` makes them private again.
 
 == Changelog ==
+
+= 1.7.1 - December 2026 =
+
+Privacy that holds everywhere, one meaning for exclusion, and a fixed first hour on any permalink setting or theme.
+
+* New      - Abilities for every member and owner action (read standing, award, deduct, badges, challenges, actions), so AI tools on WordPress can use the plugin through its own permission checks.
+* New      - Streaks show a rank column, a per-member history of admin changes and use your site's time zone.
+* New      - The Hub tells an excluded member their points are not recorded, instead of showing an earn nudge.
+* New      - Leagues form this week's groups as soon as the module is switched on.
+* Improve  - "Show my level and points" off now hides them everywhere: profiles, the Hub, blocks, the BuddyPress directory, REST, GraphQL and profile share previews.
+* Improve  - Excluding a member means the same thing on every screen: off every leaderboard and count, and no awards from bulk awards, badges, login bonuses or approved submissions.
+* Improve  - Member-facing text uses your site's own name for points.
+* Improve  - Hand awards and deductions keep their note in the member's points history, and both are limited to 10,000 per member.
+* Improve  - The setup review lists the daily login bonus and the real badge count.
+* Improve  - The Hub guest card offers Sign up when registration is open.
+* Improve  - Submissions refuse exact duplicates, explain refused approvals and can delete unpaid ones.
+* Improve  - Multipliers explain how they stack and show Condition only when a rule has one.
+* Improve  - Admin forms show a refused field's reason next to it, and destructive actions such as Revoke ask first.
+* Improve  - Muted admin text passes WCAG AA contrast, and an invalid amount is announced as invalid to screen readers.
+* Improve  - Toast counts for badges and challenges use a proper plural in every language.
+* Fix      - The admin, member search and profile pages work on Plain permalinks.
+* Fix      - Profile and badge-share pages use the theme's own header and footer on block themes.
+* Fix      - A comment approved from moderation now counts toward comment badges and challenges, once.
+* Fix      - The leaderboard member count follows opt-outs and suspensions at once, and Access exclusions refresh the boards.
+* Fix      - Switching a module on from the Modules screen runs everything switching it on should.
+* Fix      - Rank automation never grants a role that can manage the site, its people or the plugin's staff tools.
+* Fix      - Resetting points covers every point type and records the reset even at a zero balance.
+* Fix      - Revoking a spend no longer adds its amount to earned, and the convert preview shows what a conversion really gives.
+* Fix      - A badge's closing date is kept on save and shown in the site time zone.
+* Fix      - Deleting a Jetonomy poll or its topic takes its voters' points back.
+* Fix      - The first API key shows at once, deleting the last row shows the empty state, and row actions remove their row in place.
+* Fix      - The Setup test toast is a preview and awards nothing.
+* Security - REST argument limits are enforced on every route, and a hidden member's standing is never returned to another viewer.
+* Dev      - New actions: wb_gam_module_toggled. New filters: wb_gam_nudge_close_gap, wb_gam_hub_excluded_notice.
+* Dev      - One shared REST URL helper and field-error helper for admin scripts, and one counts_as helper in the action registry.
 
 = 1.7.0 - November 2026 =
 
