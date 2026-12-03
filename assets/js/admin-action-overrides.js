@@ -194,7 +194,12 @@
 	 */
 	function markInvalid( input, bad ) {
 		input.classList.toggle( 'wbgam-input--error', bad );
-		input.toggleAttribute( 'aria-invalid', bad );
+		// toggleAttribute would write aria-invalid="", which assistive tech reads as false.
+		if ( bad ) {
+			input.setAttribute( 'aria-invalid', 'true' );
+		} else {
+			input.removeAttribute( 'aria-invalid' );
+		}
 	}
 
 	function saveField( input ) {
