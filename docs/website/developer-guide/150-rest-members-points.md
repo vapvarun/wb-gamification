@@ -298,7 +298,7 @@ Manually award points to a member. Bypasses cooldown and cap checks.
 | Field | Type | Required | Description |
 |-------|------|----------|-------------|
 | `user_id` | int | Yes | Target user ID |
-| `points` | int | Yes | Points to award (1 to 100,000) |
+| `points` | int | Yes | Points to award (-10,000 to 10,000, not 0) |
 | `reason` | string | No | Why the points were given, shown to the member on the toast ("Won the photo contest"). Empty (default) shows "Manual award". |
 | `note` | string | No | Admin note stored in event metadata |
 

@@ -90,8 +90,8 @@ class PointsController extends WP_REST_Controller {
 						'points'     => array(
 							'required'    => true,
 							'type'        => 'integer',
-							'minimum'     => -100000,
-							'maximum'     => 100000,
+							'minimum'     => -\WBGam\Engine\PointsEngine::MAX_MANUAL_POINTS,
+							'maximum'     => \WBGam\Engine\PointsEngine::MAX_MANUAL_POINTS,
 							'description' => 'Positive to award, negative to debit. Zero is rejected.',
 						),
 						'reason'     => array(
@@ -138,7 +138,7 @@ class PointsController extends WP_REST_Controller {
 							'required' => true,
 							'type'     => 'integer',
 							'minimum'  => 1,
-							'maximum'  => 100000,
+							'maximum'  => \WBGam\Engine\PointsEngine::MAX_MANUAL_POINTS,
 						),
 						'point_type' => array(
 							'type'              => 'string',

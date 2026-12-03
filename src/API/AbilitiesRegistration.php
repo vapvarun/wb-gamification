@@ -455,7 +455,7 @@ final class AbilitiesRegistration {
 					'points'     => array(
 						'type'        => 'integer',
 						'minimum'     => 1,
-						'maximum'     => 100000,
+						'maximum'     => \WBGam\Engine\PointsEngine::MAX_MANUAL_POINTS,
 						'description' => 'The points to give.',
 						'required'    => true,
 					),
@@ -675,7 +675,7 @@ final class AbilitiesRegistration {
 					),
 					'points'     => array(
 						'type'        => 'integer',
-						'minimum'     => -100000,
+						'minimum'     => -\WBGam\Engine\PointsEngine::MAX_MANUAL_POINTS,
 						'maximum'     => -1,
 						'description' => 'A negative number: the points to take.',
 						'required'    => true,

@@ -414,7 +414,7 @@ Routes through the exclusion-aware batch award, so accounts excluded in Gamifica
 | Field | Type | Required | Description |
 |-------|------|----------|-------------|
 | `target` | string | Yes | `all` for every member, or a role slug |
-| `points` | int | Yes | Points to grant each member (`1` to `100000`) |
+| `points` | int | Yes | Points to grant each member (`1` to `10000`) |
 | `point_type` | string | No | Currency slug. Defaults to the primary currency |
 
 ```bash

@@ -39,7 +39,7 @@ final class ManualAwardPage {
 	 *
 	 * @var int
 	 */
-	private const MAX_POINTS = 10000;
+	private const MAX_POINTS = \WBGam\Engine\PointsEngine::MAX_MANUAL_POINTS;
 
 	/**
 	 * Register admin_menu and admin_post action hooks.
@@ -382,7 +382,7 @@ final class ManualAwardPage {
 									<label for="wb_gam_bulk_points"><?php esc_html_e( 'Points each', 'wb-gamification' ); ?></label>
 								</th>
 								<td>
-									<input type="number" id="wb_gam_bulk_points" name="points" class="wbgam-input" min="1" max="100000" step="1" />
+									<input type="number" id="wb_gam_bulk_points" name="points" class="wbgam-input" min="1" max="<?php echo esc_attr( (string) self::MAX_POINTS ); ?>" step="1" />
 									<p class="description"><?php esc_html_e( 'Positive only. Bulk deduction is not supported here - use the single award above for negative adjustments.', 'wb-gamification' ); ?></p>
 								</td>
 							</tr>

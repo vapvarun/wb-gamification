@@ -2301,9 +2301,14 @@ final class SettingsPage {
 			$posted = array_map( 'sanitize_key', wp_unslash( (array) $_POST['wb_gam_modules'] ) );
 		}
 		// Checkbox semantics: present = enabled ('1'), absent = disabled ('0').
+		// Each change goes through the one module switch, so what switching on or off starts
+		// (the league assign, wb_gam_module_toggled) runs from this screen too (Basecamp 10570384111).
 		$map = array();
 		foreach ( array_keys( \WBGam\Engine\ModuleToggles::modules() ) as $slug ) {
 			$map[ $slug ] = in_array( $slug, $posted, true ) ? '1' : '0';
+			if ( ( '1' === $map[ $slug ] ) !== \WBGam\Engine\ModuleToggles::option_enabled( $slug ) ) {
+				\WBGam\Engine\ModuleToggles::set( $slug, '1' === $map[ $slug ] );
+			}
 		}
 		update_option( 'wb_gam_modules', $map );
 

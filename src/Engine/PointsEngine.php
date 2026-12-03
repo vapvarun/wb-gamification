@@ -48,6 +48,12 @@ defined( 'ABSPATH' ) || exit;
  */
 final class PointsEngine {
 
+	/**
+	 * Most points one manual award or deduction may move, per member: a typo guard that the
+	 * Award Points screen, its bulk form and this route all share (Basecamp 10570510377).
+	 */
+	public const MAX_MANUAL_POINTS = 10000;
+
 	/** Suffix of the ledger row that takes an award back when its content is removed. */
 	public const REMOVED_SUFFIX = '_removed';
 

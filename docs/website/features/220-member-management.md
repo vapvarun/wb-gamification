@@ -54,7 +54,7 @@ curl -X POST https://example.com/wp-json/wb-gamification/v1/points/bulk \
 | Field | Type | Description |
 |---|---|---|
 | `target` | string | `all` for every member, or a role slug |
-| `points` | integer | Points to grant each member (positive, 1 to 100000) |
+| `points` | integer | Points to grant each member (positive, 1 to 10000) |
 
 Admin-only (`manage_options`). The response reports how many members were actually awarded after exclusions are applied.
 
