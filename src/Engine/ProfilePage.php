@@ -278,19 +278,38 @@ final class ProfilePage {
 		);
 
 		// Schema.org Person + achievements as JSON-LD.
-		$jsonld = array(
-			'@context'         => 'https://schema.org',
-			'@type'            => 'Person',
-			'name'             => (string) $user->display_name,
-			'image'            => (string) $avatar,
-			'url'              => $page_url,
-			'description'      => $desc,
-			'mainEntityOfPage' => $page_url,
-		);
-		// JSON_HEX_TAG/AMP: a display name or bio holding "</script>" must never close the tag (stored XSS).
 		wp_print_inline_script_tag(
-			(string) wp_json_encode( $jsonld, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_HEX_TAG | JSON_HEX_AMP ),
+			self::jsonld( (string) $user->display_name, (string) $avatar, $page_url, $desc ),
 			array( 'type' => 'application/ld+json' )
+		);
+	}
+
+	/**
+	 * The profile's Schema.org Person as JSON, safe to print inside a script tag.
+	 *
+	 * Names are stored entity-encoded ("&amp;"), so they are decoded before encoding;
+	 * JSON_HEX_TAG/AMP keep "</script>" or "&" from ever closing or breaking the tag.
+	 *
+	 * @since 1.7.1
+	 *
+	 * @param string $name     Display name as stored.
+	 * @param string $avatar   Avatar URL.
+	 * @param string $page_url Profile URL.
+	 * @param string $desc     Description built from the stored name.
+	 * @return string
+	 */
+	public static function jsonld( string $name, string $avatar, string $page_url, string $desc ): string {
+		return (string) wp_json_encode(
+			array(
+				'@context'         => 'https://schema.org',
+				'@type'            => 'Person',
+				'name'             => wp_specialchars_decode( $name, ENT_QUOTES ),
+				'image'            => $avatar,
+				'url'              => $page_url,
+				'description'      => wp_specialchars_decode( $desc, ENT_QUOTES ),
+				'mainEntityOfPage' => $page_url,
+			),
+			JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_HEX_TAG | JSON_HEX_AMP
 		);
 	}
 
