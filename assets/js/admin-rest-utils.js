@@ -52,17 +52,10 @@
 	}
 
 	/**
-	 * REST fetch wrapper with X-WP-Nonce + JSON body + safe response parsing.
-	 *
-	 * @param {string} method   HTTP verb.
-	 * @param {string} path     Path relative to settings.restUrl (e.g. '/levels').
-	 * @param {object|null} body  JSON body (omit for GET/DELETE).
-	 * @param {{restUrl: string, nonce: string}} settings Page-level localized settings.
-	 * @returns {Promise<{ok: boolean, status: number, data: object}>}
-	 */
-	/**
 	 * Keep only the first "?" of a URL. On Plain permalinks the REST base is ?rest_route=..., so a
 	 * path with its own query ("/members?search=x") would otherwise add a second "?" and break.
+	 * The one rule for admin scripts; the front end's assets/js/rest.js applies the same rule
+	 * (it loads without this file).
 	 *
 	 * @param {string} url Joined URL.
 	 * @returns {string} URL with every later "?" turned into "&".
@@ -72,6 +65,15 @@
 		return first < 0 ? url : url.slice( 0, first + 1 ) + url.slice( first + 1 ).replace( /\?/g, '&' );
 	}
 
+	/**
+	 * REST fetch wrapper with X-WP-Nonce + JSON body + safe response parsing.
+	 *
+	 * @param {string} method   HTTP verb.
+	 * @param {string} path     Path relative to settings.restUrl (e.g. '/levels').
+	 * @param {object|null} body  JSON body (omit for GET/DELETE).
+	 * @param {{restUrl: string, nonce: string}} settings Page-level localized settings.
+	 * @returns {Promise<{ok: boolean, status: number, data: object}>}
+	 */
 	async function apiFetch( method, path, body, settings ) {
 		if ( ! settings || ! settings.restUrl || ! settings.nonce ) {
 			return { ok: false, status: 0, data: { message: i18n().notLoaded || 'This screen did not load completely. Reload the page and try again.' } };
@@ -330,8 +332,65 @@
 		}
 	} );
 
+	/**
+	 * Mark a field as invalid: red outline, aria-invalid="true" (never "", which assistive tech
+	 * reads as false) and, with a message, a reason right after the field that the field
+	 * describes itself with. The one way every admin form shows a field error.
+	 *
+	 * @param {HTMLElement} field   The field.
+	 * @param {string}      [message] Reason to show; omit for the outline only.
+	 * @param {{className?: string, alert?: boolean}} [opts] Message class (default wbgam-field-error); alert = announce at once.
+	 * @returns {HTMLElement|null} The message element, if any.
+	 */
+	function markInvalid( field, message, opts ) {
+		opts = opts || {};
+		field.classList.add( 'wbgam-input--error' );
+		field.setAttribute( 'aria-invalid', 'true' );
+		if ( ! message ) {
+			return null;
+		}
+		let msg = field.nextElementSibling && field.nextElementSibling.hasAttribute( 'data-wb-gam-field-error' ) ? field.nextElementSibling : null;
+		if ( ! msg ) {
+			msg = document.createElement( opts.alert ? 'span' : 'p' );
+			msg.className = opts.className || 'wbgam-field-error';
+			msg.id = 'wbgam-err-' + ( field.name || field.id || String( Date.now() ) ).replace( /[^a-z0-9_-]/gi, '' );
+			msg.setAttribute( 'data-wb-gam-field-error', '' );
+			if ( opts.alert ) {
+				msg.setAttribute( 'role', 'alert' );
+			}
+			field.insertAdjacentElement( 'afterend', msg );
+			field.dataset.wbGamDescribedby = field.getAttribute( 'aria-describedby' ) || '';
+			field.setAttribute( 'aria-describedby', ( msg.id + ' ' + field.dataset.wbGamDescribedby ).trim() );
+		}
+		msg.textContent = message;
+		return msg;
+	}
+
+	/**
+	 * Undo markInvalid(): the outline, aria-invalid, and the reason this helper added.
+	 *
+	 * @param {HTMLElement} field The field.
+	 */
+	function clearInvalid( field ) {
+		field.classList.remove( 'wbgam-input--error' );
+		field.removeAttribute( 'aria-invalid' );
+		const msg = field.nextElementSibling;
+		if ( msg && msg.hasAttribute( 'data-wb-gam-field-error' ) ) {
+			msg.remove();
+			if ( field.dataset.wbGamDescribedby ) {
+				field.setAttribute( 'aria-describedby', field.dataset.wbGamDescribedby );
+			} else {
+				field.removeAttribute( 'aria-describedby' );
+			}
+			delete field.dataset.wbGamDescribedby;
+		}
+	}
+
 	window.wbGamAdminRest = {
 		apiFetch: apiFetch,
+		joinUrl: joinUrl,
+		markInvalid: markInvalid,
+		clearInvalid: clearInvalid,
 		toast: toast,
 		toastError: toastError,
 		clearChildren: clearChildren,

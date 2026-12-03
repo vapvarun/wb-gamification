@@ -36,9 +36,14 @@ final class ThemeChrome {
 			return;
 		}
 		// What core's block-template canvas adds: the viewport meta tag and an unconditional title tag.
-		add_action( 'wp_head', '_block_template_viewport_meta_tag', 0 );
-		remove_action( 'wp_head', '_wp_render_title_tag', 1 );
-		add_action( 'wp_head', '_block_template_render_title_tag', 1 );
+		// Both are core-private functions, so each is used only while core still has it.
+		if ( function_exists( '_block_template_viewport_meta_tag' ) ) {
+			add_action( 'wp_head', '_block_template_viewport_meta_tag', 0 );
+		}
+		if ( function_exists( '_block_template_render_title_tag' ) ) {
+			remove_action( 'wp_head', '_wp_render_title_tag', 1 );
+			add_action( 'wp_head', '_block_template_render_title_tag', 1 );
+		}
 		// Render the parts before wp_head() so their block styles are enqueued in time.
 		$header       = do_blocks( '<!-- wp:template-part {"slug":"header","tagName":"header"} /-->' );
 		self::$footer = do_blocks( '<!-- wp:template-part {"slug":"footer","tagName":"footer"} /-->' );

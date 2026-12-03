@@ -12,6 +12,8 @@ const path = require( 'node:path' );
 const { JSDOM } = require( 'jsdom' );
 
 const SRC = fs.readFileSync( path.join( __dirname, '../../assets/js/admin-action-overrides.js' ), 'utf8' );
+// The page loads the shared admin helper first (its script dependency); so does the test.
+const UTILS = fs.readFileSync( path.join( __dirname, '../../assets/js/admin-rest-utils.js' ), 'utf8' );
 
 function row( id, points ) {
 	return `<li data-wb-gam-earn-row="${ id }" data-search="${ id }">
@@ -60,6 +62,7 @@ function page( { failNext = false } = {} ) {
 		nonce: 'n',
 		i18n: { saved: 'Saved.', notSaved: 'Not saved', undone: 'Change undone.', restored: 'r', switchedOff: 's', noLimit: 'No limit', count: '%d', countOf: '%1$d of %2$d', perDay: '%d/day', perWeek: '%d/wk', apart: '%s apart', hours: '%dh', minutes: '%dm', seconds: '%ds' },
 	};
+	w.eval( UTILS );
 	w.eval( SRC );
 	const d = w.document;
 	const set = async ( id, value ) => {

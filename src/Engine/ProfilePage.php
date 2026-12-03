@@ -215,19 +215,29 @@ final class ProfilePage {
 			$user->display_name,
 			$site_name
 		);
-		$desc = sprintf(
-			/* translators: 1: display name, 2: amount, 3: currency label, 4: badge count with label, 5: level name */
-			__( '%1$s has earned %2$d %3$s, %4$s, and reached %5$s.', 'wb-gamification' ),
-			$user->display_name,
-			$points,
-			$points_label,
-			sprintf(
-				/* translators: %d: number of badges earned. */
-				_n( '%d badge', '%d badges', $badge_count, 'wb-gamification' ),
-				$badge_count
-			),
-			$level['name'] ?? __( 'Newcomer', 'wb-gamification' )
+		$badges_text = sprintf(
+			/* translators: %d: number of badges earned. */
+			_n( '%d badge', '%d badges', $badge_count, 'wb-gamification' ),
+			$badge_count
 		);
+		// The share preview is read by anyone, crawlers included: "Show my level and
+		// points" off leaves the badge count only, as the page itself does.
+		$desc = Privacy::can_view_standing( (int) $user->ID )
+			? sprintf(
+				/* translators: 1: display name, 2: amount, 3: currency label, 4: badge count with label, 5: level name */
+				__( '%1$s has earned %2$d %3$s, %4$s, and reached %5$s.', 'wb-gamification' ),
+				$user->display_name,
+				$points,
+				$points_label,
+				$badges_text,
+				$level['name'] ?? __( 'Newcomer', 'wb-gamification' )
+			)
+			: sprintf(
+				/* translators: 1: display name, 2: badge count with label, e.g. "3 badges" */
+				__( '%1$s has earned %2$s.', 'wb-gamification' ),
+				$user->display_name,
+				$badges_text
+			);
 
 		// Canonical link - claim the /u/{slug} URL as the authoritative
 		// destination for this member's gamification showcase. Without this,

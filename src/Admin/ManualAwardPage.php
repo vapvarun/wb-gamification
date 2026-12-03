@@ -460,24 +460,6 @@ final class ManualAwardPage {
 	// written by PointsController::award (POST /wb-gamification/v1/points/award).
 	// The admin form uses the generic admin-rest-form driver via data-* attrs.
 
-	// ── Public helpers (used by tests) ────────────────────────────────────────
-
-	/**
-	 * Clamp a raw points value to ±MAX_POINTS.
-	 *
-	 * @param int $points Raw input value from the form.
-	 * @return int Clamped value in the range [-MAX_POINTS, MAX_POINTS].
-	 */
-	public static function normalize_points( int $points ): int {
-		if ( $points > self::MAX_POINTS ) {
-			return self::MAX_POINTS;
-		}
-		if ( $points < -self::MAX_POINTS ) {
-			return -self::MAX_POINTS;
-		}
-		return $points;
-	}
-
 	// ── Private helpers ───────────────────────────────────────────────────────
 
 	/**

@@ -25,7 +25,7 @@ class SettingsPageAutomationTest extends TestCase {
 		Functions\when( 'translate_user_role' )->returnArg();
 		Functions\when( 'wp_roles' )->justReturn(
 			new class() {
-				public array $role_names = array( 'administrator' => 'Administrator', 'editor' => 'Editor', 'contributor' => 'Contributor', 'site_helper' => 'Site helper' );
+				public array $role_names = array( 'administrator' => 'Administrator', 'editor' => 'Editor', 'contributor' => 'Contributor', 'site_helper' => 'Site helper', 'points_clerk' => 'Points clerk', 'html_author' => 'HTML author' );
 				public array $role_objects;
 				public function __construct() {
 					$caps               = array(
@@ -33,6 +33,8 @@ class SettingsPageAutomationTest extends TestCase {
 						'editor'        => array( 'edit_others_posts' => true, 'edit_posts' => true ),
 						'contributor'   => array( 'edit_posts' => true ),
 						'site_helper'   => array( 'promote_users' => true, 'read' => true ), // A custom role that can hand out roles.
+						'points_clerk'  => array( 'wb_gam_award_manual' => true, 'read' => true ), // Holds a plugin staff capability.
+						'html_author'   => array( 'unfiltered_html' => true, 'edit_posts' => true ),
 					);
 					$this->role_objects = array_map( static fn( $c ) => (object) array( 'capabilities' => $c ), $caps );
 				}
@@ -96,13 +98,21 @@ class SettingsPageAutomationTest extends TestCase {
 	/** Earning points never hands out Administrator. */
 	public function test_normalize_rule_rejects_administrator(): void {
 		$this->assertNull( SettingsPage::normalize_automation_rule( array( 'trigger_level_id' => '5', 'action_type' => 'change_wp_role', 'role' => 'administrator' ) ) );
-		$this->assertArrayNotHasKey( 'administrator', SettingsPage::automation_roles() );
+		$this->assertArrayNotHasKey( 'administrator', \WBGam\Engine\RankAutomation::automation_roles() );
 	}
 
 	/** Basecamp 10570384111: any role that can manage the site or its people is refused, not only Administrator. */
 	public function test_a_custom_role_with_a_privileged_capability_is_never_handed_out(): void {
 		$this->assertNull( SettingsPage::normalize_automation_rule( array( 'trigger_level_id' => '5', 'action_type' => 'change_wp_role', 'role' => 'site_helper' ) ) );
-		$this->assertSame( array( 'editor', 'contributor' ), array_keys( SettingsPage::automation_roles() ) );
+		$this->assertSame( array( 'editor', 'contributor' ), array_keys( \WBGam\Engine\RankAutomation::automation_roles() ) );
+	}
+
+	/** Self-audit: a role holding a plugin staff capability or unfiltered_html is never handed out either. */
+	public function test_staff_and_unfiltered_html_roles_are_never_handed_out(): void {
+		$roles = \WBGam\Engine\RankAutomation::automation_roles();
+		$this->assertArrayNotHasKey( 'points_clerk', $roles );
+		$this->assertArrayNotHasKey( 'html_author', $roles );
+		$this->assertNull( SettingsPage::normalize_automation_rule( array( 'trigger_level_id' => '5', 'action_type' => 'change_wp_role', 'role' => 'points_clerk' ) ) );
 	}
 
 	public function test_normalize_rule_send_bp_message(): void {

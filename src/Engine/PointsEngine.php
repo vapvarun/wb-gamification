@@ -1727,13 +1727,8 @@ final class PointsEngine {
 
 		// Actions that declare `counts_as` this one are the same thing by another path (a comment
 		// approved from moderation is still a comment), so they count here too, each object once.
-		$ids = array( $action_id );
-		foreach ( Registry::get_actions() as $other_id => $other ) {
-			if ( $action_id === ( $other['counts_as'] ?? '' ) ) {
-				$ids[] = (string) $other_id;
-			}
-		}
-		$in = implode( ',', array_fill( 0, count( $ids ), '%s' ) );
+		$ids = Registry::actions_counting_as( $action_id );
+		$in  = implode( ',', array_fill( 0, count( $ids ), '%s' ) );
 
 		// phpcs:disable WordPress.DB.PreparedSQL.InterpolatedNotPrepared, WordPress.DB.PreparedSQLPlaceholders -- $count is one of two literals above; $in is only %s placeholders.
 		if ( null !== $type && '' !== $type ) {

@@ -343,6 +343,9 @@ final class WB_Gamification {
 
 		BootOrder::register( 'module_toggles', BootOrder::SLOT_INTEGRATIONS, array( 'engine' ) );
 		add_action( 'plugins_loaded', array( \WBGam\Engine\ModuleToggles::class, 'init' ), BootOrder::SLOT_INTEGRATIONS );
+		// Always hooked, not inside the league engine's own boot: that boots only while its module
+		// is on, so it would miss the switch-on itself (Basecamp 10570384111).
+		add_action( 'wb_gam_module_toggled', array( \WBGam\Engine\CohortEngine::class, 'on_module_toggled' ), 10, 2 );
 
 		// Leaderboard snapshot cron + object cache layer.
 		BootOrder::register( 'leaderboard_engine', BootOrder::SLOT_INTEGRATIONS, array( 'engine' ) );
@@ -582,6 +585,16 @@ final class WB_Gamification {
 			true
 		);
 		wp_set_script_translations( 'wb-gam-toast-core', 'wb-gamification', WB_GAM_PATH . 'languages' );
+
+		// The shared admin REST helper (wbGamAdminRest: apiFetch, joinUrl, markInvalid...), registered
+		// here so any admin script can depend on it, not only pages that enqueue it themselves.
+		wp_register_script(
+			'wb-gam-admin-rest-utils',
+			WB_GAM_URL . 'assets/js/admin-rest-utils.js',
+			array( 'wb-gam-dialog', 'wb-gam-toast-core' ),
+			WB_GAM_VERSION,
+			true
+		);
 
 		// The celebration utility: one small confetti burst for a Moment card or an achievement toast.
 		wp_register_script(

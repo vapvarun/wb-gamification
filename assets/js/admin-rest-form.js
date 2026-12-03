@@ -250,16 +250,7 @@
 			if ( ! field || typeof params[ name ] !== 'string' ) {
 				return;
 			}
-			const msg = document.createElement( 'p' );
-			msg.className = 'wbgam-field-error';
-			msg.id = 'wbgam-err-' + name.replace( /[^a-z0-9_-]/gi, '' );
-			msg.setAttribute( 'data-wb-gam-field-error', '' );
-			msg.textContent = params[ name ];
-			field.insertAdjacentElement( 'afterend', msg );
-			field.classList.add( 'wbgam-input--error' );
-			field.setAttribute( 'aria-invalid', 'true' ); // "true", not "": an empty value reads as false.
-			field.dataset.wbGamDescribedby = field.getAttribute( 'aria-describedby' ) || '';
-			field.setAttribute( 'aria-describedby', ( msg.id + ' ' + field.dataset.wbGamDescribedby ).trim() );
+			window.wbGamAdminRest.markInvalid( field, params[ name ] );
 			first = first || field;
 		} );
 		if ( first ) {
@@ -279,15 +270,7 @@
 			if ( ! msg || ! msg.hasAttribute( 'data-wb-gam-field-error' ) ) {
 				return; // Not one of ours (a page's own validation owns it).
 			}
-			msg.remove();
-			field.classList.remove( 'wbgam-input--error' );
-			field.removeAttribute( 'aria-invalid' );
-			if ( field.dataset.wbGamDescribedby ) {
-				field.setAttribute( 'aria-describedby', field.dataset.wbGamDescribedby );
-			} else {
-				field.removeAttribute( 'aria-describedby' );
-			}
-			delete field.dataset.wbGamDescribedby;
+			window.wbGamAdminRest.clearInvalid( field );
 		} );
 	}
 

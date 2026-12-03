@@ -263,9 +263,9 @@ final class LeaderboardEngine {
 		$resolved_type = ( new \WBGam\Services\PointTypeService() )->resolve( $point_type ?: null );
 
 		// ── Object cache check ────────────────────────────────────────────────
-		// Cache key embeds the wb_gamification group's last-changed stamp so
-		// invalidate_cache() (called on wb_gam_points_awarded) auto-orphans
-		// every key when any award fires - no manual delete walk needed.
+		// Cache key embeds the wb_gamification group's last-changed stamp, so
+		// invalidate_rows() (every award and revoke) and invalidate_cache() (who is
+		// on the board changed) orphan every key at once - no manual delete walk.
 		$scope_ids    = self::resolve_scope( $scope_type, $scope_id );
 		$last_changed = wp_cache_get_last_changed( 'wb_gamification' );
 		$cache_key    = sprintf(

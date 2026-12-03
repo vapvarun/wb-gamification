@@ -330,7 +330,7 @@ final class SettingsPage {
 			add_settings_error( 'wb_gamification', 'saved', __( 'Automation rule added.', 'wb-gamification' ), 'success' );
 		} else {
 			$wb_gam_role = sanitize_key( $raw['role'] ?? '' );
-			$wb_gam_msg  = ( 'change_wp_role' === sanitize_key( $raw['action_type'] ?? '' ) && get_role( $wb_gam_role ) && ! isset( self::automation_roles()[ $wb_gam_role ] ) )
+			$wb_gam_msg  = ( 'change_wp_role' === sanitize_key( $raw['action_type'] ?? '' ) && get_role( $wb_gam_role ) && ! isset( \WBGam\Engine\RankAutomation::automation_roles()[ $wb_gam_role ] ) )
 				? __( 'The rule was not added. That role can manage the site or its people, so a rank rule cannot hand it out.', 'wb-gamification' )
 				: __( 'The rule was not added. Choose a level, an action and its target.', 'wb-gamification' );
 			add_settings_error( 'wb_gamification', 'rule_invalid', $wb_gam_msg );
@@ -757,29 +757,6 @@ final class SettingsPage {
 	}
 
 	/**
-	 * Capabilities that put the site or its people in someone's hands. A role holding any of
-	 * them is never handed out by a rank rule (Basecamp 10570384111).
-	 */
-	private const PRIVILEGED_CAPS = array( 'manage_options', 'promote_users', 'edit_users', 'create_users', 'delete_users', 'activate_plugins', 'install_plugins', 'edit_plugins', 'edit_themes', 'manage_network' );
-
-	/**
-	 * Roles a rank rule may add: every role on this site that holds no privileged capability,
-	 * so earning points can never hand out control of the site or its people.
-	 * Read at save time and again when a rule runs, so an older saved rule cannot grant one either.
-	 *
-	 * @return array<string, string> Role slug => translated name.
-	 */
-	public static function automation_roles(): array {
-		$roles = array();
-		foreach ( wp_roles()->role_objects as $slug => $role ) {
-			if ( ! array_intersect( self::PRIVILEGED_CAPS, array_keys( array_filter( (array) $role->capabilities ) ) ) ) {
-				$roles[ $slug ] = translate_user_role( wp_roles()->role_names[ $slug ] ?? $slug );
-			}
-		}
-		return $roles;
-	}
-
-	/**
 	 * Normalize and validate a single automation rule from POST data.
 	 *
 	 * @param array $raw Raw POST fields for this rule.
@@ -811,7 +788,7 @@ final class SettingsPage {
 			case 'change_wp_role':
 				$action['role'] = sanitize_key( $raw['role'] ?? '' );
 				// A role that is not on this site would save but never run (Basecamp 10556256330).
-				if ( ! isset( self::automation_roles()[ $action['role'] ] ) ) {
+				if ( ! isset( \WBGam\Engine\RankAutomation::automation_roles()[ $action['role'] ] ) ) {
 					return null;
 				}
 				break;
@@ -967,7 +944,7 @@ final class SettingsPage {
 		wp_enqueue_script(
 			'wb-gam-admin-test-event',
 			plugins_url( 'assets/js/admin-test-event.js', WB_GAM_FILE ),
-			array(),
+			array( 'wb-gam-admin-rest-utils' ),
 			WB_GAM_VERSION,
 			true
 		);
@@ -1008,7 +985,7 @@ final class SettingsPage {
 		wp_enqueue_script(
 			$handle,
 			plugins_url( 'assets/js/admin-action-overrides.js', WB_GAM_FILE ),
-			array(),
+			array( 'wb-gam-admin-rest-utils' ),
 			WB_GAM_VERSION,
 			true
 		);
@@ -1956,7 +1933,7 @@ final class SettingsPage {
 								<label for="wb-gam-new-rule-role"><?php esc_html_e( 'Role to add', 'wb-gamification' ); ?></label>
 							</th>
 							<td><select name="wb_gam_new_rule[role]" id="wb-gam-new-rule-role" class="wbgam-select">
-								<?php foreach ( self::automation_roles() as $wb_gam_role_slug => $wb_gam_role_name ) : ?>
+								<?php foreach ( \WBGam\Engine\RankAutomation::automation_roles() as $wb_gam_role_slug => $wb_gam_role_name ) : ?>
 									<option value="<?php echo esc_attr( $wb_gam_role_slug ); ?>"><?php echo esc_html( $wb_gam_role_name ); ?></option>
 								<?php endforeach; ?>
 							</select>
@@ -2082,8 +2059,9 @@ final class SettingsPage {
 		}
 		update_option( 'wb_gam_excluded_users', array_values( array_unique( $user_ids ) ) );
 
-		// Drop the per-request resolve cache so a read later in this request
-		// reflects the new exclusions.
+		// Exclusions change who is on every board and in every count: refresh them now, as
+		// Members > Exclude does, instead of on the next award.
+		\WBGam\Engine\LeaderboardEngine::invalidate_cache();
 
 		// Staff permissions matrix. Only processed when the caps card was part
 		// of the submitted form (marker field), so an unrelated Access save can
@@ -2303,14 +2281,14 @@ final class SettingsPage {
 		// Checkbox semantics: present = enabled ('1'), absent = disabled ('0').
 		// Each change goes through the one module switch, so what switching on or off starts
 		// (the league assign, wb_gam_module_toggled) runs from this screen too (Basecamp 10570384111).
-		$map = array();
+		// Compared with the state the box was drawn from; set() writes the module switch and
+		// its engine flag together, so nothing below repeats it.
 		foreach ( array_keys( \WBGam\Engine\ModuleToggles::modules() ) as $slug ) {
-			$map[ $slug ] = in_array( $slug, $posted, true ) ? '1' : '0';
-			if ( ( '1' === $map[ $slug ] ) !== \WBGam\Engine\ModuleToggles::option_enabled( $slug ) ) {
-				\WBGam\Engine\ModuleToggles::set( $slug, '1' === $map[ $slug ] );
+			$on = in_array( $slug, $posted, true );
+			if ( $on !== \WBGam\Engine\ModuleToggles::stored_enabled( $slug ) ) {
+				\WBGam\Engine\ModuleToggles::set( $slug, $on );
 			}
 		}
-		update_option( 'wb_gam_modules', $map );
 
 		// Background features live in a different option (wb_gam_features) and gate whole ENGINES
 		// rather than presentation, so they are saved separately -- but they are saved from the same
@@ -2332,10 +2310,6 @@ final class SettingsPage {
 		foreach ( array_keys( self::feature_labels() ) as $feature ) {
 			$features[ $feature ] = in_array( $feature, $posted_features, true );
 		}
-		foreach ( \WBGam\Engine\ModuleToggles::ENGINE_FLAGS as $module => $flag ) {
-			$features[ $flag ] = '1' === $map[ $module ];
-		}
-
 		\WBGam\Engine\FeatureFlags::update( $features );
 		// phpcs:enable WordPress.Security.NonceVerification.Missing
 		add_settings_error( 'wb_gamification', 'saved', __( 'Modules saved.', 'wb-gamification' ), 'success' );

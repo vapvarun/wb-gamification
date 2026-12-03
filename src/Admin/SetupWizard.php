@@ -138,7 +138,7 @@ final class SetupWizard {
 		wp_enqueue_script(
 			'wb-gam-admin-setup',
 			plugins_url( 'assets/js/admin-setup.js', WB_GAM_FILE ),
-			array(),
+			array( 'wb-gam-admin-rest-utils' ),
 			WB_GAM_VERSION,
 			true
 		);

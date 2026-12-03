@@ -80,6 +80,7 @@
 		}
 
 		// Plain permalinks: the base is ?rest_route=..., so a later "?" in the path becomes "&".
+		// Same rule as wbGamAdminRest.joinUrl() (admin-rest-utils.js); keep the two in step.
 		var first = url.indexOf( '?' );
 		if ( first >= 0 ) {
 			url = url.slice( 0, first + 1 ) + url.slice( first + 1 ).replace( /\?/g, '&' );

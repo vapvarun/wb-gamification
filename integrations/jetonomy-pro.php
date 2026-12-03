@@ -25,13 +25,14 @@ if ( ! defined( 'JETONOMY_PRO_VERSION' ) ) {
  * The vote keys of one poll's voters, from our own ledger: Jetonomy Pro removes the votes before
  * it fires its delete hooks. The key is computed in SQL exactly as Registry::object_key( $user_id,
  * $poll_id ) builds it, so the read stays on idx_action_object's action rows and returns only this
- * poll's voters, not every voter on the site (Basecamp 10570384111).
+ * poll's voters, not every voter on the site; it still scans that action's rows (Basecamp 10570384111).
  */
 $wb_gam_jt_poll_vote_keys = static function ( int $poll_id ): array {
 	global $wpdb;
 	if ( $poll_id <= 0 ) {
 		return array();
 	}
+	// shortcut: the key is a per-row expression, so MySQL reads every poll-vote row (idx_action_object narrows to the action only), once per poll delete; store the poll id on the row if poll votes reach the millions.
 	// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- one bounded read inside a delete.
 	$voters = $wpdb->get_col( $wpdb->prepare( "SELECT DISTINCT user_id FROM {$wpdb->prefix}wb_gam_points WHERE action_id = %s AND object_id = CAST( CONV( SUBSTRING( MD5( CONCAT( user_id, ':', %d ) ), 1, 15 ), 16, 10 ) AS UNSIGNED )", 'jetonomy_pro_poll_voted', $poll_id ) );
 	return array_map( static fn( $user_id ): int => \WBGam\Engine\Registry::object_key( (int) $user_id, $poll_id ), $voters );

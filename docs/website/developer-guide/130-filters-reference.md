@@ -62,6 +62,7 @@ See [Hooks and Filters Overview](110-hooks-overview.md) for how to add a listene
 | `wb_gam_email_subject` | A transactional email's subject line. | `string $subject`, `string $slug`, `int $user_id` | `string` subject |
 | `wb_gam_email_body` | A transactional email's rendered HTML body, after `Email::render()` (theme override + template hooks). | `string $body`, `string $slug`, `int $user_id` | `string` HTML body |
 | `wb_gam_weekly_email_body` | The rendered body of the weekly summary email before it is sent. | `string $body`, `WP_User $user`, `array $data` | `string` email body |
+| `wb_gam_nudge_close_gap` | How many points count as "close" for the leaderboard nudge. Default: 25% of the member's points, at least 10. Added in 1.7.1. | `int $gap`, `int $user_id`, `int $points` | `int` points |
 | `wb_gam_should_send_weekly_nudge` | Whether a weekly leaderboard nudge should be sent to a specific user. | `bool $should`, `int $user_id`, `array $rank_data` | `bool` whether to send |
 | `wb_gam_nudge_message` | The leaderboard nudge message before delivery. | `string $message`, `int $user_id`, `int $rank`, `int $points`, `?int $points_to_next` | `string` message |
 | `wb_gam_recap_data` | The year-in-review recap data before display. | `array $recap`, `int $user_id`, `int $year` | `array` recap data |
@@ -186,6 +187,7 @@ These fire on every block, not just one slug.
 
 | Filter | What it filters | Parameters | Return |
 |--------|-----------------|------------|--------|
+| `wb_gam_hub_excluded_notice` | The note the hub shows a member whose points are not being recorded (excluded in Members or Settings > Access). Return `''` to hide it. Added in 1.7.1. | `string $message`, `int $user_id` | `string` note |
 | `wb_gam_hub_anon_leaderboard` | Whether the hub block shows anonymous visitors a top-3 leaderboard preview. Default is the `wb_gam_hub_anon_leaderboard` option (ON). | `bool $show` | `bool` whether to show the preview |
 
 ### Realtime polling rate

@@ -96,15 +96,13 @@
 	}
 
 	function request( id, method, body ) {
-		const url = cfg.restBase + encodeURIComponent( id ).replace( /%2F/g, '/' ) + '/overrides';
-		return fetch( url + ( url.includes( '?' ) ? '&' : '?' ) + '_locale=user', {
-			// A hung host must not leave the row waiting forever: the save fails and the old value returns.
-			signal: ( typeof AbortSignal !== 'undefined' && AbortSignal.timeout ) ? AbortSignal.timeout( 15000 ) : undefined,
+		// The shared helper: nonce, _locale=user, a 15 s timeout and the Plain-permalinks URL rule.
+		return window.wbGamAdminRest.apiFetch(
 			method,
-			credentials: 'same-origin',
-			headers: { 'Content-Type': 'application/json', 'X-WP-Nonce': cfg.nonce },
-			body: body ? JSON.stringify( body ) : undefined,
-		} ).then( ( r ) => ( r.ok ? r.json() : Promise.reject( r ) ) );
+			'/' + encodeURIComponent( id ).replace( /%2F/g, '/' ) + '/overrides',
+			body || null,
+			{ restUrl: cfg.restBase, nonce: cfg.nonce }
+		).then( ( r ) => ( r.ok ? r.data : Promise.reject( r ) ) );
 	}
 
 	function paintUndo() {
@@ -193,12 +191,10 @@
 	 * @param {boolean}          bad   Invalid now.
 	 */
 	function markInvalid( input, bad ) {
-		input.classList.toggle( 'wbgam-input--error', bad );
-		// toggleAttribute would write aria-invalid="", which assistive tech reads as false.
 		if ( bad ) {
-			input.setAttribute( 'aria-invalid', 'true' );
+			window.wbGamAdminRest.markInvalid( input );
 		} else {
-			input.removeAttribute( 'aria-invalid' );
+			window.wbGamAdminRest.clearInvalid( input );
 		}
 	}
 

@@ -159,6 +159,7 @@ Added in 1.5.3 (Gamification > Tools > Export and maintenance).
 
 | Hook | When it fires | Parameters |
 |------|---------------|------------|
+| `wb_gam_module_toggled` | After a module is switched on or off, from Settings > Modules, the REST settings routes or code (`ModuleToggles::set()`), whichever path switched it. Leagues hook it to queue this week's league assignment. Added in 1.7.1. | `string $slug`, `bool $on` |
 | `wb_gam_progress_reset` | After an admin resets all member progress (Gamification > Tools > Export and maintenance danger zone). The progress tables and per-user progress meta are wiped while all configuration and definitions are kept. Adapters can clear their own derived state (transients, etc.) here. Added in 1.5.3. | (none) |
 
 ## Lifecycle

@@ -74,7 +74,9 @@ final class GraphQL {
 						'type'        => 'Int',
 						'description' => 'Total points for the default point type.',
 						'resolve'     => static function ( $member ) {
-							return PointsEngine::get_total( (int) $member['user_id'] );
+							$uid = (int) $member['user_id'];
+							// Same gate as REST and blocks: "Show my level and points" off hides it.
+							return \WBGam\Engine\Privacy::can_view_standing( $uid ) ? PointsEngine::get_total( $uid ) : null;
 						},
 					),
 					'displayName' => array(

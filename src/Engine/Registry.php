@@ -695,6 +695,38 @@ final class Registry {
 	}
 
 	/**
+	 * The action an action also counts as (its `counts_as`), or '' for none.
+	 *
+	 * Answers "which other action's badges and challenges does this event feed", e.g. a
+	 * comment approved from moderation counts as a comment. Pair: actions_counting_as().
+	 *
+	 * @param string $id Action id.
+	 * @return string
+	 */
+	public static function counts_as( string $id ): string {
+		return (string) ( self::get_action( $id )['counts_as'] ?? '' );
+	}
+
+	/**
+	 * The action itself plus every action that declares `counts_as` it.
+	 *
+	 * Answers "which ledger action ids count toward this action", for action counts.
+	 * Pair: counts_as().
+	 *
+	 * @param string $id Action id.
+	 * @return string[]
+	 */
+	public static function actions_counting_as( string $id ): array {
+		$ids = array( $id );
+		foreach ( self::get_actions() as $other_id => $other ) {
+			if ( $id === ( $other['counts_as'] ?? '' ) ) {
+				$ids[] = (string) $other_id;
+			}
+		}
+		return $ids;
+	}
+
+	/**
 	 * Get a single registered action by ID.
 	 *
 	 * @param string $id Action ID to look up.

@@ -125,15 +125,7 @@ final class ModuleToggles {
 	 * @return bool
 	 */
 	public static function enabled( string $slug ): bool {
-		$enabled = self::option_enabled( $slug );
-
-		// A module that is also a background engine is on only when its engine flag is on too:
-		// one switch in Settings > Modules writes both (see set()), and a site that switched the
-		// engine off under the old second switch still reads 'off' here.
-		if ( $enabled && isset( self::ENGINE_FLAGS[ $slug ] ) ) {
-			$flags   = FeatureFlags::get_all();
-			$enabled = ! empty( $flags[ self::ENGINE_FLAGS[ $slug ] ] );
-		}
+		$enabled = self::stored_enabled( $slug );
 
 		/**
 		 * Filter whether an optional module is enabled.
@@ -144,6 +136,24 @@ final class ModuleToggles {
 		 * @param string $slug    Module slug.
 		 */
 		return (bool) apply_filters( 'wb_gam_module_enabled', $enabled, $slug );
+	}
+
+	/**
+	 * The module's stored state, without the filter: its own switch and, for a module that is
+	 * also a background engine, that engine's flag. What the Modules screen draws its box from
+	 * and compares a save against, so a change always goes through set().
+	 *
+	 * @param string $slug Module slug.
+	 * @return bool
+	 */
+	public static function stored_enabled( string $slug ): bool {
+		// A module that is also a background engine is on only when its engine flag is on too:
+		// one switch in Settings > Modules writes both (see set()), and a site that switched the
+		// engine off under the old second switch still reads 'off' here.
+		if ( ! self::option_enabled( $slug ) ) {
+			return false;
+		}
+		return ! isset( self::ENGINE_FLAGS[ $slug ] ) || ! empty( FeatureFlags::get_all()[ self::ENGINE_FLAGS[ $slug ] ] );
 	}
 
 	/**
@@ -177,10 +187,6 @@ final class ModuleToggles {
 			$flags[ self::ENGINE_FLAGS[ $slug ] ] = $on;
 			FeatureFlags::update( $flags );
 		}
-
-		// The league engine boots only while its module is on, so a listener of its own
-		// would miss the switch-on itself (Basecamp 10570384111).
-		CohortEngine::on_module_toggled( $slug, $on );
 
 		/**
 		 * Fires after a module is switched on or off, from any screen or route.

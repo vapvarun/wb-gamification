@@ -47,21 +47,13 @@
 
 		// A preview: the server queues the toast for this account and awards nothing
 		// (Basecamp 10556523122; it used to award 10 real points).
-		const url = cfg.restUrl + 'members/me/toasts/preview';
-		// _locale=user: replies in the admin's language (core apiFetch does the same); rest_url() may already carry ?rest_route=.
-		fetch( url + ( url.includes( '?' ) ? '&' : '?' ) + '_locale=user', {
-			signal: ( typeof AbortSignal !== 'undefined' && AbortSignal.timeout ) ? AbortSignal.timeout( 15000 ) : undefined,
-			method: 'POST',
-			headers: {
-				'X-WP-Nonce': cfg.nonce,
-			},
-			credentials: 'same-origin',
-		} )
+		// The shared helper: nonce, _locale=user, a 15 s timeout and the Plain-permalinks URL rule.
+		window.wbGamAdminRest.apiFetch( 'POST', '/members/me/toasts/preview', null, { restUrl: cfg.restUrl, nonce: cfg.nonce } )
 			.then( function ( res ) {
 				if ( ! res.ok ) {
 					throw new Error( 'http_' + res.status );
 				}
-				return res.json();
+				return res.data;
 			} )
 			.then( function () {
 				status.className = 'wbgam-test-event-status wbgam-test-event-status--success';

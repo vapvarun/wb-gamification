@@ -118,7 +118,7 @@ if ( 0 === $wb_gam_user_id ) {
 				<div class="gam-nudge__body">
 					<span class="gam-nudge__label"><?php esc_html_e( 'Join the community', 'wb-gamification' ); ?></span>
 					<span class="gam-nudge__text">
-						<?php esc_html_e( 'Sign up to track your points, earn badges, and climb the leaderboard.', 'wb-gamification' ); ?>
+						<?php echo esc_html( sprintf( /* translators: %s: the site's name for points, mid-sentence (e.g. "points", or a name the owner chose) */ __( 'Sign up to track your %s, earn badges, and climb the leaderboard.', 'wb-gamification' ), ( new \WBGam\Services\PointTypeService() )->name_in_sentence( 2 ) ) ); ?>
 						<?php esc_html_e( 'Already a member?', 'wb-gamification' ); ?>
 						<a href="<?php echo esc_url( wp_login_url( get_permalink() ) ); ?>"><?php esc_html_e( 'Log in', 'wb-gamification' ); ?></a>
 					</span>
@@ -129,7 +129,7 @@ if ( 0 === $wb_gam_user_id ) {
 			<?php else : ?>
 				<div class="gam-nudge__body">
 					<span class="gam-nudge__label"><?php esc_html_e( 'Members only', 'wb-gamification' ); ?></span>
-					<span class="gam-nudge__text"><?php esc_html_e( 'Log in to track your points, earn badges, and climb the leaderboard.', 'wb-gamification' ); ?></span>
+					<span class="gam-nudge__text"><?php echo esc_html( sprintf( /* translators: %s: the site's name for points, mid-sentence (e.g. "points", or a name the owner chose) */ __( 'Log in to track your %s, earn badges, and climb the leaderboard.', 'wb-gamification' ), ( new \WBGam\Services\PointTypeService() )->name_in_sentence( 2 ) ) ); ?></span>
 				</div>
 				<a href="<?php echo esc_url( wp_login_url( get_permalink() ) ); ?>" class="gam-nudge__action">
 					<?php esc_html_e( 'Log in', 'wb-gamification' ); ?>
@@ -428,7 +428,11 @@ BlockHooks::before( 'hub', $wb_gam_attrs );
 		 */
 		$wb_gam_excluded_note = (string) apply_filters(
 			'wb_gam_hub_excluded_notice',
-			__( 'Points are not being recorded for your account. Contact the site team if you think this is a mistake.', 'wb-gamification' ),
+			sprintf(
+				/* translators: %s: the site's name for points, starting the sentence (e.g. "Points", or a name the owner chose) */
+				__( '%s are not being recorded for your account. Contact the site team if you think this is a mistake.', 'wb-gamification' ),
+				$wb_gam_pt_service->name_for( 2 )
+			),
 			$wb_gam_user_id
 		);
 		if ( '' !== $wb_gam_excluded_note ) :

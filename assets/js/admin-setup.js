@@ -62,23 +62,10 @@
 	}
 
 	function setError( input, on ) {
-		let msg = input.parentNode.querySelector( '.wbgam-setup__error' );
-		if ( on && ! msg ) {
-			msg = document.createElement( 'span' );
-			msg.className = 'wbgam-setup__error';
-			msg.id = 'wbgam-pts-err-' + input.name.replace( /^points\[|\]$/g, '' );
-			msg.setAttribute( 'role', 'alert' );
-			msg.setAttribute( 'aria-live', 'assertive' );
-			input.after( msg );
-		}
 		if ( on ) {
-			msg.textContent = s.pointsErr;
-			input.setAttribute( 'aria-invalid', 'true' );
-			input.setAttribute( 'aria-describedby', msg.id );
-		} else if ( msg ) {
-			msg.remove();
-			input.removeAttribute( 'aria-invalid' );
-			input.removeAttribute( 'aria-describedby' );
+			window.wbGamAdminRest.markInvalid( input, s.pointsErr, { className: 'wbgam-setup__error', alert: true } );
+		} else {
+			window.wbGamAdminRest.clearInvalid( input );
 		}
 	}
 

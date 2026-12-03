@@ -156,7 +156,7 @@ final class CommunityChallengeEngine {
 		// has ever noticed, because a community challenge runs for days.
 		$challenges = self::active_challenges_for_action( (string) $event->action_id );
 		// An action that counts as another (a moderated comment) also moves that action's challenges.
-		$counts_as = (string) ( Registry::get_action( (string) $event->action_id )['counts_as'] ?? '' );
+		$counts_as = Registry::counts_as( (string) $event->action_id );
 		if ( '' !== $counts_as ) {
 			$challenges = array_merge( $challenges, self::active_challenges_for_action( $counts_as ) );
 		}

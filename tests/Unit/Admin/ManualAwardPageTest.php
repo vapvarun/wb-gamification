@@ -38,11 +38,4 @@ class ManualAwardPageTest extends TestCase {
 
 		ManualAwardPage::init();
 	}
-
-	public function test_normalize_points_clamps_to_range(): void {
-		$this->assertSame( 10000, ManualAwardPage::normalize_points( 99999 ) );
-		$this->assertSame( -10000, ManualAwardPage::normalize_points( -99999 ) );
-		$this->assertSame( 0, ManualAwardPage::normalize_points( 0 ) );
-		$this->assertSame( 500, ManualAwardPage::normalize_points( 500 ) );
-	}
 }

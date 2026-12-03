@@ -3,15 +3,15 @@
   "plugin": {
     "slug": "wb-gamification",
     "name": "WB Gamification",
-    "version": "1.6.8",
+    "version": "1.7.0",
     "namespace": "WBGam\\",
     "main_file": "wb-gamification.php",
     "extends": null,
     "extension_hook_fired": "wb_gam_free_loaded"
   },
   "counts": {
-    "rest_endpoints": 80,
-    "rest_endpoint_method_rows": 118,
+    "rest_endpoints": 83,
+    "rest_endpoint_method_rows": 121,
     "ajax_handlers": 0,
     "admin_pages": 16,
     "shortcodes": 18,

@@ -126,6 +126,24 @@ final class PointTypeService {
 	}
 
 	/**
+	 * The point name for use inside a sentence ("track your points").
+	 *
+	 * Answers "what do I put mid-sentence": a name the owner typed is shown as typed (it may be
+	 * a brand, "XP"); the plugin's own default reads in lowercase, in the reader's language.
+	 * For a heading or a label use name_for().
+	 *
+	 * @param int         $amount Amount, for singular or plural.
+	 * @param string|null $slug   Point type; null or '' for the primary type.
+	 * @return string Plain text; escape on output.
+	 */
+	public function name_in_sentence( int $amount, ?string $slug = null ): string {
+		$name = $this->name_for( $amount, $slug );
+		return _n( 'Point', 'Points', abs( $amount ), 'wb-gamification' ) === $name
+			? _n( 'point', 'points', abs( $amount ), 'wb-gamification' )
+			: $name;
+	}
+
+	/**
 	 * An amount with its name: "1 Point", "250 Points", "+10 Karma".
 	 *
 	 * @since 1.6.5
