@@ -749,7 +749,7 @@ final class SetupWizard {
 									</strong>
 									<span class="wbgam-setup__plugin-meta">
 										<?php
-										/* translators: %d: number of actions. */
+										/* translators: %d: number of actions */
 										echo esc_html( sprintf( _n( '%d action', '%d actions', count( $actions ), 'wb-gamification' ), count( $actions ) ) );
 										if ( $penalties ) {
 											/* translators: %d: number of actions that take points back. */

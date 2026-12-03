@@ -1341,7 +1341,7 @@ final class SettingsPage {
 					</select>
 					<p class="wbgam-earn-toolbar__count" aria-live="polite" data-wb-gam-earn-count>
 						<?php
-						/* translators: %d: number of earning actions. */
+						/* translators: %d: number of actions */
 						echo esc_html( sprintf( _n( '%d action', '%d actions', $wb_gam_total, 'wb-gamification' ), $wb_gam_total ) );
 						?>
 					</p>
@@ -1357,7 +1357,7 @@ final class SettingsPage {
 								<span class="wbgam-settings-card__title"><?php echo esc_html( $plugin ); ?></span>
 								<span class="wbgam-settings-card__desc">
 									<?php
-									/* translators: %d = number of actions for this integration */
+									/* translators: %d: number of actions */
 									echo esc_html( sprintf( _n( '%d action', '%d actions', count( $plugin_actions ), 'wb-gamification' ), count( $plugin_actions ) ) );
 									?>
 								</span>
