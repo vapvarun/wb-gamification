@@ -96,7 +96,7 @@ final class BuddyPressNotifications {
 		if ( ! function_exists( 'bp_nouveau_notifications_register_filter' ) ) {
 			return;
 		}
-		$labels = wp_list_pluck( CommunityNotifications::filter_types( array() ), 'label' );
+		$labels                      = wp_list_pluck( CommunityNotifications::filter_types( array() ), 'label' );
 		$labels['weekly_rank_nudge'] = __( 'Weekly rank', 'wb-gamification' );
 		$labels['retention_nudge']   = __( 'Close to the next level', 'wb-gamification' );
 		foreach ( $labels as $action => $label ) {
