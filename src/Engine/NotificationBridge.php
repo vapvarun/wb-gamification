@@ -1460,18 +1460,24 @@ final class NotificationBridge {
 					'points'        => __( 'points', 'wb-gamification' ),
 					'welcome'       => __( 'Welcome aboard!', 'wb-gamification' ),
 					'andBadges'     => $counted(
-						static fn( int $n ): string => sprintf(
-							/* translators: %d: number of badges earned together with the points. */
-							_n( 'and a new badge', 'and %d new badges', $n, 'wb-gamification' ), // phpcs:ignore WordPress.WP.I18n.MissingSingularPlaceholder -- English reads "a new badge" for one.
-							$n
-						)
+						// Exactly one reads "a new badge"; every other count goes through _n with the
+						// number, so languages whose singular form also covers 21, 31... stay correct.
+						static fn( int $n ): string => 1 === $n
+							? __( 'and a new badge', 'wb-gamification' )
+							: sprintf(
+								/* translators: %d: number of badges earned together with the points. */
+								_n( 'and %d new badge', 'and %d new badges', $n, 'wb-gamification' ),
+								$n
+							)
 					),
 					'andChallenges' => $counted(
-						static fn( int $n ): string => sprintf(
-							/* translators: %d: number of challenges finished together with the points. */
-							_n( 'and a challenge done', 'and %d challenges done', $n, 'wb-gamification' ), // phpcs:ignore WordPress.WP.I18n.MissingSingularPlaceholder -- English reads "a challenge" for one.
-							$n
-						)
+						static fn( int $n ): string => 1 === $n
+							? __( 'and a challenge done', 'wb-gamification' )
+							: sprintf(
+								/* translators: %d: number of challenges finished together with the points. */
+								_n( 'and %d challenge done', 'and %d challenges done', $n, 'wb-gamification' ),
+								$n
+							)
 					),
 					'andKudos'      => __( 'and kudos', 'wb-gamification' ),
 					'andRewards'    => $counted(

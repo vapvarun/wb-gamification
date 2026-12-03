@@ -26,7 +26,9 @@ class NotificationToastI18nTest extends TestCase {
 		parent::setUp();
 		Monkey\setUp();
 		Functions\when( 'get_current_user_id' )->justReturn( 7 );
-		Functions\when( '__' )->returnArg( 1 );
+		Functions\when( '__' )->alias(
+			static fn( $s ) => ( 'de_DE' === ( $GLOBALS['wbgam_test_locale'] ?? '' ) && 'and a new badge' === $s ) ? 'und ein neues Abzeichen' : $s
+		);
 		// A fake locale switch: records that the table was built while the recipient's locale was active.
 		$GLOBALS['wbgam_test_locale'] = 'site';
 		Functions\when( 'switch_to_user_locale' )->alias(
@@ -42,12 +44,15 @@ class NotificationToastI18nTest extends TestCase {
 			}
 		);
 		Functions\when( '_n' )->alias(
-			static fn( $s, $p, $n ) => 'de_DE' === $GLOBALS['wbgam_test_locale'] ? ( 1 === (int) $n ? 'und ein neues Abzeichen' : 'und %d neue Abzeichen' ) : ( 1 === (int) $n ? $s : $p )
+			static function ( $s, $p, $n ) {
+				$GLOBALS['wbgam_test_singulars'][] = $s;
+				return 'de_DE' === $GLOBALS['wbgam_test_locale'] ? ( 1 === (int) $n ? 'und %d neues Abzeichen' : 'und %d neue Abzeichen' ) : ( 1 === (int) $n ? $s : $p );
+			}
 		);
 	}
 
 	protected function tearDown(): void {
-		unset( $GLOBALS['wbgam_test_locale'] );
+		unset( $GLOBALS['wbgam_test_locale'], $GLOBALS['wbgam_test_singulars'] );
 		Monkey\tearDown();
 		parent::tearDown();
 	}
@@ -63,5 +68,16 @@ class NotificationToastI18nTest extends TestCase {
 		$this->assertSame( '', $i18n['andBadges'][0] );
 		$this->assertCount( 22, $i18n['andRewards'] );
 		$this->assertIsString( $i18n['andKudos'] );
+	}
+
+	#[Test]
+	public function every_plural_singular_carries_the_number(): void {
+		// Some languages use the singular form for 21, 31... too, so a singular without %d
+		// would print "a new badge" for 21 badges.
+		NotificationBridge::toast_i18n();
+		$this->assertNotEmpty( $GLOBALS['wbgam_test_singulars'] );
+		foreach ( $GLOBALS['wbgam_test_singulars'] as $singular ) {
+			$this->assertStringContainsString( '%d', $singular, $singular );
+		}
 	}
 }
