@@ -143,7 +143,7 @@ Each ability runs through the REST route named in its `endpoint`, so that route'
 | Member | `manage-my-visibility` | Read or change: show my level and points, stay off leaderboards, notification mode |
 | Member | `give-kudos`, `submit-event` | Recognise another member; report an action |
 | Member | `redeem-reward` | Spend points on a reward (destructive) |
-| Owner (`wb_gam_award_manual`) | `award-points`, `deduct-points` | Give or take points with a reason; recorded in the member's history |
+| Owner (`wb_gam_award_manual`) | `award-points`, `deduct-points` | Give or take points (`points`), with a `note` saying why (required to take). The note shows in the member's history and in Recent Manual Awards |
 | Owner (`wb_gam_manage_badges`) | `manage-badges`, `award-badge` | Edit badges; give one by hand |
 | Owner (`wb_gam_manage_rules`) | `set-action` | Switch an action on or off, set its points, type and limits; `DELETE` restores defaults. The answer includes `previous` so the change can be undone |
 | Owner (`wb_gam_manage_challenges`) | `create-challenge`, `end-challenge` | Start or delete a challenge |

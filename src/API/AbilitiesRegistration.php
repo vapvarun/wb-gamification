@@ -441,30 +441,29 @@ final class AbilitiesRegistration {
 			),
 			'wb-gamification/award-points'         => array(
 				'label'       => 'Manually award points',
-				'description' => 'Award points to a user with a custom reason. Bypasses action rules - direct point grant.',
-				'endpoint'    => $base . '/events',
+				'description' => 'Give a member points by hand, with an optional note saying why. Recorded in their points history. Bypasses action rules.',
+				// The hand-award route, as deduct-points uses: POST /events only takes registered actions,
+				// so the 1.7.0 shape (action_id "manual") was refused with "Unknown action" (card 10550216563).
+				'endpoint'    => $base . '/points/award',
 				'methods'     => array( 'POST' ),
 				'parameters'  => array(
-					'action_id' => array(
-						'type'    => 'string',
-						'default' => 'manual',
-					),
-					'user_id'   => array(
+					'user_id'    => array(
 						'type'     => 'integer',
+						'minimum'  => 1,
 						'required' => true,
 					),
-					'metadata'  => array(
-						'type'       => 'object',
-						'properties' => array(
-							'points' => array(
-								'type'     => 'integer',
-								'required' => true,
-							),
-							'reason' => array(
-								'type' => 'string',
-							),
-						),
+					'points'     => array(
+						'type'        => 'integer',
+						'minimum'     => 1,
+						'maximum'     => 100000,
+						'description' => 'The points to give.',
+						'required'    => true,
 					),
+					'note'       => array(
+						'type'        => 'string',
+						'description' => 'Why the points are given. Kept in the points history.',
+					),
+					'point_type' => array( 'type' => 'string' ),
 				),
 				'auth'        => 'cap:wb_gam_award_manual',
 				'category'    => 'gamification',
@@ -665,7 +664,7 @@ final class AbilitiesRegistration {
 			),
 			'wb-gamification/deduct-points'        => array(
 				'label'       => 'Deduct points from a member',
-				'description' => 'Take points from a member with a reason. Recorded in their points history; never below zero.',
+				'description' => 'Take points from a member with a note saying why. Recorded in their points history; never below zero.',
 				'endpoint'    => $base . '/points/award',
 				'methods'     => array( 'POST' ),
 				'parameters'  => array(
@@ -681,10 +680,12 @@ final class AbilitiesRegistration {
 						'description' => 'A negative number: the points to take.',
 						'required'    => true,
 					),
-					'reason'     => array(
-						'type'      => 'string',
-						'minLength' => 1,
-						'required'  => true,
+					// The route's `note` is what the ledger keeps (its `reason` is only the award toast).
+					'note'       => array(
+						'type'        => 'string',
+						'minLength'   => 1,
+						'description' => 'Why the points are taken. Kept in the points history.',
+						'required'    => true,
 					),
 					'point_type' => array( 'type' => 'string' ),
 				),

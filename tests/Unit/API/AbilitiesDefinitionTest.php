@@ -56,7 +56,18 @@ class AbilitiesDefinitionTest extends TestCase {
 			$this->assertTrue( $all[ "wb-gamification/$name" ]['annotations']['destructive'] ?? false, $name );
 		}
 		$this->assertSame( -1, $all['wb-gamification/deduct-points']['parameters']['points']['maximum'] );
-		$this->assertTrue( $all['wb-gamification/deduct-points']['parameters']['reason']['required'] );
+		// The route keeps `note` in the ledger; its `reason` is only the award toast (card 10550216563).
+		$this->assertTrue( $all['wb-gamification/deduct-points']['parameters']['note']['required'] );
+		$this->assertArrayNotHasKey( 'reason', $all['wb-gamification/deduct-points']['parameters'] );
+	}
+
+	public function test_hand_awards_use_the_hand_award_route_and_keep_a_note(): void {
+		$all = AbilitiesRegistration::get_abilities();
+		foreach ( array( 'award-points', 'deduct-points' ) as $name ) {
+			$this->assertStringEndsWith( '/points/award', $all[ "wb-gamification/$name" ]['endpoint'], $name );
+			$this->assertArrayHasKey( 'note', $all[ "wb-gamification/$name" ]['parameters'], $name );
+		}
+		$this->assertSame( 1, $all['wb-gamification/award-points']['parameters']['points']['minimum'] );
 	}
 
 	public function test_owner_abilities_check_the_plugin_capability_their_route_checks(): void {
