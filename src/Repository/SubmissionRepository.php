@@ -158,14 +158,16 @@ final class SubmissionRepository {
 	}
 
 	/**
-	 * Delete one submission.
+	 * Delete one submission that was never approved. An approved one is the record of an award, and a
+	 * moderator approving it while another deletes it must not lose that record (Basecamp 10570384111).
 	 *
 	 * @param int $id Submission ID.
+	 * @return bool False when nothing was deleted (gone, or approved in the meantime).
 	 */
 	public function delete( int $id ): bool {
 		global $wpdb;
 		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
-		return (bool) $wpdb->delete( $wpdb->prefix . 'wb_gam_submissions', array( 'id' => $id ), array( '%d' ) );
+		return (bool) $wpdb->query( $wpdb->prepare( "DELETE FROM {$wpdb->prefix}wb_gam_submissions WHERE id = %d AND status <> 'approved'", $id ) );
 	}
 
 	/**

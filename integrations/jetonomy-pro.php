@@ -21,6 +21,22 @@ if ( ! defined( 'JETONOMY_PRO_VERSION' ) ) {
 	return array();
 }
 
+/*
+ * The vote keys of one poll's voters, from our own ledger: Jetonomy Pro removes the votes before
+ * it fires its delete hooks. The key is computed in SQL exactly as Registry::object_key( $user_id,
+ * $poll_id ) builds it, so the read stays on idx_action_object's action rows and returns only this
+ * poll's voters, not every voter on the site (Basecamp 10570384111).
+ */
+$wb_gam_jt_poll_vote_keys = static function ( int $poll_id ): array {
+	global $wpdb;
+	if ( $poll_id <= 0 ) {
+		return array();
+	}
+	// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- one bounded read inside a delete.
+	$voters = $wpdb->get_col( $wpdb->prepare( "SELECT DISTINCT user_id FROM {$wpdb->prefix}wb_gam_points WHERE action_id = %s AND object_id = CAST( CONV( SUBSTRING( MD5( CONCAT( user_id, ':', %d ) ), 1, 15 ), 16, 10 ) AS UNSIGNED )", 'jetonomy_pro_poll_voted', $poll_id ) );
+	return array_map( static fn( $user_id ): int => \WBGam\Engine\Registry::object_key( (int) $user_id, $poll_id ), $voters );
+};
+
 return array(
 	'plugin'   => 'Jetonomy Pro',
 	'version'  => '1.0.0',
@@ -79,13 +95,15 @@ return array(
 			'once_per_object'   => static fn( int $poll_id, int $user_id ): int => \WBGam\Engine\Registry::object_key( $user_id, $poll_id ),
 			'reverse_on'        => array(
 				'jetonomy_pro_poll_unvoted' => static fn( $poll_id, $user_id ): int => \WBGam\Engine\Registry::object_key( (int) $user_id, (int) $poll_id ),
-				// A deleted poll takes back every voter's points (owner, 2026-12-02). Jetonomy Pro removes
-				// the votes before the hook fires, so the voters come from our own ledger: each member paid
-				// for voting, keyed for this poll; the engine reverses only awards that exist. Basecamp 10552403697.
-				'jetonomy_pro_poll_deleted' => static function ( $poll_id ): array {
+				// A deleted poll takes back every voter's points (owner, 2026-12-02), whether the poll is
+				// deleted from the Polls screen or goes with its topic (Basecamp 10552403697, 10570384111).
+				'jetonomy_pro_poll_deleted' => static fn( $poll_id ): array => $wb_gam_jt_poll_vote_keys( (int) $poll_id ),
+				// A topic is trashed before its poll row is swept, so the poll is still there to look up.
+				'jetonomy_post_deleted'     => static function ( $post_id ) use ( $wb_gam_jt_poll_vote_keys ): array {
 					global $wpdb;
-					$voters = $wpdb->get_col( $wpdb->prepare( "SELECT DISTINCT user_id FROM {$wpdb->prefix}wb_gam_points WHERE action_id = %s", 'jetonomy_pro_poll_voted' ) );
-					return array_map( static fn( $user_id ): int => \WBGam\Engine\Registry::object_key( (int) $user_id, (int) $poll_id ), $voters );
+					// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- indexed lookup inside a delete.
+					$poll_id = (int) $wpdb->get_var( $wpdb->prepare( "SELECT id FROM {$wpdb->prefix}jt_pro_polls WHERE post_id = %d LIMIT 1", (int) $post_id ) );
+					return $wb_gam_jt_poll_vote_keys( $poll_id );
 				},
 			),
 			'async'             => false,

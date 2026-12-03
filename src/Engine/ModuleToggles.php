@@ -178,6 +178,10 @@ final class ModuleToggles {
 			FeatureFlags::update( $flags );
 		}
 
+		// The league engine boots only while its module is on, so a listener of its own
+		// would miss the switch-on itself (Basecamp 10570384111).
+		CohortEngine::on_module_toggled( $slug, $on );
+
 		/**
 		 * Fires after a module is switched on or off, from any screen or route.
 		 *

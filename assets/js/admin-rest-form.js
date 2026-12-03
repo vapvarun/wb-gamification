@@ -190,6 +190,23 @@
 	const FLASH_KEY = 'wbGamAdminFlash';
 	const REVEAL_KEY = 'wbGamAdminReveal';
 
+	/**
+	 * data-wb-gam-rest-reveal="secret": a value the server returns only once (a generated webhook
+	 * secret) is kept for the reload, shown in the page's [data-wb-gam-reveal] banner, and removed
+	 * from storage as soon as it is read.
+	 *
+	 * @param {HTMLElement} el     The form or button that made the request.
+	 * @param {Object}      result The apiFetch result.
+	 */
+	function keepReveal( el, result ) {
+		const reveal = el.dataset.wbGamRestReveal;
+		if ( reveal && result.data && result.data[ reveal ] ) {
+			try {
+				window.sessionStorage.setItem( REVEAL_KEY, String( result.data[ reveal ] ) );
+			} catch ( e ) {}
+		}
+	}
+
 	function applyAfter( after, button, success ) {
 		if ( after === 'reload' ) {
 			try {
@@ -305,15 +322,7 @@
 			const body = ( method === 'GET' || method === 'DELETE' ) ? null : readForm( form );
 			const result = await utils.apiFetch( method, path, body, settings );
 			if ( result.ok ) {
-				// data-wb-gam-rest-reveal="secret": a value the server returns only once (a generated
-				// webhook secret) is kept for the reload, shown in the page's [data-wb-gam-reveal]
-				// banner, and removed from storage as soon as it is read.
-				const reveal = form.dataset.wbGamRestReveal;
-				if ( reveal && result.data && result.data[ reveal ] ) {
-					try {
-						window.sessionStorage.setItem( REVEAL_KEY, String( result.data[ reveal ] ) );
-					} catch ( e ) {}
-				}
+				keepReveal( form, result );
 				utils.toast( success, 'success' );
 				applyAfter( after, submit, success );
 			} else {
@@ -373,15 +382,7 @@
 		try {
 			const result = await utils.apiFetch( method, path, body, settings );
 			if ( result.ok ) {
-				// data-wb-gam-rest-reveal="secret": a value the server returns only once (a generated
-				// webhook secret) is kept for the reload, shown in the page's [data-wb-gam-reveal]
-				// banner, and removed from storage as soon as it is read.
-				const reveal = button.dataset.wbGamRestReveal;
-				if ( reveal && result.data && result.data[ reveal ] ) {
-					try {
-						window.sessionStorage.setItem( REVEAL_KEY, String( result.data[ reveal ] ) );
-					} catch ( e ) {}
-				}
+				keepReveal( button, result );
 				utils.toast( success, 'success' );
 				applyAfter( after, button, success );
 			} else {

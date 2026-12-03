@@ -256,6 +256,15 @@ class EligibilityAndOverviewKpiTest extends TestCase {
 	}
 
 	/**
+	 * Basecamp 10570384111: a spend or a take-back changes points, not who is on the board, so the
+	 * ledger never bumps the member-count stamp (only invalidate_rows(), as awards already do).
+	 */
+	public function test_points_changes_never_recount_the_leaderboard_members(): void {
+		$points = (string) file_get_contents( dirname( __DIR__, 3 ) . '/src/Engine/PointsEngine.php' );
+		$this->assertStringNotContainsString( 'LeaderboardEngine::invalidate_cache()', $points );
+	}
+
+	/**
 	 * Card 10551809525: the hand-award total is its own aggregate over every hand-award id, so it
 	 * does not depend on the top-ten list (which here holds no hand award at all).
 	 */

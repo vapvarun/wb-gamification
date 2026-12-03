@@ -163,8 +163,6 @@ final class CohortEngine {
 
 		// Paged continuation of the above.
 		add_action( self::AS_PROMOTION_HOOK, array( __CLASS__, 'process_promotions' ), 10, 1 );
-
-		add_action( 'wb_gam_module_toggled', array( __CLASS__, 'on_module_toggled' ), 10, 2 );
 	}
 
 	/**

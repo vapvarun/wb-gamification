@@ -721,7 +721,7 @@ final class PointsEngine {
 		// pre-debit total until the cache's own TTL expired. Bump the stamp directly -- the one
 		// side effect debit and award both need, without the other three.
 		if ( ! empty( $result['success'] ) ) {
-			LeaderboardEngine::invalidate_cache();
+			LeaderboardEngine::invalidate_rows(); // Points changed, who is on the board did not (Basecamp 10570384111).
 		}
 
 		return $result;
@@ -1586,7 +1586,7 @@ final class PointsEngine {
 			foreach ( array_keys( $users ) as $user_id ) {
 				LevelEngine::maybe_level_up( (int) $user_id );
 			}
-			LeaderboardEngine::invalidate_cache();
+			LeaderboardEngine::invalidate_rows(); // Points changed, who is on the board did not (Basecamp 10570384111).
 		}
 
 		return $written;

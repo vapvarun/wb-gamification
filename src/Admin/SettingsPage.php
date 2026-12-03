@@ -329,7 +329,11 @@ final class SettingsPage {
 			update_option( 'wb_gam_rank_automation_rules', wp_json_encode( array_values( $existing_rules ) ) );
 			add_settings_error( 'wb_gamification', 'saved', __( 'Automation rule added.', 'wb-gamification' ), 'success' );
 		} else {
-			add_settings_error( 'wb_gamification', 'rule_invalid', __( 'The rule was not added. Choose a level, an action and its target.', 'wb-gamification' ) );
+			$wb_gam_role = sanitize_key( $raw['role'] ?? '' );
+			$wb_gam_msg  = ( 'change_wp_role' === sanitize_key( $raw['action_type'] ?? '' ) && get_role( $wb_gam_role ) && ! isset( self::automation_roles()[ $wb_gam_role ] ) )
+				? __( 'The rule was not added. That role can manage the site or its people, so a rank rule cannot hand it out.', 'wb-gamification' )
+				: __( 'The rule was not added. Choose a level, an action and its target.', 'wb-gamification' );
+			add_settings_error( 'wb_gamification', 'rule_invalid', $wb_gam_msg );
 		}
 	}
 
@@ -753,14 +757,25 @@ final class SettingsPage {
 	}
 
 	/**
-	 * Roles a rank rule may add: every role on this site except Administrator,
-	 * so earning points can never hand out full control of the site.
+	 * Capabilities that put the site or its people in someone's hands. A role holding any of
+	 * them is never handed out by a rank rule (Basecamp 10570384111).
+	 */
+	private const PRIVILEGED_CAPS = array( 'manage_options', 'promote_users', 'edit_users', 'create_users', 'delete_users', 'activate_plugins', 'install_plugins', 'edit_plugins', 'edit_themes', 'manage_network' );
+
+	/**
+	 * Roles a rank rule may add: every role on this site that holds no privileged capability,
+	 * so earning points can never hand out control of the site or its people.
+	 * Read at save time and again when a rule runs, so an older saved rule cannot grant one either.
 	 *
 	 * @return array<string, string> Role slug => translated name.
 	 */
 	public static function automation_roles(): array {
-		$roles = array_map( 'translate_user_role', wp_roles()->get_names() );
-		unset( $roles['administrator'] );
+		$roles = array();
+		foreach ( wp_roles()->role_objects as $slug => $role ) {
+			if ( ! array_intersect( self::PRIVILEGED_CAPS, array_keys( array_filter( (array) $role->capabilities ) ) ) ) {
+				$roles[ $slug ] = translate_user_role( wp_roles()->role_names[ $slug ] ?? $slug );
+			}
+		}
 		return $roles;
 	}
 

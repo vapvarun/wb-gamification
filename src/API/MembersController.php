@@ -1256,6 +1256,11 @@ class MembersController extends WP_REST_Controller {
 			return new WP_Error( 'rest_user_invalid', __( 'Member not found.', 'wb-gamification' ), array( 'status' => 404 ) );
 		}
 
+		// The member chose to hide their level and points from others (Basecamp 10570384111).
+		if ( ! Privacy::can_view_standing( $user_id ) ) {
+			return new WP_Error( 'wb_gam_standing_hidden', __( 'This member keeps their level and points private.', 'wb-gamification' ), array( 'status' => 403 ) );
+		}
+
 		$points = PointsEngine::get_total( $user_id );
 		$level  = LevelEngine::get_level_for_user( $user_id );
 		$next   = LevelEngine::get_next_level( $user_id );

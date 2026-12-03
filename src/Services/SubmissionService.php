@@ -252,11 +252,13 @@ final class SubmissionService {
 		if ( ! $row ) {
 			return new WP_Error( 'wb_gam_not_found', __( 'Submission not found.', 'wb-gamification' ), array( 'status' => 404 ) );
 		}
+		$kept = new WP_Error( 'wb_gam_approved_kept', __( 'An approved submission stays as the record of its points. To take the points back, revoke them in the member\'s points history.', 'wb-gamification' ), array( 'status' => 409 ) );
 		if ( 'approved' === $row['status'] ) {
-			return new WP_Error( 'wb_gam_approved_kept', __( 'An approved submission stays as the record of its points. To take the points back, revoke them in the member\'s points history.', 'wb-gamification' ), array( 'status' => 409 ) );
+			return $kept;
 		}
+		// Nothing deleted: another moderator approved it a moment ago (kept), or deleted it (done).
 		if ( ! $this->repo->delete( $id ) ) {
-			return new WP_Error( 'wb_gam_delete_failed', __( 'Could not delete the submission.', 'wb-gamification' ), array( 'status' => 500 ) );
+			return $this->repo->find( $id ) ? $kept : true;
 		}
 		return true;
 	}

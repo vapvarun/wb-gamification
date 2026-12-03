@@ -270,8 +270,9 @@ final class RankAutomation {
 			return;
 		}
 
-		// Only add if the role exists and user doesn't already have it.
-		if ( get_role( $role ) && ! in_array( $role, (array) $user->roles, true ) ) {
+		// Only a role a rule may hand out (never a privileged one, even from a rule saved before
+		// 1.7.1 or added through the filter), and only if the user doesn't already have it.
+		if ( isset( \WBGam\Admin\SettingsPage::automation_roles()[ $role ] ) && ! in_array( $role, (array) $user->roles, true ) ) {
 			$user->add_role( $role );
 		}
 	}

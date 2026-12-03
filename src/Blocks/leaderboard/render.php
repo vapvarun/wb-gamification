@@ -249,7 +249,7 @@ BlockHooks::before( 'leaderboard', $wb_gam_attrs );
 		$wb_gam_visible_ids = array_column( $wb_gam_rows, 'user_id' );
 		if ( ! in_array( $wb_gam_current_uid, $wb_gam_visible_ids, true ) ) {
 			$wb_gam_my_rank = LeaderboardEngine::get_user_rank( $wb_gam_current_uid, $wb_gam_period, $wb_gam_scope_type, $wb_gam_scope_id, $wb_gam_resolved_pt );
-			if ( ! empty( $wb_gam_my_rank ) && (int) ( $wb_gam_my_rank['points'] ?? 0 ) > 0 ) :
+			if ( ! empty( $wb_gam_my_rank ) && (int) ( $wb_gam_my_rank['points'] ?? 0 ) > 0 && (int) ( $wb_gam_my_rank['rank'] ?? 0 ) > 0 ) :
 				?>
 				<div class="wb-gam-leaderboard__my-rank">
 					<span class="wb-gam-leaderboard__my-rank-label"><?php esc_html_e( 'Your rank', 'wb-gamification' ); ?></span>

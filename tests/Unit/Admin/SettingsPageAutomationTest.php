@@ -25,8 +25,19 @@ class SettingsPageAutomationTest extends TestCase {
 		Functions\when( 'translate_user_role' )->returnArg();
 		Functions\when( 'wp_roles' )->justReturn(
 			new class() {
+				public array $role_names = array( 'administrator' => 'Administrator', 'editor' => 'Editor', 'contributor' => 'Contributor', 'site_helper' => 'Site helper' );
+				public array $role_objects;
+				public function __construct() {
+					$caps               = array(
+						'administrator' => array( 'manage_options' => true, 'edit_posts' => true ),
+						'editor'        => array( 'edit_others_posts' => true, 'edit_posts' => true ),
+						'contributor'   => array( 'edit_posts' => true ),
+						'site_helper'   => array( 'promote_users' => true, 'read' => true ), // A custom role that can hand out roles.
+					);
+					$this->role_objects = array_map( static fn( $c ) => (object) array( 'capabilities' => $c ), $caps );
+				}
 				public function get_names(): array {
-					return array( 'administrator' => 'Administrator', 'editor' => 'Editor', 'contributor' => 'Contributor' );
+					return $this->role_names;
 				}
 			}
 		);
@@ -86,6 +97,12 @@ class SettingsPageAutomationTest extends TestCase {
 	public function test_normalize_rule_rejects_administrator(): void {
 		$this->assertNull( SettingsPage::normalize_automation_rule( array( 'trigger_level_id' => '5', 'action_type' => 'change_wp_role', 'role' => 'administrator' ) ) );
 		$this->assertArrayNotHasKey( 'administrator', SettingsPage::automation_roles() );
+	}
+
+	/** Basecamp 10570384111: any role that can manage the site or its people is refused, not only Administrator. */
+	public function test_a_custom_role_with_a_privileged_capability_is_never_handed_out(): void {
+		$this->assertNull( SettingsPage::normalize_automation_rule( array( 'trigger_level_id' => '5', 'action_type' => 'change_wp_role', 'role' => 'site_helper' ) ) );
+		$this->assertSame( array( 'editor', 'contributor' ), array_keys( SettingsPage::automation_roles() ) );
 	}
 
 	public function test_normalize_rule_send_bp_message(): void {
