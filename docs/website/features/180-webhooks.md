@@ -17,12 +17,12 @@ Outbound Webhooks let WB Gamification send real-time event data to external serv
 
 ## Creating a Webhook
 
-1. Go to **WB Gamification → Webhooks → Add Webhook**.
+1. Go to **Gamification > Tools > Webhooks** and find the **Add webhook** form.
 2. Enter the **destination URL** (your Zapier webhook URL, Make webhook, etc.).
 3. Check the **events** you want this endpoint to receive.
-4. Click **Save**. If you left **Secret** blank, the plugin generates one and shows it once at the top of the page with a **Copy** button. Add it to the receiving site straight away: it is not shown again. To change it, delete the webhook and add it again.
+4. Click **Save**. A secret you type must be at least 16 characters. If you left **Secret** blank, the plugin generates one and shows it once at the top of the page with a **Copy** button. Add it to the receiving site straight away: it is not shown again. To change it, delete the webhook and add it again.
 
-The destination must be a public `https://` address. WB Gamification refuses an address that is not https, a host it cannot find, and any address that points at your own server or a private network, and the message tells you which one it is. Deliveries use WordPress's safe request, so a webhook cannot reach internal services.
+The destination must be a public `https://` address. WB Gamification refuses an address that is not https, a host it cannot find, and any address that points at your own server or a private network. The reason shows right under the field that caused it, so you can correct it and save again. Deliveries use WordPress's safe request, so a webhook cannot reach internal services.
 
 A webhook keeps the active setting you choose. Editing a paused webhook does not turn it back on.
 
@@ -58,4 +58,4 @@ Always verify signatures before processing webhook data. Reject any request wher
 
 ## Admin Management
 
-View all registered webhooks, their last delivery status, and recent delivery logs at **WB Gamification → Webhooks**. You can pause, edit, or delete any webhook from this screen.
+View all registered webhooks, their last delivery status, and recent delivery logs at **Gamification > Tools > Webhooks**. You can pause, edit, or delete any webhook from this screen. Deleting asks you to confirm, then removes the row at once; when you delete the last webhook, the empty state shows again.

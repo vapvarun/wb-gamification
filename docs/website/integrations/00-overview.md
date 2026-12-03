@@ -39,9 +39,9 @@ Once an integrated plugin is active, its actions appear immediately in:
 - The points engine (with default point values you can override)
 - Badge award conditions
 - Challenge target conditions
-- The Actions admin screen (**WB Gamification → Actions**)
+- The Actions admin screen (**Gamification > Earning > Actions and points**)
 
-Default point values are set per action in each manifest. You can override any default from **WB Gamification → Actions → Edit**.
+Default point values are set per action in each manifest. You can override any default from **Gamification > Earning > Actions and points**.
 
 ## Checking Integration Status
 

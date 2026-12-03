@@ -68,7 +68,7 @@ When a streak resets, the previous streak length is saved as the member's **long
 
 ## Managing Streaks (Admin)
 
-**Gamification > Rewards > Streaks** lists every member with a streak, ranked by current streak. Members with the same current streak are ordered by their longest streak, then by who was active most recently.
+**Gamification > Rewards > Streaks** lists every member with a streak, ranked by current streak, with a **Rank** column showing each member's position. Members with the same current streak are ordered by their longest streak, then by who was active most recently. Dates on this screen are shown in your site's time zone.
 
 - **Adjust** sets a member's current streak, for example when they report a missed day that should have counted.
 - **Reset** sets the current streak to 0. The longest-streak record is kept.

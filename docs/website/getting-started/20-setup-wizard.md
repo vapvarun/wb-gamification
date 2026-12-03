@@ -44,13 +44,13 @@ Actions that take points away carry a **Takes points** label.
 This step shows what you already have. Change any of it later under **Rewards**.
 
 - **Levels**: your site's level names and the points each one needs. **Edit level names and points** opens the Levels screen in a new tab.
-- **Badges**: how many badges are in your library. **Open the badge library** opens it in a new tab.
+- **Badges**: how many badges your members will see in the library, the same count shown to them. **Open the badge library** opens it in a new tab.
 - **Leaderboard**: when Jetonomy is active, choose **Gamification leaderboard** or **Let Jetonomy run it**. Without Jetonomy, the Gamification leaderboard is used.
 - **Public profile pages**: show members' points, badges and level to others. Each member can still hide their own. This switch is hidden when your community plugin already controls profile privacy.
 
 ## Step 4: Review and Launch
 
-A summary lists the plugins rewarded, the number of actions on and the pace, and your rewards. Each line has a **Change** link back to its step.
+A summary lists the plugins rewarded, the number of actions on and the pace, the daily login bonus (on by default, and how many points it gives), and your rewards. Each line has a **Change** link back to its step.
 
 Choose your emails:
 
@@ -60,7 +60,7 @@ Choose your emails:
 | **Badge email** | Off. Members already see a toast. |
 | **Weekly recap** | On. One email a week with their points and rank. |
 
-**Send me a test toast** gives your own account 10 points, so you can see the toast on the front of your site.
+**Send me a test toast** shows you a sample toast, so you can see how it looks on the front of your site. It is a preview only: no points are awarded and nothing is added to anyone's history.
 
 A blank amount, or one outside 0 to 9,999, stops **Continue** and **Launch** and shows a message beside the field. Use 0 for no points. Click **Launch gamification** to save. Members start earning from their next action. Nothing is awarded for past activity.
 

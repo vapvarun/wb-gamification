@@ -138,12 +138,12 @@ Each ability runs through the REST route named in its `endpoint`, so that route'
 | Who | Ability | What it does |
 |---|---|---|
 | Anyone | `read-leaderboard`, `read-badges`, `read-actions`, `read-levels`, `list-rewards` | Read the boards and catalogs |
-| Anyone (own data when logged in) | `read-member`, `read-member-points`, `read-member-level`, `read-member-badges`, `read-member-streak`, `read-challenges` | A member's standing. Leave `id` out to read your own |
+| Anyone (own data when logged in) | `read-member`, `read-member-points`, `read-member-level`, `read-member-badges`, `read-member-streak`, `read-challenges` | A member's standing. Leave `id` out to read your own. A member who unticked "Show my level and points" is never shown to another viewer (admins excepted) |
 | Member | `read-member-history`, `read-my-rank`, `read-my-kudos`, `read-my-redemptions` | Your points history (paged), rank, kudos and redemptions |
 | Member | `manage-my-visibility` | Read or change: show my level and points, stay off leaderboards, notification mode |
 | Member | `give-kudos`, `submit-event` | Recognise another member; report an action |
 | Member | `redeem-reward` | Spend points on a reward (destructive) |
-| Owner (`wb_gam_award_manual`) | `award-points`, `deduct-points` | Give or take points (`points`), with a `note` saying why (required to take). The note shows in the member's history and in Recent Manual Awards |
+| Owner (`wb_gam_award_manual`) | `award-points`, `deduct-points` | Give or take points (`points`), with a `note` saying why (required to take). Up to 10,000 points per member in one call. The note shows in the member's history and in Recent Manual Awards |
 | Owner (`wb_gam_manage_badges`) | `manage-badges`, `award-badge` | Edit badges; give one by hand |
 | Owner (`wb_gam_manage_rules`) | `set-action` | Switch an action on or off, set its points, type and limits; `DELETE` restores defaults. The answer includes `previous` so the change can be undone |
 | Owner (`wb_gam_manage_challenges`) | `create-challenge`, `end-challenge` | Start or delete a challenge |

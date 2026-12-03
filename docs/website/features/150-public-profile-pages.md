@@ -17,7 +17,7 @@ The browser tab shows the member's display name. That is the whole page - there 
 
 As of 1.5.2 public profiles are **on by default (opt-out)**. Three layers:
 
-1. **Site-wide setting** - admin can disable public profiles entirely (Settings → Privacy). This kill switch always wins.
+1. **Site-wide setting** - admin can disable public profiles entirely (**Gamification > Experience > Profiles and habits**). This kill switch always wins.
 2. **Member preference** - each member can opt out by setting the per-user `wb_gam_profile_public` flag to `0`. An unset/empty value means public.
 3. **Per-section toggles** - a member can show their badges but hide their streak, etc.
 
@@ -29,22 +29,25 @@ A profile that is opted out (per-user flag `0`) shows a short page that says "Th
 
 ## URL Structure
 
-There is one URL: `/u/{user_login}`. It always shows the full page above; there is no `/badges`-only or per-year variant. The slug uses `user_login` (the WordPress login name), which is stable - username changes are not allowed in WordPress core, so the URL never breaks. The `u` prefix is configurable under **Gamification > Experience > Profiles and habits > Slug base**; re-save Permalinks after changing it.
+There is one profile page per member. It always shows the full page above; there is no `/badges`-only or per-year variant. The address uses `user_login` (the WordPress login name), which is stable - WordPress core does not allow username changes, so the link never breaks.
+
+- **Pretty permalinks** (any setting except Plain): `/u/{user_login}`. The `u` prefix is configurable under **Gamification > Experience > Profiles and habits > Slug base**; re-save Permalinks after changing it.
+- **Plain permalinks**: the page works too, at the plain query address the plugin builds for you. Every profile and badge-share link the plugin prints uses the right form for your setting, so no link points at a page that doesn't exist.
+
+## Theme Header and Footer
+
+The profile page and the badge share page use your theme's own header and footer. On block themes (such as Twenty Twenty-Five) the plugin draws the theme's header and footer template parts; on classic themes it uses the theme's regular header and footer. Either way the page looks like the rest of your site.
 
 ## SEO + Social
 
 Each profile page renders:
 
-- **OG meta tags** - `og:title`, `og:description`, `og:image` (auto-generated card)
-- **Twitter Card meta** - same as OG
-- **Schema.org JSON-LD** - `Person` type with name, avatar, badges as `Achievement` items
+- **Open Graph tags** - `og:title`, `og:description`, `og:url`, `og:type` (profile) and `og:image`, which is the member's avatar
+- **Twitter Card** - a summary card
+- **Schema.org JSON-LD** - a `Person` with the member's name, avatar, page address and the same description
 - **Canonical URL** - points to the profile page so duplicate-content scoring stays clean
 
-This means a member sharing their profile to LinkedIn, Twitter, Facebook gets a rich preview card with their avatar, name, and top achievement.
-
-## Auto-Generated OG Image
-
-The profile generates a dynamic 1200×630 OG image showing the member's avatar, name, point total, and top badge. The image is cached for 24 hours per member and regenerates when their stats change significantly.
+The description reads, for example, "Sam has earned 1,250 points, 8 badges, and reached Contributor." If the member unticked "Show my level and points on my profile", the share preview shows the badge count only, the same as the page itself, so their points and level are never shown to other people or to search engines.
 
 ## BuddyPress Coexistence
 
@@ -52,7 +55,7 @@ If BuddyPress is active, the profile URL `/members/{user}/` continues to work fo
 
 ## Configuration
 
-Settings → Privacy → Public Profiles.
+**Gamification > Experience > Profiles and habits** > Public profile pages.
 
 | Setting | Default |
 |---|---|

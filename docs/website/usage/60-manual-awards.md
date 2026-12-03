@@ -25,9 +25,9 @@ Examples:
 
 ### Reason / Note
 
-Optional. A short note stored with the award entry and shown in the recent history table below. Maximum 200 characters.
+Optional. A short note stored with the award or deduction. Maximum 200 characters.
 
-The note is visible only to admins. It is not shown to the member.
+The note is kept with the entry: it shows in the recent history table below and in the member's own points history, so the member can see why their balance changed. Write it as you would want the member to read it.
 
 Use this to document why you made the adjustment. Examples from the form placeholder: "Contest winner," "Support bonus," "Policy violation."
 
@@ -46,7 +46,7 @@ The table below the form shows the 20 most recent manual awards. Each row shows:
 
 > Each row shows the note entered with that award or deduction. Awards made before version 1.6.6 kept only a member's latest note, so those older rows show no note.
 
-After you press **Award Points**, the page reloads and confirms "Points awarded." at the bottom of the screen.
+After you press **Award Points**, the page confirms "Points updated. The change is in the member's history." The same message shows for an award and a deduction.
 
 ## Common use cases
 
@@ -64,6 +64,6 @@ Give new members a 25-point welcome bonus to help them reach the first level thr
 
 ## Notes
 
-- You cannot award more than ±10,000 points per form submission. For larger adjustments, submit the form multiple times.
+- You cannot award or deduct more than 10,000 points per member in one action. The same limit applies to the bulk award form and to the REST API, so a mistyped extra zero is refused rather than saved. For larger adjustments, submit the form more than once.
 - Deducting points below zero is possible. A member's total can go negative if you deduct more than they have earned.
 - All manual awards appear in the points log alongside automatic events.

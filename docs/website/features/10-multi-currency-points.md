@@ -22,7 +22,9 @@ Each currency has:
 - **Icon** - optional Lucide icon name; each balance shows its own currency's icon in the members directory, the profile, the leaderboard, the status bar and the Member Points block
 - **Default flag** - exactly one currency is the site default; if action manifests don't specify, this is what they award
 
-The default site has one currency: `points`, named Points / Point. To add more, go to **Gamification → Point Types** and create them. To rename a currency (including the default), or change its description or icon, use **Edit** on its row. The icon shows next to the name in the table.
+The default site has one currency: `points`, named Points / Point. To add more, go to **Gamification > Earning > Point types** and create them. To rename a currency (including the default), or change its description or icon, use **Edit** on its row. The icon shows next to the name in the table.
+
+Renaming the default currency renames it everywhere members read it: the Hub ("ways to earn Stars", "Your recent Star activity"), the points, level, leaderboard, streak, history, recap and submission blocks, toasts and emails. Set both the display name and the name for one, so a single unit reads correctly too (otherwise one Star shows as "1 Point").
 
 Once created, you can:
 
@@ -49,12 +51,14 @@ Conversions let a member trade one currency for another. Common patterns:
 - **Reputation → privileges** - "unlock moderation tools at 1000 rep"
 - **Currency rebalancing** - admin migrates a community from `points` to `xp`
 
-Each conversion is configured in **Settings → Conversions** with:
+Each conversion is configured in **Gamification > Earning > Conversions** with:
 
 - Source currency + target currency
 - Conversion rate (`from` per `to`, e.g., `10 → 1`)
 - Whether members can self-convert or only admins
 - Optional minimum balance to convert (anti-spam)
+
+Before a member confirms a conversion, the preview shows exactly what they will receive after the rate and any rounding, so the result never differs from the preview.
 
 Conversions are **atomic**: the source debit and target credit happen in a single MySQL transaction with a row-level lock on the user's balance row. If the operation fails midway, both rows roll back. The same `event_id` links the two ledger rows so audit trails show the conversion as a coupled pair.
 
@@ -73,7 +77,7 @@ Set the currency for an action via the action manifest entry:
 
 If `point_type` is omitted, the action awards the site default currency.
 
-The site owner can override per-action via the Settings → Points page - change the **Currency** dropdown next to each action's point value (shown once you have more than one currency). The award lands in the currency you pick, and saving the tab does not switch actions off. Deleting a currency clears the choice on every action that used it; those actions go back to the currency their manifest sets, or the default currency.
+The site owner can override per-action in **Gamification > Earning > Actions and points** - change the **Currency** dropdown next to each action's point value (shown once you have more than one currency). The award lands in the currency you pick, and saving the tab does not switch actions off. Deleting a currency clears the choice on every action that used it; those actions go back to the currency their manifest sets, or the default currency.
 
 ## Materialised Totals
 
@@ -85,7 +89,7 @@ Currencies inherit the same export/erasure rules as the default points engine. A
 
 ## Configuration
 
-Settings → Point Types and Settings → Conversions.
+**Gamification > Earning > Point types** and **Gamification > Earning > Conversions**.
 
 | Setting | Default |
 |---|---|

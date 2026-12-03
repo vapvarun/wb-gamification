@@ -4,7 +4,7 @@ The Redemption Store lets members spend their accumulated points on rewards you 
 
 ## Creating a Reward Item
 
-1. Go to **WB Gamification → Redemption Store → Add Reward**.
+1. Go to **Gamification > Rewards > Redemption store** and use the reward form.
 2. Enter a **title** and **description** visible to members.
 3. Set the **points cost** required to redeem.
 4. Choose a **reward type**:
@@ -27,7 +27,7 @@ For discount reward types, a WooCommerce coupon code is generated automatically 
 
 ## Transaction Log
 
-Every redemption is recorded with the member ID, reward ID, points spent, timestamp, and fulfillment status. View the log at **WB Gamification → Redemption Store → Transactions**.
+Every redemption is recorded with the member ID, reward ID, points spent, timestamp, and fulfillment status. View the log at **Gamification > Rewards > Redemption store**, in the **Recent Redemptions** card.
 
 ## Stock Management
 

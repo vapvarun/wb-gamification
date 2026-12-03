@@ -8,7 +8,7 @@ Individual challenges are per-member: each person has their own progress bar and
 
 ## Creating a Community Challenge
 
-1. Go to **WB Gamification → Community Challenges → Add New**.
+1. Go to **Gamification > Rewards > Challenges**, open the **Community Challenges** tab and use its form.
 2. Set a **title** and **description** visible to members.
 3. Choose the **action** that contributes to progress (any registered gamification action, e.g., `bp_activity_update`).
 4. Set the **target count** - total number of qualifying actions needed.

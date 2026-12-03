@@ -10,7 +10,11 @@ An excluded member:
 
 - **Keeps any points they already earned** - nothing is deleted.
 - **Stops accruing new points, badges, levels, and streaks** - every award path is blocked, not just the obvious ones.
-- **Is hidden from leaderboards** - they no longer appear in the leaderboard or top-members surfaces.
+- **Is hidden from leaderboards and counts** - they no longer appear on any leaderboard or top-members surface, and are left out of member counts.
+- **Gets nothing from group grants** - bulk awards, badge awards, the daily login bonus and approved submissions all skip them.
+- **Is told why** - on the Hub they see a short notice that their points are not being recorded, instead of a nudge to earn more.
+
+Saving this screen refreshes the leaderboards at once, so a newly excluded role drops off straight away.
 
 Exclusion is enforced at the single award choke point in `PointsEngine::user_can_earn()`, so it covers both the synchronous and the asynchronous (Action Scheduler) award paths and every caller. Logged-out visitors never earn.
 

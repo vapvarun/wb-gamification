@@ -318,7 +318,7 @@ Returns HTTP 201 on success.
 
 ### DELETE /points/{id}
 
-Revoke a specific points ledger row. The event record is preserved (events are immutable); only the points side-effect is removed.
+Revoke a specific points ledger row. The event record is preserved (events are immutable); only the points side-effect is removed. Revoking a spend row (a reward purchase or conversion) gives the points back to the balance without adding them to the member's earned total; revoking an earned row lowers both, and the member's level is checked again.
 
 ```bash
 curl -X DELETE https://example.com/wp-json/wb-gamification/v1/points/99 \

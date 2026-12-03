@@ -49,6 +49,10 @@
       "description": "What changed in each release and what you should do after updating.",
       "pages": [
         {
+          "slug": "10-whats-new-in-1-7-1",
+          "title": "What's New in 1.7.1"
+        },
+        {
           "slug": "05-whats-new-in-1-7-0",
           "title": "What's New in 1.7.0"
         },

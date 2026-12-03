@@ -19,13 +19,13 @@ This appears inside each member list item, adjacent to the member's name and ava
 The badge only appears under two conditions:
 
 1. The member has earned a level (i.e., `wb_gam_level_name` user meta is set and non-empty).
-2. The member has not opted out of showing their rank (`wb_gam_member_prefs.show_rank` is not `0`).
+2. The viewer may see the member's standing: the member has not unticked "Show my level and points on my profile", or the viewer is that member or a site admin.
 
 Members who have never earned any points - and therefore have no level assigned - show no badge at all. "Newcomer" (the default starting level) will appear once the user meta is written, which happens on the first level-up evaluation.
 
 ## Opt-Out Behaviour
 
-The directory badge respects the same `show_rank` preference as the profile header. If a member sets `show_rank = 0` in `wb_gam_member_prefs`, their badge is hidden from both the profile header and the directory listing.
+The directory badge follows the same rule as every other place the plugin shows standing. If a member unticks "Show my level and points on my profile" (`show_rank = 0`), other visitors no longer see their badge in the profile header or the directory listing. The member and site admins still do.
 
 A `NULL` value (no row in the preferences table) defaults to visible.
 

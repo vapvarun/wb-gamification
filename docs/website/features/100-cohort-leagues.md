@@ -26,7 +26,7 @@ The cohort model also prevents discouragement. A member with 200 points never ap
 
 ## Setup
 
-1. Go to **WB Gamification → Leagues** to configure tier names, cohort size, and promotion/demotion thresholds.
-2. The engine runs its weekly sort automatically via WordPress cron.
+1. Go to **Gamification > Rewards > Leagues** to configure tier names, cohort size, and promotion/demotion thresholds.
+2. The engine runs its weekly sort automatically in the background.
 
-Cohort Leagues are enabled by default. To turn them off site-wide, set the `cohort_leagues` key to `false` in the `wb_gam_features` option (or via the `wb_gam_feature_flags` filter).
+Cohort Leagues are on by default. Switch them on or off in **Gamification > Tools > Modules** (Cohort leagues). Switching them on forms this week's groups straight away, so members don't wait for the next Monday to be placed.

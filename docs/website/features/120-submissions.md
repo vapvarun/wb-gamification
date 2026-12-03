@@ -37,11 +37,19 @@ A plugin that adds actions can mark one as submittable in its action definition 
 
 Visitors who are not logged in see a prompt to log in instead of the form.
 
+A member can't send the same thing twice while it waits: an exact duplicate of a pending submission is refused with "You already sent this for review. It is waiting for a decision."
+
 ## Admin Flow
 
 Go to **Gamification > Members > Submissions**.
 
 The queue lists every pending submission with the member, the action, the details and any link. Each row has **Approve** and **Reject** buttons. Approving pays the points set for the action and runs everything that follows from them: badges, level-ups and streaks. Rejecting records your reason for the member.
+
+If an approval can't pay points, it tells you why instead of failing quietly: the member is excluded from earning (include them under **Members** first, or reject it), or the action no longer exists (reject it instead).
+
+**Delete** removes a pending or rejected submission for good; the member is not told. An approved submission stays as the record of its points. To take those points back, revoke them in the member's points history.
+
+If another moderator approves or deletes the same submission a moment before you, your action is safely refused and the queue shows its current state.
 
 ## Daily Limit
 

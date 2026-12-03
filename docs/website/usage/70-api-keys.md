@@ -19,7 +19,7 @@ Click **Generate Key**.
 
 The full API key is shown once in a notice at the top of the page immediately after generation. It will not be shown again. Click **Copy** beside it and store it securely (a password manager or secrets vault).
 
-After you navigate away from the page, the key table shows only the first 12 characters followed by `...` - enough to identify the key but not enough to use it.
+The new key also appears in the table straight away, even when it is your first key. After you navigate away from the page, the table shows only the first 12 characters followed by `...` - enough to identify the key but not enough to use it.
 
 ## The Active Keys Table
 
@@ -35,13 +35,13 @@ After you navigate away from the page, the key table shows only the first 12 cha
 
 ## Revoking a key
 
-Click **Revoke** next to an active key. The key remains in the table with a "Revoked" status badge. Requests sent with a revoked key are rejected with a 401 response. The remote site is immediately locked out without deleting the audit record.
+Click **Revoke** next to an active key and confirm the prompt. The key remains in the table with a "Revoked" status badge and the page confirms "API key revoked." Requests sent with a revoked key are rejected with a 401 response. The remote site is immediately locked out without deleting the audit record.
 
 Use revoke when you suspect a key has been compromised but want to keep the entry visible for review.
 
 ## Deleting a key
 
-Click **Delete** next to any key (active or revoked) and confirm the prompt. The key is permanently removed from the database. Unlike revoking, this removes the record entirely.
+Click **Delete** next to any key (active or revoked) and confirm the prompt. The key is permanently removed from the database and its row disappears at once; when you delete the last key, the table's empty state shows again. Unlike revoking, this removes the record entirely.
 
 Use delete to clean up keys from decommissioned sites.
 
