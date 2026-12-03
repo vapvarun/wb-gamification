@@ -307,7 +307,9 @@ final class UtcStorageMigration {
 		delete_option( self::STATE_OPTION );
 		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
 		$wpdb->query( "DELETE FROM {$wpdb->options} WHERE option_name LIKE '\\_transient\\_wb\\_gam\\_analytics\\_%' OR option_name LIKE '\\_transient\\_timeout\\_wb\\_gam\\_analytics\\_%'" );
-		wp_cache_flush();
+		// The rows above were deleted in SQL: drop the copies the object cache may still hold.
+		wp_cache_delete( 'alloptions', 'options' );
+		Engine::flush_plugin_cache();
 	}
 
 	/**

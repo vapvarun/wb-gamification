@@ -337,6 +337,9 @@ cat > "${EXCLUDES_FILE}" <<'EXCLUDES_EOF'
 .contract-audit-baseline.json
 .wbcom-i18n.json
 .wbcom-i18n-glossary.json
+.gate-check-allow
+.time-standard-allow
+.core-first-allow
 .idea/
 .vscode/
 .husky/

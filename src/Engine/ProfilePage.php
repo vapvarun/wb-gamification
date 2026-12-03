@@ -287,9 +287,10 @@ final class ProfilePage {
 			'description'      => $desc,
 			'mainEntityOfPage' => $page_url,
 		);
-		printf(
-			'<script type="application/ld+json">%s</script>' . "\n",
-			wp_json_encode( $jsonld, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE )
+		// JSON_HEX_TAG/AMP: a display name or bio holding "</script>" must never close the tag (stored XSS).
+		wp_print_inline_script_tag(
+			(string) wp_json_encode( $jsonld, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_HEX_TAG | JSON_HEX_AMP ),
+			array( 'type' => 'application/ld+json' )
 		);
 	}
 

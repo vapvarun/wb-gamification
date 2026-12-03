@@ -289,7 +289,7 @@ final class MemberData {
 
 		// Removing a member's badges changes every badge's rarity, and their points change the boards.
 		BadgeEngine::flush_rarity_cache();
-		wp_cache_flush();
+		Engine::flush_plugin_cache();
 
 		/**
 		 * Fires after a member's gamification data has been purged.
@@ -491,7 +491,7 @@ final class MemberData {
 
 		if ( $removed ) {
 			BadgeEngine::flush_rarity_cache();
-			wp_cache_flush();
+			Engine::flush_plugin_cache();
 		}
 
 		return $removed;

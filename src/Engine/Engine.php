@@ -385,6 +385,24 @@ final class Engine {
 	}
 
 	/**
+	 * Empty the plugin's own object-cache groups, never the whole site cache.
+	 *
+	 * For CLI tools that rewrite tables directly or time cold reads. Falls back to
+	 * bumping the last-changed stamps on an object cache without group flushing.
+	 *
+	 * @since 1.7.1
+	 */
+	public static function flush_plugin_cache(): void {
+		foreach ( array( 'wb_gamification', 'wb_gam_lb_members' ) as $group ) {
+			if ( wp_cache_supports( 'flush_group' ) ) {
+				wp_cache_flush_group( $group );
+			} else {
+				wp_cache_set_last_changed( $group );
+			}
+		}
+	}
+
+	/**
 	 * Explicitly drop the per-request action-enabled cache.
 	 *
 	 * Useful for WP-CLI flows that update many `wb_gam_enabled_*` options

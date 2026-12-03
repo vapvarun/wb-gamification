@@ -159,12 +159,12 @@ $wb_gam_day_label = static function ( string $day_key, DateTimeImmutable $dt ) u
 	}
 	$age_days = (int) ( ( time() - $dt->getTimestamp() ) / DAY_IN_SECONDS );
 
-	// wp_date() takes the true epoch and applies the site zone once.
+	// date_label() takes the true epoch and applies the display zone once.
 	if ( $age_days < 7 ) {
 		// Show weekday + date for recent: "Sat, May 24".
-		return wp_date( __( 'l, M j', 'wb-gamification' ), $dt->getTimestamp() );
+		return \WBGam\Engine\Clock::date_label( $dt->getTimestamp(), '', __( 'l, M j', 'wb-gamification' ) );
 	}
-	return wp_date( get_option( 'date_format' ) ?: 'M j, Y', $dt->getTimestamp() );
+	return \WBGam\Engine\Clock::date_label( $dt->getTimestamp(), '', get_option( 'date_format' ) ?: 'M j, Y' );
 };
 
 $wb_gam_wrapper = get_block_wrapper_attributes(
@@ -239,11 +239,8 @@ BlockHooks::before( 'points-history', $wb_gam_attrs );
 									?>
 									<?php
 									// Append an exact time on hover/long-press via title attr.
-									// _ts is a true epoch; wp_date() renders it in the site zone.
-									$wb_gam_exact = wp_date(
-										get_option( 'date_format' ) . ' ' . get_option( 'time_format' ),
-										(int) $wb_gam_row['_ts']
-									);
+									// _ts is a true epoch; date_label() renders it in the display zone.
+									$wb_gam_exact = \WBGam\Engine\Clock::date_label( (int) $wb_gam_row['_ts'] );
 									?>
 									<span class="screen-reader-text"><?php echo esc_html( ' (' . $wb_gam_exact . ')' ); ?></span>
 								</time>

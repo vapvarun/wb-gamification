@@ -54,6 +54,29 @@ final class Clock {
 	}
 
 	/**
+	 * The one formatter for every time shown (Time Standard date_label()).
+	 *
+	 * @param string|int|null $utc      Stored UTC datetime (a naive string is read as UTC) or a Unix timestamp.
+	 * @param string          $fallback Returned for empty, zero-date or unparseable values.
+	 * @param string|null     $format   PHP date format; null for the site's date and time formats.
+	 * @param int             $user_id  Who the time is shown to; 0 for the current user.
+	 * @return string
+	 */
+	public static function date_label( $utc, string $fallback = '', ?string $format = null, int $user_id = 0 ): string {
+		if ( is_int( $utc ) ) {
+			$ts = $utc;
+		} else {
+			$utc = (string) $utc;
+			$ts  = ( '' === $utc || 0 === strpos( $utc, '0000-00-00' ) ) ? false : strtotime( $utc . ( preg_match( '/[zZ]|[+-]\d{2}:?\d{2}$/', $utc ) ? '' : ' UTC' ) );
+		}
+		if ( false === $ts || $ts <= 0 ) {
+			return $fallback;
+		}
+		$format = $format ?? trim( get_option( 'date_format' ) . ' ' . get_option( 'time_format' ) );
+		return (string) wp_date( $format, $ts, self::display_timezone( $user_id ) );
+	}
+
+	/**
 	 * A UTC bound, offset by a relative modifier resolved in the SITE calendar.
 	 *
 	 * "-1 month" or "monday this week" mean the site's month and week, so they are applied to the

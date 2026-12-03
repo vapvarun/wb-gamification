@@ -87,7 +87,7 @@ function yourplugin_register_custom_badges(): void {
 			}
 
 			$user_id = (int) $comment->user_id;
-			$today   = wp_date( 'Y-m-d' );
+			$today   = wp_date( 'Y-m-d' ); // time-ok: sample third-party code building a site-calendar day key.
 
 			$dates_meta = get_user_meta( $user_id, '_yourplugin_comment_dates', true );
 			$dates      = is_array( $dates_meta ) ? $dates_meta : [];
@@ -106,7 +106,7 @@ function yourplugin_register_custom_badges(): void {
 			// Count back from today, looking for 7 consecutive days.
 			$streak = 0;
 			for ( $i = 0; $i < 7; $i++ ) {
-				$check = wp_date( 'Y-m-d', strtotime( "-{$i} days" ) );
+				$check = wp_date( 'Y-m-d', strtotime( "-{$i} days" ) ); // time-ok: sample third-party code building a site-calendar day key.
 				if ( in_array( $check, $dates, true ) ) {
 					$streak++;
 				} else {

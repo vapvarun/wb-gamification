@@ -164,7 +164,7 @@ final class CSS {
 	}
 
 	/**
-	 * Emit the collected CSS as a single <style> tag in the footer.
+	 * Emit the collected CSS through core's style printer in the footer.
 	 */
 	public static function output(): void {
 		if ( empty( self::$styles ) ) {
@@ -176,10 +176,10 @@ final class CSS {
 		// Reset so callers re-emitting (AJAX, REST in the same request) don't double-print.
 		self::$styles = array();
 
-		echo "<style id=\"wb-gam-block-styles\">\n";
-		// phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- CSS bundle is internally generated from sanitised attribute values.
-		echo $bundle;
-		echo "\n</style>\n";
+		// Core prints it as <style id="wb-gam-block-styles-inline-css">; an empty handle carries the bundle.
+		wp_register_style( 'wb-gam-block-styles', false, array(), WB_GAM_VERSION );
+		wp_add_inline_style( 'wb-gam-block-styles', $bundle );
+		wp_print_styles( 'wb-gam-block-styles' );
 	}
 
 	/**

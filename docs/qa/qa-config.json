@@ -419,7 +419,7 @@
         "url": "/wb-gamification-qa/qa-rft-variants-give-kudos/",
         "expect": [
           {
-            "selector": "style#wb-gam-block-styles",
+            "selector": "style#wb-gam-block-styles-inline-css",
             "count": 1
           },
           {

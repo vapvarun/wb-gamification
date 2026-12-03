@@ -90,7 +90,7 @@ final class ShareCommand {
 			)
 		);
 
-		wp_cache_flush();
+		\WBGam\Engine\Engine::flush_plugin_cache();
 
 		\WP_CLI::success( sprintf( 'Published %s badge(s). Members can unpublish any of them individually.', number_format_i18n( $updated ) ) );
 	}
@@ -129,7 +129,7 @@ final class ShareCommand {
 
 		$updated = (int) $wpdb->query( "UPDATE {$table} SET shared_at = NULL WHERE shared_at IS NOT NULL" );
 
-		wp_cache_flush();
+		\WBGam\Engine\Engine::flush_plugin_cache();
 
 		\WP_CLI::success( sprintf( 'Unpublished %s badge(s).', number_format_i18n( $updated ) ) );
 	}

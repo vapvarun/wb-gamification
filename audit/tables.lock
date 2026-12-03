@@ -1,0 +1,31 @@
+# Allowed CREATE TABLE statements. Editing this file needs the owner's yes in the commit body.
+# Standard: wbcom-scope-and-schema-standard.md
+$table_name
+wb_gam_api_keys x2
+wb_gam_badge_defs
+wb_gam_challenge_log
+wb_gam_challenges
+wb_gam_cohort_members
+wb_gam_community_challenge_contributions
+wb_gam_community_challenges
+wb_gam_events
+wb_gam_kudos
+wb_gam_leaderboard_cache
+wb_gam_levels
+wb_gam_member_prefs
+wb_gam_notifications_queue x2
+wb_gam_point_type_conversions x2
+wb_gam_point_types x2
+wb_gam_points
+wb_gam_redemption_items
+wb_gam_redemptions
+wb_gam_rules
+wb_gam_side_effect_failures x2
+wb_gam_streaks
+wb_gam_submissions x2
+wb_gam_user_badges
+wb_gam_user_intelligence x2
+wb_gam_user_totals x2
+wb_gam_webhooks
+{$cache_table}
+{$table_name} x3

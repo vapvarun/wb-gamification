@@ -1,0 +1,8 @@
+# gate-check.sh allow list: "ID path/fragment  # reason". Decisions for 1.7.1 (Basecamp 10573257598).
+P9 src/Admin/DeactivationFeedback.php  # opt-in collector: runs only when a developer sets wb_gam_deactivation_collector_url (default ''), non-blocking, on the deactivation screen only
+# S4 has no allow hook in gate-check.sh; these five are declined with reasons (release summary):
+#   src/Integrations/Importers/GamiPressImporter.php:111  IN list is the class constant POINT_LOG_TYPES, no user value
+#   src/API/MembersController.php:1353  $where is built with $wpdb->prepare() a few lines above
+#   src/Engine/UtcStorageMigration.php:122  fixed table list, $db_offset is an int
+#   src/Engine/UtcStorageMigration.php:130  $expr is SQL built from Clock::sql_utc_to_local, no user value
+#   src/Engine/DbUpgrader.php:599  index name and columns come from the plugin's own index map
