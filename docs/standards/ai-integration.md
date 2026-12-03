@@ -13,7 +13,9 @@ one loop). An AI agent on the site uses those abilities; the plugin does not cal
 
 1. **Core client only.** Every model call goes through one seam in this plugin that calls
    `wp_ai_client_prompt()` behind `wp_supports_ai()`. Provider and key come from Settings > Connectors.
-   No provider adapters, no direct provider HTTP calls, no plugin AI key or model setting.
+   No provider adapters, no direct provider HTTP calls, no plugin AI key. One optional Model override
+   is allowed while WordPress has no model control: a dropdown of the connected provider's models, blank =
+   WordPress chooses (owner, 2026-12-03).
 2. **Below WordPress 7.0 or no connector:** the feature shows "Needs WordPress 7.0 and an AI provider in
    Settings > Connectors" with a link. Never a fatal, never a blank result.
 3. **Only exception:** an operation core cannot do yet (embeddings, speech-to-text) makes one direct call
