@@ -58,7 +58,20 @@ class BadgeSharePageTest extends TestCase {
 
     public function test_share_url_format(): void {
         Functions\when( 'home_url' )->returnArg();
+        Functions\when( 'get_option' )->justReturn( '/%postname%/' );
         $url = BadgeSharePage::get_share_url( 'champion', 42 );
         $this->assertStringContainsString( 'gamification/badge/champion/42/share', $url );
+    }
+
+    /**
+     * Plain permalinks have no rewrite rules: the link uses the query vars the page reads (card 10570384195).
+     */
+    public function test_share_url_on_plain_permalinks_uses_query_vars(): void {
+        Functions\when( 'home_url' )->returnArg();
+        Functions\when( 'get_option' )->justReturn( '' );
+        $url = BadgeSharePage::get_share_url( 'champion', 42 );
+        $this->assertStringContainsString( 'wb_gam_badge_share=1', $url );
+        $this->assertStringContainsString( 'wb_gam_share_badge_id=champion', $url );
+        $this->assertStringContainsString( 'wb_gam_share_user_id=42', $url );
     }
 }

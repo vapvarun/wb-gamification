@@ -179,12 +179,12 @@ final class ProfilePage {
 
 		self::$title = __( 'Private profile', 'wb-gamification' );
 
-		get_header();
+		ThemeChrome::header();
 		echo '<div class="wb-gam-profile-page wb-gam-profile-page--private">';
 		echo '<h1 class="wb-gam-profile-page__name">' . esc_html__( 'This profile is private', 'wb-gamification' ) . '</h1>';
 		echo '<p class="wb-gam-profile-page__stats">' . esc_html__( 'The member has chosen not to share their achievements.', 'wb-gamification' ) . '</p>';
 		echo '</div>';
-		get_footer();
+		ThemeChrome::footer();
 	}
 
 	/**
@@ -295,6 +295,10 @@ final class ProfilePage {
 		// linked here; since 1.6.4 every leaderboard row, podium slot and kudos
 		// entry resolves through MemberUrl to this URL, so it is the form that
 		// should ship - and the one og:url ought to advertise.
+		if ( ! get_option( 'permalink_structure' ) ) {
+			// Plain permalinks: no rewrite rules, so link the public query var the page already reads.
+			return add_query_arg( self::QUERY_VAR, rawurlencode( $user_login ), home_url( '/' ) );
+		}
 		return home_url( '/' . self::slug_base() . '/' . rawurlencode( $user_login ) . '/' );
 	}
 
@@ -405,7 +409,7 @@ final class ProfilePage {
 		$badge_count = count( BadgeEngine::get_user_earned_badge_ids( (int) $user->ID ) );
 		$avatar      = get_avatar( (int) $user->ID, 96 );
 
-		get_header();
+		ThemeChrome::header();
 
 		echo '<div class="wb-gam-profile-page">';
 		echo '<header class="wb-gam-profile-page__hero">';
@@ -470,7 +474,7 @@ final class ProfilePage {
 
 		echo '</div>';
 
-		get_footer();
+		ThemeChrome::footer();
 	}
 
 	/**

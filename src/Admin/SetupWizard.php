@@ -650,8 +650,8 @@ final class SetupWizard {
 		$authority = (string) ( self::$posted['leaderboard'] ?? get_option( 'wb_gam_leaderboard_authority', 'gamification' ) );
 		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- the level ladder (a handful of rows), Setup only.
 		$levels = (array) $wpdb->get_results( "SELECT name, min_points FROM {$wpdb->prefix}wb_gam_levels ORDER BY min_points ASC LIMIT 12", ARRAY_A );
-		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- one COUNT on the badge definitions, Setup only.
-		$badges = (int) $wpdb->get_var( "SELECT COUNT(*) FROM {$wpdb->prefix}wb_gam_badge_defs" );
+		// The badges members will see: the same list, without the ones nobody on this site can earn.
+		$badges = count( \WBGam\Engine\BadgeEngine::get_all_badges_for_user( 0 ) );
 
 		// A rejected Launch comes back as the owner left it, with the bad amounts marked.
 		$posted  = self::$posted;
@@ -902,6 +902,20 @@ final class SetupWizard {
 						<div><dt><?php esc_html_e( 'Plugins rewarded', 'wb-gamification' ); ?></dt><dd data-wbgam-sum="plugins"></dd><dd><button type="button" class="button-link" data-wbgam-goto="1"><?php esc_html_e( 'Change', 'wb-gamification' ); ?></button></dd></div>
 						<div><dt><?php esc_html_e( 'Earning', 'wb-gamification' ); ?></dt><dd data-wbgam-sum="earning"></dd><dd><button type="button" class="button-link" data-wbgam-goto="2"><?php esc_html_e( 'Change', 'wb-gamification' ); ?></button></dd></div>
 						<div><dt><?php esc_html_e( 'Rewards', 'wb-gamification' ); ?></dt><dd data-wbgam-sum="rewards"></dd><dd><button type="button" class="button-link" data-wbgam-goto="3"><?php esc_html_e( 'Change', 'wb-gamification' ); ?></button></dd></div>
+						<?php
+						$wb_gam_tiers = \WBGam\Engine\LoginBonusEngine::get_tiers();
+						?>
+						<div><dt><?php esc_html_e( 'Daily login bonus', 'wb-gamification' ); ?></dt><dd data-wbgam-sum="login">
+						<?php
+						echo esc_html(
+							get_option( 'wb_gam_login_bonus_enabled', true ) && $wb_gam_tiers
+								/* translators: 1: smallest daily bonus, 2: largest daily bonus. */
+								? sprintf( __( 'On: %1$d to %2$d points for the first login each day, growing with the login streak.', 'wb-gamification' ), min( $wb_gam_tiers ), max( $wb_gam_tiers ) )
+								: __( 'Off', 'wb-gamification' )
+						);
+						echo ' ' . esc_html__( 'Change it after launch in Experience > Profiles and habits.', 'wb-gamification' );
+						?>
+						</dd></div>
 					</dl>
 					<div class="wbgam-setup__card">
 						<h3><?php esc_html_e( 'Emails', 'wb-gamification' ); ?></h3>

@@ -37,6 +37,7 @@ class ProfilePagePrivateTest extends TestCase {
 		Functions\when( 'nocache_headers' )->justReturn( null );
 		Functions\when( 'wp_enqueue_style' )->justReturn( null );
 		Functions\when( 'get_header' )->justReturn( null );
+		Functions\when( 'wp_is_block_theme' )->justReturn( false );
 		Functions\when( 'get_footer' )->justReturn( null );
 		Functions\when( 'status_header' )->alias( fn( $code ) => $this->statuses[] = (int) $code );
 		Functions\when( 'get_current_user_id' )->justReturn( 0 );

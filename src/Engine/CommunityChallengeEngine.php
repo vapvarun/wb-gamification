@@ -155,6 +155,11 @@ final class CommunityChallengeEngine {
 		// start counting contributions. That is the same trade the sibling already makes, and nobody
 		// has ever noticed, because a community challenge runs for days.
 		$challenges = self::active_challenges_for_action( (string) $event->action_id );
+		// An action that counts as another (a moderated comment) also moves that action's challenges.
+		$counts_as = (string) ( Registry::get_action( (string) $event->action_id )['counts_as'] ?? '' );
+		if ( '' !== $counts_as ) {
+			$challenges = array_merge( $challenges, self::active_challenges_for_action( $counts_as ) );
+		}
 		// The same object counts once (see ChallengeEngine::on_points_awarded()).
 		if ( ! $challenges || PointsEngine::is_repeat_object_award( $user_id, (string) $event->action_id, (int) $event->object_id ) ) {
 			return;

@@ -79,6 +79,12 @@
 			init.body = JSON.stringify( body );
 		}
 
+		// Plain permalinks: the base is ?rest_route=..., so a later "?" in the path becomes "&".
+		var first = url.indexOf( '?' );
+		if ( first >= 0 ) {
+			url = url.slice( 0, first + 1 ) + url.slice( first + 1 ).replace( /\?/g, '&' );
+		}
+
 		return fetch( url, init ).then( function ( response ) {
 			return safeJson( response ).then( function ( data ) {
 				return { ok: response.ok, status: response.status, data: data };

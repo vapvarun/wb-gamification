@@ -60,14 +60,25 @@
 	 * @param {{restUrl: string, nonce: string}} settings Page-level localized settings.
 	 * @returns {Promise<{ok: boolean, status: number, data: object}>}
 	 */
+	/**
+	 * Keep only the first "?" of a URL. On Plain permalinks the REST base is ?rest_route=..., so a
+	 * path with its own query ("/members?search=x") would otherwise add a second "?" and break.
+	 *
+	 * @param {string} url Joined URL.
+	 * @returns {string} URL with every later "?" turned into "&".
+	 */
+	function joinUrl( url ) {
+		const first = url.indexOf( '?' );
+		return first < 0 ? url : url.slice( 0, first + 1 ) + url.slice( first + 1 ).replace( /\?/g, '&' );
+	}
+
 	async function apiFetch( method, path, body, settings ) {
 		if ( ! settings || ! settings.restUrl || ! settings.nonce ) {
 			return { ok: false, status: 0, data: { message: i18n().notLoaded || 'This screen did not load completely. Reload the page and try again.' } };
 		}
 		// _locale=user: answer in the admin's own language, as core's apiFetch does. Without it REST
 		// replies (field errors included) come back in the site language.
-		const raw = settings.restUrl.replace( /\/$/, '' ) + path;
-		const url = raw + ( raw.includes( '?' ) ? '&' : '?' ) + '_locale=user';
+		const url = joinUrl( settings.restUrl.replace( /\/$/, '' ) + path + '?_locale=user' );
 		const init = {
 			method: method,
 			credentials: 'same-origin',

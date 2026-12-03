@@ -37,7 +37,7 @@ class MemberUrlTest extends TestCase {
 		// Defaults: options return their default (2nd arg) so the public-profile
 		// kill switch reads '1' and the slug base reads 'u'; no per-user privacy
 		// meta; filters pass through.
-		Functions\when( 'get_option' )->returnArg( 2 );
+		Functions\when( 'get_option' )->alias( static fn( $k, $d = false ) => 'permalink_structure' === $k ? '/%postname%/' : $d );
 		Functions\when( 'get_user_meta' )->justReturn( '' );
 
 		// Brain Monkey leaves a stubbed function DEFINED for the rest of the

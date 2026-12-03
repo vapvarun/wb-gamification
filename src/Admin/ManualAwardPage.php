@@ -84,8 +84,8 @@ final class ManualAwardPage {
 				'restUrl' => esc_url_raw( rest_url( 'wb-gamification/v1' ) ),
 				'nonce'   => wp_create_nonce( 'wp_rest' ),
 				'i18n'    => array(
-					'saved'  => __( 'Points awarded.', 'wb-gamification' ),
-					'failed' => __( 'Failed to award points.', 'wb-gamification' ),
+					'saved'  => __( 'Points updated. The change is in the member\'s history.', 'wb-gamification' ),
+					'failed' => __( 'Could not update the points. Nothing was changed.', 'wb-gamification' ),
 				),
 			)
 		);
@@ -198,8 +198,8 @@ final class ManualAwardPage {
 						data-wb-gam-rest-form="wbGamManualAwardSettings"
 						data-wb-gam-rest-method="POST"
 						data-wb-gam-rest-path="/points/award"
-						data-wb-gam-rest-success-toast="<?php esc_attr_e( 'Points awarded.', 'wb-gamification' ); ?>"
-						data-wb-gam-rest-error-toast="<?php esc_attr_e( 'Failed to award points.', 'wb-gamification' ); ?>"
+						data-wb-gam-rest-success-toast="<?php esc_attr_e( 'Points updated. The change is in the member\'s history.', 'wb-gamification' ); ?>"
+						data-wb-gam-rest-error-toast="<?php esc_attr_e( 'Could not update the points. Nothing was changed.', 'wb-gamification' ); ?>"
 						data-wb-gam-rest-after="reload"
 					>
 						<table class="form-table" role="presentation">

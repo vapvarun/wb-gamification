@@ -114,13 +114,27 @@ if ( 0 === $wb_gam_user_id ) {
 	<div <?php echo $wb_gam_wrapper; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>>
 		<div class="gam-nudge">
 			<span class="gam-nudge__icon"><i class="icon-log-in"></i></span>
-			<div class="gam-nudge__body">
-				<span class="gam-nudge__label"><?php esc_html_e( 'Join the community', 'wb-gamification' ); ?></span>
-				<span class="gam-nudge__text"><?php esc_html_e( 'Log in to track your points, earn badges, and climb the leaderboard.', 'wb-gamification' ); ?></span>
-			</div>
-			<a href="<?php echo esc_url( wp_login_url( get_permalink() ) ); ?>" class="gam-nudge__action">
-				<?php esc_html_e( 'Log in', 'wb-gamification' ); ?>
-			</a>
+			<?php if ( get_option( 'users_can_register' ) ) : ?>
+				<div class="gam-nudge__body">
+					<span class="gam-nudge__label"><?php esc_html_e( 'Join the community', 'wb-gamification' ); ?></span>
+					<span class="gam-nudge__text">
+						<?php esc_html_e( 'Sign up to track your points, earn badges, and climb the leaderboard.', 'wb-gamification' ); ?>
+						<?php esc_html_e( 'Already a member?', 'wb-gamification' ); ?>
+						<a href="<?php echo esc_url( wp_login_url( get_permalink() ) ); ?>"><?php esc_html_e( 'Log in', 'wb-gamification' ); ?></a>
+					</span>
+				</div>
+				<a href="<?php echo esc_url( wp_registration_url() ); ?>" class="gam-nudge__action">
+					<?php esc_html_e( 'Sign up', 'wb-gamification' ); ?>
+				</a>
+			<?php else : ?>
+				<div class="gam-nudge__body">
+					<span class="gam-nudge__label"><?php esc_html_e( 'Members only', 'wb-gamification' ); ?></span>
+					<span class="gam-nudge__text"><?php esc_html_e( 'Log in to track your points, earn badges, and climb the leaderboard.', 'wb-gamification' ); ?></span>
+				</div>
+				<a href="<?php echo esc_url( wp_login_url( get_permalink() ) ); ?>" class="gam-nudge__action">
+					<?php esc_html_e( 'Log in', 'wb-gamification' ); ?>
+				</a>
+			<?php endif; ?>
 		</div>
 		<?php if ( $wb_gam_anon_top ) : ?>
 			<div class="gam-anon-board" aria-label="<?php esc_attr_e( 'Top members', 'wb-gamification' ); ?>">

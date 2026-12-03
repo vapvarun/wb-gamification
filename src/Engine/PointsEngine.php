@@ -1719,23 +1719,33 @@ final class PointsEngine {
 			? 'COUNT(DISTINCT object_id) + COALESCE(SUM(object_id IS NULL), 0)'
 			: 'COUNT(*)';
 
-		// phpcs:disable WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- $count is one of two literals above.
+		// Actions that declare `counts_as` this one are the same thing by another path (a comment
+		// approved from moderation is still a comment), so they count here too, each object once.
+		$ids = array( $action_id );
+		foreach ( Registry::get_actions() as $other_id => $other ) {
+			if ( $action_id === ( $other['counts_as'] ?? '' ) ) {
+				$ids[] = (string) $other_id;
+			}
+		}
+		$in = implode( ',', array_fill( 0, count( $ids ), '%s' ) );
+
+		// phpcs:disable WordPress.DB.PreparedSQL.InterpolatedNotPrepared, WordPress.DB.PreparedSQLPlaceholders -- $count is one of two literals above; $in is only %s placeholders.
 		if ( null !== $type && '' !== $type ) {
 			return (int) $wpdb->get_var(
 				$wpdb->prepare(
 					"SELECT {$count} FROM {$wpdb->prefix}wb_gam_points
-					 WHERE user_id = %d AND action_id = %s AND point_type = %s",
+					 WHERE user_id = %d AND action_id IN ({$in}) AND point_type = %s",
 					$user_id,
-					$action_id,
-					$type
+					...$ids,
+					...array( $type )
 				)
 			);
 		}
 		return (int) $wpdb->get_var(
 			$wpdb->prepare(
-				"SELECT {$count} FROM {$wpdb->prefix}wb_gam_points WHERE user_id = %d AND action_id = %s",
+				"SELECT {$count} FROM {$wpdb->prefix}wb_gam_points WHERE user_id = %d AND action_id IN ({$in})",
 				$user_id,
-				$action_id
+				...$ids
 			)
 		);
 		// phpcs:enable

@@ -270,6 +270,9 @@ return [
 			'label'           => static fn(): string => __( 'Get a comment approved from moderation', 'wb-gamification' ),
 			'description'     => static fn(): string => __( 'Awarded when a previously pending comment gets approved.', 'wb-gamification' ),
 			'hook'            => 'transition_comment_status',
+			// A comment approved from moderation is still a comment: it counts toward the
+			// comment badges and challenges that name wp_leave_comment (card 10570384309).
+			'counts_as'       => 'wp_leave_comment',
 			'user_callback'   => function ( string $new_status, string $old_status, \WP_Comment $comment ): int {
 				// Back from the trash or spam is a restore (restore_on), not a moderation approval.
 				if ( 'approved' !== $new_status || in_array( $old_status, [ 'approved', 'trash', 'spam' ], true ) ) {
