@@ -42,7 +42,7 @@ Each stream event type is individually toggled via a WordPress option. The defau
 update_option( 'wb_gam_bp_stream_kudos_given', 0 );
 ```
 
-### Re-enable via admin (Settings → Gamification → BuddyPress)
+### Re-enable via admin (Gamification > Experience > Profiles and habits > BuddyPress)
 
 You can also toggle these from the admin settings page without writing code.
 

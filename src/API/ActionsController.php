@@ -185,6 +185,7 @@ class ActionsController extends WP_REST_Controller {
 		if ( null === Registry::get_action( $id ) ) {
 			return new \WP_Error( 'rest_action_invalid', __( 'Unknown action.', 'wb-gamification' ), array( 'status' => 404 ) );
 		}
+		$previous = self::row( $id ); // Returned so a caller (an AI agent through the set-action ability) can undo.
 
 		$type = $request->get_param( 'point_type' );
 		if ( null !== $type ) {
@@ -222,7 +223,7 @@ class ActionsController extends WP_REST_Controller {
 			update_option( 'wb_gam_enabled_' . $id, $request->get_param( 'enabled' ) ? 1 : 0 );
 		}
 
-		return rest_ensure_response( self::row( $id ) );
+		return rest_ensure_response( self::row( $id ) + array( 'previous' => $previous ) );
 	}
 
 	/**
@@ -269,14 +270,20 @@ class ActionsController extends WP_REST_Controller {
 		if ( null === Registry::get_action( $id ) ) {
 			return new \WP_Error( 'rest_action_invalid', __( 'Unknown action.', 'wb-gamification' ), array( 'status' => 404 ) );
 		}
-		$option = get_option( 'wb_gam_action_overrides', array() );
-		$option = is_array( $option ) ? $option : array();
+		$previous = self::row( $id );
+		$option   = get_option( 'wb_gam_action_overrides', array() );
+		$option   = is_array( $option ) ? $option : array();
 		unset( $option[ $id ] );
 		update_option( 'wb_gam_action_overrides', $option, false );
 		foreach ( array( 'wb_gam_points_', 'wb_gam_enabled_', 'wb_gam_point_type_' ) as $prefix ) {
 			delete_option( $prefix . $id );
 		}
-		return rest_ensure_response( self::row( $id ) + array( 'reset' => true ) );
+		return rest_ensure_response(
+			self::row( $id ) + array(
+				'reset'    => true,
+				'previous' => $previous,
+			)
+		);
 	}
 
 	/**

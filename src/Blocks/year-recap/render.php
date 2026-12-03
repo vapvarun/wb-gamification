@@ -57,7 +57,7 @@ if ( $wb_gam_user_id <= 0 ) {
 // is public when the site kill-switch + member toggle are both ON, OR
 // when the viewer is the owner / admin. Otherwise zero out the user_id
 // so the block falls through to its empty-state path.
-if ( $wb_gam_user_id > 0 && ! Privacy::can_view_public_profile( $wb_gam_user_id ) ) {
+if ( $wb_gam_user_id > 0 && ! Privacy::can_view_standing( $wb_gam_user_id ) ) { // Also honours "Show my level and points" (Basecamp 10570384111).
 	// A logged-in viewer who may not see this member's data gets nothing, not a login prompt.
 	if ( is_user_logged_in() ) {
 		return;
@@ -128,8 +128,8 @@ if ( ! $wb_gam_user || empty( $wb_gam_recap['points_this_year'] ) ) {
 	// with no points at all is told to start earning.
 	$wb_gam_message = $wb_gam_user && \WBGam\Engine\PointsEngine::get_total( $wb_gam_user_id ) > 0
 		/* translators: %d: the year the block shows, e.g. 2025. */
-		? sprintf( __( 'Nothing to recap for %d: no points were earned that year.', 'wb-gamification' ), (int) ( $wb_gam_recap['year'] ?? $wb_gam_year ) )
-		: __( 'Your year in review will appear here once you start earning points.', 'wb-gamification' );
+		? sprintf( /* translators: 1: year, 2: the site's name for points, mid-sentence (e.g. "points", or a name the owner chose) */ __( 'Nothing to recap for %1$d: no %2$s were earned that year.', 'wb-gamification' ), (int) ( $wb_gam_recap['year'] ?? $wb_gam_year ), ( new \WBGam\Services\PointTypeService() )->name_in_sentence( 2 ) )
+		: sprintf( /* translators: %s: the site's name for points, mid-sentence (e.g. "points", or a name the owner chose) */ __( 'Your year in review will appear here once you start earning %s.', 'wb-gamification' ), ( new \WBGam\Services\PointTypeService() )->name_in_sentence( 2 ) );
 	$wb_gam_empty   = EmptyState::render( 'year-recap', $wb_gam_wrapper, $wb_gam_message );
 	echo $wb_gam_empty; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- EmptyState escapes its message and CTA; the wrapper is get_block_wrapper_attributes() output.
 
@@ -188,7 +188,7 @@ BlockHooks::before( 'year-recap', $wb_gam_attrs );
 	<div class="wb-gam-recap__stats">
 		<div class="wb-gam-recap__stat wb-gam-recap__stat--points">
 			<span class="wb-gam-recap__stat-value"><?php echo esc_html( $wb_gam_fmt_num( (int) ( $wb_gam_recap['points_this_year'] ?? 0 ) ) ); ?></span>
-			<span class="wb-gam-recap__stat-label"><?php esc_html_e( 'Points Earned', 'wb-gamification' ); ?></span>
+			<span class="wb-gam-recap__stat-label"><?php echo esc_html( sprintf( /* translators: %s: the site's name for points, as a label (e.g. "Points", or a name the owner chose) */ __( '%s Earned', 'wb-gamification' ), ( new \WBGam\Services\PointTypeService() )->name_for( 2 ) ) ); ?></span>
 		</div>
 		<div class="wb-gam-recap__stat wb-gam-recap__stat--events">
 			<span class="wb-gam-recap__stat-value"><?php echo esc_html( $wb_gam_fmt_num( (int) ( $wb_gam_recap['total_events'] ?? 0 ) ) ); ?></span>

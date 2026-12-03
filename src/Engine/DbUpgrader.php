@@ -1502,7 +1502,28 @@ final class DbUpgrader {
 			'1.5.5' => 'upgrade_to_1_5_5',
 			'1.6.4' => 'upgrade_to_1_6_4',
 			'1.6.8' => 'upgrade_to_1_6_8',
+			'1.7.1' => 'upgrade_to_1_7_1',
 		);
+	}
+
+	/**
+	 * 1.7.1 - streak rows an admin reset before 1.7.1 hold 0000-00-00.
+	 *
+	 * StreakEngine::admin_reset() wrote '' to the DATE column, stored as
+	 * 0000-00-00 (and refused outright by a strict-mode server). Such a row
+	 * means "no active day": set it to NULL, as reset now writes it (Basecamp
+	 * 10560854068). Compared as < 1000-01-01 so a strict SQL mode does not trip
+	 * over the zero-date literal. Idempotent: no row matches a second time.
+	 *
+	 * @since 1.7.1
+	 */
+	private static function upgrade_to_1_7_1(): void {
+		global $wpdb;
+
+		$streaks = $wpdb->prefix . 'wb_gam_streaks';
+		if ( $streaks === $wpdb->get_var( $wpdb->prepare( 'SHOW TABLES LIKE %s', $streaks ) ) ) {
+			$wpdb->query( "UPDATE `{$streaks}` SET last_active = NULL WHERE last_active < '1000-01-01'" ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- table name from $wpdb->prefix; fixed value.
+		}
 	}
 
 	/**

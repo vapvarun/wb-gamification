@@ -90,6 +90,7 @@ final class MemberData {
 		'wb_gam_login_streak',
 		'wb_gam_login_streak_max',
 		'wb_gam_login_last_award',
+		'wb_gam_nudge_week',
 		'wb_gam_seen_first_earn_toast',
 		'wb_gam_dismissed_welcome',
 		'wb_gam_dismissed_checklist',
@@ -288,7 +289,7 @@ final class MemberData {
 
 		// Removing a member's badges changes every badge's rarity, and their points change the boards.
 		BadgeEngine::flush_rarity_cache();
-		wp_cache_flush();
+		Engine::flush_plugin_cache();
 
 		/**
 		 * Fires after a member's gamification data has been purged.
@@ -490,7 +491,7 @@ final class MemberData {
 
 		if ( $removed ) {
 			BadgeEngine::flush_rarity_cache();
-			wp_cache_flush();
+			Engine::flush_plugin_cache();
 		}
 
 		return $removed;

@@ -44,12 +44,11 @@
 	white-space: nowrap;
 }
 
+/* Adjust, Reset and History wrap in a narrow admin column instead of widening the table. */
 .wb-gam-streaks-table__actions {
-	white-space: nowrap;
-}
-
-.wb-gam-streaks-table__actions .button + .button {
-	margin-inline-start: var(--wb-gam-space-xs, 4px);
+	display: flex;
+	flex-wrap: wrap;
+	gap: var(--wb-gam-space-xs, 4px);
 }
 
 .wb-gam-streak-adjust,
@@ -67,7 +66,38 @@
 }
 
 .wb-gam-streak-editor__field {
-	max-width: 160px;
+	width: 13rem;
+	max-width: 100%;
+}
+
+.wb-gam-streaks-table__rank {
+	width: 3rem;
+	font-variant-numeric: tabular-nums;
+	color: var(--wb-gam-color-text-muted, #6b7280);
+}
+
+.wb-gam-streak-history-row > td {
+	background: var(--wb-gam-color-surface-subtle, #f9fafb);
+}
+
+.wb-gam-streak-history__panel {
+	position: sticky;
+	inset-inline-start: 0;
+}
+
+.wb-gam-streak-history {
+	margin: var(--wb-gam-space-xs, 4px) 0 0;
+	padding: 0;
+	list-style: none;
+}
+
+.wb-gam-streak-history li {
+	padding-block: var(--wb-gam-space-xs, 4px);
+}
+
+.wb-gam-streak-history__reason {
+	display: block;
+	color: var(--wb-gam-color-text-muted, #6b7280);
 }
 
 .wb-gam-streak-editor__note {

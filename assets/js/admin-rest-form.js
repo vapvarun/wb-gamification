@@ -99,9 +99,10 @@
 			return isNaN( n ) ? 0 : n;
 		}
 		if ( input.type === 'datetime-local' && input.value ) {
-			// Browser-local date → UTC `Y-m-d H:i:s` (REST expects UTC).
-			const d = new Date( input.value );
-			if ( ! isNaN( d.getTime() ) ) {
+			// The field holds site time when it names the site timezone
+			// (data-wb-gam-tz), browser time otherwise; REST expects UTC.
+			const d = input.dataset.wbGamTz ? siteLocalToUtc( input.value, input.dataset.wbGamTz ) : new Date( input.value );
+			if ( d && ! isNaN( d.getTime() ) ) {
 				const pad = function ( n ) { return n < 10 ? '0' + n : '' + n; };
 				return d.getUTCFullYear() + '-' +
 					pad( d.getUTCMonth() + 1 ) + '-' +
@@ -187,6 +188,24 @@
 	// A success toast shown right before a reload is wiped with the page, so the owner
 	// never saw that the save worked. Carry it across the reload and show it after.
 	const FLASH_KEY = 'wbGamAdminFlash';
+	const REVEAL_KEY = 'wbGamAdminReveal';
+
+	/**
+	 * data-wb-gam-rest-reveal="secret": a value the server returns only once (a generated webhook
+	 * secret) is kept for the reload, shown in the page's [data-wb-gam-reveal] banner, and removed
+	 * from storage as soon as it is read.
+	 *
+	 * @param {HTMLElement} el     The form or button that made the request.
+	 * @param {Object}      result The apiFetch result.
+	 */
+	function keepReveal( el, result ) {
+		const reveal = el.dataset.wbGamRestReveal;
+		if ( reveal && result.data && result.data[ reveal ] ) {
+			try {
+				window.sessionStorage.setItem( REVEAL_KEY, String( result.data[ reveal ] ) );
+			} catch ( e ) {}
+		}
+	}
 
 	function applyAfter( after, button, success ) {
 		if ( after === 'reload' ) {
@@ -216,6 +235,45 @@
 		}
 	}
 
+	/**
+	 * Put a refused field's own reason next to it (core's rest_invalid_param carries
+	 * data.params = { field: message }), so the form says what is wrong where it is wrong.
+	 *
+	 * @param {HTMLFormElement} form   The submitted form.
+	 * @param {object}          result apiFetch result.
+	 */
+	function showFieldErrors( form, result ) {
+		const params = result && result.data && result.data.data && result.data.data.params;
+		let first = null;
+		Object.keys( params || {} ).forEach( function ( name ) {
+			const field = form.querySelector( '[name="' + name + '"], [name="' + name + '[]"]' );
+			if ( ! field || typeof params[ name ] !== 'string' ) {
+				return;
+			}
+			window.wbGamAdminRest.markInvalid( field, params[ name ] );
+			first = first || field;
+		} );
+		if ( first ) {
+			first.focus();
+		}
+	}
+
+	/**
+	 * Remove the reasons showFieldErrors() added: all of them on a new submit, or one field's on edit.
+	 *
+	 * @param {Element} scope A form, or a single field.
+	 */
+	function clearFieldErrors( scope ) {
+		const fields = scope.matches( '[aria-invalid="true"]' ) ? [ scope ] : Array.from( scope.querySelectorAll( '[aria-invalid="true"]' ) );
+		fields.forEach( function ( field ) {
+			const msg = field.nextElementSibling;
+			if ( ! msg || ! msg.hasAttribute( 'data-wb-gam-field-error' ) ) {
+				return; // Not one of ours (a page's own validation owns it).
+			}
+			window.wbGamAdminRest.clearInvalid( field );
+		} );
+	}
+
 	async function onFormSubmit( event ) {
 		const form = event.target.closest( '[data-wb-gam-rest-form]' );
 		if ( ! form ) {
@@ -241,15 +299,18 @@
 
 		const submit = event.submitter || form.querySelector( 'button[type="submit"]' );
 		if ( submit ) { submit.disabled = true; }
+		clearFieldErrors( form );
 
 		try {
 			const body = ( method === 'GET' || method === 'DELETE' ) ? null : readForm( form );
 			const result = await utils.apiFetch( method, path, body, settings );
 			if ( result.ok ) {
+				keepReveal( form, result );
 				utils.toast( success, 'success' );
 				applyAfter( after, submit, success );
 			} else {
 				utils.toastError( result, failure );
+				showFieldErrors( form, result );
 			}
 		} finally {
 			if ( submit ) { submit.disabled = false; }
@@ -304,6 +365,7 @@
 		try {
 			const result = await utils.apiFetch( method, path, body, settings );
 			if ( result.ok ) {
+				keepReveal( button, result );
 				utils.toast( success, 'success' );
 				applyAfter( after, button, success );
 			} else {
@@ -317,7 +379,49 @@
 	}
 
 	/**
-	 * Hydrate UTC-stored datetime-local inputs to browser-local time.
+	 * Minutes a time zone is ahead of UTC at a moment. Takes the site
+	 * timezone as WordPress gives it: an IANA name ("Europe/Berlin", "UTC")
+	 * or a fixed offset ("+05:30").
+	 *
+	 * @param {string} tz    Time zone.
+	 * @param {number} utcMs Moment, ms since epoch.
+	 * @return {number} Offset in minutes.
+	 */
+	function tzOffsetMinutes( tz, utcMs ) {
+		const fixed = /^([+-])(\d{1,2}):?(\d{2})$/.exec( tz );
+		if ( fixed ) {
+			return ( '-' === fixed[ 1 ] ? -1 : 1 ) * ( parseInt( fixed[ 2 ], 10 ) * 60 + parseInt( fixed[ 3 ], 10 ) );
+		}
+		const p = {};
+		new Intl.DateTimeFormat( 'en-US', { timeZone: tz, hourCycle: 'h23', year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', second: '2-digit' } )
+			.formatToParts( new Date( utcMs ) )
+			.forEach( function ( part ) { p[ part.type ] = parseInt( part.value, 10 ); } );
+		return Math.round( ( Date.UTC( p.year, p.month - 1, p.day, p.hour, p.minute, p.second ) - utcMs ) / 60000 );
+	}
+
+	/**
+	 * A site-time `Y-m-d\TH:i` as the moment it names (Time Standard: edit
+	 * fields round-trip in the site timezone, not the browser's).
+	 *
+	 * @param {string} value datetime-local value.
+	 * @param {string} tz    Site timezone.
+	 * @return {Date|null}
+	 */
+	function siteLocalToUtc( value, tz ) {
+		const m = /^(\d{4})-(\d{2})-(\d{2})[T ](\d{2}):(\d{2})/.exec( value );
+		if ( ! m ) {
+			return null;
+		}
+		const asUtc = Date.UTC( +m[ 1 ], +m[ 2 ] - 1, +m[ 3 ], +m[ 4 ], +m[ 5 ] );
+		// Two passes settle the offset that applies at that moment (DST edges).
+		let utc = asUtc - tzOffsetMinutes( tz, asUtc ) * 60000;
+		utc = asUtc - tzOffsetMinutes( tz, utc ) * 60000;
+		return new Date( utc );
+	}
+
+	/**
+	 * Hydrate UTC-stored datetime-local inputs to local time: the site
+	 * timezone when the input names it (data-wb-gam-tz), else the browser's.
 	 *
 	 * Server renders the value as `Y-m-d H:i:s` UTC. Without conversion, the
 	 * native <input type="datetime-local"> treats the string as already-local,
@@ -338,6 +442,15 @@
 				return;
 			}
 			const pad = function ( n ) { return n < 10 ? '0' + n : '' + n; };
+			if ( input.dataset.wbGamTz ) {
+				const local = new Date( date.getTime() + tzOffsetMinutes( input.dataset.wbGamTz, date.getTime() ) * 60000 );
+				input.value = local.getUTCFullYear() + '-' +
+					pad( local.getUTCMonth() + 1 ) + '-' +
+					pad( local.getUTCDate() ) + 'T' +
+					pad( local.getUTCHours() ) + ':' +
+					pad( local.getUTCMinutes() );
+				return;
+			}
 			input.value = date.getFullYear() + '-' +
 				pad( date.getMonth() + 1 ) + '-' +
 				pad( date.getDate() ) + 'T' +
@@ -389,10 +502,25 @@
 		}
 	}
 
+	function showReveal() {
+		let value = '';
+		try {
+			value = window.sessionStorage.getItem( REVEAL_KEY ) || '';
+			window.sessionStorage.removeItem( REVEAL_KEY );
+		} catch ( e ) {}
+		const panel = document.querySelector( '[data-wb-gam-reveal]' );
+		const code  = panel && panel.querySelector( '[data-wb-gam-reveal-code]' );
+		if ( value && code ) {
+			code.textContent = value;
+			panel.classList.remove( 'wbgam-is-hidden' );
+		}
+	}
+
 	function onReady() {
 		hydrateUtcDateTimeInputs();
 		liftAdminNotices();
 		showFlash();
+		showReveal();
 	}
 
 	if ( document.readyState === 'loading' ) {
@@ -403,6 +531,12 @@
 
 	document.addEventListener( 'submit', onFormSubmit );
 	document.addEventListener( 'click', onActionClick );
+	// Editing a refused field takes its reason away; the next submit judges it again.
+	document.addEventListener( 'input', function ( e ) {
+		if ( e.target.closest && e.target.closest( '[data-wb-gam-rest-form]' ) && e.target.getAttribute( 'aria-invalid' ) === 'true' ) {
+			clearFieldErrors( e.target );
+		}
+	} );
 	// Keyboard parity: native <button> already supports Enter/Space, but the
 	// linter only sees the delegated click listener - explicit keydown
 	// re-dispatch silences it without changing behavior.

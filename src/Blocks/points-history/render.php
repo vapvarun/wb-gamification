@@ -87,7 +87,11 @@ if ( $wb_gam_user_id <= 0 ) {
 		$wb_gam_empty = EmptyState::render(
 		'points-history',
 		$wb_gam_wrapper,
-		__( 'Log in to see your points history.', 'wb-gamification' ),
+		sprintf(
+			/* translators: %s: the site's singular name for points, mid-sentence (e.g. "point", or a name the owner chose) */
+			__( 'Log in to see your %s history.', 'wb-gamification' ),
+			( new \WBGam\Services\PointTypeService() )->name_in_sentence( 1, (string) ( $wb_gam_attrs['pointType'] ?? '' ) )
+		),
 		// Telling a member to log in without giving them a way to do it is a dead end.
 		array(
 			'url'   => wp_login_url( get_permalink() ),
@@ -155,12 +159,12 @@ $wb_gam_day_label = static function ( string $day_key, DateTimeImmutable $dt ) u
 	}
 	$age_days = (int) ( ( time() - $dt->getTimestamp() ) / DAY_IN_SECONDS );
 
-	// wp_date() takes the true epoch and applies the site zone once.
+	// date_label() takes the true epoch and applies the display zone once.
 	if ( $age_days < 7 ) {
 		// Show weekday + date for recent: "Sat, May 24".
-		return wp_date( __( 'l, M j', 'wb-gamification' ), $dt->getTimestamp() );
+		return \WBGam\Engine\Clock::date_label( $dt->getTimestamp(), '', __( 'l, M j', 'wb-gamification' ) );
 	}
-	return wp_date( get_option( 'date_format' ) ?: 'M j, Y', $dt->getTimestamp() );
+	return \WBGam\Engine\Clock::date_label( $dt->getTimestamp(), '', get_option( 'date_format' ) ?: 'M j, Y' );
 };
 
 $wb_gam_wrapper = get_block_wrapper_attributes(
@@ -176,7 +180,12 @@ BlockHooks::before( 'points-history', $wb_gam_attrs );
 		<?php
 		$wb_gam_empty = \WBGam\Blocks\EmptyState::stacked(
 			'points-history',
-			__( 'No point activity yet - earn your first points by participating in the community.', 'wb-gamification' ),
+			sprintf(
+				/* translators: 1: the site's singular name for points, 2: its plural, both mid-sentence (e.g. "point"/"points", or a name the owner chose) */
+				__( 'No %1$s activity yet - earn your first %2$s by participating in the community.', 'wb-gamification' ),
+				( new \WBGam\Services\PointTypeService() )->name_in_sentence( 1, $wb_gam_point_type ),
+				( new \WBGam\Services\PointTypeService() )->name_in_sentence( 2, $wb_gam_point_type )
+			),
 			\WBGam\Admin\Icon::svg( 'sparkles', array( 'size' => 28, 'class' => 'wb-gam-points-history__empty-icon' ) )
 		);
 		echo $wb_gam_empty; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped in EmptyState.
@@ -230,11 +239,8 @@ BlockHooks::before( 'points-history', $wb_gam_attrs );
 									?>
 									<?php
 									// Append an exact time on hover/long-press via title attr.
-									// _ts is a true epoch; wp_date() renders it in the site zone.
-									$wb_gam_exact = wp_date(
-										get_option( 'date_format' ) . ' ' . get_option( 'time_format' ),
-										(int) $wb_gam_row['_ts']
-									);
+									// _ts is a true epoch; date_label() renders it in the display zone.
+									$wb_gam_exact = \WBGam\Engine\Clock::date_label( (int) $wb_gam_row['_ts'] );
 									?>
 									<span class="screen-reader-text"><?php echo esc_html( ' (' . $wb_gam_exact . ')' ); ?></span>
 								</time>

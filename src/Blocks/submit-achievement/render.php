@@ -85,7 +85,11 @@ if ( ! $wb_gam_actions ) {
 	$wb_gam_empty = \WBGam\Blocks\EmptyState::render(
 		'submit-achievement',
 		get_block_wrapper_attributes( array( 'class' => implode( ' ', $wb_gam_classes ) ) ),
-		__( 'There is nothing to submit for review right now. Points for your activity are added automatically.', 'wb-gamification' )
+		sprintf(
+			/* translators: %s: the site's name for points, starting the sentence (e.g. "Points", or a name the owner chose) */
+			__( 'There is nothing to submit for review right now. %s for your activity are added automatically.', 'wb-gamification' ),
+			( new \WBGam\Services\PointTypeService() )->name_for( 2 )
+		)
 	);
 	echo $wb_gam_empty; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- EmptyState escapes its message and CTA; the wrapper is get_block_wrapper_attributes() output.
 	BlockHooks::after( 'submit-achievement', $wb_gam_attrs );

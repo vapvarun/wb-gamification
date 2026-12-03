@@ -154,7 +154,8 @@ class PointsEngineTest extends TestCase {
 		$end   = strpos( $src, 'public static function bump_user_total(' );
 		$debit = substr( $src, $start, $end - $start );
 		$this->assertStringNotContainsString( 'wb_gam_points_awarded', $debit );
-		$this->assertStringContainsString( 'LeaderboardEngine::invalidate_cache();', $debit );
+		// Rows only: a spend changes points, not who is on the board (Basecamp 10570384111).
+		$this->assertStringContainsString( 'LeaderboardEngine::invalidate_rows();', $debit );
 	}
 
 	public function test_debit_rolls_back_when_balance_insufficient(): void {

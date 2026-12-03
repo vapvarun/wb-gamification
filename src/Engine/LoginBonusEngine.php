@@ -88,8 +88,8 @@ final class LoginBonusEngine {
 			return;
 		}
 		$user_id = (int) $user->ID;
-		if ( $user_id <= 0 ) {
-			return;
+		if ( $user_id <= 0 || ! PointsEngine::user_can_earn( $user_id ) ) {
+			return; // An excluded member keeps no login streak either.
 		}
 
 		$today = current_time( 'Y-m-d' );
@@ -122,8 +122,11 @@ final class LoginBonusEngine {
 		}
 
 		// Award via standard pipeline so all hooks fire (badges, levels,
-		// notifications, materialised totals all stay consistent).
-		PointsEngine::award( $user_id, self::ACTION_ID, $bonus );
+		// notifications, materialised totals all stay consistent). Nothing paid (an excluded
+		// member, a limit): no streak day and no "claimed" event (Basecamp 10565467184).
+		if ( ! PointsEngine::award( $user_id, self::ACTION_ID, $bonus ) ) {
+			return;
+		}
 
 		self::persist_streak( $user_id, $streak, $today );
 

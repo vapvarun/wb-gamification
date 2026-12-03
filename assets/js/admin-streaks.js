@@ -34,19 +34,35 @@
 	}
 
 	/**
-	 * Reflect a new current-streak value in the row.
+	 * Redraw the row from the row the server saved: current, longest, last
+	 * active and grace (Basecamp 10560854335: only current was redrawn, so
+	 * longest, last active and grace showed stale values until a reload).
 	 *
-	 * @param {HTMLElement} tr      Row element.
-	 * @param {number}      current New current streak.
+	 * @param {HTMLElement} tr  Row element.
+	 * @param {Object}      row { current_streak, longest_streak, last_active, grace_used }.
 	 */
-	function updateRow( tr, current ) {
-		var cell = tr.querySelector( '[data-col="current"]' );
-		if ( cell ) {
-			cell.textContent = String( current );
+	function updateRow( tr, row ) {
+		var set = function ( col, text ) {
+			var cell = tr.querySelector( '[data-col="' + col + '"]' );
+			if ( cell ) {
+				cell.textContent = text;
+			}
+		};
+		set( 'current', String( row.current_streak ) );
+		if ( undefined !== row.longest_streak ) {
+			set( 'longest', String( row.longest_streak ) );
+		}
+		set( 'last', row.last_active ? String( row.last_active ) : '-' );
+		var grace = tr.querySelector( '[data-col="grace"]' );
+		if ( grace ) {
+			var badge = document.createElement( 'span' );
+			badge.className   = row.grace_used ? 'wbgam-badge wbgam-badge--warning' : 'wbgam-badge';
+			badge.textContent = row.grace_used ? ( i18n.graceUsed || 'Used' ) : ( i18n.graceFree || 'Available' );
+			grace.replaceChildren( badge );
 		}
 		var adjustBtn = tr.querySelector( '.wb-gam-streak-adjust' );
 		if ( adjustBtn ) {
-			adjustBtn.setAttribute( 'data-current', String( current ) );
+			adjustBtn.setAttribute( 'data-current', String( row.current_streak ) );
 		}
 	}
 
@@ -119,7 +135,7 @@
 			box.appendChild( note );
 		}
 
-		var reasonInput = makeInput( 'text', i18n.reasonPrompt || 'Reason', '', { placeholder: i18n.reasonPrompt || 'Reason' } );
+		var reasonInput = makeInput( 'text', i18n.reasonPrompt || 'Reason', '', { placeholder: i18n.reasonHint || 'Reason for the change' } );
 		box.appendChild( reasonInput );
 
 		var save = document.createElement( 'button' );
@@ -188,8 +204,13 @@
 		save.removeAttribute( 'aria-busy' );
 
 		if ( res.ok && res.data ) {
-			updateRow( tr, res.data.current_streak );
+			updateRow( tr, res.data );
 			closeEditor( tr );
+			var histBtn = tr.querySelector( '.wb-gam-streak-history[aria-expanded="true"]' );
+			if ( histBtn ) {
+				toggleHistory( tr, histBtn ); // Close, then reopen with the new entry.
+				toggleHistory( tr, histBtn );
+			}
 			rest.toast && rest.toast( ( 'adjust' === mode ) ? ( i18n.adjusted || 'Streak updated.' ) : ( i18n.reset || 'Streak reset.' ), 'success' );
 		} else {
 			rest.toast && rest.toast( ( res.data && res.data.message ) || i18n.failed || 'Action failed.', 'error' );
@@ -210,6 +231,110 @@
 		if ( reset ) {
 			e.preventDefault();
 			openEditor( reset.closest( 'tr[data-user-id]' ), 'reset', 0 );
+			return;
+		}
+		var history = e.target.closest( '.wb-gam-streak-history' );
+		if ( history ) {
+			e.preventDefault();
+			toggleHistory( history.closest( 'tr[data-user-id]' ), history );
 		}
 	} );
+
+	/**
+	 * Format a UTC 'Y-m-d H:i:s' in the site time zone.
+	 *
+	 * @param {string} utc Stored UTC time.
+	 * @return {string} Local date and time.
+	 */
+	function localTime( utc ) {
+		var d = new Date( String( utc ).replace( ' ', 'T' ) + 'Z' );
+		try {
+			return new Intl.DateTimeFormat( undefined, { timeZone: cfg.timeZone || 'UTC', dateStyle: 'medium', timeStyle: 'short' } ).format( d );
+		} catch ( err ) {
+			return String( utc );
+		}
+	}
+
+	/**
+	 * Show or hide a member's streak history (admin adjust and reset events)
+	 * in a row under theirs. Reads GET /members/{id}/events filtered to the
+	 * two streak event types.
+	 *
+	 * @param {HTMLElement} tr  Member row.
+	 * @param {HTMLElement} btn History button.
+	 */
+	async function toggleHistory( tr, btn ) {
+		var open = tr.nextElementSibling;
+		if ( open && open.classList.contains( 'wb-gam-streak-history-row' ) ) {
+			open.remove();
+			btn.setAttribute( 'aria-expanded', 'false' );
+			return;
+		}
+		var id   = rowUserId( tr );
+		var row  = document.createElement( 'tr' );
+		var cell = document.createElement( 'td' );
+		row.className = 'wb-gam-streak-history-row';
+		cell.colSpan  = tr.children.length;
+		cell.setAttribute( 'aria-busy', 'true' );
+		cell.textContent = i18n.loading || 'Loading…';
+		row.appendChild( cell );
+		tr.after( row );
+		btn.setAttribute( 'aria-expanded', 'true' );
+
+		var res = await rest.apiFetch( 'GET', '/members/' + id + '/events?action=streak_adjusted,streak_reset&per_page=20', null, cfg );
+		cell.removeAttribute( 'aria-busy' );
+		cell.replaceChildren();
+
+		// The table scrolls sideways on narrow screens; keep the history inside the visible part.
+		var panel  = document.createElement( 'div' );
+		var scroll = tr.closest( '.wbgam-table-scroll' );
+		panel.className = 'wb-gam-streak-history__panel';
+		if ( scroll ) {
+			panel.style.maxWidth = ( scroll.clientWidth - 32 ) + 'px';
+		}
+		cell.appendChild( panel );
+		cell = panel;
+
+		var title = document.createElement( 'strong' );
+		title.className   = 'wb-gam-streak-history__title';
+		title.textContent = i18n.history || 'Streak history';
+		cell.appendChild( title );
+
+		if ( ! res.ok ) {
+			var err = document.createElement( 'p' );
+			err.textContent = ( res.data && res.data.message ) || i18n.failed || 'Action failed.';
+			cell.appendChild( err );
+			return;
+		}
+		var events = Array.isArray( res.data ) ? res.data : [];
+		if ( ! events.length ) {
+			var none = document.createElement( 'p' );
+			none.className   = 'wb-gam-streak-history__empty';
+			none.textContent = i18n.historyEmpty || 'No admin changes to this streak yet.';
+			cell.appendChild( none );
+			return;
+		}
+		var list = document.createElement( 'ul' );
+		list.className = 'wb-gam-streak-history';
+		events.forEach( function ( ev ) {
+			var m      = ev.metadata || {};
+			var before = m.before ? m.before.current_streak : null;
+			var after  = m.after ? m.after.current_streak : ev.object_id;
+			var li     = document.createElement( 'li' );
+			var parts  = [ localTime( ev.created_at ), ev.label ];
+			if ( null !== before && undefined !== before && null !== after && undefined !== after ) {
+				parts.push( ( i18n.change || '%1$d → %2$d days' ).replace( '%1$d', before ).replace( '%2$d', after ) );
+			}
+			if ( ev.actor ) {
+				parts.push( ( i18n.by || 'by %s' ).replace( '%s', ev.actor ) );
+			}
+			li.textContent = parts.join( ' · ' );
+			var reason = document.createElement( 'span' );
+			reason.className   = 'wb-gam-streak-history__reason';
+			reason.textContent = m.reason ? m.reason : ( i18n.noReason || 'No reason given' );
+			li.appendChild( reason );
+			list.appendChild( li );
+		} );
+		cell.appendChild( list );
+	}
 }() );

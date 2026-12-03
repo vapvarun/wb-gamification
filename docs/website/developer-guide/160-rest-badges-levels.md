@@ -253,7 +253,7 @@ curl "https://example.com/wp-json/wb-gamification/v1/leaderboard/group/7?period=
 
 ### GET /leaderboard/me
 
-Current user's private rank, visible even when opted out of public display. Requires login.
+Current user's private rank, visible even when opted out of public display. Requires login. `rank` is `null` while the member is not ranked yet (no points in the period); show "not ranked yet", never "#0".
 
 ```bash
 curl https://example.com/wp-json/wb-gamification/v1/leaderboard/me \

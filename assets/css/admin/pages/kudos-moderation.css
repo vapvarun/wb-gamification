@@ -113,6 +113,11 @@
 	flex-direction: column;
 	gap: 4px;
 	font-size: 12px;
+}
+
+/* Only the caption is bold: the label wraps the search, select and date inputs,
+   which inherited 600 (Basecamp 10561326015). */
+.wb-gam-kudos-search__field > span {
 	font-weight: 600;
 }
 
@@ -127,5 +132,16 @@
 	.wb-gam-kudos-search {
 		flex-direction: column;
 		align-items: stretch;
+	}
+
+	/* The fields carry regular-text (25em): on a phone they must shrink to the bar, or the card
+	   clips the dropdown arrow and the date picker (Basecamp 10565407925). */
+	.wb-gam-kudos-search__field,
+	.wb-gam-kudos-search__field input,
+	.wb-gam-kudos-search__field select {
+		box-sizing: border-box;
+		width: 100%;
+		min-width: 0;
+		max-width: 100%;
 	}
 }

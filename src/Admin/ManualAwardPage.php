@@ -39,7 +39,7 @@ final class ManualAwardPage {
 	 *
 	 * @var int
 	 */
-	private const MAX_POINTS = 10000;
+	private const MAX_POINTS = \WBGam\Engine\PointsEngine::MAX_MANUAL_POINTS;
 
 	/**
 	 * Register admin_menu and admin_post action hooks.
@@ -84,8 +84,8 @@ final class ManualAwardPage {
 				'restUrl' => esc_url_raw( rest_url( 'wb-gamification/v1' ) ),
 				'nonce'   => wp_create_nonce( 'wp_rest' ),
 				'i18n'    => array(
-					'saved'  => __( 'Points awarded.', 'wb-gamification' ),
-					'failed' => __( 'Failed to award points.', 'wb-gamification' ),
+					'saved'  => __( 'Points updated. The change is in the member\'s history.', 'wb-gamification' ),
+					'failed' => __( 'Could not update the points. Nothing was changed.', 'wb-gamification' ),
 				),
 			)
 		);
@@ -198,8 +198,8 @@ final class ManualAwardPage {
 						data-wb-gam-rest-form="wbGamManualAwardSettings"
 						data-wb-gam-rest-method="POST"
 						data-wb-gam-rest-path="/points/award"
-						data-wb-gam-rest-success-toast="<?php esc_attr_e( 'Points awarded.', 'wb-gamification' ); ?>"
-						data-wb-gam-rest-error-toast="<?php esc_attr_e( 'Failed to award points.', 'wb-gamification' ); ?>"
+						data-wb-gam-rest-success-toast="<?php esc_attr_e( 'Points updated. The change is in the member\'s history.', 'wb-gamification' ); ?>"
+						data-wb-gam-rest-error-toast="<?php esc_attr_e( 'Could not update the points. Nothing was changed.', 'wb-gamification' ); ?>"
 						data-wb-gam-rest-after="reload"
 					>
 						<table class="form-table" role="presentation">
@@ -241,8 +241,17 @@ final class ManualAwardPage {
 										<label for="wb_gam_award_user" class="screen-reader-text">
 											<?php esc_html_e( 'Matching members', 'wb-gamification' ); ?>
 										</label>
+										<?php
+										// Members > Award opens this form with ?user_id= so the clicked member is already chosen.
+										// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- read-only preselect; the award itself is a nonce-gated REST call.
+										$wb_gam_preselect = isset( $_GET['user_id'] ) ? get_userdata( absint( wp_unslash( $_GET['user_id'] ) ) ) : false;
+										?>
 										<select name="user_id" id="wb_gam_award_user" data-picker-select>
-											<option value="0"><?php esc_html_e( 'Type at least 2 characters to search', 'wb-gamification' ); ?></option>
+											<?php if ( $wb_gam_preselect ) : ?>
+												<option value="<?php echo esc_attr( (string) $wb_gam_preselect->ID ); ?>" selected><?php echo esc_html( $wb_gam_preselect->display_name . ' (' . $wb_gam_preselect->user_login . ')' ); ?></option>
+											<?php else : ?>
+												<option value="0"><?php esc_html_e( 'Type at least 2 characters to search', 'wb-gamification' ); ?></option>
+											<?php endif; ?>
 										</select>
 										<p id="wb_gam_award_user_status" class="description" aria-live="polite" data-picker-status></p>
 									</div>
@@ -373,7 +382,7 @@ final class ManualAwardPage {
 									<label for="wb_gam_bulk_points"><?php esc_html_e( 'Points each', 'wb-gamification' ); ?></label>
 								</th>
 								<td>
-									<input type="number" id="wb_gam_bulk_points" name="points" class="wbgam-input" min="1" max="100000" step="1" />
+									<input type="number" id="wb_gam_bulk_points" name="points" class="wbgam-input" min="1" max="<?php echo esc_attr( (string) self::MAX_POINTS ); ?>" step="1" />
 									<p class="description"><?php esc_html_e( 'Positive only. Bulk deduction is not supported here - use the single award above for negative adjustments.', 'wb-gamification' ); ?></p>
 								</td>
 							</tr>
@@ -450,24 +459,6 @@ final class ManualAwardPage {
 	// handle_award() removed in 1.0.0 (Tier 0.C). Manual point awards are now
 	// written by PointsController::award (POST /wb-gamification/v1/points/award).
 	// The admin form uses the generic admin-rest-form driver via data-* attrs.
-
-	// ── Public helpers (used by tests) ────────────────────────────────────────
-
-	/**
-	 * Clamp a raw points value to ±MAX_POINTS.
-	 *
-	 * @param int $points Raw input value from the form.
-	 * @return int Clamped value in the range [-MAX_POINTS, MAX_POINTS].
-	 */
-	public static function normalize_points( int $points ): int {
-		if ( $points > self::MAX_POINTS ) {
-			return self::MAX_POINTS;
-		}
-		if ( $points < -self::MAX_POINTS ) {
-			return -self::MAX_POINTS;
-		}
-		return $points;
-	}
 
 	// ── Private helpers ───────────────────────────────────────────────────────
 

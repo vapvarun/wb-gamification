@@ -87,6 +87,11 @@ final class ChallengeEngine {
 	 */
 	public static function on_points_awarded( int $user_id, Event $event, int $points ): void {
 		$challenges = self::get_active_challenges_for_action( $event->action_id );
+		// An action that counts as another (a moderated comment) also moves that action's challenges.
+		$counts_as = Registry::counts_as( (string) $event->action_id );
+		if ( '' !== $counts_as ) {
+			$challenges = array_merge( $challenges, self::get_active_challenges_for_action( $counts_as ) );
+		}
 
 		if ( empty( $challenges ) ) {
 			return;

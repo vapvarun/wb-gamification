@@ -525,23 +525,15 @@ final class BadgeAdminPage {
 								<tr>
 									<th><label for="wb-gam-badge-closes-at"><?php esc_html_e( 'Closes at', 'wb-gamification' ); ?></label></th>
 									<td>
-										<input type="datetime-local" name="closes_at" id="wb-gam-badge-closes-at" class="wbgam-input"
-											value="
-											<?php
-											if ( ! empty( $badge['closes_at'] ) ) {
-												$dt = new \DateTime( $badge['closes_at'], new \DateTimeZone( 'UTC' ) );
-												$dt->setTimezone( wp_timezone() );
-												echo esc_attr( $dt->format( 'Y-m-d\TH:i' ) );
-											}
-											?>
-											">
+										<?php // One line: whitespace inside value="" made the field read as empty, so saving the badge cleared its cutoff (Basecamp 10555850073). Printed in UTC; admin-rest-form.js shows and saves it in the site timezone. ?>
+										<input type="datetime-local" name="closes_at" id="wb-gam-badge-closes-at" class="wbgam-input" data-wb-gam-utc data-wb-gam-tz="<?php echo esc_attr( \WBGam\Engine\Clock::display_timezone()->getName() ); ?>" value="<?php echo esc_attr( empty( $badge['closes_at'] ) ? '' : str_replace( ' ', 'T', substr( (string) $badge['closes_at'], 0, 16 ) ) ); ?>">
 										<p class="description">
 											<?php esc_html_e( 'Stop awarding this badge after this date. Leave blank for no cutoff.', 'wb-gamification' ); ?>
 											<?php
 											printf(
 												/* translators: %s: WordPress site timezone label */
 												esc_html__( '(Site timezone: %s)', 'wb-gamification' ),
-												esc_html( wp_timezone_string() )
+												esc_html( \WBGam\Engine\Clock::display_timezone()->getName() )
 											);
 											?>
 										</p>

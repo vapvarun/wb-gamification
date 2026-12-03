@@ -149,7 +149,7 @@ final class WebhooksAdminPage {
 					</p>
 					<p>
 						<strong><?php esc_html_e( 'Retry behavior:', 'wb-gamification' ); ?></strong>
-						<?php esc_html_e( 'A non-2xx response (or a network failure) schedules a retry with exponential backoff (1m → 5m → 30m). After 3 failed attempts the webhook is automatically paused. Resume by editing the row in the database (set is_active=1) - admin UI flag in v1.1.', 'wb-gamification' ); ?>
+						<?php esc_html_e( 'A non-2xx response (or a network failure) is retried up to 3 times, after 2, 4 and 8 minutes. If the last retry also fails, the delivery is recorded as failed in the error log. The webhook stays on and keeps receiving new events.', 'wb-gamification' ); ?>
 					</p>
 					<p>
 						<strong><?php esc_html_e( 'Payload shape:', 'wb-gamification' ); ?></strong>
@@ -178,6 +178,19 @@ final class WebhooksAdminPage {
 				</div>
 			<?php endif; ?>
 
+			<div class="wbgam-banner wbgam-banner--success wbgam-stack-block wbgam-is-hidden" data-wb-gam-reveal role="status" aria-live="polite">
+				<span class="wbgam-banner__icon icon-circle-check" aria-hidden="true"></span>
+				<div class="wbgam-banner__body">
+					<strong class="wbgam-banner__title"><?php esc_html_e( 'Signing secret', 'wb-gamification' ); ?></strong>
+					<p class="wbgam-banner__desc"><?php esc_html_e( 'Copy it now and add it to the receiving site. It will not be shown again; to change it, delete the webhook and add it again.', 'wb-gamification' ); ?></p>
+					<code class="wbgam-key-display" data-wb-gam-reveal-code></code>
+					<button type="button" class="wbgam-btn wbgam-btn--secondary wbgam-btn--sm" data-wb-gam-copy><?php esc_html_e( 'Copy', 'wb-gamification' ); ?></button>
+				</div>
+				<button type="button" class="wbgam-banner__dismiss" data-wb-gam-banner-dismiss aria-label="<?php esc_attr_e( 'Dismiss', 'wb-gamification' ); ?>">
+					<span class="icon-x" aria-hidden="true"></span>
+				</button>
+			</div>
+
 			<!-- Add Webhook Card -->
 			<div class="wbgam-card wbgam-stack-block">
 				<div class="wbgam-card-header">
@@ -193,6 +206,7 @@ final class WebhooksAdminPage {
 						data-wb-gam-rest-success-toast="<?php esc_attr_e( 'Webhook saved.', 'wb-gamification' ); ?>"
 						data-wb-gam-rest-error-toast="<?php esc_attr_e( 'Failed to save the webhook.', 'wb-gamification' ); ?>"
 						data-wb-gam-rest-after="reload"
+						data-wb-gam-rest-reveal="secret"
 					>
 						<table class="form-table" role="presentation">
 							<tr>

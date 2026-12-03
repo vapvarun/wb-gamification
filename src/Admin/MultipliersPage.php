@@ -188,6 +188,8 @@ final class MultipliersPage {
 										<?php endforeach; ?>
 									</select>
 									<p class="description"><?php esc_html_e( 'Multiply every action, or pick one action to multiply only that one.', 'wb-gamification' ); ?></p>
+									<?php // Several multipliers on one action is allowed on purpose; say how they combine (Basecamp 10556252621). ?>
+									<p class="description"><?php esc_html_e( 'Every active multiplier that applies to an action counts, one after the other: 2x and 1.5x on the same action give 3x.', 'wb-gamification' ); ?></p>
 								</td>
 							</tr>
 						</table>
@@ -205,6 +207,18 @@ final class MultipliersPage {
 				<div class="wbgam-card-header">
 					<h3 class="wbgam-card-title"><?php esc_html_e( 'Active & Inactive Multipliers', 'wb-gamification' ); ?></h3>
 				</div>
+				<?php
+				// The Condition column only when a rule has one: conditions are set over
+				// REST, so on most sites it was an empty column of dashes (Basecamp 10522388758).
+				$any_condition = false;
+				foreach ( (array) $rules as $rule_row ) {
+					$rule_cfg = (array) json_decode( (string) $rule_row['rule_config'], true );
+					if ( ! empty( $rule_cfg['condition'] ) && is_array( $rule_cfg['condition'] ) ) {
+						$any_condition = true;
+						break;
+					}
+				}
+				?>
 				<?php if ( $rules ) : ?>
 				<div class="wbgam-card-body wbgam-card-body--flush">
 					<div class="wbgam-table-scroll">
@@ -213,7 +227,9 @@ final class MultipliersPage {
 								<tr>
 									<th><?php esc_html_e( 'Multiplier', 'wb-gamification' ); ?></th>
 									<th><?php esc_html_e( 'Applies to', 'wb-gamification' ); ?></th>
-									<th><?php esc_html_e( 'Condition', 'wb-gamification' ); ?></th>
+									<?php if ( $any_condition ) : ?>
+										<th><?php esc_html_e( 'Condition', 'wb-gamification' ); ?></th>
+									<?php endif; ?>
 									<th><?php esc_html_e( 'Status', 'wb-gamification' ); ?></th>
 									<th><?php esc_html_e( 'Actions', 'wb-gamification' ); ?></th>
 								</tr>
@@ -234,13 +250,15 @@ final class MultipliersPage {
 									<tr>
 										<td><strong><?php echo esc_html( number_format_i18n( $factor, 2 ) ); ?>x</strong></td>
 										<td><?php echo esc_html( '' === $target ? __( 'All actions', 'wb-gamification' ) : \WBGam\Engine\Registry::label_for( $target ) ); ?></td>
-										<td>
-											<?php if ( $has_condition ) : ?>
-												<code><?php echo esc_html( $condition_lbl ); ?></code>
-											<?php else : ?>
-												<span class="wbgam-text-muted">-</span>
-											<?php endif; ?>
-										</td>
+										<?php if ( $any_condition ) : ?>
+											<td>
+												<?php if ( $has_condition ) : ?>
+													<code><?php echo esc_html( $condition_lbl ); ?></code>
+												<?php else : ?>
+													<span class="wbgam-text-muted">-</span>
+												<?php endif; ?>
+											</td>
+										<?php endif; ?>
 										<td>
 											<span class="wbgam-pill wbgam-pill--<?php echo $active ? 'active' : 'info'; ?>">
 												<?php echo $active ? esc_html__( 'Active', 'wb-gamification' ) : esc_html__( 'Inactive', 'wb-gamification' ); ?>

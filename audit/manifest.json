@@ -2,12 +2,12 @@
   "header": {
     "name": "WB Gamification",
     "slug": "wb-gamification",
-    "version": "1.6.8",
+    "version": "1.7.0",
     "textDomain": "wb-gamification",
     "domainPath": "/languages",
     "requiresWP": "6.5",
     "requiresPHP": "8.1",
-    "description": "Complete gamification plugin for BuddyPress and WordPress. Part of the Reign Stack. Points, badges, levels, leaderboards, challenges, and streaks \u2014 zero config, works out of the box.",
+    "description": "Complete gamification plugin for BuddyPress and WordPress. Part of the Reign Stack. Points, badges, levels, leaderboards, challenges, and streaks - zero config, works out of the box.",
     "author": "Wbcom Designs",
     "pluginURI": "https://wbcomdesigns.com/",
     "network": false
@@ -8662,7 +8662,7 @@
   },
   "generated": {
     "generator": "bin/refresh-manifest-live.php (header, rest, shortcodes) + wp-plugin-qa scanner (other sections)",
-    "at": "2026-11-19T05:27:45+00:00"
+    "at": "2026-12-03T13:15:31+00:00"
   },
   "rest": {
     "namespace": "wb-gamification/v1",
@@ -8673,7 +8673,7 @@
           "GET"
         ],
         "permission": "MembersController::t1_permissions_check",
-        "callback": "src/API/MembersController.php:987"
+        "callback": "src/API/MembersController.php:1078"
       },
       {
         "route": "/wb-gamification/v1/members/(?P<id>[\\d]+)/points",
@@ -8681,7 +8681,7 @@
           "GET"
         ],
         "permission": "MembersController::t2_permissions_check",
-        "callback": "src/API/MembersController.php:1044"
+        "callback": "src/API/MembersController.php:1141"
       },
       {
         "route": "/wb-gamification/v1/members/(?P<id>[\\d]+)/level",
@@ -8689,7 +8689,7 @@
           "GET"
         ],
         "permission": "MembersController::t1_permissions_check",
-        "callback": "src/API/MembersController.php:1155"
+        "callback": "src/API/MembersController.php:1252"
       },
       {
         "route": "/wb-gamification/v1/members/(?P<id>[\\d]+)/badges",
@@ -8697,7 +8697,7 @@
           "GET"
         ],
         "permission": "MembersController::t1_permissions_check",
-        "callback": "src/API/MembersController.php:1199"
+        "callback": "src/API/MembersController.php:1301"
       },
       {
         "route": "/wb-gamification/v1/members/(?P<id>[\\d]+)/events",
@@ -8705,7 +8705,7 @@
           "GET"
         ],
         "permission": "MembersController::t2_permissions_check",
-        "callback": "src/API/MembersController.php:1218"
+        "callback": "src/API/MembersController.php:1320"
       },
       {
         "route": "/wb-gamification/v1/members/(?P<id>[\\d]+)/streak",
@@ -8713,7 +8713,7 @@
           "GET"
         ],
         "permission": "MembersController::t1_permissions_check",
-        "callback": "src/API/MembersController.php:1280"
+        "callback": "src/API/MembersController.php:1397"
       },
       {
         "route": "/wb-gamification/v1/members/(?P<id>[\\d]+)/streak",
@@ -8721,7 +8721,7 @@
           "POST"
         ],
         "permission": "MembersController::admin_permissions_check",
-        "callback": "src/API/MembersController.php:734"
+        "callback": "src/API/MembersController.php:821"
       },
       {
         "route": "/wb-gamification/v1/members/(?P<id>[\\d]+)/streak",
@@ -8729,7 +8729,7 @@
           "DELETE"
         ],
         "permission": "MembersController::admin_permissions_check",
-        "callback": "src/API/MembersController.php:768"
+        "callback": "src/API/MembersController.php:856"
       },
       {
         "route": "/wb-gamification/v1/members/me/toasts",
@@ -8737,7 +8737,15 @@
           "GET"
         ],
         "permission": "MembersController::get_toasts_permissions_check",
-        "callback": "src/API/MembersController.php:1323"
+        "callback": "src/API/MembersController.php:1472"
+      },
+      {
+        "route": "/wb-gamification/v1/members/me/toasts/preview",
+        "methods": [
+          "POST"
+        ],
+        "permission": "closure",
+        "callback": "src/API/MembersController.php:1450"
       },
       {
         "route": "/wb-gamification/v1/members/me/toasts/ack",
@@ -8745,7 +8753,7 @@
           "POST"
         ],
         "permission": "MembersController::get_toasts_permissions_check",
-        "callback": "src/API/MembersController.php:ack_toasts"
+        "callback": "src/API/MembersController.php:1437"
       },
       {
         "route": "/wb-gamification/v1/members/(?P<id>[\\d]+)/preferences",
@@ -8753,7 +8761,7 @@
           "GET"
         ],
         "permission": "MembersController::t2_permissions_check",
-        "callback": "src/API/MembersController.php:910"
+        "callback": "src/API/MembersController.php:1001"
       },
       {
         "route": "/wb-gamification/v1/members/(?P<id>[\\d]+)/preferences",
@@ -8761,7 +8769,7 @@
           "POST"
         ],
         "permission": "MembersController::preferences_write_permissions_check",
-        "callback": "src/API/MembersController.php:920"
+        "callback": "src/API/MembersController.php:1011"
       },
       {
         "route": "/wb-gamification/v1/members/me/profile-visibility",
@@ -8769,7 +8777,7 @@
           "GET"
         ],
         "permission": "MembersController::logged_in_permissions_check",
-        "callback": "src/API/MembersController.php:933"
+        "callback": "src/API/MembersController.php:1024"
       },
       {
         "route": "/wb-gamification/v1/members/me/profile-visibility",
@@ -8777,7 +8785,7 @@
           "POST"
         ],
         "permission": "MembersController::logged_in_permissions_check",
-        "callback": "src/API/MembersController.php:954"
+        "callback": "src/API/MembersController.php:1045"
       },
       {
         "route": "/wb-gamification/v1/members",
@@ -8785,7 +8793,7 @@
           "GET"
         ],
         "permission": "MembersController::list_permissions_check",
-        "callback": "src/API/MembersController.php:470"
+        "callback": "src/API/MembersController.php:512"
       },
       {
         "route": "/wb-gamification/v1/members/(?P<id>[\\d]+)/exclude",
@@ -8793,7 +8801,7 @@
           "POST"
         ],
         "permission": "MembersController::admin_permissions_check",
-        "callback": "src/API/MembersController.php:663"
+        "callback": "src/API/MembersController.php:708"
       },
       {
         "route": "/wb-gamification/v1/members/(?P<id>[\\d]+)/reset-points",
@@ -8801,7 +8809,7 @@
           "POST"
         ],
         "permission": "MembersController::admin_permissions_check",
-        "callback": "src/API/MembersController.php:692"
+        "callback": "src/API/MembersController.php:749"
       },
       {
         "route": "/wb-gamification/v1/points/award",
@@ -8817,7 +8825,7 @@
           "POST"
         ],
         "permission": "PointsController::admin_permission_check",
-        "callback": "src/API/PointsController.php:426"
+        "callback": "src/API/PointsController.php:433"
       },
       {
         "route": "/wb-gamification/v1/points/(?P<id>[\\d]+)",
@@ -8867,7 +8875,7 @@
           "GET"
         ],
         "permission": "__return_true",
-        "callback": "src/API/PointTypeConversionsController.php:192"
+        "callback": "src/API/PointTypeConversionsController.php:197"
       },
       {
         "route": "/wb-gamification/v1/point-type-conversions",
@@ -8875,7 +8883,7 @@
           "POST"
         ],
         "permission": "PointTypeConversionsController::admin_permission_check",
-        "callback": "src/API/PointTypeConversionsController.php:196"
+        "callback": "src/API/PointTypeConversionsController.php:201"
       },
       {
         "route": "/wb-gamification/v1/point-type-conversions/(?P<id>[\\d]+)",
@@ -8885,7 +8893,7 @@
           "PATCH"
         ],
         "permission": "PointTypeConversionsController::admin_permission_check",
-        "callback": "src/API/PointTypeConversionsController.php:221"
+        "callback": "src/API/PointTypeConversionsController.php:226"
       },
       {
         "route": "/wb-gamification/v1/point-type-conversions/(?P<id>[\\d]+)",
@@ -8893,7 +8901,7 @@
           "DELETE"
         ],
         "permission": "PointTypeConversionsController::admin_permission_check",
-        "callback": "src/API/PointTypeConversionsController.php:241"
+        "callback": "src/API/PointTypeConversionsController.php:246"
       },
       {
         "route": "/wb-gamification/v1/point-types/(?P<from>[a-z0-9_-]+)/convert",
@@ -8901,7 +8909,7 @@
           "POST"
         ],
         "permission": "PointTypeConversionsController::authenticated_permission_check",
-        "callback": "src/API/PointTypeConversionsController.php:252"
+        "callback": "src/API/PointTypeConversionsController.php:257"
       },
       {
         "route": "/wb-gamification/v1/badges",
@@ -8967,7 +8975,7 @@
           "GET"
         ],
         "permission": "__return_true",
-        "callback": "src/API/LeaderboardController.php:208"
+        "callback": "src/API/LeaderboardController.php:209"
       },
       {
         "route": "/wb-gamification/v1/leaderboard/me",
@@ -8983,7 +8991,7 @@
           "GET"
         ],
         "permission": "__return_true",
-        "callback": "src/API/ActionsController.php:234"
+        "callback": "src/API/ActionsController.php:295"
       },
       {
         "route": "/wb-gamification/v1/actions/(?P<id>[a-z0-9_]+)",
@@ -8991,24 +8999,24 @@
           "GET"
         ],
         "permission": "__return_true",
-        "callback": "src/API/ActionsController.php:249"
+        "callback": "src/API/ActionsController.php:310"
       },
       {
-        "route": "/wb-gamification/v1/actions/(?P<id>[a-z0-9_]+)/overrides",
+        "route": "/wb-gamification/v1/actions/(?P<id>.+?)/overrides",
         "methods": [
           "POST",
           "PUT"
         ],
         "permission": "ActionsController::overrides_permissions_check",
-        "callback": "src/API/ActionsController.php:171"
+        "callback": "src/API/ActionsController.php:181"
       },
       {
-        "route": "/wb-gamification/v1/actions/(?P<id>[a-z0-9_]+)/overrides",
+        "route": "/wb-gamification/v1/actions/(?P<id>.+?)/overrides",
         "methods": [
           "DELETE"
         ],
         "permission": "ActionsController::overrides_permissions_check",
-        "callback": "src/API/ActionsController.php:214"
+        "callback": "src/API/ActionsController.php:268"
       },
       {
         "route": "/wb-gamification/v1/kudos",
@@ -9196,7 +9204,7 @@
           "PATCH"
         ],
         "permission": "WebhooksController::admin_check",
-        "callback": "src/API/WebhooksController.php:279"
+        "callback": "src/API/WebhooksController.php:283"
       },
       {
         "route": "/wb-gamification/v1/webhooks/(?P<id>[\\d]+)",
@@ -9204,7 +9212,7 @@
           "DELETE"
         ],
         "permission": "WebhooksController::admin_check",
-        "callback": "src/API/WebhooksController.php:323"
+        "callback": "src/API/WebhooksController.php:327"
       },
       {
         "route": "/wb-gamification/v1/webhooks/(?P<id>[\\d]+)/log",
@@ -9212,7 +9220,7 @@
           "GET"
         ],
         "permission": "WebhooksController::admin_check",
-        "callback": "src/API/WebhooksController.php:359"
+        "callback": "src/API/WebhooksController.php:363"
       },
       {
         "route": "/wb-gamification/v1/webhooks/(?P<id>[\\d]+)/log",
@@ -9220,7 +9228,7 @@
           "DELETE"
         ],
         "permission": "WebhooksController::admin_check",
-        "callback": "src/API/WebhooksController.php:383"
+        "callback": "src/API/WebhooksController.php:387"
       },
       {
         "route": "/wb-gamification/v1/rules",
@@ -9402,7 +9410,7 @@
           "DELETE"
         ],
         "permission": "LevelsController::admin_check",
-        "callback": "src/API/LevelsController.php:336"
+        "callback": "src/API/LevelsController.php:356"
       },
       {
         "route": "/wb-gamification/v1/settings/capabilities",
@@ -9608,7 +9616,7 @@
           "GET"
         ],
         "permission": "SubmissionsController::admin_check",
-        "callback": "src/API/SubmissionsController.php:107"
+        "callback": "src/API/SubmissionsController.php:116"
       },
       {
         "route": "/wb-gamification/v1/submissions",
@@ -9616,7 +9624,15 @@
           "POST"
         ],
         "permission": "SubmissionsController::logged_in_check",
-        "callback": "src/API/SubmissionsController.php:89"
+        "callback": "src/API/SubmissionsController.php:98"
+      },
+      {
+        "route": "/wb-gamification/v1/submissions/(?P<id>[\\d]+)",
+        "methods": [
+          "DELETE"
+        ],
+        "permission": "SubmissionsController::admin_check",
+        "callback": "src/API/SubmissionsController.php:147"
       },
       {
         "route": "/wb-gamification/v1/submissions/(?P<id>[\\d]+)/approve",
@@ -9624,7 +9640,7 @@
           "POST"
         ],
         "permission": "SubmissionsController::admin_check",
-        "callback": "src/API/SubmissionsController.php:114"
+        "callback": "src/API/SubmissionsController.php:123"
       },
       {
         "route": "/wb-gamification/v1/submissions/(?P<id>[\\d]+)/reject",
@@ -9632,7 +9648,7 @@
           "POST"
         ],
         "permission": "SubmissionsController::admin_check",
-        "callback": "src/API/SubmissionsController.php:123"
+        "callback": "src/API/SubmissionsController.php:132"
       },
       {
         "route": "/wb-gamification/v1/abilities",
@@ -9640,7 +9656,7 @@
           "GET"
         ],
         "permission": "__return_true",
-        "callback": "src/API/AbilitiesRegistration.php:266"
+        "callback": "src/API/AbilitiesRegistration.php:292"
       }
     ]
   },
@@ -9799,7 +9815,7 @@
       "type": "action",
       "purpose": "",
       "fired_at": [
-        "src/Engine/BadgeEngine.php:1214"
+        "src/Engine/BadgeEngine.php:1240"
       ],
       "consumed_by": []
     },
@@ -9862,7 +9878,7 @@
       "type": "action",
       "purpose": "",
       "fired_at": [
-        "src/API/LevelsController.php:366"
+        "src/API/LevelsController.php:386"
       ],
       "consumed_by": []
     },
@@ -9907,7 +9923,7 @@
       "type": "action",
       "purpose": "",
       "fired_at": [
-        "src/API/LevelsController.php:321"
+        "src/API/LevelsController.php:341"
       ],
       "consumed_by": []
     },
@@ -9934,20 +9950,22 @@
       "type": "action",
       "purpose": "",
       "fired_at": [
-        "src/Engine/PointsEngine.php:318",
-        "src/Engine/PointsEngine.php:333",
-        "src/Engine/PointsEngine.php:351",
-        "src/Engine/PointsEngine.php:364",
+        "src/Engine/Engine.php:506",
+        "src/Engine/PointsEngine.php:1178",
+        "src/Engine/PointsEngine.php:337",
+        "src/Engine/PointsEngine.php:352",
+        "src/Engine/PointsEngine.php:370",
         "src/Engine/PointsEngine.php:383",
-        "src/Engine/PointsEngine.php:444",
-        "src/Engine/PointsEngine.php:899",
-        "src/Engine/Registry.php:355",
-        "src/Engine/Registry.php:368",
-        "src/Integrations/Jetonomy/JetonomyIntegration.php:163"
+        "src/Engine/PointsEngine.php:402",
+        "src/Engine/PointsEngine.php:463",
+        "src/Engine/PointsEngine.php:923",
+        "src/Engine/Registry.php:363",
+        "src/Engine/Registry.php:376",
+        "src/Integrations/Jetonomy/JetonomyIntegration.php:297"
       ],
       "consumed_by": [
         "src/API/EventsController.php:266 $capture",
-        "src/Engine/NotificationBridge.php:263 array( __CLASS__"
+        "src/Engine/NotificationBridge.php:256 \\WBGam\\Engine\\RecipientLocale::user( array( __CLASS__"
       ]
     },
     {
@@ -9956,17 +9974,17 @@
       "purpose": "",
       "fired_at": [
         "src/BuddyPress/Stream/BadgeStream.php:6",
-        "src/Engine/BadgeEngine.php:1204",
+        "src/Engine/BadgeEngine.php:1230",
         "src/Engine/CommunityNotifications.php:59",
-        "src/Engine/NotificationBridge.php:468",
+        "src/Engine/NotificationBridge.php:494",
         "src/Integrations/ActivityPub.php:89"
       ],
       "consumed_by": [
-        "src/BuddyPress/Stream/BadgeStream.php:56 array( __CLASS__",
-        "src/Engine/BadgeEngine.php:499 array( __CLASS__",
-        "src/Engine/CommunityNotifications.php:33 array( __CLASS__",
-        "src/Engine/NotificationBridge.php:225 array( __CLASS__",
-        "src/Engine/TransactionalEmailEngine.php:81 array( __CLASS__",
+        "src/BuddyPress/Stream/BadgeStream.php:56 \\WBGam\\Engine\\RecipientLocale::site( array( __CLASS__",
+        "src/Engine/BadgeEngine.php:501 array( __CLASS__",
+        "src/Engine/CommunityNotifications.php:33 \\WBGam\\Engine\\RecipientLocale::user( array( __CLASS__",
+        "src/Engine/NotificationBridge.php:218 \\WBGam\\Engine\\RecipientLocale::user( array( __CLASS__",
+        "src/Engine/TransactionalEmailEngine.php:81 \\WBGam\\Engine\\RecipientLocale::user( array( __CLASS__",
         "src/Integrations/ActivityPub.php:47 array( __CLASS__"
       ]
     },
@@ -9986,10 +10004,10 @@
       "type": "action",
       "purpose": "",
       "fired_at": [
-        "src/Engine/BadgeEngine.php:1195"
+        "src/Engine/BadgeEngine.php:1221"
       ],
       "consumed_by": [
-        "src/Engine/BadgeEngine.php:503 array( __CLASS__"
+        "src/Engine/BadgeEngine.php:505 array( __CLASS__"
       ]
     },
     {
@@ -10024,7 +10042,7 @@
       "type": "action",
       "purpose": "",
       "fired_at": [
-        "src/API/LevelsController.php:355"
+        "src/API/LevelsController.php:375"
       ],
       "consumed_by": []
     },
@@ -10033,7 +10051,7 @@
       "type": "action",
       "purpose": "",
       "fired_at": [
-        "src/Engine/Engine.php:652"
+        "src/Engine/Engine.php:683"
       ],
       "consumed_by": []
     },
@@ -10071,16 +10089,16 @@
       "purpose": "",
       "fired_at": [
         "src/BuddyPress/Stream/ChallengeStream.php:6",
-        "src/Engine/ChallengeEngine.php:310",
+        "src/Engine/ChallengeEngine.php:315",
         "src/Engine/CommunityNotifications.php:151"
       ],
       "consumed_by": [
-        "src/BuddyPress/Stream/ChallengeStream.php:30 array( __CLASS__",
-        "src/Engine/CommunityNotifications.php:37 array( __CLASS__",
-        "src/Engine/NotificationBridge.php:228 array( __CLASS__",
-        "src/Engine/TransactionalEmailEngine.php:82 array( __CLASS__",
+        "src/BuddyPress/Stream/ChallengeStream.php:30 \\WBGam\\Engine\\RecipientLocale::site( array( __CLASS__",
+        "src/Engine/CommunityNotifications.php:37 \\WBGam\\Engine\\RecipientLocale::user( array( __CLASS__",
+        "src/Engine/NotificationBridge.php:221 \\WBGam\\Engine\\RecipientLocale::user( array( __CLASS__",
+        "src/Engine/TransactionalEmailEngine.php:82 \\WBGam\\Engine\\RecipientLocale::user( array( __CLASS__",
         "src/Engine/WebhookDispatcher.php:110 array( self::class",
-        "src/Integrations/ActivityPub.php:49 array( __CLASS__"
+        "src/Integrations/ActivityPub.php:49 \\WBGam\\Engine\\RecipientLocale::user( array( __CLASS__"
       ]
     },
     {
@@ -10088,12 +10106,12 @@
       "type": "action",
       "purpose": "",
       "fired_at": [
-        "src/Engine/CohortEngine.php:456",
+        "src/Engine/CohortEngine.php:508",
         "src/Engine/CommunityNotifications.php:299"
       ],
       "consumed_by": [
-        "src/Engine/CommunityNotifications.php:42 array( __CLASS__",
-        "src/Engine/NotificationBridge.php:266 array( __CLASS__"
+        "src/Engine/CommunityNotifications.php:42 \\WBGam\\Engine\\RecipientLocale::user( array( __CLASS__",
+        "src/Engine/NotificationBridge.php:259 \\WBGam\\Engine\\RecipientLocale::user( array( __CLASS__"
       ]
     },
     {
@@ -10120,7 +10138,7 @@
       "type": "action",
       "purpose": "",
       "fired_at": [
-        "src/Engine/CommunityChallengeEngine.php:318"
+        "src/Engine/CommunityChallengeEngine.php:323"
       ],
       "consumed_by": []
     },
@@ -10160,8 +10178,8 @@
         "src/Engine/CommunityNotifications.php:328"
       ],
       "consumed_by": [
-        "src/Engine/CommunityNotifications.php:43 array( __CLASS__",
-        "src/Engine/NotificationBridge.php:267 array( __CLASS__"
+        "src/Engine/CommunityNotifications.php:43 \\WBGam\\Engine\\RecipientLocale::user( array( __CLASS__",
+        "src/Engine/NotificationBridge.php:260 \\WBGam\\Engine\\RecipientLocale::user( array( __CLASS__"
       ]
     },
     {
@@ -10183,7 +10201,7 @@
         "src/Engine/CredentialExpiryEngine.php:194"
       ],
       "consumed_by": [
-        "src/Engine/CommunityNotifications.php:39 array( __CLASS__"
+        "src/Engine/CommunityNotifications.php:39 \\WBGam\\Engine\\RecipientLocale::user( array( __CLASS__"
       ]
     },
     {
@@ -10200,7 +10218,7 @@
       "type": "action",
       "purpose": "",
       "fired_at": [
-        "src/Engine/Engine.php:749"
+        "src/Engine/Engine.php:780"
       ],
       "consumed_by": []
     },
@@ -10243,9 +10261,9 @@
         "src/Engine/KudosEngine.php:339"
       ],
       "consumed_by": [
-        "src/BuddyPress/Stream/KudosStream.php:30 array( __CLASS__",
-        "src/Engine/CommunityNotifications.php:35 array( __CLASS__",
-        "src/Engine/NotificationBridge.php:229 array( __CLASS__",
+        "src/BuddyPress/Stream/KudosStream.php:30 \\WBGam\\Engine\\RecipientLocale::site( array( __CLASS__",
+        "src/Engine/CommunityNotifications.php:35 \\WBGam\\Engine\\RecipientLocale::user( array( __CLASS__",
+        "src/Engine/NotificationBridge.php:222 \\WBGam\\Engine\\RecipientLocale::user( array( __CLASS__",
         "src/Engine/WebhookDispatcher.php:117 array( self::class"
       ]
     },
@@ -10260,7 +10278,7 @@
       "consumed_by": [
         "src/Engine/CommunityNotifications.php:36 array( __CLASS__",
         "src/Engine/Engine.php:96 array( RecapEngine::class",
-        "src/Engine/NotificationBridge.php:233 array( __CLASS__"
+        "src/Engine/NotificationBridge.php:226 array( __CLASS__"
       ]
     },
     {
@@ -10268,7 +10286,7 @@
       "type": "action",
       "purpose": "",
       "fired_at": [
-        "src/Engine/LeaderboardEngine.php:224"
+        "src/Engine/LeaderboardEngine.php:240"
       ],
       "consumed_by": []
     },
@@ -10289,7 +10307,7 @@
         "src/Engine/LevelEngine.php:307"
       ],
       "consumed_by": [
-        "src/Engine/RankAutomation.php:87 array( __CLASS__"
+        "src/Engine/RankAutomation.php:121 array( __CLASS__"
       ]
     },
     {
@@ -10300,15 +10318,15 @@
         "src/BuddyPress/Stream/LevelStream.php:6",
         "src/Engine/CommunityNotifications.php:82",
         "src/Engine/LevelEngine.php:286",
-        "src/Engine/NotificationBridge.php:493"
+        "src/Engine/NotificationBridge.php:519"
       ],
       "consumed_by": [
-        "src/BuddyPress/Stream/LevelStream.php:34 array( __CLASS__",
-        "src/Engine/BadgeEngine.php:461 array( __CLASS__",
-        "src/Engine/CommunityNotifications.php:34 array( __CLASS__",
-        "src/Engine/NotificationBridge.php:226 array( __CLASS__",
-        "src/Engine/RankAutomation.php:78 array( __CLASS__",
-        "src/Engine/TransactionalEmailEngine.php:80 array( __CLASS__",
+        "src/BuddyPress/Stream/LevelStream.php:34 \\WBGam\\Engine\\RecipientLocale::site( array( __CLASS__",
+        "src/Engine/BadgeEngine.php:463 array( __CLASS__",
+        "src/Engine/CommunityNotifications.php:34 \\WBGam\\Engine\\RecipientLocale::user( array( __CLASS__",
+        "src/Engine/NotificationBridge.php:219 \\WBGam\\Engine\\RecipientLocale::user( array( __CLASS__",
+        "src/Engine/RankAutomation.php:112 array( __CLASS__",
+        "src/Engine/TransactionalEmailEngine.php:80 \\WBGam\\Engine\\RecipientLocale::user( array( __CLASS__",
         "src/Engine/WebhookDispatcher.php:108 array( self::class",
         "src/Integrations/ActivityPub.php:48 array( __CLASS__"
       ]
@@ -10321,8 +10339,8 @@
         "src/Engine/LevelEngine.php:284"
       ],
       "consumed_by": [
-        "src/Engine/BadgeEngine.php:478 array( __CLASS__",
-        "src/Engine/RankAutomation.php:81 array( __CLASS__"
+        "src/Engine/BadgeEngine.php:480 array( __CLASS__",
+        "src/Engine/RankAutomation.php:115 array( __CLASS__"
       ]
     },
     {
@@ -10339,7 +10357,7 @@
       "type": "action",
       "purpose": "",
       "fired_at": [
-        "src/Engine/LoginBonusEngine.php:137"
+        "src/Engine/LoginBonusEngine.php:140"
       ],
       "consumed_by": []
     },
@@ -10366,7 +10384,16 @@
       "type": "action",
       "purpose": "",
       "fired_at": [
-        "src/Engine/MemberData.php:301"
+        "src/Engine/MemberData.php:302"
+      ],
+      "consumed_by": []
+    },
+    {
+      "name": "wb_gam_module_toggled",
+      "type": "action",
+      "purpose": "A module was switched on or off, from any screen or route (slug, on).",
+      "fired_at": [
+        "src/Engine/ModuleToggles.php:199"
       ],
       "consumed_by": []
     },
@@ -10377,7 +10404,9 @@
       "fired_at": [
         "src/Engine/CommunityNotifications.php:444"
       ],
-      "consumed_by": []
+      "consumed_by": [
+        "src/Integrations/BuddyPressNotifications.php"
+      ]
     },
     {
       "name": "wb_gam_personal_record",
@@ -10385,10 +10414,10 @@
       "purpose": "",
       "fired_at": [
         "src/Engine/CommunityNotifications.php:219",
-        "src/Engine/PersonalRecordEngine.php:179"
+        "src/Engine/PersonalRecordEngine.php:180"
       ],
       "consumed_by": [
-        "src/Engine/CommunityNotifications.php:40 array( __CLASS__"
+        "src/Engine/CommunityNotifications.php:40 \\WBGam\\Engine\\RecipientLocale::user( array( __CLASS__"
       ]
     },
     {
@@ -10405,14 +10434,14 @@
       "type": "action",
       "purpose": "",
       "fired_at": [
-        "src/Engine/Engine.php:720"
+        "src/Engine/Engine.php:751"
       ],
       "consumed_by": [
-        "src/Engine/BadgeEngine.php:441 array( __CLASS__",
+        "src/Engine/BadgeEngine.php:443 array( __CLASS__",
         "src/Engine/ChallengeEngine.php:76 array( __CLASS__",
         "src/Engine/CommunityChallengeEngine.php:54 array( __CLASS__",
         "src/Engine/LeaderboardEngine.php:108 array( __CLASS__",
-        "src/Engine/NotificationBridge.php:224 array( __CLASS__"
+        "src/Engine/NotificationBridge.php:217 \\WBGam\\Engine\\RecipientLocale::user( array( __CLASS__"
       ]
     },
     {
@@ -10420,7 +10449,7 @@
       "type": "action",
       "purpose": "",
       "fired_at": [
-        "src/Engine/PointsEngine.php:1126"
+        "src/Engine/PointsEngine.php:1150"
       ],
       "consumed_by": [
         "src/Engine/LeaderboardEngine.php:109 array( __CLASS__"
@@ -10443,7 +10472,7 @@
         "src/Engine/RedemptionEngine.php:383"
       ],
       "consumed_by": [
-        "src/Engine/TransactionalEmailEngine.php:83 array( __CLASS__",
+        "src/Engine/TransactionalEmailEngine.php:83 \\WBGam\\Engine\\RecipientLocale::user( array( __CLASS__",
         "src/Engine/WebhookDispatcher.php:124 array( self::class"
       ]
     },
@@ -10452,16 +10481,18 @@
       "type": "action",
       "purpose": "",
       "fired_at": [
-        "src/API/PointsController.php:404"
+        "src/API/PointsController.php:411"
       ],
-      "consumed_by": []
+      "consumed_by": [
+        "src/Engine/LeaderboardEngine.php:111 array( __CLASS__"
+      ]
     },
     {
       "name": "wb_gam_points_spent",
       "type": "action",
       "purpose": "",
       "fired_at": [
-        "src/Extensions/functions.php:276"
+        "src/Extensions/functions.php:290"
       ],
       "consumed_by": []
     },
@@ -10470,7 +10501,7 @@
       "type": "action",
       "purpose": "",
       "fired_at": [
-        "src/Engine/ProfilePage.php:382"
+        "src/Engine/ProfilePage.php:395"
       ],
       "consumed_by": []
     },
@@ -10488,7 +10519,7 @@
       "type": "action",
       "purpose": "",
       "fired_at": [
-        "src/Engine/RankAutomation.php:201"
+        "src/Engine/RankAutomation.php:235"
       ],
       "consumed_by": []
     },
@@ -10501,7 +10532,7 @@
         "src/Engine/RedemptionEngine.php:511"
       ],
       "consumed_by": [
-        "src/Engine/CommunityNotifications.php:38 array( __CLASS__"
+        "src/Engine/CommunityNotifications.php:38 \\WBGam\\Engine\\RecipientLocale::user( array( __CLASS__"
       ]
     },
     {
@@ -10518,7 +10549,7 @@
       "type": "action",
       "purpose": "",
       "fired_at": [
-        "src/Engine/Registry.php:91"
+        "src/Engine/Registry.php:96"
       ],
       "consumed_by": []
     },
@@ -10538,7 +10569,7 @@
       "type": "action",
       "purpose": "",
       "fired_at": [
-        "src/Engine/StatusRetentionEngine.php:306"
+        "src/Engine/StatusRetentionEngine.php:310"
       ],
       "consumed_by": []
     },
@@ -10547,10 +10578,10 @@
       "type": "action",
       "purpose": "",
       "fired_at": [
-        "src/Engine/StreakEngine.php:417"
+        "src/Engine/StreakEngine.php:431"
       ],
       "consumed_by": [
-        "src/Engine/BadgeEngine.php:473 array( __CLASS__"
+        "src/Engine/BadgeEngine.php:475 array( __CLASS__"
       ]
     },
     {
@@ -10570,7 +10601,7 @@
         "src/Engine/StreakEngine.php:149"
       ],
       "consumed_by": [
-        "src/Engine/BadgeEngine.php:469 array( __CLASS__"
+        "src/Engine/BadgeEngine.php:471 array( __CLASS__"
       ]
     },
     {
@@ -10579,11 +10610,11 @@
       "purpose": "",
       "fired_at": [
         "src/Engine/CommunityNotifications.php:277",
-        "src/Engine/StreakEngine.php:525"
+        "src/Engine/StreakEngine.php:539"
       ],
       "consumed_by": [
-        "src/Engine/CommunityNotifications.php:41 array( __CLASS__",
-        "src/Engine/NotificationBridge.php:227 array( __CLASS__",
+        "src/Engine/CommunityNotifications.php:41 \\WBGam\\Engine\\RecipientLocale::user( array( __CLASS__",
+        "src/Engine/NotificationBridge.php:220 \\WBGam\\Engine\\RecipientLocale::user( array( __CLASS__",
         "src/Engine/WebhookDispatcher.php:109 array( self::class"
       ]
     },
@@ -10592,7 +10623,7 @@
       "type": "action",
       "purpose": "",
       "fired_at": [
-        "src/Engine/StreakEngine.php:454"
+        "src/Engine/StreakEngine.php:468"
       ],
       "consumed_by": []
     },
@@ -10602,11 +10633,11 @@
       "purpose": "",
       "fired_at": [
         "src/Engine/CommunityNotifications.php:360",
-        "src/Services/SubmissionService.php:173"
+        "src/Services/SubmissionService.php:188"
       ],
       "consumed_by": [
-        "src/Engine/CommunityNotifications.php:44 array( __CLASS__",
-        "src/Engine/NotificationBridge.php:268 array( __CLASS__"
+        "src/Engine/CommunityNotifications.php:44 \\WBGam\\Engine\\RecipientLocale::user( array( __CLASS__",
+        "src/Engine/NotificationBridge.php:261 \\WBGam\\Engine\\RecipientLocale::user( array( __CLASS__"
       ]
     },
     {
@@ -10614,7 +10645,7 @@
       "type": "action",
       "purpose": "",
       "fired_at": [
-        "src/Services/SubmissionService.php:115"
+        "src/Services/SubmissionService.php:121"
       ],
       "consumed_by": []
     },
@@ -10624,11 +10655,11 @@
       "purpose": "",
       "fired_at": [
         "src/Engine/CommunityNotifications.php:383",
-        "src/Services/SubmissionService.php:208"
+        "src/Services/SubmissionService.php:223"
       ],
       "consumed_by": [
-        "src/Engine/CommunityNotifications.php:45 array( __CLASS__",
-        "src/Engine/NotificationBridge.php:269 array( __CLASS__"
+        "src/Engine/CommunityNotifications.php:45 \\WBGam\\Engine\\RecipientLocale::user( array( __CLASS__",
+        "src/Engine/NotificationBridge.php:262 \\WBGam\\Engine\\RecipientLocale::user( array( __CLASS__"
       ]
     },
     {
@@ -10704,8 +10735,8 @@
       "type": "action",
       "purpose": "",
       "fired_at": [
-        "src/Engine/Engine.php:192",
-        "src/Engine/Engine.php:255"
+        "src/Engine/Engine.php:208",
+        "src/Engine/Engine.php:271"
       ],
       "consumed_by": []
     },
@@ -10714,7 +10745,7 @@
       "type": "action",
       "purpose": "",
       "fired_at": [
-        "src/Engine/Privacy.php:768"
+        "src/Engine/Privacy.php:789"
       ],
       "consumed_by": []
     },
@@ -10732,7 +10763,7 @@
       "type": "action",
       "purpose": "",
       "fired_at": [
-        "src/Engine/WeeklyEmailEngine.php:422"
+        "src/Engine/WeeklyEmailEngine.php:442"
       ],
       "consumed_by": []
     },
@@ -10741,7 +10772,7 @@
       "type": "action",
       "purpose": "",
       "fired_at": [
-        "src/Engine/LeaderboardNudge.php:411"
+        "src/Engine/LeaderboardNudge.php:440"
       ],
       "consumed_by": []
     },
@@ -10760,7 +10791,7 @@
       "type": "action",
       "purpose": "",
       "fired_at": [
-        "src/Admin/SetupWizard.php:439"
+        "src/Admin/SetupWizard.php:443"
       ],
       "consumed_by": []
     },
@@ -10769,7 +10800,7 @@
       "type": "action",
       "purpose": "",
       "fired_at": [
-        "src/Admin/SetupWizard.php:423"
+        "src/Admin/SetupWizard.php:407"
       ],
       "consumed_by": []
     },
@@ -10778,10 +10809,10 @@
       "type": "filter",
       "purpose": "",
       "fired_at": [
-        "src/Engine/Registry.php:861"
+        "src/Engine/Registry.php:920"
       ],
       "consumed_by": [
-        "src/Integrations/Jetonomy/JetonomyIntegration.php:64 array( __CLASS__"
+        "src/Integrations/Jetonomy/JetonomyIntegration.php:76 array( __CLASS__"
       ]
     },
     {
@@ -10825,10 +10856,10 @@
       "type": "filter",
       "purpose": "",
       "fired_at": [
-        "src/Engine/NotificationBridge.php:338"
+        "src/Engine/NotificationBridge.php:331"
       ],
       "consumed_by": [
-        "src/Engine/NotificationBridge.php:327 fn("
+        "src/Engine/NotificationBridge.php:320 fn("
       ]
     },
     {
@@ -10836,7 +10867,7 @@
       "type": "filter",
       "purpose": "",
       "fired_at": [
-        "src/Engine/BadgeRule.php:365"
+        "src/Engine/BadgeRule.php:390"
       ],
       "consumed_by": []
     },
@@ -10855,6 +10886,15 @@
       "purpose": "",
       "fired_at": [
         "src/API/BadgeShareController.php:341"
+      ],
+      "consumed_by": []
+    },
+    {
+      "name": "wb_gam_badge_showcase_page_size",
+      "type": "filter",
+      "purpose": "",
+      "fired_at": [
+        "src/Blocks/badge-showcase/render.php:184"
       ],
       "consumed_by": []
     },
@@ -10899,7 +10939,7 @@
       "type": "filter",
       "purpose": "",
       "fired_at": [
-        "src/Engine/Engine.php:584"
+        "src/Engine/Engine.php:609"
       ],
       "consumed_by": []
     },
@@ -10944,7 +10984,7 @@
       "type": "filter",
       "purpose": "",
       "fired_at": [
-        "src/API/LevelsController.php:299"
+        "src/API/LevelsController.php:319"
       ],
       "consumed_by": []
     },
@@ -10989,7 +11029,7 @@
       "type": "filter",
       "purpose": "",
       "fired_at": [
-        "src/Blocks/CSS.php:143"
+        "src/Blocks/CSS.php:149"
       ],
       "consumed_by": []
     },
@@ -11016,7 +11056,7 @@
       "type": "filter",
       "purpose": "",
       "fired_at": [
-        "src/Blocks/earning-guide/render.php:131"
+        "src/Blocks/earning-guide/render.php:136"
       ],
       "consumed_by": []
     },
@@ -11025,7 +11065,7 @@
       "type": "filter",
       "purpose": "",
       "fired_at": [
-        "src/Blocks/hub/render.php:205"
+        "src/Blocks/hub/render.php:224"
       ],
       "consumed_by": []
     },
@@ -11079,7 +11119,7 @@
       "type": "filter",
       "purpose": "",
       "fired_at": [
-        "src/Blocks/points-history/render.php:110"
+        "src/Blocks/points-history/render.php:114"
       ],
       "consumed_by": []
     },
@@ -11115,7 +11155,7 @@
       "type": "filter",
       "purpose": "",
       "fired_at": [
-        "src/Blocks/year-recap/render.php:120"
+        "src/Blocks/year-recap/render.php:117"
       ],
       "consumed_by": []
     },
@@ -11133,7 +11173,7 @@
       "type": "filter",
       "purpose": "",
       "fired_at": [
-        "src/Engine/Registry.php:510"
+        "src/Engine/Registry.php:518"
       ],
       "consumed_by": []
     },
@@ -11169,7 +11209,16 @@
       "type": "filter",
       "purpose": "",
       "fired_at": [
-        "src/Engine/WeeklyEmailEngine.php:168"
+        "src/Engine/WeeklyEmailEngine.php:156"
+      ],
+      "consumed_by": []
+    },
+    {
+      "name": "wb_gam_display_timezone",
+      "type": "filter",
+      "purpose": "The timezone times are shown in to a person; default the site timezone, return a member's own to show them local times. Storage stays UTC.",
+      "fired_at": [
+        "src/Engine/Clock.php:52"
       ],
       "consumed_by": []
     },
@@ -11178,7 +11227,7 @@
       "type": "filter",
       "purpose": "",
       "fired_at": [
-        "src/Engine/TransactionalEmailEngine.php:483"
+        "src/Engine/TransactionalEmailEngine.php:481"
       ],
       "consumed_by": []
     },
@@ -11187,7 +11236,7 @@
       "type": "filter",
       "purpose": "",
       "fired_at": [
-        "src/Engine/TransactionalEmailEngine.php:597"
+        "src/Engine/TransactionalEmailEngine.php:595"
       ],
       "consumed_by": []
     },
@@ -11196,7 +11245,7 @@
       "type": "filter",
       "purpose": "",
       "fired_at": [
-        "src/Engine/TransactionalEmailEngine.php:419"
+        "src/Engine/TransactionalEmailEngine.php:417"
       ],
       "consumed_by": []
     },
@@ -11214,7 +11263,7 @@
       "type": "filter",
       "purpose": "",
       "fired_at": [
-        "src/Engine/TransactionalEmailEngine.php:457"
+        "src/Engine/TransactionalEmailEngine.php:455"
       ],
       "consumed_by": []
     },
@@ -11223,7 +11272,7 @@
       "type": "filter",
       "purpose": "",
       "fired_at": [
-        "src/Engine/TransactionalEmailEngine.php:470"
+        "src/Engine/TransactionalEmailEngine.php:468"
       ],
       "consumed_by": []
     },
@@ -11232,7 +11281,7 @@
       "type": "filter",
       "purpose": "",
       "fired_at": [
-        "src/Engine/BadgeEngine.php:959"
+        "src/Engine/BadgeEngine.php:971"
       ],
       "consumed_by": []
     },
@@ -11241,7 +11290,7 @@
       "type": "filter",
       "purpose": "",
       "fired_at": [
-        "src/Engine/Engine.php:552"
+        "src/Engine/Engine.php:577"
       ],
       "consumed_by": [
         "src/API/ApiKeyAuth.php:52 static function ( $metadata"
@@ -11270,7 +11319,7 @@
       "type": "filter",
       "purpose": "",
       "fired_at": [
-        "src/Engine/NotificationBridge.php:1450"
+        "src/Engine/NotificationBridge.php:1587"
       ],
       "consumed_by": []
     },
@@ -11279,7 +11328,16 @@
       "type": "filter",
       "purpose": "",
       "fired_at": [
-        "src/Blocks/hub/render.php:108"
+        "src/Blocks/hub/render.php:110"
+      ],
+      "consumed_by": []
+    },
+    {
+      "name": "wb_gam_hub_excluded_notice",
+      "type": "filter",
+      "purpose": "Hub note shown to a member whose points are not being recorded (excluded); '' hides it.",
+      "fired_at": [
+        "src/Blocks/hub/render.php:435"
       ],
       "consumed_by": []
     },
@@ -11344,7 +11402,17 @@
       "type": "filter",
       "purpose": "Whether an anonymous visitor may page past the first leaderboard page over REST (the cursor parameter). Default false.",
       "fired_at": [
-        "src/API/LeaderboardController.php:261"
+        "src/API/LeaderboardController.php:262"
+      ],
+      "consumed_by": []
+    },
+    {
+      "name": "wb_gam_leaderboard_exclusion_sql",
+      "type": "filter",
+      "purpose": "",
+      "fired_at": [
+        "src/CLI/DoctorCommand.php:1144",
+        "src/Engine/LeaderboardEngine.php:1832"
       ],
       "consumed_by": []
     },
@@ -11353,7 +11421,7 @@
       "type": "filter",
       "purpose": "",
       "fired_at": [
-        "src/Engine/LeaderboardEngine.php:1210"
+        "src/Engine/LeaderboardEngine.php:1276"
       ],
       "consumed_by": []
     },
@@ -11362,7 +11430,7 @@
       "type": "filter",
       "purpose": "",
       "fired_at": [
-        "src/Engine/LeaderboardEngine.php:1326"
+        "src/Engine/LeaderboardEngine.php:1392"
       ],
       "consumed_by": []
     },
@@ -11371,7 +11439,7 @@
       "type": "filter",
       "purpose": "",
       "fired_at": [
-        "src/Engine/LeaderboardEngine.php:1374"
+        "src/Engine/LeaderboardEngine.php:1440"
       ],
       "consumed_by": [
         "src/CLI/DoctorCommand.php:838 $resolve_scope"
@@ -11431,7 +11499,7 @@
       "type": "filter",
       "purpose": "",
       "fired_at": [
-        "integrations/jetonomy.php:143"
+        "integrations/jetonomy.php:329"
       ],
       "consumed_by": [
         "integrations/jetonomy.php:29 static fn( $earns"
@@ -11442,7 +11510,16 @@
       "type": "filter",
       "purpose": "",
       "fired_at": [
-        "src/Engine/ModuleToggles.php:146"
+        "src/Engine/ModuleToggles.php:138"
+      ],
+      "consumed_by": []
+    },
+    {
+      "name": "wb_gam_nudge_close_gap",
+      "type": "filter",
+      "purpose": "Points gap that counts as 'close' for the leaderboard nudge (default 25% of the member's points, minimum 10).",
+      "fired_at": [
+        "src/Engine/LeaderboardNudge.php:351"
       ],
       "consumed_by": []
     },
@@ -11451,7 +11528,7 @@
       "type": "filter",
       "purpose": "",
       "fired_at": [
-        "src/Engine/LeaderboardNudge.php:363"
+        "src/Engine/LeaderboardNudge.php:390"
       ],
       "consumed_by": []
     },
@@ -11470,7 +11547,7 @@
       "purpose": "",
       "fired_at": [
         "src/Engine/CommunityNotifications.php:258",
-        "src/Engine/PersonalRecordEngine.php:153"
+        "src/Engine/PersonalRecordEngine.php:154"
       ],
       "consumed_by": []
     },
@@ -11479,7 +11556,7 @@
       "type": "filter",
       "purpose": "",
       "fired_at": [
-        "src/Engine/Engine.php:628"
+        "src/Engine/Engine.php:653"
       ],
       "consumed_by": []
     },
@@ -11489,7 +11566,7 @@
       "purpose": "",
       "fired_at": [
         "src/Engine/ProfilePage.php:141",
-        "src/Engine/ProfilePage.php:332"
+        "src/Engine/ProfilePage.php:345"
       ],
       "consumed_by": []
     },
@@ -11498,7 +11575,7 @@
       "type": "filter",
       "purpose": "",
       "fired_at": [
-        "src/Engine/NotificationBridge.php:1376",
+        "src/Engine/NotificationBridge.php:1513",
         "src/Engine/ProfilePage.php:106"
       ],
       "consumed_by": []
@@ -11508,7 +11585,7 @@
       "type": "filter",
       "purpose": "",
       "fired_at": [
-        "src/Engine/RankAutomation.php:160"
+        "src/Engine/RankAutomation.php:194"
       ],
       "consumed_by": [
         "src/Engine/RankAutomation.php:33 function( array $rules"
@@ -11537,7 +11614,7 @@
       "type": "filter",
       "purpose": "",
       "fired_at": [
-        "src/Engine/BadgeEngine.php:1100"
+        "src/Engine/BadgeEngine.php:1112"
       ],
       "consumed_by": [
         "src/CLI/ReplayCommand.php:219 $capturer"
@@ -11548,7 +11625,7 @@
       "type": "filter",
       "purpose": "",
       "fired_at": [
-        "src/Engine/LeaderboardNudge.php:343"
+        "src/Engine/LeaderboardNudge.php:370"
       ],
       "consumed_by": []
     },
@@ -11575,7 +11652,7 @@
       "type": "filter",
       "purpose": "",
       "fired_at": [
-        "src/Services/SubmissionService.php:224"
+        "src/Services/SubmissionService.php:239"
       ],
       "consumed_by": []
     },
@@ -11593,7 +11670,7 @@
       "type": "filter",
       "purpose": "",
       "fired_at": [
-        "src/Engine/NotificationBridge.php:1002"
+        "src/Engine/NotificationBridge.php:1037"
       ],
       "consumed_by": []
     },
@@ -11602,7 +11679,7 @@
       "type": "filter",
       "purpose": "",
       "fired_at": [
-        "src/Engine/NotificationBridge.php:201"
+        "src/Engine/NotificationBridge.php:194"
       ],
       "consumed_by": []
     },
@@ -11611,7 +11688,7 @@
       "type": "filter",
       "purpose": "",
       "fired_at": [
-        "src/Engine/PointsEngine.php:120"
+        "src/Engine/PointsEngine.php:124"
       ],
       "consumed_by": []
     },
@@ -11629,7 +11706,7 @@
       "type": "filter",
       "purpose": "",
       "fired_at": [
-        "src/Engine/WeeklyEmailEngine.php:402"
+        "src/Engine/WeeklyEmailEngine.php:422"
       ],
       "consumed_by": []
     },
@@ -11657,6 +11734,15 @@
       "purpose": "",
       "fired_at": [
         "integrations/wpmediaverse.php:505"
+      ],
+      "consumed_by": []
+    },
+    {
+      "name": "wb_gam_bp_notifications_enabled",
+      "type": "filter",
+      "purpose": "Whether WB Gamification writes its own BuddyPress bell rows (default: BP Notifications active and BuddyNext not active).",
+      "fired_at": [
+        "src/Integrations/BuddyPressNotifications.php:77"
       ],
       "consumed_by": []
     }
@@ -11777,6 +11863,7 @@
         "assets/js/admin-rest-utils.js",
         "assets/js/admin-reward-type-toggle.js",
         "assets/js/admin-rule-action-toggle.js",
+        "assets/js/admin-setup.js",
         "assets/js/admin-streaks.js",
         "assets/js/admin-submissions.js",
         "assets/js/admin-test-event.js",
@@ -11858,7 +11945,9 @@
       "manifest_version": "1.0.0",
       "detect": "",
       "trigger_count": 12,
-      "adapter_classes": [],
+      "adapter_classes": [
+        "WBGam\\Integrations\\BuddyPressNotifications"
+      ],
       "purpose": ""
     },
     {
@@ -11889,8 +11978,8 @@
       "tier": "first-party",
       "manifest_file": "integrations/jetonomy.php",
       "manifest_version": "1.0.0",
-      "detect": "defined('JETONOMY_VERSION') || class_exists('\\\\Jetonomy\\\\Plugin')",
-      "trigger_count": 4,
+      "detect": "defined('JETONOMY_VERSION') || class_exists('\\\\Jetonomy\\\\Plugin') || class_exists('\\\\Jetonomy\\\\Trust\\\\Reputation')",
+      "trigger_count": 5,
       "adapter_classes": [
         "WBGam\\Integrations\\Jetonomy\\DisplayDefer",
         "WBGam\\Integrations\\Jetonomy\\JetonomyIntegration"
@@ -12134,6 +12223,39 @@
     }
   ],
   "plugin": {
-    "version": "1.6.8"
+    "version": "1.7.1"
+  },
+  "abilities": {
+    "file": "src/API/AbilitiesRegistration.php",
+    "count": 27,
+    "names": [
+      "wb-gamification/read-leaderboard",
+      "wb-gamification/read-member",
+      "wb-gamification/read-badges",
+      "wb-gamification/read-challenges",
+      "wb-gamification/read-actions",
+      "wb-gamification/read-member-badges",
+      "wb-gamification/read-member-streak",
+      "wb-gamification/submit-event",
+      "wb-gamification/award-points",
+      "wb-gamification/give-kudos",
+      "wb-gamification/read-member-points",
+      "wb-gamification/read-member-level",
+      "wb-gamification/read-member-history",
+      "wb-gamification/read-my-rank",
+      "wb-gamification/read-my-kudos",
+      "wb-gamification/manage-my-visibility",
+      "wb-gamification/list-rewards",
+      "wb-gamification/redeem-reward",
+      "wb-gamification/read-my-redemptions",
+      "wb-gamification/read-levels",
+      "wb-gamification/manage-badges",
+      "wb-gamification/manage-api-keys",
+      "wb-gamification/set-action",
+      "wb-gamification/deduct-points",
+      "wb-gamification/award-badge",
+      "wb-gamification/create-challenge",
+      "wb-gamification/end-challenge"
+    ]
   }
 }

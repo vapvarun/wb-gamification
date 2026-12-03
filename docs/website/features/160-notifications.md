@@ -10,7 +10,7 @@ There are six notification types:
 
 | Type | When It Shows | Example |
 |---|---|---|
-| **Points** | After any point-earning action | "+10 points - Activity update posted" |
+| **Points** | After any point-earning action | "+10 Points - Activity update posted" |
 | **Badge** | When a badge is earned | "New badge" / "Community Pillar", with the badge's picture |
 | **Level up** | When advancing to a new level | A celebration card: "You reached Contributor!" |
 | **Streak milestone** | When hitting a streak milestone | "30-day streak!", as part of the summary toast |
@@ -26,6 +26,7 @@ A toast's title is always one short line; names (a badge, a challenge, a member)
 - **Each toast shows once.** A member sees an award once, on whichever page delivers it first. It does not show again on the next page.
 - **Never lost on a reload.** A toast counts as delivered only once it has actually appeared on screen. If the member reloads while a summary is waiting behind a level-up card, the summary shows on the next page, and the level-up card is not shown again in that tab. With two tabs open, each tab may show the same new toast once.
 - **Awards that land together are one toast.** A post that pays points, finishes a streak day and earns a badge shows one summary: "+17 Points and a new badge", with what earned it underneath ("Publish a blog post, 5-day streak!, Conversation Starter") and the badge's picture. The number counts up (with BuddyNext 1.3.0, the build that supports toast counts and icons; otherwise the final number shows as text), and the toast keeps adding if more arrives while it shows. Challenge and streak bonus points are included in the total.
+- **Counts read naturally.** Toasts use the right singular or plural and your site's point name: "+1 Star", "+5 Stars", "a new badge", "2 new badges".
 - **A level-up shows alone first.** The level-up celebration (and a league promotion or community goal) shows on its own; the summary toast follows when it closes.
 - **A long absence is one line.** A member back after a long time with more waiting than the page reads sees one toast, "Since your last visit" / "You earned points and rewards.", with **See progress**.
 - **One at a time on phones.** At 640px wide and below, a toast that arrives while another is showing waits its turn instead of stacking over the page. Nothing is dropped.
@@ -36,15 +37,21 @@ A toast's title is always one short line; names (a badge, a challenge, a member)
 
 ## BuddyPress Notifications
 
-When BuddyPress is active, every significant gamification event creates a BuddyPress notification. Members see these in their notification bell in the header, just like friend requests and group invites. The following events create BuddyPress notifications:
+When BuddyPress is active, every significant gamification event creates a BuddyPress notification. Members see these in their notification bell in the header, just like friend requests and group invites. Each one reads as a full sentence, such as "You earned a new badge: Active Member." or "Bob gave you kudos.", and links to the member's profile. The following events create BuddyPress notifications:
 
 - Badge earned
 - Level-up
 - Challenge completed
 - Kudos received
 - Streak milestone hit
+- Personal record (weekly and monthly), reward ready, expired credential, league promotion, community goal and submission result
+- The weekly rank nudge and the "close to your next level" nudge, when those features are on
 
-Members can mark these as read from the BuddyPress notifications panel the same way as any other notification.
+Members can mark these as read or delete them from the BuddyPress notifications panel the same way as any other notification, and filter the list by each kind (for example **Badges earned** or **Kudos**).
+
+A member who sets their notifications to **None** gets no bell rows, and an excluded member gets none either. A badge you delete takes its notifications with it.
+
+When BuddyNext is active, these events show in the BuddyNext bell instead, so members never see the same notice twice. Developers can switch the BuddyPress rows on or off with the `wb_gam_bp_notifications_enabled` filter.
 
 ## Activity Feed Events
 

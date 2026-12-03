@@ -42,11 +42,11 @@ For developers: `wb_gam_get_leaderboard_page()` and `wb_gam_get_leaderboard_tota
 
 ## The "Your Rank" Section
 
-When a logged-in member views the leaderboard, the block highlights their current rank below the top list even if they are not in the visible top section. This way every member can see where they stand regardless of their position.
+When a logged-in member views the leaderboard, the block highlights their current rank below the top list even if they are not in the visible top section. This way every member can see where they stand regardless of their position. A member who has no points in the period yet is shown as not ranked yet, never as "#0".
 
 ## Member Opt-Out
 
-Members can opt out of appearing on the leaderboard by unticking **Show me on leaderboards** under **Your gamification choices** on their own profile. An opted-out member is excluded from all leaderboard snapshots. Admins cannot override a member's opt-out choice.
+Members can opt out of appearing on the leaderboard by unticking **Show me on leaderboards** under **Your gamification choices** on their own profile. An opted-out member is excluded from all leaderboard snapshots, and the leaderboard's member count follows the change at once. Admins cannot override a member's opt-out choice.
 
 See the Privacy documentation for more details on how to access preference settings.
 

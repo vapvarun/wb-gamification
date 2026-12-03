@@ -414,6 +414,18 @@
 	color: var(--wb-gam-text-muted, var(--wbgam-text-secondary));
 }
 
+/* Show-once secret (API key, webhook secret): readable, wraps on phones, Copy beside it. */
+.wbgam-key-display {
+	display: inline-block;
+	max-width: 100%;
+	margin-block: var(--wbgam-gap-xs) 0;
+	margin-inline-end: var(--wbgam-gap-xs);
+	padding: 0.375rem 0.5rem;
+	font-size: var(--wbgam-fs-base);
+	word-break: break-all;
+	vertical-align: middle;
+}
+
 .wbgam-banner__dismiss {
 	flex-shrink: 0;
 	background: none;
@@ -644,12 +656,58 @@
 	box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.12);
 }
 
+/* A refused field's own reason, under it (admin-rest-form.js showFieldErrors). */
+.wbgam-field-error {
+	margin: var(--wbgam-gap-2xs) 0 0;
+	max-width: 40rem;
+	color: var(--wbgam-danger-dark);
+	font-size: var(--wbgam-fs-xs);
+	font-weight: 600;
+	line-height: 1.4;
+}
+
+.wbgam-field-error::before {
+	content: "\26A0\FE0E\00A0"; /* a mark as well as colour */
+}
+
 /* Compact number input - used in settings tables where we need a tight 80px field. */
 .wbgam-input--xs {
 	width: 5rem;
 	padding: 0.375rem 0.5rem;
 	text-align: center;
 	font-variant-numeric: tabular-nums;
+}
+
+/*
+ * A sized field sits inline, beside its unit or its partner field: as a block
+ * the "%" after Promotion % and the currency select after a conversion amount
+ * dropped to the next line (Basecamp 10560706753, 10555982594). WordPress's
+ * size classes keep their widths instead of the 100% above.
+ */
+.wbgam-input.wbgam-input--xs,
+.wbgam-input.small-text,
+.wbgam-input.regular-text {
+	display: inline-block;
+	vertical-align: middle;
+	max-width: 100%;
+}
+
+/*
+ * An amount and its select (conversion rules): the same bottom margin on both
+ * keeps them centred side by side, and is the gap when WordPress stacks the
+ * select full-width below 782px.
+ */
+.wbgam-input.wbgam-input--xs,
+.wbgam-input--xs + .wbgam-select {
+	margin-block-end: var(--wbgam-gap-xs);
+}
+
+.wbgam-input.small-text {
+	width: 5rem;
+}
+
+.wbgam-input.regular-text {
+	width: 25em;
 }
 
 /* Inline-edit autosave feedback for per-action override inputs (Settings → Points). */
@@ -806,6 +864,37 @@
 	align-items: center;
 	gap: 0.5rem;
 	cursor: pointer;
+}
+
+/* Switch row: the switch on the start side, its title and description beside it,
+ * one row per setting (Experience > Emails; Basecamp 10556786029). */
+.wbgam-toggle-row {
+	display: flex;
+	align-items: flex-start;
+	gap: var(--wbgam-gap-sm);
+	padding-block: var(--wbgam-gap-sm);
+}
+
+.wbgam-toggle-row + .wbgam-toggle-row {
+	border-block-start: 1px solid var(--wb-gam-border, var(--wbgam-border));
+}
+
+.wbgam-toggle-row .wbgam-switch {
+	margin-block-start: 0.125rem;
+}
+
+.wbgam-toggle-row__body {
+	flex: 1 1 auto;
+	min-width: 0;
+}
+
+.wbgam-toggle-row__title {
+	display: block;
+}
+
+.wbgam-toggle-row__desc {
+	margin: 0.25rem 0 0;
+	color: var(--wb-gam-text-muted, var(--wbgam-text-secondary));
 }
 
 /* ==========================================================================

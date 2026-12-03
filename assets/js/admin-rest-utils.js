@@ -52,6 +52,20 @@
 	}
 
 	/**
+	 * Keep only the first "?" of a URL. On Plain permalinks the REST base is ?rest_route=..., so a
+	 * path with its own query ("/members?search=x") would otherwise add a second "?" and break.
+	 * The one rule for admin scripts; the front end's assets/js/rest.js applies the same rule
+	 * (it loads without this file).
+	 *
+	 * @param {string} url Joined URL.
+	 * @returns {string} URL with every later "?" turned into "&".
+	 */
+	function joinUrl( url ) {
+		const first = url.indexOf( '?' );
+		return first < 0 ? url : url.slice( 0, first + 1 ) + url.slice( first + 1 ).replace( /\?/g, '&' );
+	}
+
+	/**
 	 * REST fetch wrapper with X-WP-Nonce + JSON body + safe response parsing.
 	 *
 	 * @param {string} method   HTTP verb.
@@ -66,8 +80,7 @@
 		}
 		// _locale=user: answer in the admin's own language, as core's apiFetch does. Without it REST
 		// replies (field errors included) come back in the site language.
-		const raw = settings.restUrl.replace( /\/$/, '' ) + path;
-		const url = raw + ( raw.includes( '?' ) ? '&' : '?' ) + '_locale=user';
+		const url = joinUrl( settings.restUrl.replace( /\/$/, '' ) + path + '?_locale=user' );
 		const init = {
 			method: method,
 			credentials: 'same-origin',
@@ -247,8 +260,137 @@
 		toast( msg, 'error' );
 	}
 
+	// <form data-wb-gam-confirm="Question?">: ask before it submits. Nothing listened
+	// for the attribute, so Delete on an automation rule went through at once
+	// (Basecamp 10556255904). requestSubmit() re-sends with the same button, so the
+	// page's own submit handlers still run on the confirmed submit.
+	document.addEventListener( 'submit', function ( event ) {
+		const form = event.target;
+		if ( ! ( form instanceof HTMLFormElement ) || ! form.hasAttribute( 'data-wb-gam-confirm' ) ) {
+			return;
+		}
+		if ( form.dataset.wbGamConfirmed === '1' ) {
+			delete form.dataset.wbGamConfirmed;
+			return;
+		}
+		event.preventDefault();
+		event.stopImmediatePropagation();
+		const submitter = event.submitter || null;
+		confirmAction( form.getAttribute( 'data-wb-gam-confirm' ) ).then( function ( ok ) {
+			if ( ok ) {
+				form.dataset.wbGamConfirmed = '1';
+				form.requestSubmit( submitter );
+			}
+		} );
+	}, true );
+
+	// Show-once secrets (API keys, webhook secrets): a [data-wb-gam-copy] button copies the
+	// <code> in its banner, and [data-wb-gam-banner-dismiss] hides the banner
+	// (Basecamp 10556575231, 10556522551).
+	document.addEventListener( 'click', function ( event ) {
+		const copyBtn = event.target.closest && event.target.closest( '[data-wb-gam-copy]' );
+		if ( copyBtn ) {
+			const code = copyBtn.closest( '.wbgam-banner' ) && copyBtn.closest( '.wbgam-banner' ).querySelector( 'code' );
+			const text = code ? code.textContent : '';
+			const done = function () { toast( i18n().copied || 'Copied.', 'success' ); };
+			const fail = function () {
+				if ( code ) {
+					const range = document.createRange();
+					range.selectNodeContents( code );
+					window.getSelection().removeAllRanges();
+					window.getSelection().addRange( range );
+				}
+				toast( i18n().copyFailed || 'Could not copy. Select the text and copy it yourself.', 'error' );
+			};
+			if ( text && navigator.clipboard && window.isSecureContext ) {
+				navigator.clipboard.writeText( text ).then( done, fail );
+			} else {
+				fail();
+			}
+			return;
+		}
+		const dismiss = event.target.closest && event.target.closest( '[data-wb-gam-banner-dismiss]' );
+		if ( dismiss && dismiss.closest( '.wbgam-banner' ) ) {
+			dismiss.closest( '.wbgam-banner' ).classList.add( 'wbgam-is-hidden' );
+		}
+	} );
+
+	// A colour picker shows its hex and, once the admin picks a colour, unticks the "use the
+	// theme default" box beside it, so Save keeps the colour they chose (Basecamp 10566182099).
+	document.addEventListener( 'input', function ( event ) {
+		const picker = event.target;
+		if ( ! ( picker instanceof HTMLInputElement ) || 'color' !== picker.type ) {
+			return;
+		}
+		const readout = picker.dataset.wbGamColorReadout && document.getElementById( picker.dataset.wbGamColorReadout );
+		if ( readout ) {
+			readout.textContent = picker.value;
+		}
+		const clears = picker.dataset.wbGamColorClears && picker.form && picker.form.elements.namedItem( picker.dataset.wbGamColorClears );
+		if ( clears && 'checkbox' === clears.type ) {
+			clears.checked = false;
+		}
+	} );
+
+	/**
+	 * Mark a field as invalid: red outline, aria-invalid="true" (never "", which assistive tech
+	 * reads as false) and, with a message, a reason right after the field that the field
+	 * describes itself with. The one way every admin form shows a field error.
+	 *
+	 * @param {HTMLElement} field   The field.
+	 * @param {string}      [message] Reason to show; omit for the outline only.
+	 * @param {{className?: string, alert?: boolean}} [opts] Message class (default wbgam-field-error); alert = announce at once.
+	 * @returns {HTMLElement|null} The message element, if any.
+	 */
+	function markInvalid( field, message, opts ) {
+		opts = opts || {};
+		field.classList.add( 'wbgam-input--error' );
+		field.setAttribute( 'aria-invalid', 'true' );
+		if ( ! message ) {
+			return null;
+		}
+		let msg = field.nextElementSibling && field.nextElementSibling.hasAttribute( 'data-wb-gam-field-error' ) ? field.nextElementSibling : null;
+		if ( ! msg ) {
+			msg = document.createElement( opts.alert ? 'span' : 'p' );
+			msg.className = opts.className || 'wbgam-field-error';
+			msg.id = 'wbgam-err-' + ( field.name || field.id || String( Date.now() ) ).replace( /[^a-z0-9_-]/gi, '' );
+			msg.setAttribute( 'data-wb-gam-field-error', '' );
+			if ( opts.alert ) {
+				msg.setAttribute( 'role', 'alert' );
+			}
+			field.insertAdjacentElement( 'afterend', msg );
+			field.dataset.wbGamDescribedby = field.getAttribute( 'aria-describedby' ) || '';
+			field.setAttribute( 'aria-describedby', ( msg.id + ' ' + field.dataset.wbGamDescribedby ).trim() );
+		}
+		msg.textContent = message;
+		return msg;
+	}
+
+	/**
+	 * Undo markInvalid(): the outline, aria-invalid, and the reason this helper added.
+	 *
+	 * @param {HTMLElement} field The field.
+	 */
+	function clearInvalid( field ) {
+		field.classList.remove( 'wbgam-input--error' );
+		field.removeAttribute( 'aria-invalid' );
+		const msg = field.nextElementSibling;
+		if ( msg && msg.hasAttribute( 'data-wb-gam-field-error' ) ) {
+			msg.remove();
+			if ( field.dataset.wbGamDescribedby ) {
+				field.setAttribute( 'aria-describedby', field.dataset.wbGamDescribedby );
+			} else {
+				field.removeAttribute( 'aria-describedby' );
+			}
+			delete field.dataset.wbGamDescribedby;
+		}
+	}
+
 	window.wbGamAdminRest = {
 		apiFetch: apiFetch,
+		joinUrl: joinUrl,
+		markInvalid: markInvalid,
+		clearInvalid: clearInvalid,
 		toast: toast,
 		toastError: toastError,
 		clearChildren: clearChildren,

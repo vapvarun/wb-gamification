@@ -68,6 +68,8 @@ class StreakEngineTest extends TestCase {
 	private function stub_row( array $row, int $grace = 1 ): void {
 		Functions\when( 'wp_cache_get' )->justReturn( $row );
 		Functions\when( 'get_user_meta' )->justReturn( '' );
+		// No member timezone: the engine falls back to the site's (wp_timezone_string()).
+		Functions\when( 'wp_timezone_string' )->justReturn( 'UTC' );
 		Functions\when( 'get_option' )->justReturn( $grace );
 		Functions\when( 'apply_filters' )->returnArg( 2 );
 	}

@@ -7,7 +7,7 @@ The manifest has two layers:
 - **Core actions** load whenever WPMediaVerse is active.
 - **Competition and streak actions** load only when WPMediaVerse Pro is also active (the manifest checks for the `MVS_PRO_VERSION` constant).
 
-All point values below are defaults you can override from **WB Gamification → Actions → Edit**. The full trigger list can be filtered by developers via `wb_gam_wpmediaverse_triggers`.
+All point values below are defaults you can override from **Gamification > Earning > Actions and points**. The full trigger list can be filtered by developers via `wb_gam_wpmediaverse_triggers`.
 
 ## Core Actions (WPMediaVerse active)
 

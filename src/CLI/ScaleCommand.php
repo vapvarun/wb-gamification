@@ -524,7 +524,7 @@ final class ScaleCommand {
 	 */
 	public function benchmark( array $args, array $assoc_args ): void {
 		global $wpdb;
-		wp_cache_flush();
+		\WBGam\Engine\Engine::flush_plugin_cache();
 
 		// Pick a representative seeded user (first uid with rows).
 		$uid = (int) $wpdb->get_var( "SELECT user_id FROM {$wpdb->prefix}wb_gam_points WHERE user_id >= 1000000 ORDER BY user_id ASC LIMIT 1" );
@@ -543,7 +543,7 @@ final class ScaleCommand {
 		// 1. Materialised get_total - the most-called read in the plugin.
 		$results['get_total_pk'] = self::time_op(
 			function () use ( $uid ) {
-				wp_cache_flush();
+				\WBGam\Engine\Engine::flush_plugin_cache();
 				return PointsEngine::get_total( $uid, 'points' );
 			}
 		);
@@ -551,7 +551,7 @@ final class ScaleCommand {
 		// 2. Multi-currency breakdown for the hub.
 		$results['get_totals_by_type_pk'] = self::time_op(
 			function () use ( $uid ) {
-				wp_cache_flush();
+				\WBGam\Engine\Engine::flush_plugin_cache();
 				return PointsEngine::get_totals_by_type( $uid );
 			}
 		);
@@ -559,7 +559,7 @@ final class ScaleCommand {
 		// 3. Leaderboard from snapshot (top 10, this week).
 		$results['leaderboard_snapshot'] = self::time_op(
 			function () {
-				wp_cache_flush();
+				\WBGam\Engine\Engine::flush_plugin_cache();
 				return LeaderboardEngine::get_leaderboard( 'week', 10, '', 0, 'points' );
 			}
 		);
@@ -567,7 +567,7 @@ final class ScaleCommand {
 		// 4. Points history pagination - 20 rows, latest first.
 		$results['points_history_user'] = self::time_op(
 			function () use ( $uid ) {
-				wp_cache_flush();
+				\WBGam\Engine\Engine::flush_plugin_cache();
 				return PointsEngine::get_history( $uid, 20 );
 			}
 		);
@@ -629,7 +629,7 @@ final class ScaleCommand {
 				);
 				$results['leaderboard_total_cold'] = self::time_op(
 					function () {
-						wp_cache_flush();
+						\WBGam\Engine\Engine::flush_plugin_cache();
 						return LeaderboardEngine::get_total( 'all', '', 0, 'points' );
 					}
 				);
@@ -643,7 +643,7 @@ final class ScaleCommand {
 		// a COUNT(*) over wp_users, on every request that renders a badge.
 		$results['badge_rarity_map'] = self::time_op(
 			function () use ( $wpdb ) {
-				wp_cache_flush();
+				\WBGam\Engine\Engine::flush_plugin_cache();
 				$wpdb->get_var( "SELECT COUNT(*) FROM {$wpdb->users}" );
 				return $wpdb->get_results(
 					"SELECT badge_id, COUNT(DISTINCT user_id) AS earner_count
@@ -658,7 +658,7 @@ final class ScaleCommand {
 		// index leading with badge_id, so this is a full table scan today.
 		$results['badge_max_earners_count'] = self::time_op(
 			function () use ( $wpdb ) {
-				wp_cache_flush();
+				\WBGam\Engine\Engine::flush_plugin_cache();
 				$badge = (string) $wpdb->get_var( "SELECT badge_id FROM {$wpdb->prefix}wb_gam_user_badges LIMIT 1" );
 				return (int) $wpdb->get_var(
 					$wpdb->prepare(
@@ -672,21 +672,21 @@ final class ScaleCommand {
 		// 1.6.4 notifications reader - every toast surface goes through this.
 		$results['notifications_fetch_unseen'] = self::time_op(
 			function () use ( $uid ) {
-				wp_cache_flush();
+				\WBGam\Engine\Engine::flush_plugin_cache();
 				return \WBGam\Engine\NotificationBridge::fetch_unseen( $uid, 0 );
 			}
 		);
 
 		$results['earned_badges_user'] = self::time_op(
 			function () use ( $uid ) {
-				wp_cache_flush();
+				\WBGam\Engine\Engine::flush_plugin_cache();
 				return \WBGam\Engine\BadgeEngine::get_user_earned_badge_ids( $uid );
 			}
 		);
 
 		$results['streak_read_user'] = self::time_op(
 			function () use ( $uid, $wpdb ) {
-				wp_cache_flush();
+				\WBGam\Engine\Engine::flush_plugin_cache();
 				return $wpdb->get_row(
 					$wpdb->prepare( "SELECT * FROM {$wpdb->prefix}wb_gam_streaks WHERE user_id = %d", $uid ),
 					ARRAY_A

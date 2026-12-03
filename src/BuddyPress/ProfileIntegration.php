@@ -150,7 +150,7 @@ final class ProfileIntegration {
 		if ( ! $user_id || ! get_option( 'wb_gam_bp_profile_rank', 1 ) ) {
 			return;
 		}
-		if ( ! MemberPrefs::get( $user_id )['show_rank'] || ! Privacy::can_view_public_profile( $user_id ) ) {
+		if ( ! Privacy::can_view_standing( $user_id ) ) {
 			return;
 		}
 

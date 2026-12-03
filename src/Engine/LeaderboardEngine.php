@@ -105,10 +105,10 @@ final class LeaderboardEngine {
 		// stamp on every points-awarded event so leaderboard cache keys (which
 		// embed the stamp) auto-orphan instead of serving stale data for up
 		// to 120 seconds. Per skill Part 2.7 (incrementor pattern).
-		add_action( 'wb_gam_points_awarded', array( __CLASS__, 'invalidate_cache' ), 5, 0 );
-		add_action( 'wb_gam_points_awarded_batch', array( __CLASS__, 'invalidate_cache' ), 5, 0 );
+		add_action( 'wb_gam_points_awarded', array( __CLASS__, 'invalidate_rows' ), 5, 0 );
+		add_action( 'wb_gam_points_awarded_batch', array( __CLASS__, 'invalidate_rows' ), 5, 0 );
 		// A revoke removes ledger rows, so it moves the same derived data (ranks, KPIs).
-		add_action( 'wb_gam_points_revoked', array( __CLASS__, 'invalidate_cache' ), 5, 0 );
+		add_action( 'wb_gam_points_revoked', array( __CLASS__, 'invalidate_rows' ), 5, 0 );
 
 		// Hook the snapshot writer to the recurring event.
 		add_action( 'wb_gam_leaderboard_snapshot', array( __CLASS__, 'write_snapshot' ) );
@@ -189,6 +189,20 @@ final class LeaderboardEngine {
 	 * Settings rescue button) can call it explicitly.
 	 */
 	public static function invalidate_cache(): void {
+		// Who is on the board may have changed (an opt-out, a BuddyNext suspension, an admin tool):
+		// the member count is keyed on this stamp too. Awards call invalidate_rows() alone, so the
+		// count is still never recomputed per award (Basecamp 10552403708).
+		wp_cache_set_last_changed( 'wb_gam_lb_members' );
+		self::invalidate_rows();
+	}
+
+	/**
+	 * Drop cached rows and ranks after points change; the member count keeps its 5-minute cache.
+	 * Hooked on every award and revoke.
+	 *
+	 * @since 1.7.1
+	 */
+	public static function invalidate_rows(): void {
 		// Bump the object-cache last-changed stamp. Every cache key in
 		// get_leaderboard() / get_user_rank() embeds this stamp, so all prior
 		// keys become unreachable in one operation. This is an in-memory /
@@ -249,9 +263,9 @@ final class LeaderboardEngine {
 		$resolved_type = ( new \WBGam\Services\PointTypeService() )->resolve( $point_type ?: null );
 
 		// ── Object cache check ────────────────────────────────────────────────
-		// Cache key embeds the wb_gamification group's last-changed stamp so
-		// invalidate_cache() (called on wb_gam_points_awarded) auto-orphans
-		// every key when any award fires - no manual delete walk needed.
+		// Cache key embeds the wb_gamification group's last-changed stamp, so
+		// invalidate_rows() (every award and revoke) and invalidate_cache() (who is
+		// on the board changed) orphan every key at once - no manual delete walk.
 		$scope_ids    = self::resolve_scope( $scope_type, $scope_id );
 		$last_changed = wp_cache_get_last_changed( 'wb_gamification' );
 		$cache_key    = sprintf(
@@ -367,7 +381,8 @@ final class LeaderboardEngine {
 	 * cannot promise a member the board would never show.
 	 *
 	 * Cached for five minutes and never invalidated per award (a count that changed on every award
-	 * would be recomputed constantly, and a pager does not need to be exact to the second).
+	 * would be recomputed constantly, and a pager does not need to be exact to the second). A change
+	 * to who is on the board (invalidate_cache()) does refresh it at once.
 	 * Day, week and month boards count at most SNAPSHOT_DEPTH, the depth they can be paged to.
 	 *
 	 * @param string $period     Period: 'all' | 'month' | 'week' | 'day'.
@@ -387,7 +402,7 @@ final class LeaderboardEngine {
 
 		$type      = ( new \WBGam\Services\PointTypeService() )->resolve( $point_type ?: null );
 		$scope_ids = self::resolve_scope( $scope_type, $scope_id );
-		$cache_key = sprintf( 'wb_gam_lbt_%s_%s', self::board_hash( $period, $scope_type, $scope_id, $type ), self::eligibility_hash( $scope_ids ) );
+		$cache_key = sprintf( 'wb_gam_lbt_%s_%s_%s', self::board_hash( $period, $scope_type, $scope_id, $type ), self::eligibility_hash( $scope_ids ), wp_cache_get_last_changed( 'wb_gam_lb_members' ) );
 		$cached    = wp_cache_get( $cache_key, 'wb_gamification' );
 		if ( false !== $cached ) {
 			return (int) $cached;
@@ -888,6 +903,15 @@ final class LeaderboardEngine {
 		);
 		$user_total     = (int) $wpdb->get_var( $user_total_sql ); // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared
 
+		// No points in the period: not on the board, so no rank. Counting
+		// "members above" gave a 0-point member #1 on an empty weekly board
+		// (Basecamp 10556174446). Rank 0 is what every reader treats as unranked.
+		if ( $user_total <= 0 ) {
+			$result = self::unranked();
+			wp_cache_set( $cache_key, $result, 'wb_gamification', 120 );
+			return $result;
+		}
+
 		// THE PAGE MUST NOT SHOW TWO NUMBERS FOR ONE METRIC.
 		//
 		// The board rows come from the snapshot. This strip summed the LEDGER. Between rebuilds the two
@@ -927,6 +951,21 @@ final class LeaderboardEngine {
 	}
 
 	/**
+	 * The standing of a member with no points in the period: rank 0, which
+	 * every reader (hub, board strip, REST /leaderboard/me, nudges, weekly
+	 * email) shows as not ranked.
+	 *
+	 * @return array{rank: int, points: int, points_to_next: null}
+	 */
+	private static function unranked(): array {
+		return array(
+			'rank'           => 0,
+			'points'         => 0,
+			'points_to_next' => null,
+		);
+	}
+
+	/**
 	 * A member's all-time rank, points and gap to the next rank, from the totals table.
 	 *
 	 * Same table, column (`earned`) and eligibility rules as the all-time board
@@ -952,6 +991,10 @@ final class LeaderboardEngine {
 			: 'AND ut.user_id IN (' . implode( ',', array_fill( 0, count( $scope_ids ), '%d' ) ) . ')';
 		$where                         = "FROM {$table} ut WHERE ut.point_type = %s AND ut.earned > %d {$excl_clause} {$scope_clause}";
 		$binds                         = array_merge( array( $point_type, $earned ), $excl_values, $scope_ids );
+
+		if ( $earned <= 0 ) {
+			return self::unranked(); // Not on the all-time board either.
+		}
 
 		$above = (int) $wpdb->get_var( $wpdb->prepare( "SELECT COUNT(*) {$where}", $binds ) ); // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared
 		$next  = $wpdb->get_var( $wpdb->prepare( "SELECT MIN(ut.earned) {$where}", $binds ) ); // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared

@@ -153,25 +153,30 @@ class PointTypeConversionsController extends WP_REST_Controller {
 				'required' => $is_create,
 				'type'     => 'integer',
 				'minimum'  => 1,
+				'maximum'  => 999999, // The admin form's limit (PointTypeConversionsPage). Basecamp 10556299646.
 			),
 			'to_amount'        => array(
 				'required' => $is_create,
 				'type'     => 'integer',
 				'minimum'  => 1,
+				'maximum'  => 999999, // The admin form's limit (PointTypeConversionsPage). Basecamp 10556299646.
 			),
 			'min_convert'      => array(
 				'type'    => 'integer',
 				'minimum' => 1,
+				'maximum' => 999999, // The admin form's limit (PointTypeConversionsPage). Basecamp 10556299646.
 				'default' => 1,
 			),
 			'cooldown_seconds' => array(
 				'type'    => 'integer',
 				'minimum' => 0,
+				'maximum' => 604800, // The admin form's limit (PointTypeConversionsPage). Basecamp 10556299646.
 				'default' => 0,
 			),
 			'max_per_day'      => array(
 				'type'    => 'integer',
 				'minimum' => 0,
+				'maximum' => 9999, // The admin form's limit (PointTypeConversionsPage). Basecamp 10556299646.
 				'default' => 0,
 			),
 			'is_active'        => array(

@@ -36,7 +36,7 @@ Place the block on the Hub page, on member dashboards, or anywhere members land 
 
 ## Configuration
 
-Settings → Daily Login Bonus.
+**Gamification > Experience > Profiles and habits** > Daily login bonus.
 
 | Setting | Default |
 |---|---|

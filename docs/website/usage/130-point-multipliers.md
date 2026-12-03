@@ -1,6 +1,6 @@
 # Point Multipliers (Double Points)
 
-Go to **Gamification > Point Multipliers** in your admin menu.
+Go to **Gamification > Earning > Multipliers** in your admin menu.
 
 A multiplier changes how many points an action pays, for every member, from the moment you save it. Use it for a "double points weekend", to push one behaviour you want more of, or to slow down one that is getting farmed.
 
@@ -18,6 +18,8 @@ The new multiplier is active straight away. Members see the larger amount in the
 2. On Monday, click **Deactivate** on it in the **Active & Inactive Multipliers** list.
 
 Deactivating keeps the multiplier in the list, so next time you only click **Activate**. **Delete** removes it for good.
+
+The list adds a **Condition** column only when at least one multiplier has a condition (set through the API, for example to apply to one group). On a site with plain multipliers there is no empty column.
 
 ## How Multipliers Combine
 

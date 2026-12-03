@@ -298,7 +298,7 @@ Manually award points to a member. Bypasses cooldown and cap checks.
 | Field | Type | Required | Description |
 |-------|------|----------|-------------|
 | `user_id` | int | Yes | Target user ID |
-| `points` | int | Yes | Points to award (1 to 100,000) |
+| `points` | int | Yes | Points to award (-10,000 to 10,000, not 0) |
 | `reason` | string | No | Why the points were given, shown to the member on the toast ("Won the photo contest"). Empty (default) shows "Manual award". |
 | `note` | string | No | Admin note stored in event metadata |
 
@@ -318,7 +318,7 @@ Returns HTTP 201 on success.
 
 ### DELETE /points/{id}
 
-Revoke a specific points ledger row. The event record is preserved (events are immutable); only the points side-effect is removed.
+Revoke a specific points ledger row. The event record is preserved (events are immutable); only the points side-effect is removed. Revoking a spend row (a reward purchase or conversion) gives the points back to the balance without adding them to the member's earned total; revoking an earned row lowers both, and the member's level is checked again.
 
 ```bash
 curl -X DELETE https://example.com/wp-json/wb-gamification/v1/points/99 \

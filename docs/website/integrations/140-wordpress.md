@@ -21,6 +21,7 @@ The WordPress Core integration rewards everyday site activity such as registerin
 - `wp_publish_post` and `wp_first_post` fire on the transition into the published state, so editing an already-published post does not re-award points.
 - `wp_post_receives_comment` rewards the post author and is capped at 10 awards per day to stop comment-spam grinding. `wp_leave_comment` rewards the commenter and has a 60-second cooldown.
 - Comment actions skip product reviews so they never overlap with the WooCommerce integration.
+- A comment held for moderation pays once, when you approve it. Approving, unapproving and approving it again never pays twice.
 - The post and comment actions for individual authors (`wp_publish_post`, `wp_first_post`, `wp_leave_comment`, `wp_comment_approved`) are standalone-only: when BuddyPress is active, BuddyPress covers the same activity and these stay off to prevent double-awarding.
 
 ## How it works

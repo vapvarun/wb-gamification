@@ -17,8 +17,8 @@ Type a name, username, or email into the search box. The roster searches across 
 Each row has three actions:
 
 - **Award** - jumps to the [Award Points](../usage/60-manual-awards.md) page to grant (or deduct) points for that member.
-- **Exclude / Include** - toggles whether the member can earn. Excluding sets the per-user `wb_gam_sandboxed` veto: the member keeps their points but stops earning and drops off leaderboards. Including reverses it. This is the per-member counterpart to the role and account lists in [Member Access](../usage/90-member-access.md).
-- **Reset points** - zeroes the member's balance. The reset is recorded as a balancing debit, so the points ledger keeps a full audit trail rather than silently dropping rows.
+- **Exclude / Include** - toggles whether the member takes part. Excluding means the same thing everywhere: the member keeps their points, but drops off every leaderboard and count, earns nothing (no bulk awards, badges, login bonus or approved submissions), and sees a notice on the Hub that their points are not recorded. Including reverses all of it. If the member is excluded by a role or account rule in [Member Access](../usage/90-member-access.md), Include says "Set in Access" with a link there instead of pretending to include them.
+- **Reset points** - zeroes the member's balance in every point type. The reset is recorded as a balancing debit, even when the balance is already zero, so the points ledger keeps a full audit trail rather than silently dropping rows.
 
 ### REST endpoints
 
@@ -37,7 +37,7 @@ Go to **Gamification > Members > Award points** and find the **Bulk Award** card
 Bulk Award grants the same number of points to every member of a chosen role, or to all members at once. Use it for community-wide rewards - a launch bonus, a milestone celebration, a thank-you to everyone in a role.
 
 - **Award to** - pick `all members`, or a specific role.
-- **Points each** - the amount to grant to every targeted member. Bulk awards are **positive only**.
+- **Points each** - the amount to grant to every targeted member, from 1 to 10,000. Bulk awards are **positive only**.
 
 Accounts excluded in [Member Access](../usage/90-member-access.md) are **skipped automatically**, even in a bulk grant - the bulk award routes through the same exclusion-aware batch path as every other award. For very large communities, prefer WP-CLI.
 
@@ -54,7 +54,7 @@ curl -X POST https://example.com/wp-json/wb-gamification/v1/points/bulk \
 | Field | Type | Description |
 |---|---|---|
 | `target` | string | `all` for every member, or a role slug |
-| `points` | integer | Points to grant each member (positive, 1 to 100000) |
+| `points` | integer | Points to grant each member (positive, 1 to 10000) |
 
 Admin-only (`manage_options`). The response reports how many members were actually awarded after exclusions are applied.
 

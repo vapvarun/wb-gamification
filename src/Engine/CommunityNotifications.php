@@ -471,7 +471,7 @@ final class CommunityNotifications {
 	 * @param int $user_id Member.
 	 * @return string
 	 */
-	private static function notification_url( int $user_id ): string {
+	public static function notification_url( int $user_id ): string {
 		$url = MemberUrl::resolve( $user_id );
 		if ( '' !== $url ) {
 			return $url;

@@ -98,7 +98,9 @@ if ( 0 === $wb_gam_user_id ) {
 	// Owner control, default ON: right for a PUBLIC community (the common case for a gamified hub), and
 	// an owner running a private community turns it off in one place -- or a site gates it per-request
 	// through the filter. One option, one filter, no maze.
-	$wb_gam_show_anon_board = (bool) get_option( 'wb_gam_hub_anon_leaderboard', true );
+	// "Defer to Jetonomy" hides Gamification's board for visitors too, as it does for members
+	// (Basecamp 10566182175).
+	$wb_gam_show_anon_board = (bool) get_option( 'wb_gam_hub_anon_leaderboard', true ) && ! \WBGam\Integrations\Jetonomy\DisplayDefer::defers_leaderboard();
 	/**
 	 * Filter whether the hub shows anonymous visitors a top-3 leaderboard preview.
 	 *
@@ -112,13 +114,27 @@ if ( 0 === $wb_gam_user_id ) {
 	<div <?php echo $wb_gam_wrapper; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>>
 		<div class="gam-nudge">
 			<span class="gam-nudge__icon"><i class="icon-log-in"></i></span>
-			<div class="gam-nudge__body">
-				<span class="gam-nudge__label"><?php esc_html_e( 'Join the community', 'wb-gamification' ); ?></span>
-				<span class="gam-nudge__text"><?php esc_html_e( 'Log in to track your points, earn badges, and climb the leaderboard.', 'wb-gamification' ); ?></span>
-			</div>
-			<a href="<?php echo esc_url( wp_login_url( get_permalink() ) ); ?>" class="gam-nudge__action">
-				<?php esc_html_e( 'Log in', 'wb-gamification' ); ?>
-			</a>
+			<?php if ( get_option( 'users_can_register' ) ) : ?>
+				<div class="gam-nudge__body">
+					<span class="gam-nudge__label"><?php esc_html_e( 'Join the community', 'wb-gamification' ); ?></span>
+					<span class="gam-nudge__text">
+						<?php echo esc_html( sprintf( /* translators: %s: the site's name for points, mid-sentence (e.g. "points", or a name the owner chose) */ __( 'Sign up to track your %s, earn badges, and climb the leaderboard.', 'wb-gamification' ), ( new \WBGam\Services\PointTypeService() )->name_in_sentence( 2 ) ) ); ?>
+						<?php esc_html_e( 'Already a member?', 'wb-gamification' ); ?>
+						<a href="<?php echo esc_url( wp_login_url( get_permalink() ) ); ?>"><?php esc_html_e( 'Log in', 'wb-gamification' ); ?></a>
+					</span>
+				</div>
+				<a href="<?php echo esc_url( wp_registration_url() ); ?>" class="gam-nudge__action">
+					<?php esc_html_e( 'Sign up', 'wb-gamification' ); ?>
+				</a>
+			<?php else : ?>
+				<div class="gam-nudge__body">
+					<span class="gam-nudge__label"><?php esc_html_e( 'Members only', 'wb-gamification' ); ?></span>
+					<span class="gam-nudge__text"><?php echo esc_html( sprintf( /* translators: %s: the site's name for points, mid-sentence (e.g. "points", or a name the owner chose) */ __( 'Log in to track your %s, earn badges, and climb the leaderboard.', 'wb-gamification' ), ( new \WBGam\Services\PointTypeService() )->name_in_sentence( 2 ) ) ); ?></span>
+				</div>
+				<a href="<?php echo esc_url( wp_login_url( get_permalink() ) ); ?>" class="gam-nudge__action">
+					<?php esc_html_e( 'Log in', 'wb-gamification' ); ?>
+				</a>
+			<?php endif; ?>
 		</div>
 		<?php if ( $wb_gam_anon_top ) : ?>
 			<div class="gam-anon-board" aria-label="<?php esc_attr_e( 'Top members', 'wb-gamification' ); ?>">
@@ -146,7 +162,10 @@ if ( 0 === $wb_gam_user_id ) {
 	return;
 }
 
-$wb_gam_nudge = NudgeEngine::get_nudge( $wb_gam_user_id );
+// A member the owner excluded from earning is told so, calmly, instead of being
+// nudged to earn or shown a rank (Basecamp 10521806629).
+$wb_gam_can_earn = PointsEngine::user_can_earn( $wb_gam_user_id );
+$wb_gam_nudge    = $wb_gam_can_earn ? NudgeEngine::get_nudge( $wb_gam_user_id ) : array();
 
 // Multi-currency: aggregate balance + meta for every active point type.
 // Sites with only the primary type render exactly one tile (same as before).
@@ -183,7 +202,7 @@ foreach ( $wb_gam_pt_catalog as $wb_gam_pt ) {
 	$wb_gam_currencies[] = array(
 		'slug'           => $wb_gam_slug,
 		'label'          => (string) $wb_gam_pt['label'],
-		'icon'           => (string) ( $wb_gam_pt['icon'] ?? 'star' ),
+		'icon'           => (string) ( $wb_gam_pt['icon'] ?? '' ) ?: 'star', // An emptied icon falls back too.
 		'balance'        => (int) ( $wb_gam_balances[ $wb_gam_slug ] ?? 0 ),
 		'is_default'     => (int) $wb_gam_pt['is_default'] === 1,
 		'convert_rules'  => $wb_gam_outbound[ $wb_gam_slug ] ?? array(),
@@ -211,7 +230,7 @@ $wb_gam_streak     = StreakEngine::get_streak( $wb_gam_user_id );
 $wb_gam_challenges           = ChallengeEngine::get_active_challenges( $wb_gam_user_id );
 $wb_gam_community_challenges = CommunityChallengeEngine::get_visible();
 $wb_gam_rank_data  = LeaderboardEngine::get_user_rank( $wb_gam_user_id, 'week' );
-$wb_gam_rank       = (int) ( $wb_gam_rank_data['rank'] ?? 0 );
+$wb_gam_rank       = $wb_gam_can_earn ? (int) ( $wb_gam_rank_data['rank'] ?? 0 ) : 0;
 $wb_gam_kudos_recv = (int) KudosEngine::get_received_count( $wb_gam_user_id );
 $wb_gam_badge_cnt  = count( $wb_gam_badges );
 
@@ -251,7 +270,7 @@ $wb_gam_cards = array(
 				__( "You're ranked %s this week", 'wb-gamification' ),
 				'#' . number_format_i18n( $wb_gam_rank )
 			)
-			: __( 'Not ranked yet this week', 'wb-gamification' ),
+			: ( $wb_gam_can_earn ? __( 'Not ranked yet this week', 'wb-gamification' ) : __( 'Not on the leaderboard', 'wb-gamification' ) ),
 		'pill'        => $wb_gam_rank
 			? array( 'text' => '#' . number_format_i18n( $wb_gam_rank ), 'class' => 'gam-pill--accent' )
 			: null,
@@ -262,9 +281,10 @@ $wb_gam_cards = array(
 		'icon'        => 'lightbulb',
 		'title'       => __( 'How to Earn', 'wb-gamification' ),
 		'desc'        => sprintf(
-			/* translators: %d: number of available actions */
-			__( '%d ways to earn points', 'wb-gamification' ),
-			count( Registry::get_actions() )
+			/* translators: 1: number of available actions, 2: the site's name for points, mid-sentence (e.g. "points", or a name the owner chose) */
+			__( '%1$d ways to earn %2$s', 'wb-gamification' ),
+			count( Registry::get_actions() ),
+			( new \WBGam\Services\PointTypeService() )->name_in_sentence( 2 )
 		),
 		'pill'        => null,
 		'block_slug'  => 'earning-guide',
@@ -287,7 +307,11 @@ $wb_gam_cards = array(
 	'history'     => array(
 		'icon'        => 'history',
 		'title'       => __( 'Activity', 'wb-gamification' ),
-		'desc'        => __( 'Your recent point activity', 'wb-gamification' ),
+		'desc'        => sprintf(
+			/* translators: %s: the site's singular name for points, mid-sentence (e.g. "point", or a name the owner chose) */
+			__( 'Your recent %s activity', 'wb-gamification' ),
+			( new \WBGam\Services\PointTypeService() )->name_in_sentence( 1 )
+		),
 		'pill'        => null,
 		'block_slug'  => 'points-history',
 		'block_attrs' => array(),
@@ -396,6 +420,38 @@ $wb_gam_wrapper = get_block_wrapper_attributes(
 BlockHooks::before( 'hub', $wb_gam_attrs );
 ?>
 <div <?php echo $wb_gam_wrapper; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>>
+	<?php
+	if ( ! $wb_gam_can_earn ) :
+		/**
+		 * The note an excluded member sees on their Hub. Return '' to show none
+		 * (for example when only staff or bot accounts are excluded).
+		 *
+		 * @since 1.7.1
+		 *
+		 * @param string $message Note text.
+		 * @param int    $user_id Member.
+		 */
+		$wb_gam_excluded_note = (string) apply_filters(
+			'wb_gam_hub_excluded_notice',
+			sprintf(
+				/* translators: %s: the site's name for points, starting the sentence (e.g. "Points", or a name the owner chose) */
+				__( '%s are not being recorded for your account. Contact the site team if you think this is a mistake.', 'wb-gamification' ),
+				$wb_gam_pt_service->name_for( 2 )
+			),
+			$wb_gam_user_id
+		);
+		if ( '' !== $wb_gam_excluded_note ) :
+			?>
+			<div class="gam-nudge" role="status">
+				<span class="gam-nudge__icon"><i class="icon-info"></i></span>
+				<div class="gam-nudge__body">
+					<span class="gam-nudge__text"><?php echo esc_html( $wb_gam_excluded_note ); ?></span>
+				</div>
+			</div>
+			<?php
+		endif;
+	endif;
+	?>
 	<?php if ( ! empty( $wb_gam_nudge['message'] ) ) :
 		$wb_gam_nudge_icon  = (string) ( $wb_gam_nudge['icon'] ?? 'sparkles' );
 		$wb_gam_nudge_panel = (string) ( $wb_gam_nudge['panel'] ?? '' );

@@ -105,7 +105,7 @@ if ( empty( $wb_gam_rows ) ) {
 		$wb_gam_empty = EmptyState::render(
 		'top-members',
 		$wb_gam_wrapper,
-		__( 'Be the first to earn points and claim the top spot!', 'wb-gamification' )
+		sprintf( /* translators: %s: the site's name for points, mid-sentence (e.g. "points", or a name the owner chose) */ __( 'Be the first to earn %s and claim the top spot!', 'wb-gamification' ), $wb_gam_pt_service->name_in_sentence( 2, $wb_gam_pt_slug ) )
 	);
 	echo $wb_gam_empty; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- EmptyState escapes its message and CTA; the wrapper is get_block_wrapper_attributes() output.
 

@@ -49,6 +49,26 @@
 		const id = row.getAttribute( 'data-submission-id' );
 		const approveBtn = row.querySelector( '[data-wb-gam-submission-approve]' );
 		const rejectBtn = row.querySelector( '[data-wb-gam-submission-reject]' );
+		const deleteBtn = row.querySelector( '[data-wb-gam-submission-delete]' );
+		const rest      = window.wbGamAdminRest || {};
+
+		if ( deleteBtn ) {
+			deleteBtn.addEventListener( 'click', async function () {
+				const ok = rest.confirmAction ? await rest.confirmAction( i18n.confirmDelete || 'Delete?' ) : false;
+				if ( ! ok ) {
+					return;
+				}
+				deleteBtn.disabled = true;
+				apiFetch( { path: 'wb-gamification/v1/submissions/' + id, method: 'DELETE' } )
+					.then( function () {
+						window.location.reload();
+					} )
+					.catch( function ( err ) {
+						showRowError( row, ( err && err.message ) || i18n.failed || 'Failed' );
+						deleteBtn.disabled = false;
+					} );
+			} );
+		}
 
 		if ( approveBtn ) {
 			// keyboard-accessible: target is a native <button>.
@@ -58,8 +78,9 @@
 					.then( function () {
 						window.location.reload();
 					} )
-					.catch( function () {
-						showRowError( row, i18n.failed || 'Failed' );
+					.catch( function ( err ) {
+						// The server says why (activity gone, member excluded): show it.
+						showRowError( row, ( err && err.message ) || i18n.failed || 'Failed' );
 						approveBtn.disabled = false;
 					} );
 			} );

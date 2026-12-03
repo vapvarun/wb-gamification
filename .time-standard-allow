@@ -1,0 +1,21 @@
+# Legacy files not yet converted to Clock::date_label() (Time Standard). Same calls shipped in 1.7.0;
+# converting each needs its screen re-walked, so they are recorded here instead of changed during the 1.7.1 release.
+TM1 src/Admin/AnalyticsDashboard.php  # legacy since 1.7.0; convert with a re-walk of its screen
+TM1 src/Admin/ApiKeysPage.php  # legacy since 1.7.0; convert with a re-walk of its screen
+TM1 src/Admin/ChallengeManagerPage.php  # legacy since 1.7.0; convert with a re-walk of its screen
+TM1 src/Admin/CommunityChallengesPage.php  # legacy since 1.7.0; convert with a re-walk of its screen
+TM1 src/Admin/KudosModerationPage.php  # legacy since 1.7.0; convert with a re-walk of its screen
+TM1 src/Admin/ManualAwardPage.php  # legacy since 1.7.0; convert with a re-walk of its screen
+TM1 src/Admin/RedemptionStorePage.php  # legacy since 1.7.0; convert with a re-walk of its screen
+TM1 src/Admin/SubmissionsPage.php  # legacy since 1.7.0; convert with a re-walk of its screen
+TM1 src/Admin/WebhooksAdminPage.php  # legacy since 1.7.0; convert with a re-walk of its screen
+TM1 src/Blocks/badge-showcase/render.php  # legacy since 1.7.0; convert with a re-walk of its screen
+TM1 src/Blocks/challenges/render.php  # legacy since 1.7.0; convert with a re-walk of its screen
+TM1 src/Blocks/kudos-feed/render.php  # legacy since 1.7.0; convert with a re-walk of its screen
+TM1 src/Blocks/year-recap/render.php  # legacy since 1.7.0; convert with a re-walk of its screen
+TM1 src/Engine/BadgeOgImage.php  # legacy since 1.7.0; convert with a re-walk of its screen
+TM1 src/Engine/BadgeSharePage.php  # legacy since 1.7.0; convert with a re-walk of its screen
+TM1 src/Engine/Privacy.php  # legacy since 1.7.0; convert with a re-walk of its screen
+TM1 src/Engine/RecapEngine.php  # legacy since 1.7.0; convert with a re-walk of its screen
+TM1 src/Engine/RuleEngine.php  # legacy since 1.7.0; convert with a re-walk of its screen
+TM1 src/Engine/UtcStorageMigration.php  # legacy since 1.7.0; convert with a re-walk of its screen

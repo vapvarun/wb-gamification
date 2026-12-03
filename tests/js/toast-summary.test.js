@@ -91,6 +91,21 @@ test( 'first points: welcome title, site line and the progress button', () => {
 	assert.strictEqual( o.hrefLabel, 'See progress' );
 } );
 
+test( 'the welcome toast still names the badges earned with the first points', () => {
+	const p = page();
+	p.send( [
+		pts( 10, 'Join the site' ),
+		{ _id: ++id, type: 'welcome', message: 'Welcome aboard!', detail: 'Your first points.', url: '/gamification/', url_label: 'See progress' },
+		{ _id: ++id, type: 'badge', message: 'New badge', detail: 'Newcomer', name: 'Newcomer' },
+		{ _id: ++id, type: 'badge', message: 'New badge', detail: 'First Login', name: 'First Login' },
+	] );
+	p.tick( 1500 );
+	const o = p.drawn[ 0 ].o;
+	assert.strictEqual( p.drawn.length, 1 );
+	assert.strictEqual( o.title, '+10 Points and 2 new badges', 'the badges are not dropped on a welcome (card 10572469088)' );
+	assert.strictEqual( o.body, 'Welcome aboard! Your first points.' );
+} );
+
 test( 'a level-up is not a toast, and approvals are not merged', () => {
 	const p = page();
 	p.send( [ { _id: ++id, type: 'level_up', message: 'Level 3' }, { _id: ++id, type: 'submission', outcome: 'approved', message: 'Submission approved', detail: 'Run 5k' } ] );

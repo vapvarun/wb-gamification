@@ -17,7 +17,7 @@ In remote mode the `capabilities` response includes `"mode": "remote"` and `"sit
 
 ## Creating API Keys
 
-API keys are created and managed at **WP Admin → Gamification → API Keys**. Each key is associated with a WordPress user (whose capabilities determine what the key can do) and optionally a `site_id` string for attribution.
+API keys are created and managed at **Gamification > Tools > API keys**. Each key is associated with a WordPress user (whose capabilities determine what the key can do) and optionally a `site_id` string for attribution.
 
 You can also create keys programmatically:
 
@@ -140,7 +140,7 @@ Use the `endpoints` map to resolve URLs dynamically rather than hardcoding paths
 
 ## Connecting a Remote Site
 
-1. On the gamification center site, go to **WP Admin → Gamification → API Keys** and create a key. Set the `Site ID` field to something that identifies your remote site (e.g. `store-site-1`).
+1. On the gamification center site, go to **Gamification > Tools > API keys** and create a key. Set the `Site ID` field to something that identifies your remote site (e.g. `store-site-1`).
 
 2. Copy the generated key.
 

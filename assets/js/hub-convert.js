@@ -94,11 +94,23 @@
 				previewEl.textContent = __( 'Amount exceeds your balance.', 'wb-gamification' );
 				return;
 			}
-			const credited = Math.floor( ( amount * toAmount ) / fromAmount );
+			// Whole units only, as the server converts (PointTypeConversionService::convert):
+			// 250 at 100 = 7 spends 200 and credits 14; the 50 left stays in the balance.
+			// Showing amount * rate promised 17 (Basecamp 10556299971).
+			const units = Math.floor( amount / fromAmount );
+			if ( units < 1 ) {
+				previewEl.textContent = sprintf(
+					/* translators: %d minimum convert amount */
+					__( 'Minimum conversion: %d', 'wb-gamification' ),
+					Math.max( minConvert, fromAmount )
+				);
+				return;
+			}
+			const credited = units * toAmount;
 			previewEl.textContent = sprintf(
 				/* translators: 1: spent amount, 2: from-label, 3: credited amount, 4: to-label */
 				__( 'Spend %1$d %2$s - receive %3$d %4$s.', 'wb-gamification' ),
-				amount,
+				units * fromAmount,
 				fromLabelEl.textContent || '',
 				credited,
 				opt.textContent.split( '=' ).pop().trim().replace( /^\d+\s*/, '' )

@@ -120,13 +120,25 @@ final class Appearance {
 			return '';
 		}
 
+		// The tokens are declared on :root AND on the .wb-gam-scheme-* classes blocks carry, so the
+		// override names all three or a block re-declares the theme colour over it. Toasts and
+		// buttons read --wb-gam-pop-accent, and the level bar its own end stop: the owner's choice
+		// re-tints those too (Basecamp 10566182134). Text on the fill flips to black on a light
+		// accent where the browser can compute it.
 		return sprintf(
-			':root{' .
+			':root,.wb-gam-scheme-light,.wb-gam-scheme-dark{' .
 				'--wb-gam-color-accent:%1$s;' .
 				'--wb-gam-color-accent-hover:color-mix(in srgb,%1$s 82%%,#000);' .
 				'--wb-gam-color-accent-ring:color-mix(in srgb,%1$s 25%%,transparent);' .
+				'--wb-gam-pop-accent:%1$s;' .
+				'--wb-gam-pop-accent-hover:color-mix(in srgb,%1$s 88%%,#000);' .
+				'--wb-gam-pop-accent-fg:#fff;' .
+				'--wb-gam-level-progress-end:color-mix(in srgb,%1$s 55%%,#fff);' .
 			'}' .
-			':root[data-bx-mode="dark"],body.buddyx-dark-theme{' .
+			'@supports (color:oklch(from red l c h)){:root,.wb-gam-scheme-light,.wb-gam-scheme-dark{' .
+				'--wb-gam-pop-accent-fg:oklch(from %1$s clamp(0,(0.62 - l) * 1000,1) 0 0);' .
+			'}}' .
+			':root[data-bx-mode="dark"],body.buddyx-dark-theme,.wb-gam-scheme-dark{' .
 				'--wb-gam-color-accent:color-mix(in srgb,%1$s 60%%,#fff);' .
 				'--wb-gam-color-accent-hover:color-mix(in srgb,%1$s 45%%,#fff);' .
 			'}' .

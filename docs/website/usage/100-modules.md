@@ -26,6 +26,10 @@ When a module is off:
 - **Its admin submenu page is removed** (for modules that have one - Challenges, Community challenges, Redemption store).
 - **All data is preserved.** Disabling hides a module; it does not delete kudos, streaks, challenge definitions, redemption items, or any history. Turn it back on and everything returns.
 
+## What Switching a Module On Does
+
+Switching a module on, from this screen or any other place, runs everything that switching on should. For Cohort leagues, that means this week's groups are formed straight away, instead of waiting for the next weekly sort. Code can react to any switch through the `wb_gam_module_toggled` action (see the [Actions reference](../developer-guide/120-actions-reference.md)).
+
 ## Always-On Core
 
 These are never optional and have no toggle:

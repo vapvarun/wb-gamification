@@ -192,7 +192,8 @@ class LeaderboardController extends WP_REST_Controller {
 					'type' => $scope_type,
 					'id'   => $scope_id,
 				),
-				'rank'           => $rank['rank'],
+				// 0 means "not ranked yet" (no points, excluded or opted out): null, so no client shows "#0" (Basecamp 10570384111).
+				'rank'           => (int) $rank['rank'] > 0 ? (int) $rank['rank'] : null,
 				'points'         => $rank['points'],
 				'points_to_next' => $rank['points_to_next'],
 			)

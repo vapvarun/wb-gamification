@@ -56,7 +56,7 @@ Members control three choices from the **Your gamification choices** box on thei
 
 **Show me on leaderboards** (leaderboard opt-out) - When unticked, the member is excluded from all leaderboard snapshots. They will not appear on any public leaderboard, including the Leaderboard block and Top Members block. This setting takes effect on the next leaderboard cache refresh (within 10 minutes).
 
-**Show my level and points on my profile** (show rank) - When unticked, the member's rank is hidden on their public profile and in the members directory. A private profile also hides its rank, and an unknown profile and a private one answer the same way.
+**Show my level and points on my profile** (show rank) - When unticked, the member's level and points are hidden from everyone else, everywhere the plugin shows them: their public profile, the Hub, the points and level blocks, the BuddyPress members directory, the REST API, GraphQL and the profile's share preview on social sites. The member still sees their own standing, and so do site admins. A private profile is hidden the same way, and an unknown profile and a private one answer the same way.
 
 **Email me about my rewards** (notification mode) - When unticked, the member gets no gamification emails. See [Email Notifications](../usage/170-email-notifications.md).
 

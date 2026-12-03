@@ -261,7 +261,6 @@ class RecipientLocaleTest extends TestCase {
 	 */
 	private function switched_by( string $class, string $method, array $args ): int {
 		$m = new \ReflectionMethod( $class, $method );
-		$m->setAccessible( true );
 		return $this->switched_to( static fn( ...$a ) => $m->invoke( null, ...$a ), $args );
 	}
 

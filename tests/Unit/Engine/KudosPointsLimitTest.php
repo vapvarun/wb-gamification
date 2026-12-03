@@ -49,16 +49,18 @@ class KudosPointsLimitTest extends TestCase {
 	/**
 	 * Fake the two counts the engine reads: kudos sent today, and kudos to this receiver in the window.
 	 *
-	 * @param int $sent_today  Kudos the giver sent today.
-	 * @param int $to_receiver Kudos to this receiver inside the cooldown window.
+	 * @param int      $sent_today  Kudos the giver sent today.
+	 * @param int      $to_receiver Kudos to this receiver inside the cooldown window.
+	 * @param int|null $earned      Of today's kudos, those that earned points (defaults to all).
 	 */
-	private function counts( int $sent_today, int $to_receiver = 0 ): void {
+	private function counts( int $sent_today, int $to_receiver = 0, ?int $earned = null ): void {
+		$earned = $earned ?? $sent_today;
 		global $wpdb;
 		$wpdb         = Mockery::mock();
 		$wpdb->prefix = 'wp_';
 		$wpdb->shouldReceive( 'prepare' )->andReturnUsing( fn( $q ) => $q );
 		$wpdb->shouldReceive( 'get_var' )->andReturnUsing(
-			fn( $q ) => str_contains( $q, 'receiver_id' ) ? $to_receiver : $sent_today
+			fn( $q ) => str_contains( $q, 'wb_gam_points' ) ? $earned : ( str_contains( $q, 'receiver_id' ) ? $to_receiver : $sent_today )
 		);
 	}
 
@@ -98,6 +100,19 @@ class KudosPointsLimitTest extends TestCase {
 
 		$this->counts( 12 );
 		$this->assertSame( 0, KudosEngine::points_kudos_remaining( 1 ) );
+	}
+
+	/**
+	 * A repeat to the same member earns nothing, so it does not use up the daily allowance
+	 * (Basecamp 10572468762: 2 kudos to one member left 3 of 5, not 4).
+	 */
+	#[Test]
+	public function a_repeat_that_earned_nothing_does_not_use_the_allowance(): void {
+		$this->counts( 2, 0, 1 );
+		$this->assertSame( 4, KudosEngine::points_kudos_remaining( 1 ) );
+
+		$this->counts( 6, 0, 4 ); // Six sent, four earned: the fifth earning kudos is still due.
+		$this->assertTrue( KudosEngine::earns_points( 1, 3 ) );
 	}
 
 	/**

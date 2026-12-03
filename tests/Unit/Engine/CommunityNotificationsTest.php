@@ -57,7 +57,7 @@ class CommunityNotificationsTest extends TestCase {
 				$this->fired[] = array( $hook, $args );
 			}
 		);
-		Functions\when( 'get_option' )->returnArg( 2 );
+		Functions\when( 'get_option' )->alias( static fn( $k, $d = false ) => 'permalink_structure' === $k ? '/%postname%/' : $d );
 		Functions\when( 'get_user_meta' )->justReturn( '' );
 		Functions\when( 'user_can' )->justReturn( false );
 		Functions\when( 'bp_members_get_user_url' )->justReturn( '' );

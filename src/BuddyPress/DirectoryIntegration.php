@@ -154,22 +154,18 @@ final class DirectoryIntegration {
 			self::prime_directory();
 		}
 
-		// Respect opt-out preference. Use the per-page primed map (set by
-		// prime_directory on bp_before_directory_members_list); fall back to
-		// a single lookup only if this rendered outside the normal loop.
-		if ( is_array( self::$prefs ) && array_key_exists( (int) $user_id, self::$prefs ) ) {
-			$show_rank = self::$prefs[ (int) $user_id ];
-		} else {
-			$show_rank = \WBGam\Engine\MemberPrefs::get( (int) $user_id )['show_rank'] ? '1' : '0';
-		}
-		if ( '0' === $show_rank ) {
-			return;
-		}
-
-		// Same rule as the profile header: a private profile shows no rank to other viewers.
-		// (Member meta is primed by the members loop, so this adds no per-row query.)
-		if ( ! \WBGam\Engine\Privacy::can_view_public_profile( (int) $user_id ) ) {
-			return;
+		// Privacy::can_view_standing(), with the show_rank half read from the per-page
+		// primed map (prime_directory) so a directory page adds no per-row query: the
+		// member and admins always see it; others only with show_rank on and a public profile.
+		if ( ! \WBGam\Engine\Privacy::can_view_private_history( (int) $user_id ) ) {
+			if ( is_array( self::$prefs ) && array_key_exists( (int) $user_id, self::$prefs ) ) {
+				$show_rank = self::$prefs[ (int) $user_id ];
+			} else {
+				$show_rank = \WBGam\Engine\MemberPrefs::get( (int) $user_id )['show_rank'] ? '1' : '0';
+			}
+			if ( '0' === $show_rank || ! \WBGam\Engine\Privacy::can_view_public_profile( (int) $user_id ) ) {
+				return;
+			}
 		}
 
 		// Route through LevelEngine so the cached user_meta is self-healed

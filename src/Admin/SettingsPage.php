@@ -86,6 +86,8 @@ final class SettingsPage {
 				'saveFailed'   => __( 'Save failed.', 'wb-gamification' ),
 				'actionFailed' => __( 'Action failed.', 'wb-gamification' ),
 				'notLoaded'    => __( 'This screen did not load completely. Reload the page and try again.', 'wb-gamification' ),
+				'copied'       => __( 'Copied.', 'wb-gamification' ),
+				'copyFailed'   => __( 'Could not copy. Select the text and copy it yourself.', 'wb-gamification' ),
 			)
 		);
 	}
@@ -327,7 +329,11 @@ final class SettingsPage {
 			update_option( 'wb_gam_rank_automation_rules', wp_json_encode( array_values( $existing_rules ) ) );
 			add_settings_error( 'wb_gamification', 'saved', __( 'Automation rule added.', 'wb-gamification' ), 'success' );
 		} else {
-			add_settings_error( 'wb_gamification', 'rule_invalid', __( 'The rule was not added. Choose a level, an action and its target.', 'wb-gamification' ) );
+			$wb_gam_role = sanitize_key( $raw['role'] ?? '' );
+			$wb_gam_msg  = ( 'change_wp_role' === sanitize_key( $raw['action_type'] ?? '' ) && get_role( $wb_gam_role ) && ! isset( \WBGam\Engine\RankAutomation::automation_roles()[ $wb_gam_role ] ) )
+				? __( 'The rule was not added. That role can manage the site or its people, so a rank rule cannot hand it out.', 'wb-gamification' )
+				: __( 'The rule was not added. Choose a level, an action and its target.', 'wb-gamification' );
+			add_settings_error( 'wb_gamification', 'rule_invalid', $wb_gam_msg );
 		}
 	}
 
@@ -423,12 +429,15 @@ final class SettingsPage {
 			update_option( 'wb_gam_streak_milestone_bonus', max( 0, min( 100000, absint( wp_unslash( $_POST['wb_gam_streak_milestone_bonus'] ) ) ) ) );
 		}
 
-		// Weekly recap email - the one switch: the send option and the engine flag together.
-		$weekly_on = isset( $_POST['wb_gam_weekly_email_enabled'] );
-		update_option( 'wb_gam_weekly_email_enabled', $weekly_on ? 1 : 0 );
-		$flags                  = \WBGam\Engine\FeatureFlags::get_all();
-		$flags['weekly_emails'] = $weekly_on;
-		\WBGam\Engine\FeatureFlags::update( $flags );
+		// Weekly recap email - the one switch: the send option and the engine flag together. Not
+		// shown while the community plugin sends its own digest, so its absence is not an "off".
+		if ( ! \WBGam\Engine\WeeklyEmailEngine::defers_to_host() ) {
+			$weekly_on = isset( $_POST['wb_gam_weekly_email_enabled'] );
+			update_option( 'wb_gam_weekly_email_enabled', $weekly_on ? 1 : 0 );
+			$flags                  = \WBGam\Engine\FeatureFlags::get_all();
+			$flags['weekly_emails'] = $weekly_on;
+			\WBGam\Engine\FeatureFlags::update( $flags );
+		}
 		if ( isset( $_POST['wb_gam_weekly_email_subject'] ) ) {
 			$subject = sanitize_text_field( wp_unslash( $_POST['wb_gam_weekly_email_subject'] ) );
 			if ( '' !== $subject ) {
@@ -598,6 +607,9 @@ final class SettingsPage {
 					<p class="wbgam-card-desc"><?php esc_html_e( 'An automated weekly summary of each member\'s points, badges, and streak. Members can opt out individually.', 'wb-gamification' ); ?></p>
 				</div>
 				<div class="wbgam-card-body">
+					<?php if ( \WBGam\Engine\WeeklyEmailEngine::defers_to_host() ) : ?>
+						<p class="description"><?php esc_html_e( 'BuddyNext handles member emails on this site, so this weekly recap is not sent while BuddyNext is active. Members see their points, badges and streak on their BuddyNext profile (Achievements) and in the activity feed.', 'wb-gamification' ); ?></p>
+					<?php else : ?>
 					<label class="wbgam-checkbox-option wbgam-stack-block">
 						<input type="checkbox" name="wb_gam_weekly_email_enabled" value="1" <?php checked( $weekly_enabled ); ?> />
 						<span><?php esc_html_e( 'Send the weekly recap email', 'wb-gamification' ); ?></span>
@@ -606,6 +618,7 @@ final class SettingsPage {
 						<label for="wb-gam-weekly-subject"><strong><?php esc_html_e( 'Subject line', 'wb-gamification' ); ?></strong></label><br />
 						<input type="text" id="wb-gam-weekly-subject" name="wb_gam_weekly_email_subject" class="regular-text" value="<?php echo esc_attr( $weekly_subject ); ?>" />
 					</p>
+					<?php endif; ?>
 				</div>
 			</div>
 
@@ -696,14 +709,17 @@ final class SettingsPage {
 	 */
 	private static function save_realtime_settings(): void {
 		// phpcs:disable WordPress.Security.NonceVerification.Missing
-		$valid = array(
+		$valid    = array(
 			\WBGam\API\SSEController::TRANSPORT_HEARTBEAT,
 			\WBGam\API\SSEController::TRANSPORT_SSE,
 			\WBGam\API\SSEController::TRANSPORT_AUTO,
 		);
-		$raw   = isset( $_POST['wb_gam_realtime_transport'] ) ? sanitize_key( wp_unslash( $_POST['wb_gam_realtime_transport'] ) ) : '';
+		$raw      = isset( $_POST['wb_gam_realtime_transport'] ) ? sanitize_key( wp_unslash( $_POST['wb_gam_realtime_transport'] ) ) : '';
+		$rejected = false;
 		if ( in_array( $raw, $valid, true ) ) {
 			update_option( \WBGam\API\SSEController::TRANSPORT_OPTION, $raw );
+		} elseif ( '' !== $raw ) {
+			$rejected = true;
 		}
 
 		// Toast stack position - validated against the allowed set so the
@@ -711,9 +727,16 @@ final class SettingsPage {
 		$position = isset( $_POST['wb_gam_toast_position'] ) ? sanitize_key( wp_unslash( $_POST['wb_gam_toast_position'] ) ) : '';
 		if ( in_array( $position, \WBGam\Engine\NotificationBridge::TOAST_POSITIONS, true ) ) {
 			update_option( \WBGam\Engine\NotificationBridge::TOAST_POSITION_OPTION, $position );
+		} elseif ( '' !== $position ) {
+			$rejected = true;
 		}
 		// phpcs:enable WordPress.Security.NonceVerification.Missing
 
+		// Only say "saved" when everything sent was saved (Basecamp 10565475456).
+		if ( $rejected ) {
+			add_settings_error( 'wb_gamification', 'realtime_invalid', __( 'Not saved: choose a transport and a toast position from the lists. The previous settings are kept.', 'wb-gamification' ) );
+			return;
+		}
 		add_settings_error( 'wb_gamification', 'saved', __( 'Realtime settings saved.', 'wb-gamification' ), 'success' );
 	}
 
@@ -764,7 +787,8 @@ final class SettingsPage {
 
 			case 'change_wp_role':
 				$action['role'] = sanitize_key( $raw['role'] ?? '' );
-				if ( ! $action['role'] ) {
+				// A role that is not on this site would save but never run (Basecamp 10556256330).
+				if ( ! isset( \WBGam\Engine\RankAutomation::automation_roles()[ $action['role'] ] ) ) {
 					return null;
 				}
 				break;
@@ -920,7 +944,7 @@ final class SettingsPage {
 		wp_enqueue_script(
 			'wb-gam-admin-test-event',
 			plugins_url( 'assets/js/admin-test-event.js', WB_GAM_FILE ),
-			array(),
+			array( 'wb-gam-admin-rest-utils' ),
 			WB_GAM_VERSION,
 			true
 		);
@@ -937,8 +961,8 @@ final class SettingsPage {
 				'userId'  => get_current_user_id(),
 				'hubUrl'  => esc_url_raw( $hub_url ),
 				'i18n'    => array(
-					'sending' => __( 'Awarding…', 'wb-gamification' ),
-					'success' => __( '10 points sent. Open the site to see your toast.', 'wb-gamification' ),
+					'sending' => __( 'Sending…', 'wb-gamification' ),
+					'success' => __( 'Test toast sent. Open the site to see it.', 'wb-gamification' ),
 					'viewHub' => __( 'View as a member', 'wb-gamification' ),
 					'error'   => __( 'Could not send test event. Check the error log.', 'wb-gamification' ),
 					'note'    => __( 'Sent from the Setup Wizard test-event button.', 'wb-gamification' ),
@@ -961,7 +985,7 @@ final class SettingsPage {
 		wp_enqueue_script(
 			$handle,
 			plugins_url( 'assets/js/admin-action-overrides.js', WB_GAM_FILE ),
-			array(),
+			array( 'wb-gam-admin-rest-utils' ),
 			WB_GAM_VERSION,
 			true
 		);
@@ -977,6 +1001,8 @@ final class SettingsPage {
 					'restored'    => __( 'Defaults restored.', 'wb-gamification' ),
 					'switchedOff' => __( 'Switched off.', 'wb-gamification' ),
 					'notSaved'    => __( 'Not saved. The previous value is back; try again.', 'wb-gamification' ),
+					/* translators: 1: lowest allowed number, 2: highest allowed number. */
+					'invalidNum'  => __( 'Not saved: enter a whole number from %1$d to %2$d. The previous value is back.', 'wb-gamification' ),
 					'noLimit'     => __( 'No limit', 'wb-gamification' ),
 					/* translators: %d: most awards per day. */
 					'perDay'      => __( '%d a day', 'wb-gamification' ),
@@ -1258,6 +1284,15 @@ final class SettingsPage {
 				<?php
 				$wb_gam_total = count( $actions );
 				?>
+				<?php // Each action saves on its own through REST, which needs JavaScript; say so instead of a "Settings saved" that kept nothing (Basecamp 10555933027). ?>
+				<noscript>
+					<div class="wbgam-banner wbgam-banner--warning wbgam-stack-block" role="status">
+						<span class="wbgam-banner__icon icon-triangle-alert" aria-hidden="true"></span>
+						<div class="wbgam-banner__body">
+							<p class="wbgam-banner__desc"><?php esc_html_e( 'Changes to actions save as you make them, which needs JavaScript. Turn JavaScript on in your browser to change points, limits or switches here.', 'wb-gamification' ); ?></p>
+						</div>
+					</div>
+				</noscript>
 				<div class="wbgam-earn-toolbar" data-wb-gam-earn-toolbar>
 					<label class="screen-reader-text" for="wbgam-earn-search"><?php esc_html_e( 'Find an action', 'wb-gamification' ); ?></label>
 					<input type="search" id="wbgam-earn-search" class="wbgam-input wbgam-earn-toolbar__search" placeholder="<?php esc_attr_e( 'Find an action', 'wb-gamification' ); ?>" data-wb-gam-earn-search>
@@ -1283,7 +1318,7 @@ final class SettingsPage {
 					</select>
 					<p class="wbgam-earn-toolbar__count" aria-live="polite" data-wb-gam-earn-count>
 						<?php
-						/* translators: %d: number of earning actions. */
+						/* translators: %d: number of actions */
 						echo esc_html( sprintf( _n( '%d action', '%d actions', $wb_gam_total, 'wb-gamification' ), $wb_gam_total ) );
 						?>
 					</p>
@@ -1299,7 +1334,7 @@ final class SettingsPage {
 								<span class="wbgam-settings-card__title"><?php echo esc_html( $plugin ); ?></span>
 								<span class="wbgam-settings-card__desc">
 									<?php
-									/* translators: %d = number of actions for this integration */
+									/* translators: %d: number of actions */
 									echo esc_html( sprintf( _n( '%d action', '%d actions', count( $plugin_actions ), 'wb-gamification' ), count( $plugin_actions ) ) );
 									?>
 								</span>
@@ -1827,7 +1862,12 @@ final class SettingsPage {
 								<tr>
 									<td><?php echo esc_html( $level_name ?: '#' . $trigger ); ?></td>
 									<td><?php echo esc_html( $action_label ); ?></td>
-									<td><code><?php echo esc_html( wp_json_encode( $params ) ); ?></code></td>
+									<td>
+										<code><?php echo esc_html( wp_json_encode( $params ) ); ?></code>
+										<?php if ( 'change_wp_role' === $action_type && ! get_role( (string) ( $action['role'] ?? '' ) ) ) : ?>
+											<p><span class="wbgam-pill wbgam-pill--warning"><?php esc_html_e( 'Role not found', 'wb-gamification' ); ?></span> <?php esc_html_e( 'This role is not on this site, so the rule does nothing. Delete it and add it again with a role from the list.', 'wb-gamification' ); ?></p>
+										<?php endif; ?>
+									</td>
 									<td>
 										<form method="post" action="<?php echo esc_url( $form_url ); ?>" class="wb-gam-form-inline" data-wb-gam-confirm="<?php esc_attr_e( 'Delete this rule?', 'wb-gamification' ); ?>">
 											<?php wp_nonce_field( 'wb_gam_save_settings', 'wb_gam_settings_nonce' ); ?>
@@ -1890,10 +1930,14 @@ final class SettingsPage {
 						</tr>
 						<tr class="wb-gam-auto-field-row" data-for="change_wp_role">
 							<th scope="row">
-								<label for="wb-gam-new-rule-role"><?php esc_html_e( 'Role slug', 'wb-gamification' ); ?></label>
+								<label for="wb-gam-new-rule-role"><?php esc_html_e( 'Role to add', 'wb-gamification' ); ?></label>
 							</th>
-							<td><input type="text" name="wb_gam_new_rule[role]" id="wb-gam-new-rule-role" class="regular-text" value="" placeholder="contributor" />
-							<p class="description"><?php esc_html_e( 'WordPress role slug to add, e.g. "contributor" or "editor".', 'wb-gamification' ); ?></p></td>
+							<td><select name="wb_gam_new_rule[role]" id="wb-gam-new-rule-role" class="wbgam-select">
+								<?php foreach ( \WBGam\Engine\RankAutomation::automation_roles() as $wb_gam_role_slug => $wb_gam_role_name ) : ?>
+									<option value="<?php echo esc_attr( $wb_gam_role_slug ); ?>"><?php echo esc_html( $wb_gam_role_name ); ?></option>
+								<?php endforeach; ?>
+							</select>
+							<p class="description"><?php esc_html_e( 'The member keeps their current role and gains this one. Administrator is not offered.', 'wb-gamification' ); ?></p></td>
 						</tr>
 						<tr class="wb-gam-auto-field-row" data-for="send_bp_message">
 							<th scope="row">
@@ -2015,8 +2059,9 @@ final class SettingsPage {
 		}
 		update_option( 'wb_gam_excluded_users', array_values( array_unique( $user_ids ) ) );
 
-		// Drop the per-request resolve cache so a read later in this request
-		// reflects the new exclusions.
+		// Exclusions change who is on every board and in every count: refresh them now, as
+		// Members > Exclude does, instead of on the next award.
+		\WBGam\Engine\LeaderboardEngine::invalidate_cache();
 
 		// Staff permissions matrix. Only processed when the caps card was part
 		// of the submitted form (marker field), so an unrelated Access save can
@@ -2234,11 +2279,16 @@ final class SettingsPage {
 			$posted = array_map( 'sanitize_key', wp_unslash( (array) $_POST['wb_gam_modules'] ) );
 		}
 		// Checkbox semantics: present = enabled ('1'), absent = disabled ('0').
-		$map = array();
+		// Each change goes through the one module switch, so what switching on or off starts
+		// (the league assign, wb_gam_module_toggled) runs from this screen too (Basecamp 10570384111).
+		// Compared with the state the box was drawn from; set() writes the module switch and
+		// its engine flag together, so nothing below repeats it.
 		foreach ( array_keys( \WBGam\Engine\ModuleToggles::modules() ) as $slug ) {
-			$map[ $slug ] = in_array( $slug, $posted, true ) ? '1' : '0';
+			$on = in_array( $slug, $posted, true );
+			if ( $on !== \WBGam\Engine\ModuleToggles::stored_enabled( $slug ) ) {
+				\WBGam\Engine\ModuleToggles::set( $slug, $on );
+			}
 		}
-		update_option( 'wb_gam_modules', $map );
 
 		// Background features live in a different option (wb_gam_features) and gate whole ENGINES
 		// rather than presentation, so they are saved separately -- but they are saved from the same
@@ -2260,10 +2310,6 @@ final class SettingsPage {
 		foreach ( array_keys( self::feature_labels() ) as $feature ) {
 			$features[ $feature ] = in_array( $feature, $posted_features, true );
 		}
-		foreach ( \WBGam\Engine\ModuleToggles::ENGINE_FLAGS as $module => $flag ) {
-			$features[ $flag ] = '1' === $map[ $module ];
-		}
-
 		\WBGam\Engine\FeatureFlags::update( $features );
 		// phpcs:enable WordPress.Security.NonceVerification.Missing
 		add_settings_error( 'wb_gamification', 'saved', __( 'Modules saved.', 'wb-gamification' ), 'success' );
@@ -2477,8 +2523,10 @@ final class SettingsPage {
 							id="wb-gam-accent-color"
 							name="wb_gam_accent_color_field"
 							value="<?php echo esc_attr( $picker_val ); ?>"
+							data-wb-gam-color-readout="wb-gam-accent-hex"
+							data-wb-gam-color-clears="wb_gam_accent_color_reset"
 						/>
-						<code class="wbgam-ms-sm"><?php echo esc_html( $picker_val ); ?></code>
+						<code class="wbgam-ms-sm" id="wb-gam-accent-hex"><?php echo esc_html( $picker_val ); ?></code>
 					</p>
 
 					<?php if ( ! empty( $presets ) ) : ?>
@@ -2603,7 +2651,7 @@ final class SettingsPage {
 						printf(
 							/* translators: %s: link to the realtime-transport doc */
 							esc_html__( 'Host requirements + verification tips: %s', 'wb-gamification' ),
-							'<a href="https://docs.wbcomdesigns.com/wb-gamification/developer-guide/realtime-transport-wbgam/" target="_blank" rel="noopener">' . esc_html__( 'Realtime Transport guide', 'wb-gamification' ) . '</a>'
+							'<a href="https://docs.wbcomdesigns.com/products/wb-gamification/developer-guide/80-realtime-transport/" target="_blank" rel="noopener">' . esc_html__( 'Realtime Transport guide', 'wb-gamification' ) . '</a>'
 						);
 						?>
 					</p>

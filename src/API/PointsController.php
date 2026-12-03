@@ -90,8 +90,8 @@ class PointsController extends WP_REST_Controller {
 						'points'     => array(
 							'required'    => true,
 							'type'        => 'integer',
-							'minimum'     => -100000,
-							'maximum'     => 100000,
+							'minimum'     => -\WBGam\Engine\PointsEngine::MAX_MANUAL_POINTS,
+							'maximum'     => \WBGam\Engine\PointsEngine::MAX_MANUAL_POINTS,
 							'description' => 'Positive to award, negative to debit. Zero is rejected.',
 						),
 						'reason'     => array(
@@ -138,7 +138,7 @@ class PointsController extends WP_REST_Controller {
 							'required' => true,
 							'type'     => 'integer',
 							'minimum'  => 1,
-							'maximum'  => 100000,
+							'maximum'  => \WBGam\Engine\PointsEngine::MAX_MANUAL_POINTS,
 						),
 						'point_type' => array(
 							'type'              => 'string',
@@ -348,7 +348,7 @@ class PointsController extends WP_REST_Controller {
 		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.NoCaching -- Revoke operation; row fetched immediately before deletion, caching would be misleading.
 		$row = $wpdb->get_row(
 			$wpdb->prepare(
-				"SELECT id, user_id, points, point_type FROM {$wpdb->prefix}wb_gam_points WHERE id = %d",
+				"SELECT id, user_id, points, point_type, is_spend FROM {$wpdb->prefix}wb_gam_points WHERE id = %d",
 				$row_id
 			),
 			ARRAY_A
@@ -384,15 +384,22 @@ class PointsController extends WP_REST_Controller {
 		// checked: a failed UPSERT after a committed DELETE would leave
 		// wb_gam_user_totals permanently inflated (the drift this transaction
 		// exists to prevent).
-		if ( ! \WBGam\Engine\PointsEngine::bump_user_total( $user_id, $point_type, -$points ) ) {
+		// A spend row counts against the balance but never against earned, so
+		// taking one back must not add its amount to earned (Basecamp
+		// 10555931682: revoking a -40 spend raised earned 115 to 155). Same rule
+		// as the writer and ImportUndo::tally().
+		if ( ! \WBGam\Engine\PointsEngine::bump_user_total( $user_id, $point_type, -$points, ! empty( $row['is_spend'] ) ) ) {
 			$wpdb->query( 'ROLLBACK' );
 			return new WP_Error( 'rest_revoke_failed', __( 'Could not revoke points.', 'wb-gamification' ), array( 'status' => 500 ) );
 		}
 
 		$wpdb->query( 'COMMIT' );
 
-		// Bust the per-type cache key matching what get_total reads.
+		// Bust the per-type cache keys get_total() and get_earned() read, then
+		// recheck the level: earned may have dropped below it.
 		wp_cache_delete( \WBGam\Engine\PointsEngine::cache_key_total( $user_id, $point_type ), 'wb_gamification' );
+		wp_cache_delete( \WBGam\Engine\PointsEngine::cache_key_earned( $user_id, $point_type ), 'wb_gamification' );
+		\WBGam\Engine\LevelEngine::maybe_level_up( $user_id );
 
 		/**
 		 * Fires after a point row is revoked by an admin.

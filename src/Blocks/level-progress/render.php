@@ -59,7 +59,7 @@ if ( $wb_gam_user_id <= 0 ) {
 // is public when the site kill-switch + member toggle are both ON, OR
 // when the viewer is the owner / admin. Otherwise zero out the user_id
 // so the block falls through to its empty-state path.
-if ( $wb_gam_user_id > 0 && ! Privacy::can_view_public_profile( $wb_gam_user_id ) ) {
+if ( $wb_gam_user_id > 0 && ! Privacy::can_view_standing( $wb_gam_user_id ) ) { // Also honours "Show my level and points" (Basecamp 10570384111).
 	// A logged-in viewer who may not see this member's data gets nothing, not a login prompt.
 	if ( is_user_logged_in() ) {
 		return;
@@ -146,7 +146,7 @@ if ( ! $wb_gam_level ) {
 		$wb_gam_empty = EmptyState::render(
 		'level-progress',
 		$wb_gam_wrapper,
-		__( 'Keep earning points to unlock your first level!', 'wb-gamification' )
+		sprintf( /* translators: %s: the site's name for points, mid-sentence (e.g. "points", or a name the owner chose) */ __( 'Keep earning %s to unlock your first level!', 'wb-gamification' ), ( new \WBGam\Services\PointTypeService() )->name_in_sentence( 2, (string) ( $wb_gam_attrs['pointType'] ?? '' ) ) )
 	);
 	echo $wb_gam_empty; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- EmptyState escapes its message and CTA; the wrapper is get_block_wrapper_attributes() output.
 
@@ -177,8 +177,7 @@ BlockHooks::before( 'level-progress', $wb_gam_attrs );
 			<span class="wb-gam-level-progress__name"><?php echo esc_html( (string) ( $wb_gam_level['name'] ?? '' ) ); ?></span>
 			<span class="wb-gam-level-progress__points">
 				<?php
-				/* translators: %s = points total */
-				printf( esc_html__( '%s points', 'wb-gamification' ), esc_html( number_format_i18n( $wb_gam_points ) ) );
+				echo esc_html( ( new \WBGam\Services\PointTypeService() )->format( $wb_gam_points, $wb_gam_point_type ) );
 				?>
 			</span>
 		</div>

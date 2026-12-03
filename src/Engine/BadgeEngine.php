@@ -207,12 +207,13 @@ final class BadgeEngine {
 		$awarded  = (int) ( $progress['awarded'] ?? 0 );
 		$checked  = (int) ( $progress['checked'] ?? 0 );
 
+		cache_users( array_map( 'intval', $user_ids ) ); // One query for the exclusion checks below.
 		foreach ( $user_ids as $user_id ) {
 			$user_id = (int) $user_id;
 			++$checked;
 
-			if ( self::has_badge( $user_id, $badge_id ) ) {
-				continue;
+			if ( self::has_badge( $user_id, $badge_id ) || ! PointsEngine::user_can_earn( $user_id ) ) {
+				continue; // Backfill follows the same exclusion as the live rules.
 			}
 
 			$state = array(
@@ -377,6 +378,7 @@ final class BadgeEngine {
 		}
 
 		$evaluate = static function () use ( $user_ids, $rules ): void {
+			cache_users( array_map( 'intval', $user_ids ) ); // One query for the exclusion checks below.
 			foreach ( $user_ids as $user_id ) {
 				$user_id = (int) $user_id;
 				$earned  = self::get_user_earned_badge_ids( $user_id );
@@ -678,7 +680,11 @@ final class BadgeEngine {
 		// short-circuited only when the required count was exactly 1. With 35 rules on the live
 		// site, 12 of them action_count with count > 1, that is twelve pointless COUNT queries on
 		// every single award. The gate deletes them.
-		$signals = array( 'points', 'action:' . (string) $event->action_id );
+		$signals   = array( 'points', 'action:' . (string) $event->action_id );
+		$wb_gam_as = Registry::counts_as( (string) $event->action_id );
+		if ( '' !== $wb_gam_as ) {
+			$signals[] = 'action:' . $wb_gam_as; // e.g. a moderated comment counts toward comment badges.
+		}
 
 		self::evaluate_for_signals( $user_id, $signals, $event, $rules, $earned, $total );
 	}
@@ -759,6 +765,12 @@ final class BadgeEngine {
 	 * @return void
 	 */
 	private static function evaluate_for_signals( int $user_id, array $signals, ?Event $event, array $rules, array &$earned, int $total ): void {
+		// Every automatic badge path (event, level, streak, the daily cron pass) comes through here:
+		// an excluded member earns no badges either (Basecamp 10565466904). A manual admin award
+		// goes straight to award_badge() and is unaffected.
+		if ( ! PointsEngine::user_can_earn( $user_id ) ) {
+			return;
+		}
 		// Shared state, primed once per pass. Six of the eight condition types answer from this and
 		// cost zero queries.
 		$state = array(

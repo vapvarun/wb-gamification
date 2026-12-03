@@ -87,6 +87,7 @@ final class ApiKeysPage {
 					'deleted'        => __( 'API key deleted.', 'wb-gamification' ),
 					'delete_failed'  => __( 'Failed to delete key.', 'wb-gamification' ),
 					'confirm_delete' => __( 'Delete this key permanently?', 'wb-gamification' ),
+					'confirm_revoke' => __( 'Revoke this key? Anything using it stops working at once.', 'wb-gamification' ),
 					'refresh_failed' => __( 'Failed to load API keys.', 'wb-gamification' ),
 					'row_no_key'     => __( 'Reload the page and try again.', 'wb-gamification' ),
 				),
@@ -171,6 +172,7 @@ final class ApiKeysPage {
 					<strong class="wbgam-banner__title"><?php esc_html_e( 'New API key generated', 'wb-gamification' ); ?></strong>
 					<p class="wbgam-banner__desc"><?php esc_html_e( 'Copy it now - it will not be shown again.', 'wb-gamification' ); ?></p>
 					<code class="wbgam-key-display" data-wb-gam-api-keys-fresh-code></code>
+					<button type="button" class="wbgam-btn wbgam-btn--secondary wbgam-btn--sm" data-wb-gam-copy><?php esc_html_e( 'Copy', 'wb-gamification' ); ?></button>
 				</div>
 				<button type="button" class="wbgam-banner__dismiss" data-wb-gam-banner-dismiss aria-label="<?php esc_attr_e( 'Dismiss', 'wb-gamification' ); ?>">
 					<span class="icon-x" aria-hidden="true"></span>

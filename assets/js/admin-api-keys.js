@@ -45,13 +45,13 @@
 		}
 		utils.clearChildren( tbody );
 
+		// The page renders the hidden one with .wbgam-is-hidden, so toggle that class
+		// (an inline display could not undo it, and the first key stayed hidden).
+		if ( card )  { card.classList.toggle( 'wbgam-is-hidden', ! items.length ); }
+		if ( empty ) { empty.classList.toggle( 'wbgam-is-hidden', !! items.length ); }
 		if ( ! items.length ) {
-			if ( card )  { card.style.display  = 'none'; }
-			if ( empty ) { empty.style.display = ''; }
 			return;
 		}
-		if ( card )  { card.style.display  = ''; }
-		if ( empty ) { empty.style.display = 'none'; }
 
 		items.forEach( function ( item ) {
 			const tr = document.createElement( 'tr' );
@@ -127,16 +127,7 @@
 			return;
 		}
 		code.textContent = secret;
-		panel.classList.remove( 'wbgam-is-hidden' );
-
-		// Wire the inline-banner dismiss button (idempotent - only attaches once).
-		const dismiss = panel.querySelector( '[data-wb-gam-banner-dismiss]' );
-		if ( dismiss && ! dismiss.dataset.wired ) {
-			dismiss.dataset.wired = '1';
-			dismiss.addEventListener( 'click', function () {
-				panel.classList.add( 'wbgam-is-hidden' );
-			} );
-		}
+		panel.classList.remove( 'wbgam-is-hidden' ); // Copy and dismiss are wired in admin-rest-utils.js.
 	}
 
 	async function refresh() {
@@ -222,10 +213,19 @@
 				button.disabled = false;
 			}
 		} else if ( action === 'revoke' ) {
+			// Revoking cuts a live integration off at once, so ask, as Delete does.
+			const ok = await utils.confirmAction( {
+				message:     i18n.confirm_revoke || 'Revoke this key? Anything using it stops working at once.',
+				tone:        'danger',
+				confirmText: i18n.revoke || 'Revoke',
+			} );
+			if ( ! ok ) {
+				return;
+			}
 			button.disabled = true;
 			const result = await utils.apiFetch( 'PATCH', '/api-keys/' + encodeURIComponent( keyId ) + '/revoke', null, settings );
 			if ( result.ok ) {
-				utils.toast( i18n.revoked || 'API key revoked.', 'success' );
+				utils.toast( i18n.revoked_msg || 'API key revoked.', 'success' );
 				await refresh();
 			} else {
 				utils.toastError( result, i18n.revoke_failed || 'Failed to revoke key.' );

@@ -68,6 +68,7 @@
 	border-bottom: 2px solid var(--wbgam-border);
 	margin-block-end: var(--wbgam-gap);
 	overflow-x: auto;
+	overflow-y: hidden; /* overflow-x: auto alone makes y auto too: a 1px tab overlap drew a scrollbar (Basecamp 10560684832). */
 	-webkit-overflow-scrolling: touch;
 }
 

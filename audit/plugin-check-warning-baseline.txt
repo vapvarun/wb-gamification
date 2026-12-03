@@ -1,20 +1,20 @@
-# bin/check-plugin-check.sh — WARNING baseline in shipped code.
+# bin/check-plugin-check.sh - WARNING baseline in shipped code.
 # Each line is '<code>: <count>'. Plugin Check WARNINGs that the team
 # accepts as living debt (false positives, convention-driven globals
 # in block templates, custom-table direct queries). Gate fails if the
 # TOTAL warning count grows above this baseline OR if a NEW code
 # appears that wasn't in the baseline.
-# Generated: 2026-11-27T13:14:46Z
+# Generated: 2026-12-03T15:54:39Z
 
-PluginCheck.Security.DirectDB.UnescapedDBParameter: 69
+PluginCheck.Security.DirectDB.UnescapedDBParameter: 70
 Squiz.PHP.DiscouragedFunctions.Discouraged: 1
 WordPress.DB.DirectDatabaseQuery.DirectQuery: 81
 WordPress.DB.DirectDatabaseQuery.NoCaching: 78
 WordPress.DB.PreparedSQL.InterpolatedNotPrepared: 60
 WordPress.DB.PreparedSQLPlaceholders.ReplacementsWrongNumber: 8
 WordPress.DB.PreparedSQLPlaceholders.UnfinishedPrepare: 25
-WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound: 63
-WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedVariableFound: 45
+WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound: 65
+WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedVariableFound: 46
 WordPressVIPMinimum.Performance.WPQueryParams.PostNotIn_exclude: 3
 
-# total: 433
+# total: 437

@@ -225,9 +225,9 @@ final class BadgeSharePage {
 		// resolved at print time) so the card consumes the live theme palette.
 		wp_enqueue_style( 'wb-gam-share-page', WB_GAM_URL . 'assets/css/share-page.css', array( 'wb-gam-tokens' ), WB_GAM_VERSION );
 		wp_enqueue_script( 'wb-gam-share-page', WB_GAM_URL . 'assets/js/share-page.js', array(), WB_GAM_VERSION, true );
-		get_header();
+		ThemeChrome::header();
 		self::render_share_body( $badge, $user, $linkedin_url, $cred_url, $issued_dt, $share_url );
-		get_footer();
+		ThemeChrome::footer();
 		exit;
 	}
 
@@ -385,6 +385,17 @@ final class BadgeSharePage {
 	 * @return string
 	 */
 	public static function get_share_url( string $badge_id, int $user_id ): string {
+		if ( ! get_option( 'permalink_structure' ) ) {
+			// Plain permalinks: no rewrite rules, so link the public query vars the page already reads.
+			return add_query_arg(
+				array(
+					'wb_gam_badge_share'    => 1,
+					'wb_gam_share_badge_id' => rawurlencode( $badge_id ),
+					'wb_gam_share_user_id'  => $user_id,
+				),
+				home_url( '/' )
+			);
+		}
 		return home_url( 'gamification/badge/' . $badge_id . '/' . $user_id . '/share/' );
 	}
 

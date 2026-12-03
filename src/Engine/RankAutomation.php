@@ -72,6 +72,40 @@ defined( 'ABSPATH' ) || exit;
 final class RankAutomation {
 
 	/**
+	 * Capabilities that put the site, its people or this plugin's own staff tools in someone's
+	 * hands. A role holding any of them is never handed out by a rank rule (Basecamp 10570384111):
+	 * WordPress's control capabilities, unfiltered_html, and every wb_gam_* staff capability
+	 * (a member able to award points could award themselves).
+	 *
+	 * @return string[]
+	 */
+	private static function privileged_caps(): array {
+		return array_merge(
+			array( 'manage_options', 'promote_users', 'edit_users', 'create_users', 'delete_users', 'activate_plugins', 'install_plugins', 'edit_plugins', 'edit_themes', 'manage_network', 'unfiltered_html' ),
+			Capabilities::all()
+		);
+	}
+
+	/**
+	 * Roles a rank rule may add: every role on this site that holds no privileged capability,
+	 * so earning points can never hand out control of the site, its people or the plugin's
+	 * staff tools. Read when a rule is saved (Settings) and again when it runs, so an older
+	 * saved rule cannot grant one either.
+	 *
+	 * @return array<string, string> Role slug => translated name.
+	 */
+	public static function automation_roles(): array {
+		$privileged = self::privileged_caps();
+		$roles      = array();
+		foreach ( wp_roles()->role_objects as $slug => $role ) {
+			if ( ! array_intersect( $privileged, array_keys( array_filter( (array) $role->capabilities ) ) ) ) {
+				$roles[ $slug ] = translate_user_role( wp_roles()->role_names[ $slug ] ?? $slug );
+			}
+		}
+		return $roles;
+	}
+
+	/**
 	 * Register the level-changed action hook.
 	 */
 	public static function init(): void {
@@ -270,8 +304,9 @@ final class RankAutomation {
 			return;
 		}
 
-		// Only add if the role exists and user doesn't already have it.
-		if ( get_role( $role ) && ! in_array( $role, (array) $user->roles, true ) ) {
+		// Only a role a rule may hand out (never a privileged one, even from a rule saved before
+		// 1.7.1 or added through the filter), and only if the user doesn't already have it.
+		if ( isset( self::automation_roles()[ $role ] ) && ! in_array( $role, (array) $user->roles, true ) ) {
 			$user->add_role( $role );
 		}
 	}

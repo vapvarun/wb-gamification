@@ -48,6 +48,12 @@ defined( 'ABSPATH' ) || exit;
  */
 final class PointsEngine {
 
+	/**
+	 * Most points one manual award or deduction may move, per member: a typo guard that the
+	 * Award Points screen, its bulk form and this route all share (Basecamp 10570510377).
+	 */
+	public const MAX_MANUAL_POINTS = 10000;
+
 	/** Suffix of the ledger row that takes an award back when its content is removed. */
 	public const REMOVED_SUFFIX = '_removed';
 
@@ -99,10 +105,8 @@ final class PointsEngine {
 		if ( $user_id <= 0 ) {
 			$can = false;
 		} elseif ( self::is_excluded_user( $user_id ) ) {
-			// Covers BOTH excluded roles and explicitly-excluded accounts. This used to check the
-			// roles again in a trailing branch, which meant two sources of truth for one rule.
-			$can = false;
-		} elseif ( get_user_meta( $user_id, 'wb_gam_sandboxed', true ) ) {
+			// Covers excluded roles, explicitly-excluded accounts and the per-member flag: one
+			// source of truth for one rule.
 			$can = false;
 		}
 
@@ -137,6 +141,12 @@ final class PointsEngine {
 	public static function is_excluded_user( int $user_id ): bool {
 		if ( $user_id <= 0 ) {
 			return false;
+		}
+
+		// Members > Exclude (per-member flag, also set by adapters for trial or abusive accounts).
+		// One meaning of "excluded" everywhere: earning, bulk award, badges and every board.
+		if ( get_user_meta( $user_id, 'wb_gam_sandboxed', true ) ) {
+			return true;
 		}
 
 		// Explicitly-named accounts. An admin types these one at a time, so the list is bounded
@@ -177,13 +187,22 @@ final class PointsEngine {
 	public static function exclusion_sql( string $alias ): array {
 		global $wpdb;
 
-		return self::build_exclusion_sql(
+		[ $sql, $values ] = self::build_exclusion_sql(
 			array_map( 'absint', (array) get_option( 'wb_gam_excluded_users', array() ) ),
 			array_map( 'sanitize_key', (array) get_option( 'wb_gam_excluded_roles', array() ) ),
 			$alias,
 			$wpdb->get_blog_prefix() . 'capabilities',
 			$wpdb->usermeta
 		);
+
+		// Members > Exclude: an anti-join on the indexed (user_id) usermeta rows, the same length
+		// whatever the member count (Basecamp 10565465867: they stayed on every board).
+		$sql     .= ' AND NOT EXISTS ( SELECT 1 FROM ' . $wpdb->usermeta . ' ums'
+			. ' WHERE ums.user_id = ' . $alias . '.user_id AND ums.meta_key = %s'
+			. " AND ums.meta_value NOT IN ( '', '0' ) )";
+		$values[] = 'wb_gam_sandboxed';
+
+		return array( $sql, $values );
 	}
 
 	/**
@@ -708,7 +727,7 @@ final class PointsEngine {
 		// pre-debit total until the cache's own TTL expired. Bump the stamp directly -- the one
 		// side effect debit and award both need, without the other three.
 		if ( ! empty( $result['success'] ) ) {
-			LeaderboardEngine::invalidate_cache();
+			LeaderboardEngine::invalidate_rows(); // Points changed, who is on the board did not (Basecamp 10570384111).
 		}
 
 		return $result;
@@ -954,11 +973,11 @@ final class PointsEngine {
 		}
 		$user_ids = array_values( array_filter( $user_ids, static fn( $u ) => (int) $u > 0 ) );
 
-		// Drop owner-excluded accounts (roles / explicit users) unless this is a
-		// deliberate admin grant. Per-user sandbox meta is not checked here to
-		// keep the batch a single round-trip; option-based exclusion covers the
-		// admin Access settings.
+		// Drop excluded members (roles, explicit accounts, Members > Exclude) unless this is a
+		// deliberate admin grant. One meta-cache prime for the batch keeps it to one round-trip
+		// (Basecamp 10565467063: Bulk Award paid members excluded on the Members screen).
 		if ( ! $force ) {
+			update_meta_cache( 'user', array_map( 'intval', $user_ids ) );
 			// $user_ids is one batch, not the site. Asking "is this member excluded?" per row is
 			// a cached lookup each; building the whole excluded set to diff against was what
 			// pulled 100k ids into memory.
@@ -1573,7 +1592,7 @@ final class PointsEngine {
 			foreach ( array_keys( $users ) as $user_id ) {
 				LevelEngine::maybe_level_up( (int) $user_id );
 			}
-			LeaderboardEngine::invalidate_cache();
+			LeaderboardEngine::invalidate_rows(); // Points changed, who is on the board did not (Basecamp 10570384111).
 		}
 
 		return $written;
@@ -1706,23 +1725,28 @@ final class PointsEngine {
 			? 'COUNT(DISTINCT object_id) + COALESCE(SUM(object_id IS NULL), 0)'
 			: 'COUNT(*)';
 
-		// phpcs:disable WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- $count is one of two literals above.
+		// Actions that declare `counts_as` this one are the same thing by another path (a comment
+		// approved from moderation is still a comment), so they count here too, each object once.
+		$ids = Registry::actions_counting_as( $action_id );
+		$in  = implode( ',', array_fill( 0, count( $ids ), '%s' ) );
+
+		// phpcs:disable WordPress.DB.PreparedSQL.InterpolatedNotPrepared, WordPress.DB.PreparedSQLPlaceholders -- $count is one of two literals above; $in is only %s placeholders.
 		if ( null !== $type && '' !== $type ) {
 			return (int) $wpdb->get_var(
 				$wpdb->prepare(
 					"SELECT {$count} FROM {$wpdb->prefix}wb_gam_points
-					 WHERE user_id = %d AND action_id = %s AND point_type = %s",
+					 WHERE user_id = %d AND action_id IN ({$in}) AND point_type = %s",
 					$user_id,
-					$action_id,
-					$type
+					...$ids,
+					...array( $type )
 				)
 			);
 		}
 		return (int) $wpdb->get_var(
 			$wpdb->prepare(
-				"SELECT {$count} FROM {$wpdb->prefix}wb_gam_points WHERE user_id = %d AND action_id = %s",
+				"SELECT {$count} FROM {$wpdb->prefix}wb_gam_points WHERE user_id = %d AND action_id IN ({$in})",
 				$user_id,
-				$action_id
+				...$ids
 			)
 		);
 		// phpcs:enable

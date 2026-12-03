@@ -11,6 +11,8 @@ const path = require( 'node:path' );
 const { JSDOM } = require( 'jsdom' );
 
 const SRC = fs.readFileSync( path.join( __dirname, '../../assets/js/admin-setup.js' ), 'utf8' );
+// The page loads the shared admin helper first (its script dependency); so does the test.
+const UTILS = fs.readFileSync( path.join( __dirname, '../../assets/js/admin-rest-utils.js' ), 'utf8' );
 
 function page() {
 	const dom = new JSDOM(
@@ -32,6 +34,7 @@ function page() {
 	const w = dom.window;
 	w.wbGamSetup = { i18n: { groupCount: '%1$d of %2$d on', plugins: '%s, and the WordPress basics.', onlyWp: 'The WordPress basics.', earning: '%1$d actions on. Pace: %2$s.', pointsErr: 'Enter a whole number from 0 to 9,999. Use 0 for no points.' } };
 	w.HTMLElement.prototype.scrollIntoView = () => {};
+	w.eval( UTILS );
 	w.eval( SRC );
 	return w.document;
 }
@@ -134,6 +137,7 @@ test( 'a Launch the server rejected opens the first marked amount on load', () =
 	const w = dom.window;
 	w.wbGamSetup = { i18n: { groupCount: '%1$d of %2$d on', pointsErr: 'bad' } };
 	w.HTMLElement.prototype.scrollIntoView = () => {};
+	w.eval( UTILS );
 	w.eval( SRC );
 	assert.strictEqual( w.document.querySelector( '[data-wbgam-step="2"]' ).hidden, false );
 	assert.strictEqual( w.document.activeElement.name, 'points[x]' );

@@ -428,12 +428,15 @@ final class AnalyticsDashboard {
 		// "6822.5% streak health" and "125.8% of active members" on a screen an owner is supposed to
 		// make decisions from. The purge (MemberData) stops new orphans; this makes the dashboard
 		// truthful on the sites that already have them, today, without deleting anything.
+		// "Members earning" means members who earned: a positive row. A spend, a
+		// deduction or a reversal is negative and does not make a member active
+		// (Basecamp 10555844439: one spend-only member moved the count 390 to 391).
 		$active_members = (int) $wpdb->get_var(
 			$wpdb->prepare(
 				"SELECT COUNT(DISTINCT p.user_id)
 				   FROM {$wpdb->prefix}wb_gam_points p
 				   JOIN {$wpdb->users} u ON u.ID = p.user_id
-				  WHERE p.created_at >= %s",
+				  WHERE p.created_at >= %s AND p.points > 0",
 				$since
 			)
 		);
@@ -464,7 +467,7 @@ final class AnalyticsDashboard {
 				  WHERE b.earned_at >= %s
 				    AND EXISTS (
 				        SELECT 1 FROM {$wpdb->prefix}wb_gam_points p
-				         WHERE p.user_id = b.user_id AND p.created_at >= %s
+				         WHERE p.user_id = b.user_id AND p.created_at >= %s AND p.points > 0
 				    )",
 				$since,
 				$since

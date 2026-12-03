@@ -188,6 +188,12 @@ class MembersController extends WP_REST_Controller {
 								'maximum'           => 100,
 								'sanitize_callback' => 'absint',
 							),
+							'action'   => array(
+								'description'       => __( 'Only these event types, comma-separated (for example streak_adjusted,streak_reset).', 'wb-gamification' ),
+								'type'              => 'string',
+								'default'           => '',
+								'sanitize_callback' => 'sanitize_text_field',
+							),
 						)
 					),
 				),
@@ -281,6 +287,20 @@ class MembersController extends WP_REST_Controller {
 					'methods'             => WP_REST_Server::READABLE,
 					'callback'            => array( $this, 'get_toasts' ),
 					'permission_callback' => array( $this, 'get_toasts_permissions_check' ),
+				),
+			)
+		);
+
+		// POST /members/me/toasts/preview - queue a points toast for the admin's own account
+		// without awarding anything (Setup's "Send me a test toast").
+		register_rest_route(
+			$this->namespace,
+			'/' . $this->rest_base . '/me/toasts/preview',
+			array(
+				array(
+					'methods'             => WP_REST_Server::CREATABLE,
+					'callback'            => array( $this, 'preview_toast' ),
+					'permission_callback' => static fn(): bool => current_user_can( 'manage_options' ),
 				),
 			)
 		);
@@ -562,7 +582,10 @@ class MembersController extends WP_REST_Controller {
 				'points'      => PointsEngine::get_total( $uid ),
 				'level'       => $level ? (string) $level['name'] : '',
 				'badges'      => $badge_counts[ $uid ] ?? 0,
-				'excluded'    => PointsEngine::is_excluded_user( $uid ) || (bool) get_user_meta( $uid, 'wb_gam_sandboxed', true ),
+				'excluded'    => PointsEngine::is_excluded_user( $uid ),
+				// 'member' = Members > Exclude (Include undoes it); 'settings' = an excluded role or
+				// account in Settings > Access, which only that screen can undo.
+				'excluded_by' => get_user_meta( $uid, 'wb_gam_sandboxed', true ) ? 'member' : ( PointsEngine::is_excluded_user( $uid ) ? 'settings' : '' ),
 				'off_boards'  => isset( $opted_out[ $uid ] ),
 				'profile_url' => (string) get_edit_user_link( $uid ),
 			);
@@ -694,6 +717,18 @@ class MembersController extends WP_REST_Controller {
 		} else {
 			delete_user_meta( $id, 'wb_gam_sandboxed' );
 		}
+		// Excluded members leave every board at once, and come back at once.
+		\WBGam\Engine\LeaderboardEngine::invalidate_cache();
+
+		// Include cannot undo an excluded role or account: say where it is set instead of a
+		// success that changed nothing (Basecamp 10565465969).
+		if ( ! $excluded && PointsEngine::is_excluded_user( $id ) ) {
+			return new WP_Error(
+				'wb_gam_excluded_by_settings',
+				__( 'This member is excluded by their role or by name in Settings > Access. Change it there to let them earn.', 'wb-gamification' ),
+				array( 'status' => 409 )
+			);
+		}
 
 		return new WP_REST_Response(
 			array(
@@ -717,26 +752,56 @@ class MembersController extends WP_REST_Controller {
 			return new WP_Error( 'rest_user_invalid', __( 'Member not found.', 'wb-gamification' ), array( 'status' => 404 ) );
 		}
 
-		$type    = (string) $request['type'];
-		$type    = '' !== $type ? $type : null;
-		$balance = PointsEngine::get_total( $id, $type );
+		// A reset starts the member over in every point type they hold (owner,
+		// 2026-12-02; Basecamp 10561229620): resetting only the default left
+		// their XP or coins in place. A `type` still resets just that one.
+		$asked = sanitize_key( (string) $request['type'] );
+		$types = '' !== $asked
+			? array( PointsEngine::resolve_type( $asked ) )
+			: array_values( array_unique( array_merge( array( PointsEngine::resolve_type( null ) ), array_keys( PointsEngine::get_totals_by_type( $id ) ) ) ) );
 
-		if ( $balance > 0 ) {
-			$result = PointsEngine::debit( $id, $balance, 'manual_admin_reset', '', $type );
-			if ( empty( $result['success'] ) ) {
-				return new WP_Error( 'rest_reset_failed', __( 'Failed to reset points.', 'wb-gamification' ), array( 'status' => 500 ) );
+		$by_type = array();
+		foreach ( $types as $type ) {
+			$balance = PointsEngine::get_total( $id, $type );
+			$earned  = PointsEngine::get_earned( $id, $type );
+			if ( $balance > 0 ) {
+				$result = PointsEngine::debit( $id, $balance, 'manual_admin_reset', '', $type );
+				if ( empty( $result['success'] ) ) {
+					return new WP_Error( 'rest_reset_failed', __( 'Failed to reset points.', 'wb-gamification' ), array( 'status' => 500 ) );
+				}
+			} elseif ( $earned > 0 ) {
+				// Nothing to take from the balance, but earned (level, rank) is about
+				// to drop: record who did it, as the debit row does for a balance
+				// (Basecamp 10561229785: a zero-balance reset left no trace).
+				\WBGam\Engine\Engine::persist_event(
+					new \WBGam\Engine\Event(
+						array(
+							'action_id'  => 'manual_admin_reset',
+							'user_id'    => $id,
+							'point_type' => $type,
+							'metadata'   => array(
+								'point_type'    => $type,
+								'earned_before' => $earned,
+								'earned_after'  => 0,
+								'admin_id'      => get_current_user_id(),
+							),
+						)
+					)
+				);
 			}
+			// A reset starts the member over: earned points (level, rank) return to zero too.
+			PointsEngine::reset_earned( $id, $type );
+			$by_type[ $type ] = $balance;
 		}
-
-		// A reset starts the member over: earned points (level, rank) return to zero too.
-		PointsEngine::reset_earned( $id, $type );
 		LevelEngine::maybe_level_up( $id );
+		$balance = (int) ( $by_type[ PointsEngine::resolve_type( '' !== $asked ? $asked : null ) ] ?? 0 );
 
 		return new WP_REST_Response(
 			array(
 				'user_id'     => $id,
 				'reset_from'  => $balance,
 				'new_balance' => 0,
+				'reset_types' => $by_type,
 			),
 			200
 		);
@@ -772,6 +837,7 @@ class MembersController extends WP_REST_Controller {
 				'current_streak' => $after['current_streak'],
 				'longest_streak' => $after['longest_streak'],
 				'last_active'    => $after['last_active'],
+				'grace_used'     => $after['grace_used'],
 			),
 			200
 		);
@@ -796,11 +862,14 @@ class MembersController extends WP_REST_Controller {
 		$reason = (string) $request->get_param( 'reason' );
 		$after  = StreakEngine::admin_reset( $id, $reason, get_current_user_id() );
 
+		// The same fields as an adjust, so the admin row redraws every column.
 		return new WP_REST_Response(
 			array(
 				'user_id'        => $id,
 				'current_streak' => $after['current_streak'],
 				'longest_streak' => $after['longest_streak'],
+				'last_active'    => $after['last_active'],
+				'grace_used'     => $after['grace_used'],
 			),
 			200
 		);
@@ -1040,6 +1109,12 @@ class MembersController extends WP_REST_Controller {
 			'badges_count' => $this->get_badge_count( $user_id ),
 		);
 
+		// The member chose to hide their level and points from others (show_rank off).
+		if ( ! Privacy::can_view_standing( $user_id ) ) {
+			$data['points'] = null;
+			$data['level']  = null;
+		}
+
 		// T2 fields - only when viewer is the owner or admin. Multi-currency
 		// breakdown reveals what currencies the user holds + balances; the
 		// preferences object includes the user's privacy choices (leaking
@@ -1181,6 +1256,11 @@ class MembersController extends WP_REST_Controller {
 			return new WP_Error( 'rest_user_invalid', __( 'Member not found.', 'wb-gamification' ), array( 'status' => 404 ) );
 		}
 
+		// The member chose to hide their level and points from others (Basecamp 10570384111).
+		if ( ! Privacy::can_view_standing( $user_id ) ) {
+			return new WP_Error( 'wb_gam_standing_hidden', __( 'This member keeps their level and points private.', 'wb-gamification' ), array( 'status' => 403 ) );
+		}
+
 		$points = PointsEngine::get_total( $user_id );
 		$level  = LevelEngine::get_level_for_user( $user_id );
 		$next   = LevelEngine::get_next_level( $user_id );
@@ -1249,41 +1329,56 @@ class MembersController extends WP_REST_Controller {
 
 		global $wpdb;
 
-		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.NoCaching -- Paginated event log; user-specific, not cacheable generically.
+		// Optional type filter (Streaks history asks for streak_adjusted,streak_reset); served by idx_user_action.
+		$actions = array_values( array_filter( array_map( 'sanitize_key', explode( ',', (string) $request->get_param( 'action' ) ) ) ) );
+		$where   = $wpdb->prepare( 'user_id = %d', $user_id );
+		if ( $actions ) {
+			$where .= $wpdb->prepare( ' AND action_id IN (' . implode( ',', array_fill( 0, count( $actions ), '%s' ) ) . ')', $actions ); // phpcs:ignore WordPress.DB.PreparedSQLPlaceholders.UnfinishedPrepare,WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- placeholders built to match $actions.
+		}
+
+		// phpcs:disable WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.InterpolatedNotPrepared, WordPress.DB.PreparedSQL.NotPrepared -- $where is prepared above; user-specific paginated log.
 		$rows = $wpdb->get_results(
 			$wpdb->prepare(
 				"SELECT id, action_id, object_id, metadata, created_at
 				   FROM {$wpdb->prefix}wb_gam_events
-				  WHERE user_id = %d
+				  WHERE {$where}
 				  ORDER BY created_at DESC
 				  LIMIT %d OFFSET %d",
-				$user_id,
 				$per_page,
 				$offset
 			),
 			ARRAY_A
 		);
 
-		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.NoCaching -- Row count for pagination; not cacheable generically.
-		$total_rows = (int) $wpdb->get_var(
-			$wpdb->prepare(
-				"SELECT COUNT(*) FROM {$wpdb->prefix}wb_gam_events WHERE user_id = %d",
-				$user_id
-			)
-		);
+		$total_rows = (int) $wpdb->get_var( "SELECT COUNT(*) FROM {$wpdb->prefix}wb_gam_events WHERE {$where}" );
+		// phpcs:enable WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.InterpolatedNotPrepared, WordPress.DB.PreparedSQL.NotPrepared
+
+		$rows = $rows ?: array();
+		foreach ( $rows as &$row ) {
+			$row['metadata'] = $row['metadata'] ? json_decode( $row['metadata'], true ) : null;
+		}
+		unset( $row );
+		// Admin-made changes (streak edits, resets) name who made them; one batched user lookup.
+		$actor_ids = array_filter( array_map( static fn( $r ) => (int) ( $r['metadata']['admin_id'] ?? 0 ), $rows ) );
+		if ( $actor_ids ) {
+			cache_users( array_unique( $actor_ids ) );
+		}
 
 		$events = array_map(
 			static function ( array $row ): array {
+				$actor_id = (int) ( $row['metadata']['admin_id'] ?? 0 );
+				$actor    = $actor_id ? get_userdata( $actor_id ) : false;
 				return array(
 					'id'         => $row['id'],
 					'action_id'  => $row['action_id'],
 					'label'      => \WBGam\Engine\Registry::label_for( (string) $row['action_id'] ),
 					'object_id'  => $row['object_id'] ? (int) $row['object_id'] : null,
-					'metadata'   => $row['metadata'] ? json_decode( $row['metadata'], true ) : null,
+					'metadata'   => $row['metadata'],
+					'actor'      => $actor ? $actor->display_name : null,
 					'created_at' => $row['created_at'], // UTC, Y-m-d H:i:s.
 				);
 			},
-			$rows ?: array()
+			$rows
 		);
 
 		$response = rest_ensure_response( $events );
@@ -1348,6 +1443,22 @@ class MembersController extends WP_REST_Controller {
 	}
 
 	/**
+	 * POST /members/me/toasts/preview - a points toast for the current admin, nothing awarded.
+	 *
+	 * @return WP_REST_Response
+	 */
+	public function preview_toast(): WP_REST_Response {
+		NotificationBridge::preview_points_toast( get_current_user_id(), 10 );
+		return new WP_REST_Response(
+			array(
+				'queued'  => true,
+				'awarded' => 0,
+			),
+			200
+		);
+	}
+
+	/**
 	 * Retrieve pending toast notifications for the current user.
 	 *
 	 * Delegates to {@see NotificationBridge::read_pending()}, which reads without
@@ -1362,67 +1473,31 @@ class MembersController extends WP_REST_Controller {
 		$user_id = get_current_user_id();
 		$result  = NotificationBridge::read_pending( $user_id );
 
-		// Normalize toast data for frontend consumption.
+		// The same payload the heartbeat and page seed deliver, so toast.js draws
+		// it the same way on every path (Basecamp 10552321414: this path rebuilt
+		// each row, dropping points, units and action, renaming streak_milestone
+		// to an unknown type and printing the detail twice). A row queued without
+		// a ready message gets one here; nothing else is changed.
 		$normalized = array_map(
 			static function ( array $toast ): array {
-				$type    = $toast['type'] ?? 'points';
-				$message = '';
-
-				switch ( $type ) {
-					case 'points':
-						// Currency label is resolved when the toast is queued
-						// (NotificationBridge) and embedded in `message`. This
-						// fallback only triggers for toasts that were pushed
-						// without a pre-formatted message (legacy callers).
-						// Use the primary currency label so "+5 XP" still
-						// reads correctly on multi-currency sites.
-						if ( empty( $toast['message'] ) ) {
-							// The single signed formatter: "+5 Points", "-2 Points" (no plus on a take-back).
-							$message = ( new \WBGam\Services\PointTypeService() )->format( (int) ( $toast['points'] ?? 0 ), null, true );
-						} else {
-							$message = $toast['message'];
-						}
-						if ( ! empty( $toast['detail'] ) ) {
-							$message .= ' ' . $toast['detail'];
-						}
-						break;
-
-					case 'badge':
-					case 'challenge':
-					case 'kudos':
-						$message = $toast['message'] ?? '';
-						break;
-
-					case 'level_up':
-						$message = sprintf(
-							/* translators: %s: new level name */
-							__( 'Level up: %s', 'wb-gamification' ),
-							$toast['levelName'] ?? ''
-						);
-						break;
-
-					case 'streak_milestone':
-						$message = sprintf(
-							/* translators: %d: streak day count. */
-							__( '%d-day streak!', 'wb-gamification' ),
-							$toast['days'] ?? 0
-						);
-						$type = 'streak';
-						break;
-
-					default:
-						$message = $toast['message'] ?? '';
+				if ( ! empty( $toast['message'] ) ) {
+					return $toast;
 				}
-
-				return array(
-					'type'    => $type,
-					'message' => $message,
-					'icon'    => $toast['icon'] ?? null,
-					'detail'  => $toast['detail'] ?? null,
-					// The queue row id (dedupe key) and the position to acknowledge once shown.
-					'_id'     => $toast['_id'] ?? null,
-					'_ack'    => $toast['_ack'] ?? null,
-				);
+				switch ( $toast['type'] ?? 'points' ) {
+					case 'points':
+						// The single signed formatter: "+5 Points", "-2 Points" (no plus on a take-back).
+						$toast['message'] = ( new \WBGam\Services\PointTypeService() )->format( (int) ( $toast['points'] ?? 0 ), null, true );
+						break;
+					case 'level_up':
+						/* translators: %s: new level name */
+						$toast['message'] = sprintf( __( 'Level up: %s', 'wb-gamification' ), $toast['levelName'] ?? '' );
+						break;
+					case 'streak_milestone':
+						/* translators: %d: streak day count. */
+						$toast['message'] = sprintf( __( '%d-day streak!', 'wb-gamification' ), (int) ( $toast['days'] ?? 0 ) );
+						break;
+				}
+				return $toast;
 			},
 			$result
 		);
@@ -1470,7 +1545,10 @@ class MembersController extends WP_REST_Controller {
 			'properties' => array(
 				'id'             => array( 'type' => 'integer' ),
 				'display_name'   => array( 'type' => 'string' ),
-				'points'         => array( 'type' => 'integer' ),
+				'points'         => array(
+					'type'        => array( 'integer', 'null' ),
+					'description' => 'Null when the member hides their level and points from this viewer.',
+				),
 				'points_by_type' => array(
 					'type'                 => 'object',
 					'additionalProperties' => array( 'type' => 'integer' ),

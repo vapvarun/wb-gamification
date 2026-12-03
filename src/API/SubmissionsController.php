@@ -54,6 +54,15 @@ final class SubmissionsController extends WP_REST_Controller {
 		);
 		register_rest_route(
 			$this->namespace,
+			'/' . $this->rest_base . '/(?P<id>[\d]+)',
+			array(
+				'methods'             => WP_REST_Server::DELETABLE,
+				'callback'            => array( $this, 'handle_delete' ),
+				'permission_callback' => array( $this, 'admin_check' ),
+			)
+		);
+		register_rest_route(
+			$this->namespace,
 			'/' . $this->rest_base . '/(?P<id>[\d]+)/approve',
 			array(
 				'methods'             => WP_REST_Server::CREATABLE,
@@ -127,5 +136,21 @@ final class SubmissionsController extends WP_REST_Controller {
 			(string) $request->get_param( 'notes' )
 		);
 		return is_wp_error( $result ) ? $result : rest_ensure_response( $result );
+	}
+
+	/**
+	 * DELETE /submissions/{id} - remove a pending or rejected submission.
+	 *
+	 * @param WP_REST_Request $request Request.
+	 * @return \WP_REST_Response|\WP_Error
+	 */
+	public function handle_delete( WP_REST_Request $request ) {
+		$result = $this->service->delete( (int) $request['id'] );
+		return is_wp_error( $result ) ? $result : rest_ensure_response(
+			array(
+				'deleted' => true,
+				'id'      => (int) $request['id'],
+			)
+		);
 	}
 }

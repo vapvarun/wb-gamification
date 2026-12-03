@@ -250,7 +250,18 @@ class EligibilityAndOverviewKpiTest extends TestCase {
 		$eng  = (string) file_get_contents( $root . '/src/Engine/LeaderboardEngine.php' );
 
 		$this->assertMatchesRegularExpression( "/add_action\(\s*'wb_gam_leaderboard_cache_invalidated',\s*array\(\s*AnalyticsDashboard::class,\s*'flush_for_admin'/", $boot );
-		$this->assertMatchesRegularExpression( "/add_action\(\s*'wb_gam_points_revoked',\s*array\(\s*__CLASS__,\s*'invalidate_cache'/", $eng );
+		// Revokes refresh rows through invalidate_rows(), which fires wb_gam_leaderboard_cache_invalidated.
+		$this->assertMatchesRegularExpression( "/add_action\(\s*'wb_gam_points_revoked',\s*array\(\s*__CLASS__,\s*'invalidate_rows'/", $eng );
+		$this->assertMatchesRegularExpression( "/function invalidate_rows\(\): void \{.*?do_action\(\s*'wb_gam_leaderboard_cache_invalidated'/s", $eng );
+	}
+
+	/**
+	 * Basecamp 10570384111: a spend or a take-back changes points, not who is on the board, so the
+	 * ledger never bumps the member-count stamp (only invalidate_rows(), as awards already do).
+	 */
+	public function test_points_changes_never_recount_the_leaderboard_members(): void {
+		$points = (string) file_get_contents( dirname( __DIR__, 3 ) . '/src/Engine/PointsEngine.php' );
+		$this->assertStringNotContainsString( 'LeaderboardEngine::invalidate_cache()', $points );
 	}
 
 	/**

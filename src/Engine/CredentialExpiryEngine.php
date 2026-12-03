@@ -167,20 +167,6 @@ final class CredentialExpiryEngine {
 			$badge_id = (string) $row['badge_id'];
 			$last     = (int) $row['id'];
 
-			// Add a BP notification for the expired credential.
-			if ( function_exists( 'bp_notifications_add_notification' ) ) {
-				bp_notifications_add_notification(
-					array(
-						'user_id'          => $user_id,
-						'item_id'          => $user_id,
-						'component_name'   => 'wb_gamification',
-						'component_action' => 'credential_expired',
-						'date_notified'    => bp_core_current_time(),
-						'is_new'           => 1,
-					)
-				);
-			}
-
 			/**
 			 * Fires when a credential badge expires.
 			 *

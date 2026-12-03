@@ -138,7 +138,7 @@ final class SetupWizard {
 		wp_enqueue_script(
 			'wb-gam-admin-setup',
 			plugins_url( 'assets/js/admin-setup.js', WB_GAM_FILE ),
-			array(),
+			array( 'wb-gam-admin-rest-utils' ),
 			WB_GAM_VERSION,
 			true
 		);
@@ -650,8 +650,8 @@ final class SetupWizard {
 		$authority = (string) ( self::$posted['leaderboard'] ?? get_option( 'wb_gam_leaderboard_authority', 'gamification' ) );
 		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- the level ladder (a handful of rows), Setup only.
 		$levels = (array) $wpdb->get_results( "SELECT name, min_points FROM {$wpdb->prefix}wb_gam_levels ORDER BY min_points ASC LIMIT 12", ARRAY_A );
-		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- one COUNT on the badge definitions, Setup only.
-		$badges = (int) $wpdb->get_var( "SELECT COUNT(*) FROM {$wpdb->prefix}wb_gam_badge_defs" );
+		// The badges members will see: the same list, without the ones nobody on this site can earn.
+		$badges = count( \WBGam\Engine\BadgeEngine::get_all_badges_for_user( 0 ) );
 
 		// A rejected Launch comes back as the owner left it, with the bad amounts marked.
 		$posted  = self::$posted;
@@ -749,7 +749,7 @@ final class SetupWizard {
 									</strong>
 									<span class="wbgam-setup__plugin-meta">
 										<?php
-										/* translators: %d: number of actions. */
+										/* translators: %d: number of actions */
 										echo esc_html( sprintf( _n( '%d action', '%d actions', count( $actions ), 'wb-gamification' ), count( $actions ) ) );
 										if ( $penalties ) {
 											/* translators: %d: number of actions that take points back. */
@@ -902,6 +902,20 @@ final class SetupWizard {
 						<div><dt><?php esc_html_e( 'Plugins rewarded', 'wb-gamification' ); ?></dt><dd data-wbgam-sum="plugins"></dd><dd><button type="button" class="button-link" data-wbgam-goto="1"><?php esc_html_e( 'Change', 'wb-gamification' ); ?></button></dd></div>
 						<div><dt><?php esc_html_e( 'Earning', 'wb-gamification' ); ?></dt><dd data-wbgam-sum="earning"></dd><dd><button type="button" class="button-link" data-wbgam-goto="2"><?php esc_html_e( 'Change', 'wb-gamification' ); ?></button></dd></div>
 						<div><dt><?php esc_html_e( 'Rewards', 'wb-gamification' ); ?></dt><dd data-wbgam-sum="rewards"></dd><dd><button type="button" class="button-link" data-wbgam-goto="3"><?php esc_html_e( 'Change', 'wb-gamification' ); ?></button></dd></div>
+						<?php
+						$wb_gam_tiers = \WBGam\Engine\LoginBonusEngine::get_tiers();
+						?>
+						<div><dt><?php esc_html_e( 'Daily login bonus', 'wb-gamification' ); ?></dt><dd data-wbgam-sum="login">
+						<?php
+						echo esc_html(
+							get_option( 'wb_gam_login_bonus_enabled', true ) && $wb_gam_tiers
+								/* translators: 1: smallest daily bonus, 2: largest daily bonus. */
+								? sprintf( __( 'On: %1$d to %2$d points for the first login each day, growing with the login streak.', 'wb-gamification' ), min( $wb_gam_tiers ), max( $wb_gam_tiers ) )
+								: __( 'Off', 'wb-gamification' )
+						);
+						echo ' ' . esc_html__( 'Change it after launch in Experience > Profiles and habits.', 'wb-gamification' );
+						?>
+						</dd></div>
 					</dl>
 					<div class="wbgam-setup__card">
 						<h3><?php esc_html_e( 'Emails', 'wb-gamification' ); ?></h3>
@@ -918,7 +932,7 @@ final class SetupWizard {
 					</div>
 					<div class="wbgam-setup__card">
 						<h3><?php esc_html_e( 'See it as a member would', 'wb-gamification' ); ?></h3>
-						<p><?php esc_html_e( 'Gives your own account 10 points, so you see the toast on the front of the site.', 'wb-gamification' ); ?></p>
+						<p><?php esc_html_e( 'Shows you the points toast on the front of the site. Nothing is added to your points.', 'wb-gamification' ); ?></p>
 						<button type="button" class="button" data-wb-gam-test-event data-points="10"><?php esc_html_e( 'Send me a test toast', 'wb-gamification' ); ?></button>
 						<span class="wbgam-test-event-status" data-wb-gam-test-event-status role="status" aria-live="polite"></span>
 					</div>

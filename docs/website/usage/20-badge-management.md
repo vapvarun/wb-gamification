@@ -21,7 +21,7 @@ Click **+ Create New Badge** at the top of the screen. The form has the badge de
 | **Category** | No | Groups badges in the front-end showcase: General, Points, WordPress, BuddyPress or Special. |
 | **Is Credential** | No | Makes the badge a verifiable OpenBadges 3.0 credential. Members can share a verified badge link, for example on LinkedIn. |
 | **Valid for (days)** | No | Days the badge stays valid after a member earns it. Then it expires and stops counting. Leave blank so it never expires. |
-| **Closes at** | No | No one can earn the badge after this date and time. Leave blank for no cutoff. Shown in your site's timezone. |
+| **Closes at** | No | No one can earn the badge after this date and time. Leave blank for no cutoff. Entered and shown in your site's time zone, and kept exactly as you set it when you save the badge again. |
 | **Max earners** | No | The badge stops awarding once this many members have it. Leave blank for unlimited. |
 
 ### Auto-Award Conditions

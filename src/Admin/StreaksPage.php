@@ -101,11 +101,12 @@ final class StreaksPage {
 			'wb-gam-admin-streaks',
 			'wbGamStreaks',
 			array(
-				'restUrl' => esc_url_raw( rest_url( 'wb-gamification/v1' ) ),
-				'nonce'   => wp_create_nonce( 'wp_rest' ),
-				'i18n'    => array(
+				'restUrl'  => esc_url_raw( rest_url( 'wb-gamification/v1' ) ),
+				'nonce'    => wp_create_nonce( 'wp_rest' ),
+				'i18n'     => array(
 					'adjustPrompt' => __( 'New current streak (days):', 'wb-gamification' ),
-					'reasonPrompt' => __( 'Reason (recorded in the audit log):', 'wb-gamification' ),
+					'reasonPrompt' => __( 'Reason (shown in the streak history)', 'wb-gamification' ),
+					'reasonHint'   => __( 'Reason for the change', 'wb-gamification' ),
 					'resetConfirm' => __( 'Reset this member\'s current streak to 0? Their longest-streak record is kept and the change is audited.', 'wb-gamification' ),
 					'adjusted'     => __( 'Streak updated.', 'wb-gamification' ),
 					'reset'        => __( 'Streak reset.', 'wb-gamification' ),
@@ -113,7 +114,19 @@ final class StreaksPage {
 					'save'         => __( 'Save', 'wb-gamification' ),
 					'confirmReset' => __( 'Confirm reset', 'wb-gamification' ),
 					'cancel'       => __( 'Cancel', 'wb-gamification' ),
+					'graceUsed'    => __( 'Used', 'wb-gamification' ),
+					'graceFree'    => __( 'Available', 'wb-gamification' ),
+					'history'      => __( 'Streak history', 'wb-gamification' ),
+					'historyEmpty' => __( 'No admin changes to this streak yet.', 'wb-gamification' ),
+					'loading'      => __( 'Loading…', 'wb-gamification' ),
+					'close'        => __( 'Close', 'wb-gamification' ),
+					/* translators: 1: streak before, 2: streak after (days). */
+					'change'       => __( '%1$d → %2$d days', 'wb-gamification' ),
+					/* translators: %s: admin display name. */
+					'by'           => __( 'by %s', 'wb-gamification' ),
+					'noReason'     => __( 'No reason given', 'wb-gamification' ),
 				),
+				'timeZone' => \WBGam\Engine\Clock::display_timezone()->getName(),
 			)
 		);
 	}
@@ -148,7 +161,18 @@ final class StreaksPage {
 			<header class="wbgam-page-header">
 				<div class="wbgam-page-header__main">
 					<h1 class="wbgam-page-header__title"><?php esc_html_e( 'Streaks', 'wb-gamification' ); ?></h1>
-					<p class="wbgam-page-header__desc"><?php esc_html_e( 'Every member with an activity streak, ranked. Adjust or reset a member\'s streak here when they report a broken or wrong count - every change is recorded in the audit log. Streak length and grace rules are configured under Settings > Engagement.', 'wb-gamification' ); ?></p>
+					<p class="wbgam-page-header__desc">
+					<?php
+					printf(
+						wp_kses(
+							/* translators: %s: link to the Profiles and habits settings. */
+							__( 'Every member with an activity streak, ranked by current streak. Adjust or reset a member\'s streak when they report a wrong count; each change is kept in that member\'s History. Grace days and the milestone bonus are set in %s.', 'wb-gamification' ),
+							array( 'a' => array( 'href' => array() ) )
+						),
+						'<a href="' . esc_url( admin_url( 'admin.php?page=wb-gamification#engagement' ) ) . '">' . esc_html__( 'Experience > Profiles and habits', 'wb-gamification' ) . '</a>'
+					);
+					?>
+					</p>
 				</div>
 			</header>
 
@@ -164,6 +188,7 @@ final class StreaksPage {
 							<table class="wbgam-table wb-gam-streaks-table">
 								<thead>
 									<tr>
+										<th scope="col" class="wb-gam-streaks-table__rank"><?php echo esc_html_x( '#', 'rank column heading', 'wb-gamification' ); ?></th>
 										<th scope="col"><?php esc_html_e( 'Member', 'wb-gamification' ); ?></th>
 										<?php
 										self::sortable_th( __( 'Current', 'wb-gamification' ), 'current_streak', $orderby, $order, $paged );
@@ -175,29 +200,33 @@ final class StreaksPage {
 									</tr>
 								</thead>
 								<tbody>
-									<?php foreach ( $rows as $row ) : ?>
+									<?php foreach ( $rows as $wb_gam_i => $row ) : ?>
 										<?php
 										$user = $user_map[ $row['user_id'] ] ?? null;
 										$name = $user ? $user->display_name : sprintf( /* translators: %d: user ID */ __( 'User #%d', 'wb-gamification' ), $row['user_id'] );
 										?>
 										<tr data-user-id="<?php echo esc_attr( (string) $row['user_id'] ); ?>">
+											<td class="wb-gam-streaks-table__rank"><?php echo esc_html( number_format_i18n( $offset + $wb_gam_i + 1 ) ); ?></td>
 											<td class="wb-gam-streaks-table__member">
 												<?php echo get_avatar( $row['user_id'], 28 ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- get_avatar returns safe <img> markup. ?>
 												<span class="wb-gam-streaks-table__name"><?php echo esc_html( $name ); ?></span>
 											</td>
 											<td class="wb-gam-streaks-table__current" data-col="current"><?php echo esc_html( (string) $row['current_streak'] ); ?></td>
-											<td class="wb-gam-streaks-table__longest"><?php echo esc_html( (string) $row['longest_streak'] ); ?></td>
-											<td class="wb-gam-streaks-table__last"><?php echo esc_html( $row['last_active'] ? $row['last_active'] : '-' ); ?></td>
-											<td class="wb-gam-streaks-table__grace">
+											<td class="wb-gam-streaks-table__longest" data-col="longest"><?php echo esc_html( (string) $row['longest_streak'] ); ?></td>
+											<td class="wb-gam-streaks-table__last" data-col="last"><?php echo esc_html( $row['last_active'] ? $row['last_active'] : '-' ); ?></td>
+											<td class="wb-gam-streaks-table__grace" data-col="grace">
 												<?php if ( $row['grace_used'] ) : ?>
 													<span class="wbgam-badge wbgam-badge--warning"><?php esc_html_e( 'Used', 'wb-gamification' ); ?></span>
 												<?php else : ?>
 													<span class="wbgam-badge"><?php esc_html_e( 'Available', 'wb-gamification' ); ?></span>
 												<?php endif; ?>
 											</td>
-											<td class="wb-gam-streaks-table__actions">
-												<button type="button" class="button button-small wb-gam-streak-adjust" data-current="<?php echo esc_attr( (string) $row['current_streak'] ); ?>"><?php esc_html_e( 'Adjust', 'wb-gamification' ); ?></button>
-												<button type="button" class="button button-small button-link-delete wb-gam-streak-reset"><?php esc_html_e( 'Reset', 'wb-gamification' ); ?></button>
+											<td>
+												<div class="wb-gam-streaks-table__actions">
+													<button type="button" class="button button-small wb-gam-streak-adjust" data-current="<?php echo esc_attr( (string) $row['current_streak'] ); ?>"><?php esc_html_e( 'Adjust', 'wb-gamification' ); ?></button>
+													<button type="button" class="button button-small button-link-delete wb-gam-streak-reset"><?php esc_html_e( 'Reset', 'wb-gamification' ); ?></button>
+													<button type="button" class="button button-small wb-gam-streak-history" aria-expanded="false"><?php esc_html_e( 'History', 'wb-gamification' ); ?></button>
+												</div>
 											</td>
 										</tr>
 									<?php endforeach; ?>

@@ -1178,16 +1178,17 @@ details.wbgam-settings-nav-group .wbgam-settings-nav-item {
 	inset-inline-start: 0;
 	display: grid;
 	gap: var(--wbgam-gap-xs);
-	width: 260px;
+	width: 290px;
 	padding: var(--wbgam-gap-sm);
 	border: 1px solid var(--wbgam-border);
 	border-radius: var(--wbgam-radius-md);
 	background: var(--wbgam-card-bg);
 	box-shadow: var(--wbgam-card-shadow-hover);
 }
+.wbgam-earn-limit--up .wbgam-earn-limit__panel { inset-block-start: auto; inset-block-end: calc(100% + 4px); }
 .wbgam-earn-limit__panel label { display: flex; justify-content: space-between; align-items: center; gap: var(--wbgam-gap-xs); font-size: var(--wbgam-fs-sm); }
 .wbgam-earn-limit__panel .description { margin: 0; }
-.wbgam-earn-limit__panel .wbgam-input--xs { flex: 0 0 96px; width: 96px; }
+.wbgam-earn-limit__panel .wbgam-input--xs { flex: 0 0 120px; width: 120px; }
 
 .wbgam-earn-status {
 	position: fixed;

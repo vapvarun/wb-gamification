@@ -70,3 +70,6 @@ dist
 .idea
 .vscode
 *.log
+.gate-check-allow
+.time-standard-allow
+.core-first-allow

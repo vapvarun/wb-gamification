@@ -39,7 +39,7 @@ function yourplugin_register_custom_challenges(): void {
 		// and the new event. Returns the updated progress (an int) or
 		// 'completed' to mark complete.
 		'progress' => function ( int $user_id, object $challenge, array $event ) {
-			$today = wp_date( 'Y-m-d' );
+			$today = wp_date( 'Y-m-d' ); // time-ok: sample third-party code building a site-calendar day key.
 
 			// Read current streak state for this challenge.
 			$state = get_user_meta( $user_id, "_streak_chal_{$challenge->id}", true );
@@ -49,7 +49,7 @@ function yourplugin_register_custom_challenges(): void {
 				return $state['count']; // Already counted today
 			}
 
-			$yesterday = wp_date( 'Y-m-d', strtotime( '-1 day' ) );
+			$yesterday = wp_date( 'Y-m-d', strtotime( '-1 day' ) ); // time-ok: sample third-party code building a site-calendar day key.
 
 			if ( $state['last_date'] === $yesterday ) {
 				// Continuing the streak

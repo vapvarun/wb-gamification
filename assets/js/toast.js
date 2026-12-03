@@ -190,10 +190,9 @@
 					count.unitMany = sum.unitMany;
 				}
 			}
-			if ( sum.welcome ) {
-				// The welcome is the detail line: at 360px next to its button, "+10 Points. Welcome
-				// aboard!" did not fit one line.
-			} else if ( 1 === extras.length ) {
+			// The welcome greeting is the body line (at 360px it did not fit beside the points), so
+			// the title keeps its badges and other extras, as any summary does (Basecamp 10572469088).
+			if ( 1 === extras.length ) {
 				var e = extras[ 0 ];
 				title += ' ' + fmt( e[ 1 ], 1 === e[ 0 ].length ? e[ 2 ] : e[ 3 ], e[ 0 ].length );
 			} else if ( extras.length > 1 ) {
@@ -350,7 +349,13 @@
 			nonce: wbGamToast.nonce,
 			keepalive: true,
 		} ).then( function ( result ) {
-			if ( result && result.status >= 500 ) {
+			// Only a confirmed ack moves on. A refusal (403 from a security layer
+			// or a stale nonce, 5xx) leaves the server cursor where it was, so the
+			// shown record must stay too, or every page would paint these rows
+			// again (Basecamp 10565113345). The one exception: wb_gam_bad_ack
+			// means the row is already gone, and nothing will re-deliver it.
+			var gone = result && 400 === result.status && result.data && 'wb_gam_bad_ack' === result.data.code;
+			if ( ! result || ( ! result.ok && ! gone ) ) {
 				ackSent = Math.min( ackSent, prev );
 				return;
 			}

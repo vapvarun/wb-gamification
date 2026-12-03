@@ -279,6 +279,26 @@ final class LevelsController extends WP_REST_Controller {
 		if ( null !== $request->get_param( 'min_points' ) ) {
 			$updates['min_points'] = (int) $request->get_param( 'min_points' );
 			$formats[]             = '%d';
+			// Exactly one level starts at 0 points, so every member always has a level. A second level
+			// at 0 could never be deleted (Basecamp 10555936545); a site with none left members with no
+			// level and could not be put back (Basecamp 10570384111).
+			global $wpdb;
+			// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- one indexed count inside an admin save.
+			$others_at_zero = (int) $wpdb->get_var( $wpdb->prepare( "SELECT COUNT(*) FROM {$wpdb->prefix}wb_gam_levels WHERE min_points = 0 AND id <> %d", $id ) );
+			if ( 0 === $updates['min_points'] && 0 !== (int) $current['min_points'] && $others_at_zero > 0 ) {
+				return new WP_Error(
+					'wb_gam_level_second_start',
+					__( 'Only the starting level starts at 0 points. Give this level a number of points above 0.', 'wb-gamification' ),
+					array( 'status' => 400 )
+				);
+			}
+			if ( 0 !== $updates['min_points'] && 0 === (int) $current['min_points'] && 0 === $others_at_zero ) {
+				return new WP_Error(
+					'wb_gam_level_start_moved',
+					__( 'The starting level stays at 0 points, so every member has a level. Rename it instead, or change the points of the levels above it.', 'wb-gamification' ),
+					array( 'status' => 400 )
+				);
+			}
 		}
 		if ( null !== $request->get_param( 'icon_url' ) ) {
 			$updates['icon_url'] = (string) $request->get_param( 'icon_url' );

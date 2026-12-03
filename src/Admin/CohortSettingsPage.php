@@ -278,7 +278,8 @@ final class CohortSettingsPage {
 						<li><?php esc_html_e( 'Active members are grouped into cohorts of ~30 users at similar tiers each cycle.', 'wb-gamification' ); ?></li>
 						<li><?php esc_html_e( 'Members earn points through normal actions during the cycle.', 'wb-gamification' ); ?></li>
 						<li><?php esc_html_e( 'At the end of each cycle, top performers promote and bottom performers demote.', 'wb-gamification' ); ?></li>
-						<li><?php esc_html_e( 'Tiers are displayed on member profiles and the leaderboard.', 'wb-gamification' ); ?></li>
+						<?php // Where tiers really show (Basecamp 10560801704): the old line promised profiles and the leaderboard. ?>
+						<li><?php esc_html_e( 'Each member sees their tier and league standing in the Cohort Rank block (or its shortcode).', 'wb-gamification' ); ?></li>
 					</ol>
 				</div>
 			</div>

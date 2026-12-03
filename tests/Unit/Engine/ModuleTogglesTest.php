@@ -70,4 +70,43 @@ class ModuleTogglesTest extends TestCase {
 		$this->assertContains( 'redemption', $slugs );
 		$this->assertContains( 'cohort_leagues', $slugs );
 	}
+
+	#[Test]
+	public function switching_leagues_on_queues_this_weeks_cohorts_even_when_the_engine_did_not_boot(): void {
+		// Basecamp 10570384111: the listener lived in CohortEngine::init(), which runs only while
+		// the module is already on, so switching it on queued nothing until Monday.
+		Functions\when( 'get_option' )->justReturn( array() );
+		Functions\when( 'update_option' )->justReturn( true );
+		Functions\when( 'wp_parse_args' )->alias( static fn( $a, $b ) => array_merge( $b, (array) $a ) );
+		Functions\when( 'current_time' )->justReturn( 1764720000 );
+		Functions\when( 'wp_timezone' )->justReturn( new \DateTimeZone( 'UTC' ) );
+		Functions\when( 'as_has_scheduled_action' )->justReturn( false );
+		Functions\expect( 'as_enqueue_async_action' )->once()->with( 'wb_gam_cohort_assign', array(), 'wb-gamification' );
+		$GLOBALS['wpdb'] = new class() {
+			public string $prefix = 'wp_';
+			public function prepare( $sql, ...$args ) {
+				return $sql;
+			}
+			public function get_var( $sql ) {
+				return null; // No cohorts formed this week yet.
+			}
+		};
+
+		\WBGam\Engine\CohortEngine::on_module_toggled( 'cohort_leagues', true );
+		unset( $GLOBALS['wpdb'] );
+	}
+
+	#[Test]
+	public function every_switch_fires_the_module_toggled_action_and_the_league_listener_is_always_hooked(): void {
+		Functions\when( 'get_option' )->justReturn( array() );
+		Functions\when( 'update_option' )->justReturn( true );
+		Functions\when( 'wp_parse_args' )->alias( static fn( $a, $b ) => array_merge( $b, (array) $a ) );
+		\Brain\Monkey\Actions\expectDone( 'wb_gam_module_toggled' )->once()->with( 'cohort_leagues', true );
+		ModuleToggles::set( 'cohort_leagues', true );
+
+		// Hooked in the always-loaded bootstrap, not inside the league engine's own boot,
+		// which runs only while its module is on and so would miss the switch-on itself.
+		$boot = (string) file_get_contents( dirname( __DIR__, 3 ) . '/wb-gamification.php' );
+		$this->assertStringContainsString( "add_action( 'wb_gam_module_toggled', array( \\WBGam\\Engine\\CohortEngine::class, 'on_module_toggled' ), 10, 2 )", $boot );
+	}
 }

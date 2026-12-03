@@ -179,12 +179,12 @@ final class ProfilePage {
 
 		self::$title = __( 'Private profile', 'wb-gamification' );
 
-		get_header();
+		ThemeChrome::header();
 		echo '<div class="wb-gam-profile-page wb-gam-profile-page--private">';
 		echo '<h1 class="wb-gam-profile-page__name">' . esc_html__( 'This profile is private', 'wb-gamification' ) . '</h1>';
 		echo '<p class="wb-gam-profile-page__stats">' . esc_html__( 'The member has chosen not to share their achievements.', 'wb-gamification' ) . '</p>';
 		echo '</div>';
-		get_footer();
+		ThemeChrome::footer();
 	}
 
 	/**
@@ -215,19 +215,29 @@ final class ProfilePage {
 			$user->display_name,
 			$site_name
 		);
-		$desc = sprintf(
-			/* translators: 1: display name, 2: amount, 3: currency label, 4: badge count with label, 5: level name */
-			__( '%1$s has earned %2$d %3$s, %4$s, and reached %5$s.', 'wb-gamification' ),
-			$user->display_name,
-			$points,
-			$points_label,
-			sprintf(
-				/* translators: %d: number of badges earned. */
-				_n( '%d badge', '%d badges', $badge_count, 'wb-gamification' ),
-				$badge_count
-			),
-			$level['name'] ?? __( 'Newcomer', 'wb-gamification' )
+		$badges_text = sprintf(
+			/* translators: %d: number of badges earned. */
+			_n( '%d badge', '%d badges', $badge_count, 'wb-gamification' ),
+			$badge_count
 		);
+		// The share preview is read by anyone, crawlers included: "Show my level and
+		// points" off leaves the badge count only, as the page itself does.
+		$desc = Privacy::can_view_standing( (int) $user->ID )
+			? sprintf(
+				/* translators: 1: display name, 2: amount, 3: currency label, 4: badge count with label, 5: level name */
+				__( '%1$s has earned %2$d %3$s, %4$s, and reached %5$s.', 'wb-gamification' ),
+				$user->display_name,
+				$points,
+				$points_label,
+				$badges_text,
+				$level['name'] ?? __( 'Newcomer', 'wb-gamification' )
+			)
+			: sprintf(
+				/* translators: 1: display name, 2: badge count with label, e.g. "3 badges" */
+				__( '%1$s has earned %2$s.', 'wb-gamification' ),
+				$user->display_name,
+				$badges_text
+			);
 
 		// Canonical link - claim the /u/{slug} URL as the authoritative
 		// destination for this member's gamification showcase. Without this,
@@ -268,18 +278,38 @@ final class ProfilePage {
 		);
 
 		// Schema.org Person + achievements as JSON-LD.
-		$jsonld = array(
-			'@context'         => 'https://schema.org',
-			'@type'            => 'Person',
-			'name'             => (string) $user->display_name,
-			'image'            => (string) $avatar,
-			'url'              => $page_url,
-			'description'      => $desc,
-			'mainEntityOfPage' => $page_url,
+		wp_print_inline_script_tag(
+			self::jsonld( (string) $user->display_name, (string) $avatar, $page_url, $desc ),
+			array( 'type' => 'application/ld+json' )
 		);
-		printf(
-			'<script type="application/ld+json">%s</script>' . "\n",
-			wp_json_encode( $jsonld, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE )
+	}
+
+	/**
+	 * The profile's Schema.org Person as JSON, safe to print inside a script tag.
+	 *
+	 * Names are stored entity-encoded ("&amp;"), so they are decoded before encoding;
+	 * JSON_HEX_TAG/AMP keep "</script>" or "&" from ever closing or breaking the tag.
+	 *
+	 * @since 1.7.1
+	 *
+	 * @param string $name     Display name as stored.
+	 * @param string $avatar   Avatar URL.
+	 * @param string $page_url Profile URL.
+	 * @param string $desc     Description built from the stored name.
+	 * @return string
+	 */
+	public static function jsonld( string $name, string $avatar, string $page_url, string $desc ): string {
+		return (string) wp_json_encode(
+			array(
+				'@context'         => 'https://schema.org',
+				'@type'            => 'Person',
+				'name'             => wp_specialchars_decode( $name, ENT_QUOTES ),
+				'image'            => $avatar,
+				'url'              => $page_url,
+				'description'      => wp_specialchars_decode( $desc, ENT_QUOTES ),
+				'mainEntityOfPage' => $page_url,
+			),
+			JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_HEX_TAG | JSON_HEX_AMP
 		);
 	}
 
@@ -295,6 +325,10 @@ final class ProfilePage {
 		// linked here; since 1.6.4 every leaderboard row, podium slot and kudos
 		// entry resolves through MemberUrl to this URL, so it is the form that
 		// should ship - and the one og:url ought to advertise.
+		if ( ! get_option( 'permalink_structure' ) ) {
+			// Plain permalinks: no rewrite rules, so link the public query var the page already reads.
+			return add_query_arg( self::QUERY_VAR, rawurlencode( $user_login ), home_url( '/' ) );
+		}
 		return home_url( '/' . self::slug_base() . '/' . rawurlencode( $user_login ) . '/' );
 	}
 
@@ -405,31 +439,45 @@ final class ProfilePage {
 		$badge_count = count( BadgeEngine::get_user_earned_badge_ids( (int) $user->ID ) );
 		$avatar      = get_avatar( (int) $user->ID, 96 );
 
-		get_header();
+		ThemeChrome::header();
 
 		echo '<div class="wb-gam-profile-page">';
 		echo '<header class="wb-gam-profile-page__hero">';
 		echo '<div class="wb-gam-profile-page__avatar">' . wp_kses_post( $avatar ) . '</div>';
 		echo '<div class="wb-gam-profile-page__head">';
 		echo '<h1 class="wb-gam-profile-page__name">' . esc_html( $user->display_name ) . '</h1>';
-		printf(
-			'<p class="wb-gam-profile-page__stats">%s%s</p>',
-			$pt_service->icon( $pt_service->default_slug(), 'wb-gam-profile-page__icon', 18 ), // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Built and escaped in PointTypeService::icon().
-			esc_html(
-				sprintf(
-					/* translators: 1: amount, 2: currency, 3: badge count with label, 4: level */
-					__( '%1$d %2$s · %3$s · %4$s', 'wb-gamification' ),
-					$points,
-					$points_label,
+		// show_rank off: others see the badge count only (Basecamp 10566180160).
+		if ( ! Privacy::can_view_standing( (int) $user->ID ) ) {
+			printf(
+				'<p class="wb-gam-profile-page__stats">%s</p>',
+				esc_html(
 					sprintf(
 						/* translators: %d: number of badges earned. */
 						_n( '%d badge', '%d badges', $badge_count, 'wb-gamification' ),
 						$badge_count
-					),
-					$level['name'] ?? __( 'Newcomer', 'wb-gamification' )
+					)
 				)
-			)
-		);
+			);
+		} else {
+			printf(
+				'<p class="wb-gam-profile-page__stats">%s%s</p>',
+				$pt_service->icon( $pt_service->default_slug(), 'wb-gam-profile-page__icon', 18 ), // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Built and escaped in PointTypeService::icon().
+				esc_html(
+					sprintf(
+					/* translators: 1: amount, 2: currency, 3: badge count with label, 4: level */
+						__( '%1$d %2$s · %3$s · %4$s', 'wb-gamification' ),
+						$points,
+						$points_label,
+						sprintf(
+						/* translators: %d: number of badges earned. */
+							_n( '%d badge', '%d badges', $badge_count, 'wb-gamification' ),
+							$badge_count
+						),
+						$level['name'] ?? __( 'Newcomer', 'wb-gamification' )
+					)
+				)
+			);
+		}
 		echo '</div></header>';
 
 		// Owner-only privacy control - the member-facing write surface for
@@ -456,7 +504,7 @@ final class ProfilePage {
 
 		echo '</div>';
 
-		get_footer();
+		ThemeChrome::footer();
 	}
 
 	/**

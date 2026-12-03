@@ -818,7 +818,7 @@ class DoctorCommand {
 		// Bypass the object cache AND the snapshot, so the composed fallback query is the thing
 		// that actually runs. Reading a warm snapshot would prove nothing -- that is precisely how
 		// the blank-leaderboard regression stayed hidden.
-		wp_cache_flush();
+		\WBGam\Engine\Engine::flush_plugin_cache();
 
 		// The scope MUST resolve to real members, or the scoped paths short-circuit to an empty board
 		// (correctly -- a scope with no members has no board) and never execute the query at all.

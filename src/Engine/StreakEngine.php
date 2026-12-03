@@ -73,7 +73,7 @@ final class StreakEngine {
 		}
 
 		$data  = self::get_row( $user_id );
-		$tz    = self::get_timezone( $user_id, $data['timezone'] );
+		$tz    = self::get_timezone( $user_id );
 		$today = self::today( $tz );
 
 		// Already recorded activity today - nothing to do.
@@ -171,7 +171,7 @@ final class StreakEngine {
 		$data = self::get_row( $user_id );
 
 		if ( $data['current_streak'] > 0 && $data['last_active'] ) {
-			$tz  = self::get_timezone( $user_id, $data['timezone'] );
+			$tz  = self::get_timezone( $user_id );
 			$gap = self::date_diff_days( $data['last_active'], self::today( $tz ), $tz );
 			if ( ! self::is_live( $gap, $data['grace_used'], self::grace_days( $user_id ) ) ) {
 				$data['current_streak'] = 0;
@@ -331,11 +331,11 @@ final class StreakEngine {
 		$rows = $wpdb->get_results(
 			$wpdb->prepare(
 				// A lapsed row reads 0 here, as it does through get_streak(); ORDER BY resolves
-				// current_streak to this alias.
+				// current_streak to this alias. Ties break on current, longest, most recent, then id, so ranks are stable.
 				'SELECT user_id, CASE WHEN ' . self::live_sql() . " THEN current_streak ELSE 0 END AS current_streak,
 				        longest_streak, last_active, grace_used
 				   FROM {$wpdb->prefix}wb_gam_streaks
-				  ORDER BY {$orderby} {$order}
+				  ORDER BY {$orderby} {$order}, current_streak DESC, longest_streak DESC, last_active DESC, user_id ASC
 				  LIMIT %d OFFSET %d",
 				$per_page,
 				$offset
@@ -391,13 +391,27 @@ final class StreakEngine {
 		// Longest can never be below the current streak - keep the invariant.
 		$new_longest = max( $new_longest, $new_current );
 
+		// An admin setting a streak means it is going now. A lapsed or empty row
+		// kept its old last_active and read 0 straight away (Basecamp
+		// 10560853867), so a restored streak starts today with grace available.
+		$last_active = $before['last_active'];
+		$grace_used  = $before['grace_used'] ? 1 : 0;
+		if ( $new_current > 0 ) {
+			$tz  = self::get_timezone( $user_id );
+			$gap = $last_active ? self::date_diff_days( $last_active, self::today( $tz ), $tz ) : null;
+			if ( null === $gap || ! self::is_live( (int) $gap, (bool) $grace_used, self::grace_days( $user_id ) ) ) {
+				$last_active = self::today( $tz );
+				$grace_used  = 0;
+			}
+		}
+
 		self::upsert_row(
 			$user_id,
 			$new_current,
 			$new_longest,
-			(string) $before['last_active'],
+			$last_active,
 			$before['timezone'],
-			$before['grace_used'] ? 1 : 0
+			$grace_used
 		);
 		wp_cache_delete( "wb_gam_streak_{$user_id}", self::CACHE_GROUP );
 
@@ -435,7 +449,7 @@ final class StreakEngine {
 	public static function admin_reset( int $user_id, string $reason, int $admin_id = 0 ): array {
 		$before = self::get_row( $user_id );
 
-		self::upsert_row( $user_id, 0, $before['longest_streak'], '', $before['timezone'], 0 );
+		self::upsert_row( $user_id, 0, $before['longest_streak'], null, $before['timezone'], 0 );
 		wp_cache_delete( "wb_gam_streak_{$user_id}", self::CACHE_GROUP );
 
 		$after = self::get_row( $user_id );
@@ -575,7 +589,8 @@ final class StreakEngine {
 			? array(
 				'current_streak' => (int) $row['current_streak'],
 				'longest_streak' => (int) $row['longest_streak'],
-				'last_active'    => $row['last_active'] ?: null,
+				// A reset before 1.7.1 stored '' as 0000-00-00 (Basecamp 10560854068): no day.
+				'last_active'    => ( $row['last_active'] && '0000-00-00' !== $row['last_active'] ) ? $row['last_active'] : null,
 				'timezone'       => $row['timezone'] ?: 'UTC',
 				'grace_used'     => (bool) $row['grace_used'],
 			)
@@ -595,18 +610,18 @@ final class StreakEngine {
 	/**
 	 * Insert or replace the streak row for a user.
 	 *
-	 * @param int    $user_id        User ID.
-	 * @param int    $current_streak Current consecutive day streak.
-	 * @param int    $longest_streak All-time longest streak.
-	 * @param string $last_active    Date of last activity (Y-m-d).
-	 * @param string $timezone       Timezone string used for date calculations.
-	 * @param int    $grace_used     Whether grace period has been used (0 or 1).
+	 * @param int     $user_id        User ID.
+	 * @param int     $current_streak Current consecutive day streak.
+	 * @param int     $longest_streak All-time longest streak.
+	 * @param ?string $last_active   Date of last activity (Y-m-d); null for none (stored as NULL, never '').
+	 * @param string  $timezone       Timezone string used for date calculations.
+	 * @param int     $grace_used     Whether grace period has been used (0 or 1).
 	 */
 	private static function upsert_row(
 		int $user_id,
 		int $current_streak,
 		int $longest_streak,
-		string $last_active,
+		?string $last_active,
 		string $timezone,
 		int $grace_used
 	): void {
@@ -618,7 +633,7 @@ final class StreakEngine {
 				'user_id'        => $user_id,
 				'current_streak' => $current_streak,
 				'longest_streak' => $longest_streak,
-				'last_active'    => $last_active,
+				'last_active'    => ( null === $last_active || '' === $last_active ) ? null : $last_active,
 				'timezone'       => $timezone,
 				'grace_used'     => $grace_used,
 				'updated_at'     => current_time( 'mysql', true ),
@@ -632,21 +647,20 @@ final class StreakEngine {
 	/**
 	 * Return the member's timezone string.
 	 *
-	 * Priority: user meta > stored streak row > site timezone > UTC.
+	 * Priority: the member's own timezone (user meta) > the site timezone.
+	 * The stored row's column is not read: get_row() fills it with 'UTC' when
+	 * empty, which hid the site timezone, so a New York site counted New York
+	 * members' days in UTC (Basecamp 10560854574). wp_timezone_string() also
+	 * covers a site set to a UTC offset.
 	 *
-	 * @param int    $user_id   User ID to look up timezone for.
-	 * @param string $stored_tz Timezone string stored in the streak row.
+	 * @param int $user_id User ID to look up timezone for.
 	 * @return string Valid timezone string.
 	 */
-	private static function get_timezone( int $user_id, string $stored_tz ): string {
+	private static function get_timezone( int $user_id ): string {
 		$tz = (string) get_user_meta( $user_id, 'timezone_string', true );
 
 		if ( '' === $tz ) {
-			$tz = $stored_tz;
-		}
-
-		if ( '' === $tz ) {
-			$tz = get_option( 'timezone_string', 'UTC' );
+			$tz = wp_timezone_string();
 		}
 
 		// Validate - DateTimeZone constructor throws for invalid strings.

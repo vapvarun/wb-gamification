@@ -19,7 +19,7 @@ These values are configurable in **Gamification > Members > Kudos settings**.
 
 Members can always send kudos. What is limited is the **points**: by default the first **5 kudos a member sends each day** award points to both people. After that, kudos still go through - the recipient still gets the message and the notification - they just earn no points. The count resets at midnight (site timezone).
 
-A second kudos to the same member **within an hour** also earns no points. This is what stops two friends trading kudos to farm points, without ever telling a member they cannot thank someone.
+A second kudos to the same member **within an hour** also earns no points. This is what stops two friends trading kudos to farm points, without ever telling a member they cannot thank someone. Because it earns nothing, it does not use up one of the member's 5 points-earning kudos for the day.
 
 Members are never shown a "limit reached" message. The only hard stop is a spam ceiling of **50 kudos a day**, far above normal use; once a member reaches it, the kudos form is simply not shown until the next day. Developers can change it with the `wb_gam_kudos_daily_ceiling` filter.
 

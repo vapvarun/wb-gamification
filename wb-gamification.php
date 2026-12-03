@@ -3,7 +3,7 @@
  * Plugin Name: WB Gamification
  * Plugin URI:  https://wbcomdesigns.com/
  * Description: Complete gamification plugin for BuddyPress and WordPress. Part of the Reign Stack. Points, badges, levels, leaderboards, challenges, and streaks - zero config, works out of the box.
- * Version:     1.7.0
+ * Version:     1.7.1
  * Author:      Wbcom Designs
  * Author URI:  https://wbcomdesigns.com/
  * License:     GPL-2.0+
@@ -33,7 +33,7 @@ if ( defined( 'WB_GAM_VERSION' ) ) {
 // Plugin Check's internal phpcs invocation.
 // phpcs:disable WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
 
-define( 'WB_GAM_VERSION', '1.7.0' );
+define( 'WB_GAM_VERSION', '1.7.1' );
 define( 'WB_GAM_FILE', __FILE__ );
 define( 'WB_GAM_PATH', plugin_dir_path( __FILE__ ) );
 define( 'WB_GAM_URL', plugin_dir_url( __FILE__ ) );
@@ -266,6 +266,7 @@ final class WB_Gamification {
 		// DiscouragedFunctions sniff with no benefit.)
 		add_action( 'init', array( $this, 'handle_unsubscribe' ) );
 		add_action( 'rest_api_init', array( $this, 'register_routes' ) );
+		\WBGam\API\RestArgsEnforcer::init(); // Declared arg limits are enforced on every route.
 		add_action( 'init', array( $this, 'register_blocks' ) );
 		( new \WBGam\Blocks\Registrar( WB_GAM_PATH . 'build' ) )->init();
 		add_action( 'init', array( ShortcodeHandler::class, 'init' ) );
@@ -342,6 +343,9 @@ final class WB_Gamification {
 
 		BootOrder::register( 'module_toggles', BootOrder::SLOT_INTEGRATIONS, array( 'engine' ) );
 		add_action( 'plugins_loaded', array( \WBGam\Engine\ModuleToggles::class, 'init' ), BootOrder::SLOT_INTEGRATIONS );
+		// Always hooked, not inside the league engine's own boot: that boots only while its module
+		// is on, so it would miss the switch-on itself (Basecamp 10570384111).
+		add_action( 'wb_gam_module_toggled', array( \WBGam\Engine\CohortEngine::class, 'on_module_toggled' ), 10, 2 );
 
 		// Leaderboard snapshot cron + object cache layer.
 		BootOrder::register( 'leaderboard_engine', BootOrder::SLOT_INTEGRATIONS, array( 'engine' ) );
@@ -359,6 +363,10 @@ final class WB_Gamification {
 
 		// GraphQL extension - registers types + root queries when
 		// WPGraphQL is loaded. No-op otherwise.
+		// BuddyPress bell rows: one writer and one renderer for this plugin's notifications.
+		BootOrder::register( 'bp_notifications', BootOrder::SLOT_INTEGRATIONS, array( 'engine' ) );
+		add_action( 'plugins_loaded', array( \WBGam\Integrations\BuddyPressNotifications::class, 'boot' ), BootOrder::SLOT_INTEGRATIONS );
+
 		BootOrder::register( 'graphql', BootOrder::SLOT_INTEGRATIONS, array( 'engine' ) );
 		add_action( 'plugins_loaded', array( \WBGam\Integrations\GraphQL::class, 'boot' ), BootOrder::SLOT_INTEGRATIONS );
 
@@ -472,8 +480,19 @@ final class WB_Gamification {
 
 		\WBGam\Engine\MemberPrefs::set( $uid, array( 'notification_mode' => 'none' ) );
 
-		wp_safe_redirect( add_query_arg( 'wb_gam_unsub_done', '1', home_url() ) );
-		exit;
+		// Say it worked, on a page of its own: the old redirect to ?wb_gam_unsub_done=1 landed on the
+		// home page with no message (Basecamp 10566179783). Theme-agnostic, like core's own notices.
+		wp_die(
+			'<h1>' . esc_html__( 'You are unsubscribed', 'wb-gamification' ) . '</h1>'
+			. '<p>' . esc_html__( 'You will no longer get gamification emails, including the weekly recap.', 'wb-gamification' ) . '</p>'
+			. '<p>' . esc_html__( 'To turn them back on, open your profile and change your gamification choices.', 'wb-gamification' ) . '</p>',
+			esc_html__( 'You are unsubscribed', 'wb-gamification' ),
+			array(
+				'response'  => 200,
+				'link_url'  => esc_url( home_url( '/' ) ),
+				'link_text' => esc_html__( 'Back to the site', 'wb-gamification' ),
+			)
+		);
 	}
 
 	// load_textdomain() removed - superseded by WP 4.6+ auto-loader. See
@@ -570,6 +589,16 @@ final class WB_Gamification {
 			true
 		);
 		wp_set_script_translations( 'wb-gam-toast-core', 'wb-gamification', WB_GAM_PATH . 'languages' );
+
+		// The shared admin REST helper (wbGamAdminRest: apiFetch, joinUrl, markInvalid...), registered
+		// here so any admin script can depend on it, not only pages that enqueue it themselves.
+		wp_register_script(
+			'wb-gam-admin-rest-utils',
+			WB_GAM_URL . 'assets/js/admin-rest-utils.js',
+			array( 'wb-gam-dialog', 'wb-gam-toast-core' ),
+			WB_GAM_VERSION,
+			true
+		);
 
 		// The celebration utility: one small confetti burst for a Moment card or an achievement toast.
 		wp_register_script(

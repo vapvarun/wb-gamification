@@ -140,6 +140,23 @@ final class WeeklyEmailEngine {
 	// ── Batch dispatch ──────────────────────────────────────────────────────────
 
 	/**
+	 * Is the weekly recap off because the community plugin sends its own digest?
+	 * BuddyNext owns member communication; the settings screen says so (Basecamp 10566178441).
+	 *
+	 * @return bool True when the weekly recap is handed to the host plugin.
+	 */
+	public static function defers_to_host(): bool {
+		$wb_gam_bn_active = defined( 'BUDDYNEXT_VERSION' ) || class_exists( '\\BuddyNext\\Plugin' );
+		/**
+		 * Filter whether wb-gamification defers its weekly member email to BuddyNext.
+		 *
+		 * @param bool $defer Default: true when BuddyNext is active (suppress the
+		 *                     partner email so BuddyNext owns member comms).
+		 */
+		return (bool) apply_filters( 'wb_gam_defer_member_email_to_buddynext', $wb_gam_bn_active );
+	}
+
+	/**
 	 * Fired by WP-Cron. Queues one AS job per eligible user.
 	 *
 	 * @as-fire-once Weekly cron tick. Each iteration enqueues one job for a
@@ -158,14 +175,7 @@ final class WeeklyEmailEngine {
 		// surfaces inside BuddyNext (the Achievements tab + activity feed). A site
 		// owner who genuinely wants the partner email can re-enable it by
 		// returning false from this filter.
-		$wb_gam_bn_active = defined( 'BUDDYNEXT_VERSION' ) || class_exists( '\\BuddyNext\\Plugin' );
-		/**
-		 * Filter whether wb-gamification defers its weekly member email to BuddyNext.
-		 *
-		 * @param bool $defer Default: true when BuddyNext is active (suppress the
-		 *                     partner email so BuddyNext owns member comms).
-		 */
-		if ( (bool) apply_filters( 'wb_gam_defer_member_email_to_buddynext', $wb_gam_bn_active ) ) {
+		if ( self::defers_to_host() ) {
 			return;
 		}
 

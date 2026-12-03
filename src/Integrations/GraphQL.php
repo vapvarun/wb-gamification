@@ -69,12 +69,16 @@ final class GraphQL {
 					'userId'      => array(
 						'type'        => 'Int',
 						'description' => 'WordPress user id.',
+						// The source row carries user_id; the default resolver looks for userId.
+						'resolve'     => static fn( $member ) => (int) $member['user_id'],
 					),
 					'totalPoints' => array(
 						'type'        => 'Int',
 						'description' => 'Total points for the default point type.',
 						'resolve'     => static function ( $member ) {
-							return PointsEngine::get_total( (int) $member['user_id'] );
+							$uid = (int) $member['user_id'];
+							// Same gate as REST and blocks: "Show my level and points" off hides it.
+							return \WBGam\Engine\Privacy::can_view_standing( $uid ) ? PointsEngine::get_total( $uid ) : null;
 						},
 					),
 					'displayName' => array(

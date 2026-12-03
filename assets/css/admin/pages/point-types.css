@@ -48,7 +48,7 @@
 }
 
 /* ==========================================================================
-   2. Rename disclosure (per row, native <details>: no script)
+   2. Edit disclosure (per row, native <details>: no script)
    ========================================================================== */
 
 .wb-gam-pt-actions {
@@ -77,6 +77,13 @@
 	.wb-gam-pt-rename__form {
 		min-inline-size: 0;
 	}
+}
+
+/* The type's icon beside its label (Basecamp 10531005865). */
+.wb-gam-pt-icon {
+	margin-inline-end: var(--wbgam-gap-xs, 6px);
+	color: var(--wbgam-primary);
+	vertical-align: middle;
 }
 
 /* A slug is one word: never break it across lines in a narrow table. */

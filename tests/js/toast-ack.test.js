@@ -21,7 +21,7 @@ function storage() {
 }
 
 /** One page load. `session` is the tab's sessionStorage, shared by the pages of one tab. */
-function page( { seed, restFails, session = storage(), hang } = {} ) {
+function page( { seed, restFails, session = storage(), hang, ackResult } = {} ) {
 	const w = new JSDOM( '<!doctype html><body></body>', { runScripts: 'outside-only' } ).window;
 	Object.defineProperty( w, 'sessionStorage', { value: session } );
 	let now = 0;
@@ -52,6 +52,9 @@ function page( { seed, restFails, session = storage(), hang } = {} ) {
 				acks.push( { url, opts } );
 				if ( hang ) {
 					return new Promise( () => {} );
+				}
+				if ( ackResult ) {
+					return Promise.resolve( ackResult );
 				}
 				return restFails ? Promise.reject( new Error( 'offline' ) ) : Promise.resolve( { ok: true, status: 200, data: {} } );
 			}
@@ -250,4 +253,27 @@ test( 'without storage the page still works and nothing is lost', () => {
 	p.drawn[ 0 ].paint();
 	p.tick( 200 );
 	assert.deepStrictEqual( p.ids(), [ 4 ] );
+} );
+
+test( 'a refused acknowledgement (403) keeps the shown record: the next page does not show the rows again', async () => {
+	// Basecamp 10565113345: a 4xx emptied the record while the server cursor stayed put, so every page repainted.
+	const session = storage();
+	const a = page( { seed: [ lvl( 12, 12 ) ], session, ackResult: { ok: false, status: 403, data: { code: 'rest_forbidden' } } } );
+	a.w.wbGamDelivery.shown( [ 12 ] );
+	a.tick( 2500 );
+	await a.settle();
+	assert.deepStrictEqual( a.ids(), [ 12 ], 'the page asked' );
+
+	const b = page( { seed: [ lvl( 12, 12 ) ], session } );
+	assert.strictEqual( b.w.wbGamDelivery.consumed( 12 ), true, 'the next page still knows the card was shown' );
+} );
+
+test( 'wb_gam_bad_ack (the row is already gone) lets the record go', async () => {
+	const session = storage();
+	const a = page( { seed: [ lvl( 12, 12 ) ], session, ackResult: { ok: false, status: 400, data: { code: 'wb_gam_bad_ack' } } } );
+	a.w.wbGamDelivery.shown( [ 12 ] );
+	a.tick( 2500 );
+	await a.settle();
+	const b = page( { seed: [], session } );
+	assert.strictEqual( b.w.wbGamDelivery.consumed( 12 ), false, 'nothing will re-deliver it, so nothing to remember' );
 } );

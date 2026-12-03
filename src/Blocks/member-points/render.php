@@ -57,7 +57,7 @@ if ( 0 === $wb_gam_user_id ) {
 
 // Privacy gate - total points is T1 (achievement-shaped) data; visible only
 // when the public-profile rule passes (see plan/PRIVACY-MODEL.md).
-if ( $wb_gam_user_id > 0 && ! Privacy::can_view_public_profile( $wb_gam_user_id ) ) {
+if ( $wb_gam_user_id > 0 && ! Privacy::can_view_standing( $wb_gam_user_id ) ) { // Also honours "Show my level and points" (Basecamp 10570384111).
 	// A logged-in viewer who may not see this member's data gets nothing, not a login prompt.
 	if ( is_user_logged_in() ) {
 		return;
@@ -89,7 +89,7 @@ if ( $wb_gam_user_id <= 0 ) {
 	printf(
 		'<div %s><p class="wb-gam-member-points__guest">%s</p></div>',
 		$wb_gam_wrapper, // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
-		esc_html__( 'Log in to see your points.', 'wb-gamification' )
+		esc_html( sprintf( /* translators: %s: the site's name for points, mid-sentence (e.g. "points", or a name the owner chose) */ __( 'Log in to see your %s.', 'wb-gamification' ), ( new \WBGam\Services\PointTypeService() )->name_in_sentence( 2, (string) ( $wb_gam_attrs['pointType'] ?? '' ) ) ) )
 	);
 	BlockHooks::after( 'member-points', $wb_gam_attrs );
 	return;

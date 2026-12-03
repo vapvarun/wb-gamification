@@ -460,6 +460,35 @@ final class NotificationBridge {
 	}
 
 	/**
+	 * Show a member the points toast without awarding anything: the Setup
+	 * wizard's "Send me a test toast". It used to award the admin 10 real
+	 * points (Basecamp 10556523122, owner 2026-12-02: a preview). Same
+	 * payload shape as a real award, so it looks exactly like one; nothing is
+	 * written to the ledger.
+	 *
+	 * @since 1.7.1
+	 *
+	 * @param int $user_id Who sees it.
+	 * @param int $points  The amount the preview shows.
+	 */
+	public static function preview_points_toast( int $user_id, int $points = 10 ): void {
+		$pt_service = new \WBGam\Services\PointTypeService();
+		self::push(
+			$user_id,
+			array(
+				'type'      => 'points',
+				'points'    => $points,
+				'action'    => 'wizard_preview',
+				'message'   => $pt_service->format( $points, null, true ),
+				'unit_one'  => $pt_service->name_for( 1 ),
+				'unit_many' => $pt_service->name_for( 2 ),
+				'locale'    => str_replace( '_', '-', get_locale() ),
+				'detail'    => __( 'Preview: no points were added.', 'wb-gamification' ),
+			)
+		);
+	}
+
+	/**
 	 * Queue a badge notification for the user.
 	 *
 	 * BadgeEngine fires: do_action( 'wb_gam_badge_awarded', $user_id, $def, $badge_id )
@@ -696,7 +725,7 @@ final class NotificationBridge {
 				'outcome' => 'rejected',
 				'message' => __( 'Submission not approved', 'wb-gamification' ),
 				'detail'  => '' !== trim( $notes )
-					/* translators: 1: action label, 2: the moderator's reason. */
+					/* translators: 1: a label (an action, or a short date), 2: its detail (a moderator's reason, or an amount with the site's name for points). */
 					? sprintf( __( '%1$s: %2$s', 'wb-gamification' ), wb_gam_get_action_label( $action_id ), wp_strip_all_tags( $notes ) )
 					: wb_gam_get_action_label( $action_id ),
 				'icon'    => 'icon-info',
@@ -885,6 +914,9 @@ final class NotificationBridge {
 			wp_enqueue_script( 'wb-gamification-realtime' );
 			wp_enqueue_script( 'wb-gamification-toast' );
 			wp_enqueue_script( 'wb-gam-celebrate' );
+			if ( wp_script_is( 'wb-gamification-sse', 'registered' ) ) {
+				wp_enqueue_script( 'wb-gamification-sse' ); // Same late isolation strips the SSE reader.
+			}
 		}
 
 		// Always output the markup shell (JS needs the DOM nodes).
@@ -1428,18 +1460,24 @@ final class NotificationBridge {
 					'points'        => __( 'points', 'wb-gamification' ),
 					'welcome'       => __( 'Welcome aboard!', 'wb-gamification' ),
 					'andBadges'     => $counted(
-						static fn( int $n ): string => sprintf(
-							/* translators: %d: number of badges earned together with the points. */
-							_n( 'and a new badge', 'and %d new badges', $n, 'wb-gamification' ), // phpcs:ignore WordPress.WP.I18n.MissingSingularPlaceholder -- English reads "a new badge" for one.
-							$n
-						)
+						// Exactly one reads "a new badge"; every other count goes through _n with the
+						// number, so languages whose singular form also covers 21, 31... stay correct.
+						static fn( int $n ): string => 1 === $n
+							? __( 'and a new badge', 'wb-gamification' )
+							: sprintf(
+								/* translators: %d: number of badges earned together with the points. */
+								_n( 'and %d new badge', 'and %d new badges', $n, 'wb-gamification' ),
+								$n
+							)
 					),
 					'andChallenges' => $counted(
-						static fn( int $n ): string => sprintf(
-							/* translators: %d: number of challenges finished together with the points. */
-							_n( 'and a challenge done', 'and %d challenges done', $n, 'wb-gamification' ), // phpcs:ignore WordPress.WP.I18n.MissingSingularPlaceholder -- English reads "a challenge" for one.
-							$n
-						)
+						static fn( int $n ): string => 1 === $n
+							? __( 'and a challenge done', 'wb-gamification' )
+							: sprintf(
+								/* translators: %d: number of challenges finished together with the points. */
+								_n( 'and %d challenge done', 'and %d challenges done', $n, 'wb-gamification' ),
+								$n
+							)
 					),
 					'andKudos'      => __( 'and kudos', 'wb-gamification' ),
 					'andRewards'    => $counted(

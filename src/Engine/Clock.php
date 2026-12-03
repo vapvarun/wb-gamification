@@ -32,6 +32,51 @@ defined( 'ABSPATH' ) || exit;
 final class Clock {
 
 	/**
+	 * Which timezone are times shown in? One door for every edit field and label.
+	 *
+	 * @param int $user_id Who the time is shown to; 0 for the current user.
+	 * @return \DateTimeZone
+	 */
+	public static function display_timezone( int $user_id = 0 ): \DateTimeZone {
+		/**
+		 * The timezone times are shown in to a person (Time Standard
+		 * display_timezone()). Default the site's (Settings > General); a site
+		 * whose members live around the world can return each member's own.
+		 * Storage stays UTC and calendar windows stay in the site calendar.
+		 *
+		 * @since 1.7.1
+		 *
+		 * @param \DateTimeZone $timezone Site timezone.
+		 * @param int           $user_id  Who the time is shown to (current user when 0 was passed).
+		 */
+		$tz = apply_filters( 'wb_gam_display_timezone', wp_timezone(), $user_id > 0 ? $user_id : get_current_user_id() );
+		return $tz instanceof \DateTimeZone ? $tz : wp_timezone();
+	}
+
+	/**
+	 * The one formatter for every time shown (Time Standard date_label()).
+	 *
+	 * @param string|int|null $utc      Stored UTC datetime (a naive string is read as UTC) or a Unix timestamp.
+	 * @param string          $fallback Returned for empty, zero-date or unparseable values.
+	 * @param string|null     $format   PHP date format; null for the site's date and time formats.
+	 * @param int             $user_id  Who the time is shown to; 0 for the current user.
+	 * @return string
+	 */
+	public static function date_label( $utc, string $fallback = '', ?string $format = null, int $user_id = 0 ): string {
+		if ( is_int( $utc ) ) {
+			$ts = $utc;
+		} else {
+			$utc = (string) $utc;
+			$ts  = ( '' === $utc || 0 === strpos( $utc, '0000-00-00' ) ) ? false : strtotime( $utc . ( preg_match( '/[zZ]|[+-]\d{2}:?\d{2}$/', $utc ) ? '' : ' UTC' ) );
+		}
+		if ( false === $ts || $ts <= 0 ) {
+			return $fallback;
+		}
+		$format = $format ?? trim( get_option( 'date_format' ) . ' ' . get_option( 'time_format' ) );
+		return (string) wp_date( $format, $ts, self::display_timezone( $user_id ) );
+	}
+
+	/**
 	 * A UTC bound, offset by a relative modifier resolved in the SITE calendar.
 	 *
 	 * "-1 month" or "monday this week" mean the site's month and week, so they are applied to the
