@@ -87,6 +87,7 @@ final class ApiKeysPage {
 					'deleted'        => __( 'API key deleted.', 'wb-gamification' ),
 					'delete_failed'  => __( 'Failed to delete key.', 'wb-gamification' ),
 					'confirm_delete' => __( 'Delete this key permanently?', 'wb-gamification' ),
+					'confirm_revoke' => __( 'Revoke this key? Anything using it stops working at once.', 'wb-gamification' ),
 					'refresh_failed' => __( 'Failed to load API keys.', 'wb-gamification' ),
 					'row_no_key'     => __( 'Reload the page and try again.', 'wb-gamification' ),
 				),

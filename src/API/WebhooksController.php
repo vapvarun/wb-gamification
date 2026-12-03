@@ -235,7 +235,11 @@ class WebhooksController extends WP_REST_Controller {
 			return new WP_Error(
 				'rest_secret_too_short',
 				__( 'The signing secret must be at least 16 characters. Leave it blank to have one generated.', 'wb-gamification' ),
-				array( 'status' => 400 )
+				// params names the field, so the admin form shows the reason next to it.
+				array(
+					'status' => 400,
+					'params' => array( 'secret' => __( 'The signing secret must be at least 16 characters. Leave it blank to have one generated.', 'wb-gamification' ) ),
+				)
 			);
 		}
 

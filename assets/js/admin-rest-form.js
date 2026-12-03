@@ -218,6 +218,62 @@
 		}
 	}
 
+	/**
+	 * Put a refused field's own reason next to it (core's rest_invalid_param carries
+	 * data.params = { field: message }), so the form says what is wrong where it is wrong.
+	 *
+	 * @param {HTMLFormElement} form   The submitted form.
+	 * @param {object}          result apiFetch result.
+	 */
+	function showFieldErrors( form, result ) {
+		const params = result && result.data && result.data.data && result.data.data.params;
+		let first = null;
+		Object.keys( params || {} ).forEach( function ( name ) {
+			const field = form.querySelector( '[name="' + name + '"], [name="' + name + '[]"]' );
+			if ( ! field || typeof params[ name ] !== 'string' ) {
+				return;
+			}
+			const msg = document.createElement( 'p' );
+			msg.className = 'wbgam-field-error';
+			msg.id = 'wbgam-err-' + name.replace( /[^a-z0-9_-]/gi, '' );
+			msg.setAttribute( 'data-wb-gam-field-error', '' );
+			msg.textContent = params[ name ];
+			field.insertAdjacentElement( 'afterend', msg );
+			field.classList.add( 'wbgam-input--error' );
+			field.setAttribute( 'aria-invalid', 'true' ); // "true", not "": an empty value reads as false.
+			field.dataset.wbGamDescribedby = field.getAttribute( 'aria-describedby' ) || '';
+			field.setAttribute( 'aria-describedby', ( msg.id + ' ' + field.dataset.wbGamDescribedby ).trim() );
+			first = first || field;
+		} );
+		if ( first ) {
+			first.focus();
+		}
+	}
+
+	/**
+	 * Remove the reasons showFieldErrors() added: all of them on a new submit, or one field's on edit.
+	 *
+	 * @param {Element} scope A form, or a single field.
+	 */
+	function clearFieldErrors( scope ) {
+		const fields = scope.matches( '[aria-invalid="true"]' ) ? [ scope ] : Array.from( scope.querySelectorAll( '[aria-invalid="true"]' ) );
+		fields.forEach( function ( field ) {
+			const msg = field.nextElementSibling;
+			if ( ! msg || ! msg.hasAttribute( 'data-wb-gam-field-error' ) ) {
+				return; // Not one of ours (a page's own validation owns it).
+			}
+			msg.remove();
+			field.classList.remove( 'wbgam-input--error' );
+			field.removeAttribute( 'aria-invalid' );
+			if ( field.dataset.wbGamDescribedby ) {
+				field.setAttribute( 'aria-describedby', field.dataset.wbGamDescribedby );
+			} else {
+				field.removeAttribute( 'aria-describedby' );
+			}
+			delete field.dataset.wbGamDescribedby;
+		} );
+	}
+
 	async function onFormSubmit( event ) {
 		const form = event.target.closest( '[data-wb-gam-rest-form]' );
 		if ( ! form ) {
@@ -243,6 +299,7 @@
 
 		const submit = event.submitter || form.querySelector( 'button[type="submit"]' );
 		if ( submit ) { submit.disabled = true; }
+		clearFieldErrors( form );
 
 		try {
 			const body = ( method === 'GET' || method === 'DELETE' ) ? null : readForm( form );
@@ -261,6 +318,7 @@
 				applyAfter( after, submit, success );
 			} else {
 				utils.toastError( result, failure );
+				showFieldErrors( form, result );
 			}
 		} finally {
 			if ( submit ) { submit.disabled = false; }
@@ -318,7 +376,7 @@
 				// data-wb-gam-rest-reveal="secret": a value the server returns only once (a generated
 				// webhook secret) is kept for the reload, shown in the page's [data-wb-gam-reveal]
 				// banner, and removed from storage as soon as it is read.
-				const reveal = form.dataset.wbGamRestReveal;
+				const reveal = button.dataset.wbGamRestReveal;
 				if ( reveal && result.data && result.data[ reveal ] ) {
 					try {
 						window.sessionStorage.setItem( REVEAL_KEY, String( result.data[ reveal ] ) );
@@ -489,6 +547,12 @@
 
 	document.addEventListener( 'submit', onFormSubmit );
 	document.addEventListener( 'click', onActionClick );
+	// Editing a refused field takes its reason away; the next submit judges it again.
+	document.addEventListener( 'input', function ( e ) {
+		if ( e.target.closest && e.target.closest( '[data-wb-gam-rest-form]' ) && e.target.getAttribute( 'aria-invalid' ) === 'true' ) {
+			clearFieldErrors( e.target );
+		}
+	} );
 	// Keyboard parity: native <button> already supports Enter/Space, but the
 	// linter only sees the delegated click listener - explicit keydown
 	// re-dispatch silences it without changing behavior.

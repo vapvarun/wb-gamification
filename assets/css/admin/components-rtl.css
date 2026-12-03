@@ -657,6 +657,20 @@
 	box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.12);
 }
 
+/* A refused field's own reason, under it (admin-rest-form.js showFieldErrors). */
+.wbgam-field-error {
+	margin: var(--wbgam-gap-2xs) 0 0;
+	max-width: 40rem;
+	color: var(--wbgam-danger-dark);
+	font-size: var(--wbgam-fs-xs);
+	font-weight: 600;
+	line-height: 1.4;
+}
+
+.wbgam-field-error::before {
+	content: "\26A0\FE0E\00A0"; /* a mark as well as colour */
+}
+
 /* Compact number input - used in settings tables where we need a tight 80px field. */
 .wbgam-input--xs {
 	width: 5rem;

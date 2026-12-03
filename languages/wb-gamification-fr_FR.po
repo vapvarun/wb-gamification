@@ -4,7 +4,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: WB Gamification 1.7.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/wb-gamification\n"
-"POT-Creation-Date: 2026-12-02T18:37:32+00:00\n"
+"POT-Creation-Date: 2026-12-03T05:38:20+00:00\n"
 "PO-Revision-Date: 2026-11-18T07:34:55+00:00\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: none\n"
@@ -1863,7 +1863,7 @@ msgstr "Erreur"
 msgid "Tries"
 msgstr "Tentatives"
 
-#: src/Admin/AnalyticsDashboard.php:906 src/Admin/ApiKeysPage.php:224
+#: src/Admin/AnalyticsDashboard.php:906 src/Admin/ApiKeysPage.php:225
 #: src/Admin/ChallengeManagerPage.php:293
 #: src/Admin/CommunityChallengesPage.php:337
 #: src/Admin/KudosModerationPage.php:348 src/Admin/MembersPage.php:99
@@ -1877,7 +1877,7 @@ msgstr "État"
 msgid "Last attempt"
 msgstr "Dernière tentative"
 
-#: src/Admin/AnalyticsDashboard.php:908 src/Admin/ApiKeysPage.php:225
+#: src/Admin/AnalyticsDashboard.php:908 src/Admin/ApiKeysPage.php:226
 #: src/Admin/ChallengeManagerPage.php:295
 #: src/Admin/CommunityChallengesPage.php:339
 #: src/Admin/KudosModerationPage.php:349 src/Admin/MembersPage.php:100
@@ -1946,7 +1946,7 @@ msgstr "%1$s : %2$s pts"
 msgid "peak %s"
 msgstr "pic %s"
 
-#: src/Admin/ApiKeysPage.php:78 src/Admin/ApiKeysPage.php:241
+#: src/Admin/ApiKeysPage.php:78 src/Admin/ApiKeysPage.php:242
 #: src/Admin/ChallengeManagerPage.php:366 src/Admin/KudosModerationPage.php:227
 #: src/Admin/KudosModerationPage.php:367 src/Admin/MultipliersPage.php:264
 #: src/Admin/RedemptionStorePage.php:376 src/Admin/RedemptionStorePage.php:469
@@ -1955,17 +1955,17 @@ msgstr "pic %s"
 msgid "Active"
 msgstr "Actif"
 
-#: src/Admin/ApiKeysPage.php:79 src/Admin/ApiKeysPage.php:243
+#: src/Admin/ApiKeysPage.php:79 src/Admin/ApiKeysPage.php:244
 #: src/Admin/KudosModerationPage.php:228 src/Admin/KudosModerationPage.php:365
 msgid "Revoked"
 msgstr "Révoquée"
 
-#: src/Admin/ApiKeysPage.php:80 src/Admin/ApiKeysPage.php:248
+#: src/Admin/ApiKeysPage.php:80 src/Admin/ApiKeysPage.php:249
 #: src/Admin/KudosModerationPage.php:375
 msgid "Revoke"
 msgstr "Révoquer"
 
-#: src/Admin/ApiKeysPage.php:81 src/Admin/ApiKeysPage.php:250
+#: src/Admin/ApiKeysPage.php:81 src/Admin/ApiKeysPage.php:251
 #: src/Admin/ChallengeManagerPage.php:337
 #: src/Admin/CommunityChallengesPage.php:396 src/Admin/LevelsPage.php:94
 #: src/Admin/LevelsPage.php:186 src/Admin/MultipliersPage.php:289
@@ -2008,19 +2008,25 @@ msgid "Delete this key permanently?"
 msgstr "Supprimer définitivement cette clé ?"
 
 #: src/Admin/ApiKeysPage.php:90
+msgid "Revoke this key? Anything using it stops working at once."
+msgstr ""
+"Révoquer cette clé ? Tout ce qui l’utilise cessera de fonctionner "
+"immédiatement."
+
+#: src/Admin/ApiKeysPage.php:91
 msgid "Failed to load API keys."
 msgstr "Échec du chargement des clés API."
 
-#: src/Admin/ApiKeysPage.php:91
+#: src/Admin/ApiKeysPage.php:92
 msgid "Reload the page and try again."
 msgstr "Rechargez la page et réessayez."
 
-#: src/Admin/ApiKeysPage.php:105 src/Admin/ApiKeysPage.php:106
-#: src/Admin/ApiKeysPage.php:125
+#: src/Admin/ApiKeysPage.php:106 src/Admin/ApiKeysPage.php:107
+#: src/Admin/ApiKeysPage.php:126
 msgid "API Keys"
 msgstr "Clés API"
 
-#: src/Admin/ApiKeysPage.php:126
+#: src/Admin/ApiKeysPage.php:127
 msgid ""
 "Generate API keys for remote sites to connect to this gamification center. "
 "Keys authenticate via the X-WB-Gam-Key header."
@@ -2028,15 +2034,15 @@ msgstr ""
 "Générez des clés API pour que des sites distants se connectent à ce centre "
 "de gamification. Les clés s’authentifient via l’en-tête X-WB-Gam-Key."
 
-#: src/Admin/ApiKeysPage.php:133
+#: src/Admin/ApiKeysPage.php:134
 msgid "How API keys work + when to use them"
 msgstr "Fonctionnement des clés API et quand les utiliser"
 
-#: src/Admin/ApiKeysPage.php:137
+#: src/Admin/ApiKeysPage.php:138
 msgid "When you need a key:"
 msgstr "Quand une clé est nécessaire :"
 
-#: src/Admin/ApiKeysPage.php:138
+#: src/Admin/ApiKeysPage.php:139
 msgid ""
 "Use API keys when a remote server (different domain, no logged-in user) "
 "needs to fire gamification events or read member data. Examples: a mobile "
@@ -2052,11 +2058,11 @@ msgstr ""
 "administration), utilisez l’authentification par cookie et nonce : aucune "
 "clé n’est nécessaire."
 
-#: src/Admin/ApiKeysPage.php:141
+#: src/Admin/ApiKeysPage.php:142
 msgid "How authentication works:"
 msgstr "Fonctionnement de l’authentification :"
 
-#: src/Admin/ApiKeysPage.php:146
+#: src/Admin/ApiKeysPage.php:147
 #. translators: %s: header name wrapped in code
 #, php-format
 msgid ""
@@ -2068,11 +2074,11 @@ msgstr ""
 "retrouve la clé, authentifie la requête pour ce site et met à jour la date "
 "de dernière utilisation. Si la clé est introuvable, la réponse est 401."
 
-#: src/Admin/ApiKeysPage.php:154
+#: src/Admin/ApiKeysPage.php:155
 msgid "Storage + display:"
 msgstr "Stockage et affichage :"
 
-#: src/Admin/ApiKeysPage.php:155
+#: src/Admin/ApiKeysPage.php:156
 msgid ""
 "The full key is shown ONCE on creation - copy it before navigating away. "
 "After that, only the prefix + last-4 are visible. The full key is hashed in "
@@ -2086,11 +2092,11 @@ msgstr ""
 "pas la récupérer. En cas de perte, générez-en une nouvelle et révoquez "
 "l’ancienne."
 
-#: src/Admin/ApiKeysPage.php:158
+#: src/Admin/ApiKeysPage.php:159
 msgid "Revoke vs Delete:"
 msgstr "Révoquer ou supprimer :"
 
-#: src/Admin/ApiKeysPage.php:159
+#: src/Admin/ApiKeysPage.php:160
 msgid ""
 "Revoke disables the key but keeps the audit trail (created_at, last_used, "
 "label). Use this when a remote site is decommissioned or the key may be "
@@ -2105,11 +2111,11 @@ msgstr ""
 "erreur ou aux tests. Une fois la clé supprimée, les requêtes qui "
 "l’utilisent reçoivent immédiatement une erreur 401."
 
-#: src/Admin/ApiKeysPage.php:162 src/Admin/WebhooksAdminPage.php:159
+#: src/Admin/ApiKeysPage.php:163 src/Admin/WebhooksAdminPage.php:159
 msgid "Production hygiene:"
 msgstr "Bonnes pratiques en production :"
 
-#: src/Admin/ApiKeysPage.php:163
+#: src/Admin/ApiKeysPage.php:164
 msgid ""
 "One key per remote site (never share). Rotate annually or whenever staff "
 "turnover happens. Store on the receiving side in a secrets manager - never "
@@ -2120,40 +2126,40 @@ msgstr ""
 "gestionnaire de secrets : ne l’enregistrez jamais dans git et ne la collez "
 "pas dans les commentaires d’un ticket."
 
-#: src/Admin/ApiKeysPage.php:171
+#: src/Admin/ApiKeysPage.php:172
 msgid "New API key generated"
 msgstr "Nouvelle clé API générée"
 
-#: src/Admin/ApiKeysPage.php:172
+#: src/Admin/ApiKeysPage.php:173
 msgid "Copy it now - it will not be shown again."
 msgstr "Copiez-la maintenant : elle ne sera plus affichée."
 
-#: src/Admin/ApiKeysPage.php:174 src/Admin/WebhooksAdminPage.php:187
+#: src/Admin/ApiKeysPage.php:175 src/Admin/WebhooksAdminPage.php:187
 msgid "Copy"
 msgstr "Copier"
 
-#: src/Admin/ApiKeysPage.php:176 src/Admin/SettingsPage.php:1628
+#: src/Admin/ApiKeysPage.php:177 src/Admin/SettingsPage.php:1628
 #: src/Admin/WebhooksAdminPage.php:189
 #: src/Blocks/redemption-store/render.php:375
 #: src/Engine/NotificationBridge.php:1459 assets/js/toast-core.js:604
 msgid "Dismiss"
 msgstr "Ignorer"
 
-#: src/Admin/ApiKeysPage.php:184
+#: src/Admin/ApiKeysPage.php:185
 msgid "Generate New Key"
 msgstr "Générer une nouvelle clé"
 
-#: src/Admin/ApiKeysPage.php:190 src/Admin/ApiKeysPage.php:219
+#: src/Admin/ApiKeysPage.php:191 src/Admin/ApiKeysPage.php:220
 #: src/Admin/PointTypesPage.php:128 src/Admin/PointTypesPage.php:190
 #: src/Admin/PointTypesPage.php:247
 msgid "Label"
 msgstr "Libellé"
 
-#: src/Admin/ApiKeysPage.php:192
+#: src/Admin/ApiKeysPage.php:193
 msgid "e.g. MediaVerse Production"
 msgstr "p. ex. MediaVerse Production"
 
-#: src/Admin/ApiKeysPage.php:193
+#: src/Admin/ApiKeysPage.php:194
 msgid ""
 "A human-readable name to identify this key, e.g. the site or application it "
 "belongs to."
@@ -2161,44 +2167,44 @@ msgstr ""
 "Un nom lisible pour identifier cette clé, par exemple le site ou "
 "l’application qui l’utilise."
 
-#: src/Admin/ApiKeysPage.php:197 src/Admin/ApiKeysPage.php:220
+#: src/Admin/ApiKeysPage.php:198 src/Admin/ApiKeysPage.php:221
 #: src/Engine/Privacy.php:621
 msgid "Site ID"
 msgstr "ID du site"
 
-#: src/Admin/ApiKeysPage.php:199
+#: src/Admin/ApiKeysPage.php:200
 msgid "e.g. mediaverse-prod"
 msgstr "p. ex. mediaverse-prod"
 
-#: src/Admin/ApiKeysPage.php:200
+#: src/Admin/ApiKeysPage.php:201
 msgid "Unique identifier for the remote site. Used for per-site reporting."
 msgstr "Identifiant unique du site distant. Sert aux rapports par site."
 
-#: src/Admin/ApiKeysPage.php:204
+#: src/Admin/ApiKeysPage.php:205
 msgid "Generate Key"
 msgstr "Générer la clé"
 
-#: src/Admin/ApiKeysPage.php:212
+#: src/Admin/ApiKeysPage.php:213
 msgid "Active Keys"
 msgstr "Clés actives"
 
-#: src/Admin/ApiKeysPage.php:221
+#: src/Admin/ApiKeysPage.php:222
 msgid "Key (prefix)"
 msgstr "Clé (préfixe)"
 
-#: src/Admin/ApiKeysPage.php:222 src/Admin/WebhooksAdminPage.php:280
+#: src/Admin/ApiKeysPage.php:223 src/Admin/WebhooksAdminPage.php:280
 msgid "Created"
 msgstr "Création"
 
-#: src/Admin/ApiKeysPage.php:223
+#: src/Admin/ApiKeysPage.php:224
 msgid "Last Used"
 msgstr "Dernière utilisation"
 
-#: src/Admin/ApiKeysPage.php:262
+#: src/Admin/ApiKeysPage.php:263
 msgid "No API keys yet"
 msgstr "Aucune clé API pour le moment"
 
-#: src/Admin/ApiKeysPage.php:263
+#: src/Admin/ApiKeysPage.php:264
 msgid "Generate your first API key above to connect remote sites."
 msgstr "Générez votre première clé API ci-dessus pour connecter des sites distants."
 
@@ -7200,7 +7206,7 @@ msgstr "Webhook enregistré."
 msgid "Failed to save the webhook."
 msgstr "Impossible d'enregistrer le webhook."
 
-#: src/Admin/WebhooksAdminPage.php:113 src/API/WebhooksController.php:508
+#: src/Admin/WebhooksAdminPage.php:113 src/API/WebhooksController.php:512
 msgid "You do not have permission to manage webhooks."
 msgstr "Vous n'avez pas l'autorisation de gérer les webhooks."
 
@@ -7490,7 +7496,7 @@ msgstr ""
 "Points, badges, niveaux, classements, défis et séries fournis par WB "
 "Gamification."
 
-#: src/API/AbilitiesRegistration.php:193
+#: src/API/AbilitiesRegistration.php:212
 #. translators: 1: HTTP method, 2: comma-separated list of allowed methods.
 #, php-format
 msgid "Method %1$s is not supported by this ability. Allowed: %2$s."
@@ -7502,16 +7508,16 @@ msgstr ""
 msgid "You do not have permission to edit action settings."
 msgstr "Vous n’avez pas l’autorisation de modifier les réglages des actions."
 
-#: src/API/ActionsController.php:186 src/API/ActionsController.php:270
+#: src/API/ActionsController.php:186 src/API/ActionsController.php:271
 #: src/Services/SubmissionService.php:64
 msgid "Unknown action."
 msgstr "Action inconnue."
 
-#: src/API/ActionsController.php:193
+#: src/API/ActionsController.php:194
 msgid "Unknown point type."
 msgstr "Type de points inconnu."
 
-#: src/API/ActionsController.php:307
+#: src/API/ActionsController.php:314
 msgid "Action not found."
 msgstr "Action introuvable."
 
@@ -8202,13 +8208,13 @@ msgstr ""
 "Le fichier d’importation n’est pas un export de réglages WB Gamification "
 "valide."
 
-#: src/API/WebhooksController.php:206 src/API/WebhooksController.php:285
-#: src/API/WebhooksController.php:329 src/API/WebhooksController.php:363
-#: src/API/WebhooksController.php:387
+#: src/API/WebhooksController.php:206 src/API/WebhooksController.php:289
+#: src/API/WebhooksController.php:333 src/API/WebhooksController.php:367
+#: src/API/WebhooksController.php:391
 msgid "Webhook not found."
 msgstr "Webhook introuvable."
 
-#: src/API/WebhooksController.php:237
+#: src/API/WebhooksController.php:237 src/API/WebhooksController.php:241
 msgid ""
 "The signing secret must be at least 16 characters. Leave it blank to have "
 "one generated."
@@ -8216,29 +8222,29 @@ msgstr ""
 "Le secret de signature doit comporter au moins 16 caractères. Laissez-le "
 "vide pour en générer un."
 
-#: src/API/WebhooksController.php:257
+#: src/API/WebhooksController.php:261
 msgid "Could not create webhook."
 msgstr "Impossible de créer le webhook."
 
-#: src/API/WebhooksController.php:306
+#: src/API/WebhooksController.php:310
 msgid "Could not update webhook."
 msgstr "Impossible de mettre à jour le webhook."
 
-#: src/API/WebhooksController.php:335
+#: src/API/WebhooksController.php:339
 msgid "Could not delete webhook."
 msgstr "Impossible de supprimer le webhook."
 
-#: src/API/WebhooksController.php:453
+#: src/API/WebhooksController.php:457
 msgid "Enter a full https:// address."
 msgstr "Saisissez une adresse https:// complète."
 
-#: src/API/WebhooksController.php:458
+#: src/API/WebhooksController.php:462
 msgid "This address could not be found. Check it for typos and try again."
 msgstr ""
 "Cette adresse est introuvable. Vérifiez qu’elle ne contient pas de faute de "
 "frappe, puis réessayez."
 
-#: src/API/WebhooksController.php:461
+#: src/API/WebhooksController.php:465
 msgid ""
 "This address points at this server or a private network, so it cannot "
 "receive webhooks. Use a public https:// address."
