@@ -281,9 +281,10 @@ $wb_gam_cards = array(
 		'icon'        => 'lightbulb',
 		'title'       => __( 'How to Earn', 'wb-gamification' ),
 		'desc'        => sprintf(
-			/* translators: %d: number of available actions */
-			__( '%d ways to earn points', 'wb-gamification' ),
-			count( Registry::get_actions() )
+			/* translators: 1: number of available actions, 2: the site's name for points, mid-sentence (e.g. "points", or a name the owner chose) */
+			__( '%1$d ways to earn %2$s', 'wb-gamification' ),
+			count( Registry::get_actions() ),
+			( new \WBGam\Services\PointTypeService() )->name_in_sentence( 2 )
 		),
 		'pill'        => null,
 		'block_slug'  => 'earning-guide',
@@ -306,7 +307,11 @@ $wb_gam_cards = array(
 	'history'     => array(
 		'icon'        => 'history',
 		'title'       => __( 'Activity', 'wb-gamification' ),
-		'desc'        => __( 'Your recent point activity', 'wb-gamification' ),
+		'desc'        => sprintf(
+			/* translators: %s: the site's singular name for points, mid-sentence (e.g. "point", or a name the owner chose) */
+			__( 'Your recent %s activity', 'wb-gamification' ),
+			( new \WBGam\Services\PointTypeService() )->name_in_sentence( 1 )
+		),
 		'pill'        => null,
 		'block_slug'  => 'points-history',
 		'block_attrs' => array(),

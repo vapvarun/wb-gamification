@@ -225,6 +225,7 @@ BlockHooks::before( 'streak', $wb_gam_attrs );
 			$wb_gam_today   = new DateTimeImmutable( 'now', wp_timezone() );
 			$wb_gam_max_pts = max( $wb_gam_heatmap );
 
+			$wb_gam_pt_service = new \WBGam\Services\PointTypeService();
 			for ( $wb_gam_n = (int) $wb_gam_heatmap_days; $wb_gam_n >= 0; $wb_gam_n-- ) {
 				$wb_gam_day   = $wb_gam_today->modify( "-{$wb_gam_n} days" );
 				$wb_gam_date  = $wb_gam_day->format( 'Y-m-d' );
@@ -233,7 +234,7 @@ BlockHooks::before( 'streak', $wb_gam_attrs );
 
 				$wb_gam_formatted_date = wp_date( _x( 'M j', 'short date format: month and day', 'wb-gamification' ), $wb_gam_day->getTimestamp() );
 				$wb_gam_title          = $wb_gam_pts > 0
-					? sprintf( /* translators: 1 = formatted date, 2 = points */ __( '%1$s: %2$s points', 'wb-gamification' ), $wb_gam_formatted_date, number_format_i18n( $wb_gam_pts ) )
+					? sprintf( /* translators: 1: a label (an action, or a short date), 2: its detail (a moderator's reason, or an amount with the site's name for points). */ __( '%1$s: %2$s', 'wb-gamification' ), $wb_gam_formatted_date, $wb_gam_pt_service->format( $wb_gam_pts ) )
 					: sprintf( /* translators: %s = formatted date */ __( '%s: No activity', 'wb-gamification' ), $wb_gam_formatted_date );
 
 				printf(

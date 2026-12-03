@@ -87,7 +87,11 @@ if ( $wb_gam_user_id <= 0 ) {
 		$wb_gam_empty = EmptyState::render(
 		'points-history',
 		$wb_gam_wrapper,
-		__( 'Log in to see your points history.', 'wb-gamification' ),
+		sprintf(
+			/* translators: %s: the site's singular name for points, mid-sentence (e.g. "point", or a name the owner chose) */
+			__( 'Log in to see your %s history.', 'wb-gamification' ),
+			( new \WBGam\Services\PointTypeService() )->name_in_sentence( 1, (string) ( $wb_gam_attrs['pointType'] ?? '' ) )
+		),
 		// Telling a member to log in without giving them a way to do it is a dead end.
 		array(
 			'url'   => wp_login_url( get_permalink() ),
@@ -176,7 +180,12 @@ BlockHooks::before( 'points-history', $wb_gam_attrs );
 		<?php
 		$wb_gam_empty = \WBGam\Blocks\EmptyState::stacked(
 			'points-history',
-			__( 'No point activity yet - earn your first points by participating in the community.', 'wb-gamification' ),
+			sprintf(
+				/* translators: 1: the site's singular name for points, 2: its plural, both mid-sentence (e.g. "point"/"points", or a name the owner chose) */
+				__( 'No %1$s activity yet - earn your first %2$s by participating in the community.', 'wb-gamification' ),
+				( new \WBGam\Services\PointTypeService() )->name_in_sentence( 1, $wb_gam_point_type ),
+				( new \WBGam\Services\PointTypeService() )->name_in_sentence( 2, $wb_gam_point_type )
+			),
 			\WBGam\Admin\Icon::svg( 'sparkles', array( 'size' => 28, 'class' => 'wb-gam-points-history__empty-icon' ) )
 		);
 		echo $wb_gam_empty; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped in EmptyState.

@@ -89,7 +89,7 @@ if ( $wb_gam_user_id <= 0 ) {
 	printf(
 		'<div %s><p class="wb-gam-member-points__guest">%s</p></div>',
 		$wb_gam_wrapper, // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
-		esc_html__( 'Log in to see your points.', 'wb-gamification' )
+		esc_html( sprintf( /* translators: %s: the site's name for points, mid-sentence (e.g. "points", or a name the owner chose) */ __( 'Log in to see your %s.', 'wb-gamification' ), ( new \WBGam\Services\PointTypeService() )->name_in_sentence( 2, (string) ( $wb_gam_attrs['pointType'] ?? '' ) ) ) )
 	);
 	BlockHooks::after( 'member-points', $wb_gam_attrs );
 	return;

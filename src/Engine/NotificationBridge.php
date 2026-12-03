@@ -725,7 +725,7 @@ final class NotificationBridge {
 				'outcome' => 'rejected',
 				'message' => __( 'Submission not approved', 'wb-gamification' ),
 				'detail'  => '' !== trim( $notes )
-					/* translators: 1: action label, 2: the moderator's reason. */
+					/* translators: 1: a label (an action, or a short date), 2: its detail (a moderator's reason, or an amount with the site's name for points). */
 					? sprintf( __( '%1$s: %2$s', 'wb-gamification' ), wb_gam_get_action_label( $action_id ), wp_strip_all_tags( $notes ) )
 					: wb_gam_get_action_label( $action_id ),
 				'icon'    => 'icon-info',

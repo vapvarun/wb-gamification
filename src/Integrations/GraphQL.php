@@ -69,6 +69,8 @@ final class GraphQL {
 					'userId'      => array(
 						'type'        => 'Int',
 						'description' => 'WordPress user id.',
+						// The source row carries user_id; the default resolver looks for userId.
+						'resolve'     => static fn( $member ) => (int) $member['user_id'],
 					),
 					'totalPoints' => array(
 						'type'        => 'Int',

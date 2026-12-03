@@ -9,7 +9,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-03T13:16:29+00:00\n"
+"POT-Creation-Date: 2026-12-03T13:56:40+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: wb-gamification\n"
@@ -1212,7 +1212,7 @@ msgstr ""
 #: src/Admin/AdminNav.php:129
 #: src/Admin/ChallengeManagerPage.php:106
 #: src/Admin/ChallengeManagerPage.php:107
-#: src/Blocks/hub/render.php:374
+#: src/Blocks/hub/render.php:379
 #: src/Blocks/year-recap/render.php:199
 #: src/Engine/ModuleToggles.php:98
 msgid "Challenges"
@@ -1398,7 +1398,7 @@ msgid "%d total members"
 msgstr ""
 
 #: src/Admin/AnalyticsDashboard.php:236
-#: src/Blocks/hub/render.php:517
+#: src/Blocks/hub/render.php:522
 msgid "Badges Earned"
 msgstr ""
 
@@ -1583,7 +1583,7 @@ msgstr ""
 #: src/Admin/AnalyticsDashboard.php:936
 #: src/Blocks/badge-showcase/render.php:212
 #: src/Blocks/kudos-feed/render.php:152
-#: src/Blocks/points-history/render.php:229
+#: src/Blocks/points-history/render.php:238
 #: src/Engine/ShortcodeHandler.php:701
 #, php-format
 msgid "%s ago"
@@ -2511,7 +2511,7 @@ msgstr ""
 #: src/Admin/RedemptionStorePage.php:393
 #: src/Admin/SettingsPage.php:79
 #: src/Admin/StreaksPage.php:116
-#: src/Blocks/hub/render.php:671
+#: src/Blocks/hub/render.php:676
 #: src/Blocks/redemption-store/render.php:350
 msgid "Cancel"
 msgstr ""
@@ -3746,7 +3746,7 @@ msgstr ""
 
 #. translators: 1: source amount, 2: source label, 3: destination amount, 4: destination label.
 #: src/Admin/PointTypeConversionsPage.php:179
-#: src/Blocks/hub/render.php:653
+#: src/Blocks/hub/render.php:658
 #, php-format
 msgid "%1$d %2$s = %3$d %4$s"
 msgstr ""
@@ -4291,7 +4291,7 @@ msgstr ""
 
 #: src/Admin/SettingsPage.php:80
 #: src/Admin/StreaksPage.php:122
-#: src/Blocks/hub/render.php:624
+#: src/Blocks/hub/render.php:629
 #: src/Blocks/redemption-store/render.php:331
 msgid "Close"
 msgstr ""
@@ -5160,7 +5160,7 @@ msgid "Message content"
 msgstr ""
 
 #: src/Admin/SettingsPage.php:1985
-#: src/Blocks/hub/render.php:294
+#: src/Blocks/hub/render.php:295
 #: src/Blocks/kudos-feed/render.php:86
 #: src/BuddyPress/Stream/ActivityCard.php:220
 #: src/Engine/CommunityNotifications.php:522
@@ -7254,8 +7254,10 @@ msgstr ""
 msgid "You're #%d"
 msgstr ""
 
+#. translators: %s: the site's name for points, mid-sentence (e.g. "points", or a name the owner chose)
 #: src/Blocks/cohort-rank/render.php:167
-msgid "No standings available yet - your cohort will populate as members earn points this week."
+#, php-format
+msgid "No standings available yet - your cohort will populate as members earn %s this week."
 msgstr ""
 
 #: src/Blocks/community-challenges/render.php:92
@@ -7377,7 +7379,7 @@ msgstr ""
 
 #: src/Blocks/hub/render.php:123
 #: src/Blocks/hub/render.php:135
-#: src/Blocks/points-history/render.php:94
+#: src/Blocks/points-history/render.php:98
 #: src/Blocks/streak/render.php:97
 #: src/Engine/ShortcodeHandler.php:310
 msgid "Log in"
@@ -7440,36 +7442,38 @@ msgstr ""
 msgid "How to Earn"
 msgstr ""
 
-#. translators: %d: number of available actions
+#. translators: 1: number of available actions, 2: the site's name for points, mid-sentence (e.g. "points", or a name the owner chose)
 #: src/Blocks/hub/render.php:285
 #, php-format
-msgid "%d ways to earn points"
+msgid "%1$d ways to earn %2$s"
 msgstr ""
 
 #. translators: %d: number of kudos received
-#: src/Blocks/hub/render.php:297
+#: src/Blocks/hub/render.php:298
 #, php-format
 msgid "%d kudos received"
 msgid_plural "%d kudos received"
 msgstr[0] ""
 msgstr[1] ""
 
-#: src/Blocks/hub/render.php:308
+#: src/Blocks/hub/render.php:309
 msgid "Activity"
 msgstr ""
 
-#: src/Blocks/hub/render.php:309
-msgid "Your recent point activity"
+#. translators: %s: the site's singular name for points, mid-sentence (e.g. "point", or a name the owner chose)
+#: src/Blocks/hub/render.php:312
+#, php-format
+msgid "Your recent %s activity"
 msgstr ""
 
 #. translators: 1: personal challenge count, 2: community challenge count
-#: src/Blocks/hub/render.php:343
+#: src/Blocks/hub/render.php:348
 #, php-format
 msgid "%1$d personal, %2$d community"
 msgstr ""
 
 #. translators: %d: number of community challenges
-#: src/Blocks/hub/render.php:350
+#: src/Blocks/hub/render.php:355
 #, php-format
 msgid "%d community challenge"
 msgid_plural "%d community challenges"
@@ -7477,7 +7481,7 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %d: number of personal challenges
-#: src/Blocks/hub/render.php:356
+#: src/Blocks/hub/render.php:361
 #, php-format
 msgid "%d active challenge"
 msgid_plural "%d active challenges"
@@ -7485,47 +7489,47 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %s: the site's name for points, starting the sentence (e.g. "Points", or a name the owner chose)
-#: src/Blocks/hub/render.php:433
+#: src/Blocks/hub/render.php:438
 #, php-format
 msgid "%s are not being recorded for your account. Contact the site team if you think this is a mistake."
 msgstr ""
 
-#: src/Blocks/hub/render.php:457
+#: src/Blocks/hub/render.php:462
 msgid "Suggested for you"
 msgstr ""
 
-#: src/Blocks/hub/render.php:464
+#: src/Blocks/hub/render.php:469
 msgid "Let's go"
 msgstr ""
 
 #. translators: %s: currency label being converted.
-#: src/Blocks/hub/render.php:488
+#: src/Blocks/hub/render.php:493
 #, php-format
 msgid "Convert %s"
 msgstr ""
 
-#: src/Blocks/hub/render.php:491
-#: src/Blocks/hub/render.php:672
+#: src/Blocks/hub/render.php:496
+#: src/Blocks/hub/render.php:677
 msgid "Convert"
 msgstr ""
 
-#: src/Blocks/hub/render.php:500
+#: src/Blocks/hub/render.php:505
 #: src/Blocks/level-progress/render.php:176
 msgid "Current Level"
 msgstr ""
 
 #. translators: %s: next level name
-#: src/Blocks/hub/render.php:508
+#: src/Blocks/hub/render.php:513
 #, php-format
 msgid "Next: %s"
 msgstr ""
 
-#: src/Blocks/hub/render.php:523
+#: src/Blocks/hub/render.php:528
 msgid "Day Streak"
 msgstr ""
 
 #. translators: %s: longest streak number
-#: src/Blocks/hub/render.php:527
+#: src/Blocks/hub/render.php:532
 #, php-format
 msgid "Best: %s day"
 msgid_plural "Best: %s days"
@@ -7533,30 +7537,30 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %s: HTML right-arrow entity displayed inline as the "view" affordance
-#: src/Blocks/hub/render.php:557
+#: src/Blocks/hub/render.php:562
 #, php-format
 msgid "View %s"
 msgstr ""
 
-#: src/Blocks/hub/render.php:604
+#: src/Blocks/hub/render.php:609
 msgid "Close panel"
 msgstr ""
 
-#: src/Blocks/hub/render.php:623
+#: src/Blocks/hub/render.php:628
 msgid "Convert balance"
 msgstr ""
 
 #. translators: 1: balance amount, 2: currency label
-#: src/Blocks/hub/render.php:631
+#: src/Blocks/hub/render.php:636
 #, php-format
 msgid "You have %1$s %2$s available."
 msgstr ""
 
-#: src/Blocks/hub/render.php:638
+#: src/Blocks/hub/render.php:643
 msgid "Convert to"
 msgstr ""
 
-#: src/Blocks/hub/render.php:665
+#: src/Blocks/hub/render.php:670
 msgid "Amount to spend"
 msgstr ""
 
@@ -7577,7 +7581,7 @@ msgid "This Week"
 msgstr ""
 
 #: src/Blocks/leaderboard/render.php:90
-#: src/Blocks/points-history/render.php:151
+#: src/Blocks/points-history/render.php:155
 #: src/Blocks/leaderboard/edit.js:43
 msgid "Today"
 msgstr ""
@@ -7642,28 +7646,26 @@ msgstr ""
 msgid "Log in to see your level progress."
 msgstr ""
 
+#. translators: %s: the site's name for points, mid-sentence (e.g. "points", or a name the owner chose)
 #: src/Blocks/level-progress/render.php:149
-msgid "Keep earning points to unlock your first level!"
-msgstr ""
-
-#. translators: %s = points total
-#: src/Blocks/level-progress/render.php:181
 #, php-format
-msgid "%s points"
+msgid "Keep earning %s to unlock your first level!"
 msgstr ""
 
 #. translators: 1: formatted points needed to reach next level, 2: name of the next level
-#: src/Blocks/level-progress/render.php:205
+#: src/Blocks/level-progress/render.php:204
 #, php-format
 msgid "%1$s pts to %2$s"
 msgstr ""
 
-#: src/Blocks/level-progress/render.php:213
+#: src/Blocks/level-progress/render.php:212
 msgid "Max level reached!"
 msgstr ""
 
+#. translators: %s: the site's name for points, mid-sentence (e.g. "points", or a name the owner chose)
 #: src/Blocks/member-points/render.php:92
-msgid "Log in to see your points."
+#, php-format
+msgid "Log in to see your %s."
 msgstr ""
 
 #: src/Blocks/member-points/render.php:176
@@ -7676,20 +7678,24 @@ msgstr ""
 msgid "%1$s to %2$s"
 msgstr ""
 
-#: src/Blocks/points-history/render.php:90
-msgid "Log in to see your points history."
+#. translators: %s: the site's singular name for points, mid-sentence (e.g. "point", or a name the owner chose)
+#: src/Blocks/points-history/render.php:92
+#, php-format
+msgid "Log in to see your %s history."
 msgstr ""
 
-#: src/Blocks/points-history/render.php:154
+#: src/Blocks/points-history/render.php:158
 msgid "Yesterday"
 msgstr ""
 
-#: src/Blocks/points-history/render.php:161
+#: src/Blocks/points-history/render.php:165
 msgid "l, M j"
 msgstr ""
 
-#: src/Blocks/points-history/render.php:179
-msgid "No point activity yet - earn your first points by participating in the community."
+#. translators: 1: the site's singular name for points, 2: its plural, both mid-sentence (e.g. "point"/"points", or a name the owner chose)
+#: src/Blocks/points-history/render.php:185
+#, php-format
+msgid "No %1$s activity yet - earn your first %2$s by participating in the community."
 msgstr ""
 
 #: src/Blocks/redemption-store/render.php:60
@@ -7806,19 +7812,20 @@ msgstr ""
 msgid "Contribution heatmap"
 msgstr ""
 
-#: src/Blocks/streak/render.php:234
+#: src/Blocks/streak/render.php:235
 msgctxt "short date format: month and day"
 msgid "M j"
 msgstr ""
 
-#. translators: 1 = formatted date, 2 = points
-#: src/Blocks/streak/render.php:236
+#. translators: 1: a label (an action, or a short date), 2: its detail (a moderator's reason, or an amount with the site's name for points).
+#: src/Blocks/streak/render.php:237
+#: src/Engine/NotificationBridge.php:729
 #, php-format
-msgid "%1$s: %2$s points"
+msgid "%1$s: %2$s"
 msgstr ""
 
 #. translators: %s = formatted date
-#: src/Blocks/streak/render.php:237
+#: src/Blocks/streak/render.php:238
 #, php-format
 msgid "%s: No activity"
 msgstr ""
@@ -7827,48 +7834,52 @@ msgstr ""
 msgid "Log in to submit an achievement."
 msgstr ""
 
-#: src/Blocks/submit-achievement/render.php:88
-msgid "There is nothing to submit for review right now. Points for your activity are added automatically."
+#. translators: %s: the site's name for points, starting the sentence (e.g. "Points", or a name the owner chose)
+#: src/Blocks/submit-achievement/render.php:90
+#, php-format
+msgid "There is nothing to submit for review right now. %s for your activity are added automatically."
 msgstr ""
 
-#: src/Blocks/submit-achievement/render.php:106
+#: src/Blocks/submit-achievement/render.php:110
 msgid "Submitted! A reviewer will look at it soon."
 msgstr ""
 
-#: src/Blocks/submit-achievement/render.php:107
+#: src/Blocks/submit-achievement/render.php:111
 msgid "Submission failed."
 msgstr ""
 
-#: src/Blocks/submit-achievement/render.php:108
+#: src/Blocks/submit-achievement/render.php:112
 msgid "Network error."
 msgstr ""
 
-#: src/Blocks/submit-achievement/render.php:116
+#: src/Blocks/submit-achievement/render.php:120
 msgid "What did you do?"
 msgstr ""
 
-#: src/Blocks/submit-achievement/render.php:118
+#: src/Blocks/submit-achievement/render.php:122
 msgid "- pick an action -"
 msgstr ""
 
-#: src/Blocks/submit-achievement/render.php:126
+#: src/Blocks/submit-achievement/render.php:130
 msgid "Tell us about it"
 msgstr ""
 
-#: src/Blocks/submit-achievement/render.php:161
+#: src/Blocks/submit-achievement/render.php:165
 msgid "Tip: paste a media link in the optional URL field below to attach evidence."
 msgstr ""
 
-#: src/Blocks/submit-achievement/render.php:167
+#: src/Blocks/submit-achievement/render.php:171
 msgid "Link (optional)"
 msgstr ""
 
-#: src/Blocks/submit-achievement/render.php:172
+#: src/Blocks/submit-achievement/render.php:176
 msgid "Submit for review"
 msgstr ""
 
+#. translators: %s: the site's name for points, mid-sentence (e.g. "points", or a name the owner chose)
 #: src/Blocks/top-members/render.php:108
-msgid "Be the first to earn points and claim the top spot!"
+#, php-format
+msgid "Be the first to earn %s and claim the top spot!"
 msgstr ""
 
 #. translators: %s: number of badges a member holds.
@@ -7890,14 +7901,16 @@ msgstr ""
 msgid "Log in to see your year in review."
 msgstr ""
 
-#. translators: %d: the year the block shows, e.g. 2025.
+#. translators: 1: year, 2: the site's name for points, mid-sentence (e.g. "points", or a name the owner chose)
 #: src/Blocks/year-recap/render.php:131
 #, php-format
-msgid "Nothing to recap for %d: no points were earned that year."
+msgid "Nothing to recap for %1$d: no %2$s were earned that year."
 msgstr ""
 
+#. translators: %s: the site's name for points, mid-sentence (e.g. "points", or a name the owner chose)
 #: src/Blocks/year-recap/render.php:132
-msgid "Your year in review will appear here once you start earning points."
+#, php-format
+msgid "Your year in review will appear here once you start earning %s."
 msgstr ""
 
 #. translators: 1: user display name, 2: year
@@ -7912,8 +7925,10 @@ msgstr ""
 msgid "Your %d in Community"
 msgstr ""
 
+#. translators: %s: the site's name for points, as a label (e.g. "Points", or a name the owner chose)
 #: src/Blocks/year-recap/render.php:191
-msgid "Points Earned"
+#, php-format
+msgid "%s Earned"
 msgstr ""
 
 #. translators: %d = percentile (0-100)
@@ -9092,12 +9107,6 @@ msgstr ""
 
 #: src/Engine/NotificationBridge.php:726
 msgid "Submission not approved"
-msgstr ""
-
-#. translators: 1: action label, 2: the moderator's reason.
-#: src/Engine/NotificationBridge.php:729
-#, php-format
-msgid "%1$s: %2$s"
 msgstr ""
 
 #: src/Engine/NotificationBridge.php:747

@@ -164,7 +164,7 @@ BlockHooks::before(
 
 	<?php if ( empty( $wb_gam_standings ) ) : ?>
 		<?php
-		echo \WBGam\Blocks\EmptyState::body( 'cohort-rank', __( 'No standings available yet - your cohort will populate as members earn points this week.', 'wb-gamification' ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped in EmptyState.
+		echo \WBGam\Blocks\EmptyState::body( 'cohort-rank', sprintf( /* translators: %s: the site's name for points, mid-sentence (e.g. "points", or a name the owner chose) */ __( 'No standings available yet - your cohort will populate as members earn %s this week.', 'wb-gamification' ), ( new \WBGam\Services\PointTypeService() )->name_in_sentence( 2 ) ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped in EmptyState.
 		?>
 	<?php else : ?>
 		<?php
