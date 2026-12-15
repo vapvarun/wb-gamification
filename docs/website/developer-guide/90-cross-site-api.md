@@ -49,20 +49,24 @@ ApiKeyAuth::delete_key( 'wbgam_...' );
 
 Include the API key in every request to the gamification center.
 
-### Option 1: HTTP Header (recommended)
+Send the key in the `X-WB-Gam-Key` header:
 
 ```http
 GET /wp-json/wb-gamification/v1/members/42
 X-WB-Gam-Key: wbgam_AbCdEfGhIjKlMnOpQrStUvWxYz...
 ```
 
-### Option 2: Query Parameter
+A key works on this plugin's routes (`/wp-json/wb-gamification/v1/...`) only. A request that uses a key on any other WordPress route, including a batch sub-request, is refused with 403 `wb_gam_api_key_scope`.
 
-```http
-GET /wp-json/wb-gamification/v1/members/42?api_key=wbgam_AbCdEfGhIjKlMnOpQrStUvWxYz...
+The `?api_key=` query parameter stopped working in 1.7.2 because URLs are written to server logs, browser history and referrers. A remote site that cannot send a header can re-enable it with `add_filter( 'wb_gam_allow_query_api_key', '__return_true' );`.
+
+### Browser (CORS) access
+
+By default no cross-origin browser request is answered. To let a browser app on another origin call the API with a key, list its exact origin:
+
+```php
+add_filter( 'wb_gam_api_cors_origins', fn() => array( 'https://app.example.com' ) );
 ```
-
-The header approach is preferred - query params can appear in server logs.
 
 ### Authentication Priority
 

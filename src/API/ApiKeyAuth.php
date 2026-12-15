@@ -18,7 +18,8 @@
  * Two deployment modes:
  *   1. Local mode - plugin on same site, uses WordPress cookie/nonce auth.
  *   2. Standalone center mode - dedicated site, remote clients authenticate
- *      via API keys sent in the X-WB-Gam-Key header or ?api_key query param.
+ *      via API keys sent in the X-WB-Gam-Key header. A key reaches this plugin's
+ *      REST namespace only (see restrict_to_plugin_routes()).
  *
  * @package WB_Gamification
  * @since   1.0.0
@@ -41,11 +42,19 @@ defined( 'ABSPATH' ) || exit;
 final class ApiKeyAuth {
 
 	/**
+	 * True once this request was authenticated by an API key (never by a cookie).
+	 *
+	 * @var bool
+	 */
+	private static bool $key_authenticated = false;
+
+	/**
 	 * Initialize API key authentication hooks.
 	 */
 	public static function init(): void {
 		add_filter( 'rest_authentication_errors', array( __CLASS__, 'authenticate' ), 20 );
 		add_filter( 'rest_pre_dispatch', array( __CLASS__, 'set_site_context' ), 10, 3 );
+		add_filter( 'rest_request_before_callbacks', array( __CLASS__, 'restrict_to_plugin_routes' ), 1, 3 );
 
 		// Inject remote site_id into event metadata for cross-site attribution.
 		add_filter(
@@ -58,7 +67,8 @@ final class ApiKeyAuth {
 			}
 		);
 
-		// CORS headers for cross-origin API key authenticated requests.
+		// CORS for cross-origin API key requests: only origins the site owner lists, never a reflected
+		// Origin, and no credentials header (the key travels in X-WB-Gam-Key, not in a cookie).
 		add_action(
 			'rest_api_init',
 			static function () {
@@ -66,11 +76,11 @@ final class ApiKeyAuth {
 					'rest_pre_serve_request',
 					static function ( $value ) {
 						if ( ! empty( $GLOBALS['wb_gam_remote_site_id'] ) ) {
-							$origin = get_http_origin();
-							if ( $origin ) {
+							$origin = (string) get_http_origin();
+							if ( self::origin_allowed( $origin ) ) {
 								header( 'Access-Control-Allow-Origin: ' . esc_url_raw( $origin ) );
-								header( 'Access-Control-Allow-Credentials: true' );
-								header( 'Access-Control-Allow-Headers: X-WB-Gam-Key, Content-Type, Authorization, X-WP-Nonce' );
+								header( 'Vary: Origin' );
+								header( 'Access-Control-Allow-Headers: X-WB-Gam-Key, Content-Type' );
 								header( 'Access-Control-Allow-Methods: GET, POST, PUT, PATCH, DELETE, OPTIONS' );
 							}
 						}
@@ -88,7 +98,65 @@ final class ApiKeyAuth {
 	// ── Authentication ─────────────────────────────────────────────────────────
 
 	/**
-	 * Authenticate via X-WB-Gam-Key header or ?api_key query param.
+	 * Whether a browser origin may call the API with a key.
+	 *
+	 * Empty by default: a key is for servers and apps, which do not need CORS. A site that runs a
+	 * browser app on another origin lists it here.
+	 *
+	 * @since 1.7.2
+	 *
+	 * @param string $origin The request Origin header.
+	 * @return bool
+	 */
+	public static function origin_allowed( string $origin ): bool {
+		if ( '' === $origin ) {
+			return false;
+		}
+
+		/**
+		 * Origins allowed to call this plugin's REST API with an API key from a browser.
+		 *
+		 * @since 1.7.2
+		 *
+		 * @param string[] $origins Exact origins, e.g. 'https://app.example.com'. Default none.
+		 */
+		$allowed = (array) apply_filters( 'wb_gam_api_cors_origins', array() );
+
+		return in_array( $origin, $allowed, true );
+	}
+
+	/**
+	 * A key acts as the user who created it, so it may only reach this plugin's routes.
+	 *
+	 * Runs on every dispatched request, including sub-requests of /batch/v1, so a key cannot reach
+	 * /wp/v2/users or any other plugin's route, whatever its URL happens to contain.
+	 *
+	 * @since 1.7.2
+	 *
+	 * @param mixed            $response Response so far.
+	 * @param mixed            $handler  Matched route handler.
+	 * @param \WP_REST_Request $request  Request being dispatched.
+	 * @return mixed Unchanged response, or a 403 for a key request outside this plugin.
+	 */
+	public static function restrict_to_plugin_routes( $response, $handler, $request ) {
+		if ( ! self::$key_authenticated ) {
+			return $response;
+		}
+
+		$route = (string) $request->get_route();
+		if ( 0 === strpos( $route, '/wb-gamification/v1/' ) || '/wb-gamification/v1' === $route ) {
+			return $response;
+		}
+
+		return new \WP_Error(
+			'wb_gam_api_key_scope',
+			__( 'This API key can only be used with the WB Gamification API.', 'wb-gamification' ),
+			array( 'status' => 403 )
+		);
+	}
+
+	/**
+	 * Authenticate via the X-WB-Gam-Key header.
 	 *
 	 * @param \WP_Error|null|true $result Existing authentication result.
 	 * @return \WP_Error|null|true
@@ -122,6 +190,7 @@ final class ApiKeyAuth {
 		}
 
 		wp_set_current_user( (int) $row['user_id'] );
+		self::$key_authenticated = true;
 
 		if ( ! empty( $row['site_id'] ) ) {
 			$GLOBALS['wb_gam_remote_site_id'] = sanitize_text_field( (string) $row['site_id'] );
@@ -360,7 +429,7 @@ final class ApiKeyAuth {
 	}
 
 	/**
-	 * Extract the API key from request headers or query params.
+	 * Extract the API key from the X-WB-Gam-Key header.
 	 */
 	private static function get_key_from_request(): string {
 		if ( function_exists( 'getallheaders' ) ) {
@@ -379,7 +448,19 @@ final class ApiKeyAuth {
 			return sanitize_text_field( wp_unslash( (string) $_SERVER['HTTP_X_WB_GAM_KEY'] ) );
 		}
 
-		// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- API key auth, not a form submission.
-		return isset( $_GET['api_key'] ) ? sanitize_text_field( wp_unslash( (string) $_GET['api_key'] ) ) : '';
+		/**
+		 * Accept the key from ?api_key= too (off since 1.7.2: URLs are written to server logs, browser
+		 * history and referrers, so a key in a URL leaks). For a remote site that cannot send a header.
+		 *
+		 * @since 1.7.2
+		 *
+		 * @param bool $allow Default false.
+		 */
+		if ( apply_filters( 'wb_gam_allow_query_api_key', false ) ) {
+			// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- API key auth, not a form submission.
+			return isset( $_GET['api_key'] ) ? sanitize_text_field( wp_unslash( (string) $_GET['api_key'] ) ) : '';
+		}
+
+		return '';
 	}
 }

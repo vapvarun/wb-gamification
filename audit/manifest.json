@@ -9129,8 +9129,8 @@
         "methods": [
           "POST"
         ],
-        "permission": "EventsController::manage_members_permissions_check",
-        "callback": "src/API/EventsController.php:324"
+        "permission": "EventsController::import_permissions_check",
+        "callback": "src/API/EventsController.php:343"
       },
       {
         "route": "/wb-gamification/v1/import/sources",
@@ -11743,6 +11743,33 @@
       "purpose": "Whether WB Gamification writes its own BuddyPress bell rows (default: BP Notifications active and BuddyNext not active).",
       "fired_at": [
         "src/Integrations/BuddyPressNotifications.php:77"
+      ],
+      "consumed_by": []
+    },
+    {
+      "name": "wb_gam_prune_protected_actions",
+      "type": "filter",
+      "purpose": "Action ids whose points-ledger rows the pruner must keep (an add-on that counts rows). Once-only, per-object and badge-counted actions are already protected.",
+      "fired_at": [
+        "src/Engine/LogPruner.php:186"
+      ],
+      "consumed_by": []
+    },
+    {
+      "name": "wb_gam_allow_query_api_key",
+      "type": "filter",
+      "purpose": "Accept the API key from ?api_key= (off by default since 1.7.2; URLs leak into logs and referrers).",
+      "fired_at": [
+        "src/API/ApiKeyAuth.php:459"
+      ],
+      "consumed_by": []
+    },
+    {
+      "name": "wb_gam_api_cors_origins",
+      "type": "filter",
+      "purpose": "Exact browser origins allowed to call the REST API with an API key. Default none.",
+      "fired_at": [
+        "src/API/ApiKeyAuth.php:123"
       ],
       "consumed_by": []
     }

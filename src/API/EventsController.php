@@ -124,7 +124,7 @@ class EventsController extends WP_REST_Controller {
 				array(
 					'methods'             => WP_REST_Server::CREATABLE,
 					'callback'            => array( $this, 'import_items' ),
-					'permission_callback' => array( $this, 'manage_members_permissions_check' ),
+					'permission_callback' => array( $this, 'import_permissions_check' ),
 					'args'                => array(
 						'events' => array(
 							'required'    => true,
@@ -309,6 +309,25 @@ class EventsController extends WP_REST_Controller {
 	}
 
 	/**
+	 * Importing history writes points straight into the ledger, so it needs the cap that awards points.
+	 *
+	 * `wb_gam_manage_members` is a roster / moderation role and must not be able to mint points.
+	 *
+	 * @param WP_REST_Request|null $request Full request.
+	 * @return true|WP_Error
+	 */
+	public function import_permissions_check( $request ): bool|WP_Error { // phpcs:ignore Generic.CodeAnalysis.UnusedFunctionParameter.Found -- permission_callback signature.
+		if ( \WBGam\Engine\Capabilities::user_can( 'wb_gam_award_manual' ) ) {
+			return true;
+		}
+		return new WP_Error(
+			'rest_forbidden',
+			__( 'You are not allowed to import points history.', 'wb-gamification' ),
+			array( 'status' => is_user_logged_in() ? 403 : 401 )
+		);
+	}
+
+	/**
 	 * Bulk-import historical events (competitor migration / backfill).
 	 *
 	 * Each row may carry: action_id (required), user_id (required), object_id,
@@ -372,8 +391,9 @@ class EventsController extends WP_REST_Controller {
 	/**
 	 * Sanitize the metadata object.
 	 *
-	 * Only allows scalar values, strips keys with potentially sensitive names,
-	 * and truncates strings to 500 characters.
+	 * Only allows scalar values, strips keys with potentially sensitive names and the
+	 * engine's own control keys (`_*`, `points`, `point_type`), and truncates strings to
+	 * 500 characters.
 	 *
 	 * @param mixed $meta Raw metadata value from the request.
 	 * @return array Sanitized key/value metadata array.
@@ -388,6 +408,12 @@ class EventsController extends WP_REST_Controller {
 
 		foreach ( $meta as $k => $v ) {
 			$k = sanitize_key( (string) $k );
+
+			// Engine control keys are never client input: `_`-prefixed keys (import mode, dynamic
+			// points, remote site id) and the points a member would be paid.
+			if ( str_starts_with( $k, '_' ) || in_array( $k, array( 'points', 'point_type' ), true ) ) {
+				continue;
+			}
 
 			// Drop blocked keys.
 			foreach ( $blocked_keys as $blocked ) {
