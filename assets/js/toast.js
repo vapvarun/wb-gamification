@@ -205,7 +205,8 @@
 		}
 
 		if ( sum.welcome ) {
-			body = toastI18n( 'welcome', 'Welcome aboard!' ) + ( sum.welcome.detail ? ' ' + sum.welcome.detail : '' );
+			// The title carries the badge count; the body names the badges, as it does for any later award.
+			body = toastI18n( 'welcome', 'Welcome aboard!' ) + ( sum.welcome.detail ? ' ' + sum.welcome.detail : '' ) + ( sum.badges.length ? ' ' + sum.badges.join( ', ' ) : '' );
 		} else if ( 1 === sum.singles.length || ( ! sum.total && 1 === others ) ) {
 			var only = sum.singles.filter( function ( t ) { return 'points' !== t.type; } )[ 0 ] || sum.singles[ 0 ];
 			body = only.detail || '';
