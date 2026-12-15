@@ -224,6 +224,31 @@ class WeeklyScheduleTest extends TestCase {
 	}
 
 	#[Test]
+	public function the_converted_run_survives_the_next_request_east_of_utc(): void {
+		$this->zone( 'Asia/Kolkata' ); // Monday 00:05 IST is Sunday 18:35 UTC: already past at 20:00 UTC.
+		$this->cron[] = array( strtotime( '2026-07-20 00:05:00 UTC' ), 'wb_gam_cohort_assign', 'weekly' );
+		$this->now    = strtotime( '2026-07-19 20:00:00 UTC' );
+
+		WeeklySchedule::ensure( 'wb_gam_cohort_assign' ); // First request converts.
+		WeeklySchedule::ensure( 'wb_gam_cohort_assign' ); // Any later request must leave it alone.
+		WeeklySchedule::ensure( 'wb_gam_cohort_assign' );
+
+		$this->assertSame( array( strtotime( '2026-07-20 00:05:00 UTC' ) ), $this->pending( 'wb_gam_cohort_assign' ), 'This week\'s run must still happen, once.' );
+	}
+
+	#[Test]
+	public function the_converted_run_is_moved_to_the_site_slot_when_that_is_the_same_week_west_of_utc(): void {
+		$this->zone( 'America/New_York' );
+		$this->cron[] = array( strtotime( '2026-07-20 08:30:00 UTC' ), 'wb_gam_weekly_email', 'weekly' );
+		$this->now    = strtotime( '2026-07-19 20:00:00 UTC' );
+
+		WeeklySchedule::ensure( 'wb_gam_weekly_email' );
+		WeeklySchedule::ensure( 'wb_gam_weekly_email' );
+
+		$this->assertSame( array( strtotime( '2026-07-20 12:30:00 UTC' ) ), $this->pending( 'wb_gam_weekly_email' ), 'One run, at 08:30 New York.' );
+	}
+
+	#[Test]
 	public function a_job_that_was_never_armed_is_not_started_by_the_upgrade(): void {
 		WeeklySchedule::ensure_all();
 

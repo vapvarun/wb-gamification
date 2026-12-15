@@ -151,6 +151,11 @@ final class WeeklySchedule {
 		// A run still in the future at a different slot (the site zone or the slot filter changed): move it.
 		// A run in the past is left alone, an overdue run must still happen.
 		if ( $last > Clock::now() && $last !== $slot ) {
+			// A new slot a week or more away means this week's run is still ahead and its site slot has just
+			// passed (east of UTC, or a zone change late in the week): keep that run, it is the one members expect.
+			if ( abs( $slot - $last ) >= 3 * DAY_IN_SECONDS && false !== wp_next_scheduled( $hook ) ) {
+				return;
+			}
 			wp_unschedule_event( $last, $hook );
 		}
 
