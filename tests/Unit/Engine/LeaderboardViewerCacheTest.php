@@ -63,6 +63,7 @@ class LeaderboardViewerCacheTest extends TestCase {
 		Functions\when( 'wp_json_encode' )->alias( static fn( $v ) => json_encode( $v ) );
 		Functions\when( 'wp_list_pluck' )->alias( static fn( $list, $field ) => array_column( $list, $field ) );
 		Functions\when( 'cache_users' )->justReturn( null );
+		Functions\when( 'get_user_meta' )->justReturn( '' ); // get_user_rank() asks whether the member is excluded; these members are not.
 		Functions\when( 'get_avatar_url' )->justReturn( '' );
 
 		Filters\expectApplied( 'wb_gam_leaderboard_scope_user_ids' )->zeroOrMoreTimes()->andReturnUsing(

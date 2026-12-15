@@ -841,6 +841,13 @@ final class LeaderboardEngine {
 	): array {
 		global $wpdb;
 
+		// An excluded member is on no board, so they hold no rank: the Hub card, the drawer and
+		// /leaderboard/me all read this one answer (Basecamp 10574883850). The check is an option plus
+		// two cached lookups, so it comes before any query or cache key.
+		if ( PointsEngine::is_excluded_user( $user_id ) ) {
+			return self::unranked();
+		}
+
 		// Resolve the currency once so cache key + queries match.
 		$resolved_type = ( new \WBGam\Services\PointTypeService() )->resolve( $point_type ?: null );
 

@@ -240,6 +240,19 @@ final class CohortEngine {
 		$week_start = Clock::site_cutoff( 'monday this week' );
 		$active_of  = Clock::site_cutoff( '-4 weeks' );
 
+		// Excluded members are in no league: drop any row they already hold this week (excluded after the
+		// cohorts were drawn), and leave them out of the draw below (Basecamp 10574883850). The fragment is
+		// the same one every board uses, so "excluded" means one thing everywhere.
+		[ $keep_sql, $keep_values ] = PointsEngine::exclusion_sql( 'cm' );
+		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.InterpolatedNotPrepared
+		$wpdb->query(
+			$wpdb->prepare(
+				"DELETE cm FROM {$wpdb->prefix}wb_gam_cohort_members cm WHERE cm.week = %s AND NOT ( 1 = 1 {$keep_sql} )", // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared
+				array_merge( array( $week ), $keep_values )
+			)
+		);
+		[ $excl_sql, $excl_values ] = PointsEngine::exclusion_sql( 'p' );
+
 		// ONE query: active members, their tier, and their points this week.
 		//
 		// Cohort assignment needs a GLOBAL ranking - every active member sorted
@@ -273,10 +286,9 @@ final class CohortEngine {
 				   LEFT JOIN {$wpdb->usermeta} um
 				          ON um.user_id = p.user_id
 				         AND um.meta_key = 'wb_gam_league_tier'
-				  WHERE p.created_at >= %s
+				  WHERE p.created_at >= %s {$excl_sql}
 				  GROUP BY p.user_id, um.meta_value",
-				$week_start,
-				$active_of
+				array_merge( array( $week_start, $active_of ), $excl_values )
 			),
 			ARRAY_A
 		);
@@ -407,15 +419,16 @@ final class CohortEngine {
 			return;
 		}
 
-		// TWO queries for the whole page, not two per cohort.
-		$ph = implode( ',', array_fill( 0, count( $cohort_ids ), '%s' ) );
+		// TWO queries for the whole page, not two per cohort. Excluded members neither move nor count.
+		[ $promo_excl_sql, $promo_excl_values ] = PointsEngine::exclusion_sql( 'cm' );
+		$ph                                    = implode( ',', array_fill( 0, count( $cohort_ids ), '%s' ) );
 		// phpcs:disable WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- $ph is implode of '%s' placeholders.
 		$rows = $wpdb->get_results(
 			$wpdb->prepare(
-				"SELECT cohort_id, user_id, tier FROM {$table}
-				  WHERE cohort_id IN ({$ph})
-				  ORDER BY cohort_id, user_id",
-				$cohort_ids
+				"SELECT cm.cohort_id, cm.user_id, cm.tier FROM {$table} cm
+				  WHERE cm.cohort_id IN ({$ph}) {$promo_excl_sql}
+				  ORDER BY cm.cohort_id, cm.user_id",
+				array_merge( $cohort_ids, $promo_excl_values )
 			),
 			ARRAY_A
 		);
@@ -702,6 +715,11 @@ final class CohortEngine {
 	public static function get_user_standing( int $user_id ): ?array {
 		global $wpdb;
 
+		// An excluded member is in no league (Basecamp 10574883850).
+		if ( PointsEngine::is_excluded_user( $user_id ) ) {
+			return null;
+		}
+
 		$week = Clock::site_week();
 		$row  = $wpdb->get_row(
 			$wpdb->prepare(
@@ -719,17 +737,17 @@ final class CohortEngine {
 
 		$week_start = Clock::site_cutoff( 'monday this week' );
 
-		// Get all cohort members with their week pts.
-		$members = $wpdb->get_results(
+		// Get all cohort members with their week pts, leaving out anyone excluded since the draw.
+		[ $excl_sql, $excl_values ] = PointsEngine::exclusion_sql( 'cm' );
+		$members                    = $wpdb->get_results(
 			$wpdb->prepare(
 				"SELECT cm.user_id, u.display_name,
 				        COALESCE((SELECT SUM(p.points) FROM {$wpdb->prefix}wb_gam_points p WHERE p.user_id = cm.user_id AND p.created_at >= %s AND p.is_spend = 0), 0) AS week_pts
 				   FROM {$wpdb->prefix}wb_gam_cohort_members cm
 				   JOIN {$wpdb->users} u ON u.ID = cm.user_id
-				  WHERE cm.cohort_id = %s
+				  WHERE cm.cohort_id = %s {$excl_sql}
 				  ORDER BY week_pts DESC",
-				$week_start,
-				$row['cohort_id']
+				array_merge( array( $week_start, $row['cohort_id'] ), $excl_values )
 			),
 			ARRAY_A
 		) ?: array();
