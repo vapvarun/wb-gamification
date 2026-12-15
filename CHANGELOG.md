@@ -4,6 +4,34 @@ All notable changes to **WB Gamification** are documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.7.2] - 2026-12-16
+
+### Added
+
+- Each member can choose the time zone their times are shown in (Profile, Show times in); the default stays the site's time zone.
+- Weekly jobs (recap email, nudge, leagues, expiry and retention checks) run at the site's local time, movable with `wb_gam_weekly_job_slot`.
+- REST and webhook dates also come as an ISO 8601 field ending in Z (for example `created_at_iso`).
+- Filters `wb_gam_display_timezone`, `wb_gam_weekly_job_slot`, `wb_gam_api_cors_origins` and `wb_gam_allow_query_api_key`.
+
+### Changed
+
+- A member's balance is kept apart from the points history, so pruning old history never lowers it or refuses a redemption.
+- History pruning is off by default; when on, it keeps records that still count toward a badge or a once-only reward. A retention saved as exactly 6 months by an older form is reset once to keep everything.
+- The leaderboard snapshot skips quiet periods, and every background job runs in one Action Scheduler group.
+- Challenge windows, the privacy export and badge images use the site's calendar; everything else follows the viewer's time zone.
+
+### Fixed
+
+- Levels and the all-time board count members whose older history had already been pruned.
+- Two spends by the same member at the same moment can no longer deadlock or be refused wrongly.
+- Deactivating the plugin no longer cancels queued points, webhooks or emails.
+- Upgrading no longer starts weekly emails or leagues on sites that never had them, and never doubles or skips the week it lands in.
+
+### Security
+
+- API keys can only call this plugin's routes, are read from the `X-WB-Gam-Key` header only, and cross-origin calls are limited to origins the owner allows.
+- Importing events needs the "award points manually" capability, and event metadata sent over REST can no longer set its own point value.
+
 ## [1.7.1] - 2026-12-03
 
 ### Added

@@ -42,6 +42,13 @@ class EarnedFloorRepairTest extends TestCase {
 	 */
 	private array $options = array();
 
+	/**
+	 * Range ends the fake database reports, in order.
+	 *
+	 * @var array<int, int|null>
+	 */
+	private array $bounds = array();
+
 	protected function setUp(): void {
 		parent::setUp();
 		Monkey\setUp();
@@ -74,11 +81,17 @@ class EarnedFloorRepairTest extends TestCase {
 		$wpdb         = Mockery::mock();
 		$wpdb->prefix = 'wp_';
 		$wpdb->shouldReceive( 'prepare' )->andReturnUsing( static fn( $q, ...$a ) => $q . ' /* ' . implode( ',', array_map( 'strval', $a ) ) . ' */' );
+		$this->bounds = array( 5000, 9000, null ); // Range ends the keyset walk finds, then nothing left.
+		$wpdb->shouldReceive( 'get_var' )->andReturnUsing(
+			function ( $q ) {
+				$this->sql[] = $q;
+				return array_shift( $this->bounds );
+			}
+		);
 		$wpdb->shouldReceive( 'query' )->andReturnUsing(
 			function ( $q ) {
 				$this->sql[] = $q;
-				// First chunk is full (more to do), second is empty (done).
-				return count( $this->sql ) === 1 ? 5000 : 0;
+				return 1;
 			}
 		);
 	}
@@ -93,21 +106,23 @@ class EarnedFloorRepairTest extends TestCase {
 	}
 
 	#[Test]
-	public function it_only_ever_raises_earned_up_to_total(): void {
+	public function it_only_ever_raises_earned_up_to_total_one_key_range_at_a_time(): void {
 		$this->run_step();
 
-		$this->assertNotEmpty( $this->sql );
-		foreach ( $this->sql as $q ) {
-			$this->assertMatchesRegularExpression( '/SET\s+earned\s*=\s*total\s+WHERE\s+earned\s*<\s*total/i', $q, 'The repair may only lift earned to total.' );
-			$this->assertStringContainsString( 'LIMIT', $q, 'Chunked: a 100k-member table is never one statement.' );
+		$updates = array_values( array_filter( $this->sql, static fn( $q ) => 0 === strpos( ltrim( $q ), 'UPDATE' ) ) );
+		$this->assertCount( 2, $updates, 'One UPDATE per key range found.' );
+		foreach ( $updates as $q ) {
+			$this->assertMatchesRegularExpression( '/SET\s+earned\s*=\s*total\s+WHERE\s+user_id\s*>\s*%d\s+AND\s+user_id\s*<=\s*%d\s+AND\s+earned\s*<\s*total/i', $q, 'The repair may only lift earned to total, and only inside a primary-key range: an unbounded predicate rescans the whole table on every chunk.' );
 		}
+		$this->assertStringContainsString( '/* 0,5000 */', $updates[0], 'First range starts at 0.' );
+		$this->assertStringContainsString( '/* 5000,9000 */', $updates[1], 'Each range starts where the last ended.' );
 	}
 
 	#[Test]
-	public function it_repeats_until_a_chunk_changes_nothing_then_marks_itself_done(): void {
+	public function it_walks_to_the_end_then_marks_itself_done(): void {
 		$this->run_step();
 
-		$this->assertCount( 2, $this->sql );
+		$this->assertEmpty( $this->bounds, 'Walked until the keyset ran out.' );
 		$this->assertNotEmpty( $this->options['wb_gam_feature_earned_floor_v1'] ?? '', 'Done flag must be set so it runs once.' );
 	}
 

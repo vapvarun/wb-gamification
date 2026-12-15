@@ -4,7 +4,7 @@ Tags: gamification, points, badges, leaderboard, buddypress
 Requires at least: 6.5
 Tested up to: 7.1
 Requires PHP: 8.1
-Stable tag: 1.7.1
+Stable tag: 1.7.2
 License: GPL-2.0+
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -40,7 +40,7 @@ The engine awards points automatically when members perform actions on your site
 * **Toast Notifications** - Real-time popups (bottom-center by default, placement set in Settings > Realtime) when members earn points, badges, or level up. 6 notification types with auto-dismiss. Promise-based confirm modals replace native browser dialogs (a11y-friendly).
 * **Analytics Dashboard** - 6 KPI cards, top actions, top earners, daily points sparkline. Period selector (7/30/90 days).
 * **WP-CLI Commands** - `points award`, `member status`, `actions list`, `logs prune`, `export user`, `qa seed_pages`, `doctor` readiness check, plus a release-zip builder.
-* **Developer Hooks** - 96 action hooks and 96 filter hooks for extending every write path. Every REST endpoint fires `before_*` filters (return WP_Error to abort) and `after_*` actions.
+* **Developer Hooks** - 97 action hooks and 106 filter hooks for extending every write path. Every REST endpoint fires `before_*` filters (return WP_Error to abort) and `after_*` actions.
 * **Cohort Leagues** - Duolingo-style weekly competitions with promotion/demotion percentages and per-cohort leaderboards.
 * **Community Challenges** - Team goals with global progress (Pokemon GO model). Members contribute to a shared counter; everyone earns when the target is hit.
 * **Redemption Store** - Members spend points on rewards. Built-in support for custom rewards (your hook), WooCommerce coupons, and Wbcom Credits SDK.
@@ -146,6 +146,26 @@ Daily caps, weekly caps and per-action cooldowns are enforced silently. A member
 Since 1.6.4 a badge is private until the member shares it, so links published before the upgrade stop resolving until the member presses Share on their badge board. That is what stops strangers enumerating badge pages by guessing IDs. If you deliberately run an open community and want the old links working again, `wp wb-gamification share grandfather` publishes every existing badge in one pass, and `wp wb-gamification share reset` makes them private again.
 
 == Changelog ==
+
+= 1.7.2 - December 2026 =
+
+A member's balance can no longer be lowered by pruning, times follow where each member is, and background work is lighter.
+
+* New      - Each member can choose the time zone their times are shown in (Profile, Show times in); the default stays your site's time zone.
+* New      - Weekly jobs (recap email, nudge, leagues, expiry and retention checks) run at your site's local time, and `wb_gam_weekly_job_slot` moves any of them.
+* New      - REST and webhook dates also come as an ISO 8601 field ending in Z (for example `created_at_iso`).
+* Improve  - A member's balance is kept apart from the points history, so pruning old history never lowers it or refuses a redemption.
+* Improve  - History pruning is off by default, and when you turn it on it keeps records that still count toward a badge or a once-only reward.
+* Improve  - A retention setting saved as exactly 6 months by an older settings form is reset once to keep everything; any other value is kept.
+* Improve  - The leaderboard snapshot skips quiet periods, and every background job now runs in one Action Scheduler group.
+* Improve  - Challenge windows, the privacy export and badge images use your site's calendar; everything else follows the viewer's time zone.
+* Fix      - Levels and the all-time board now count members whose older history had already been pruned.
+* Fix      - Two spends by the same member at the same moment can no longer deadlock or be refused wrongly.
+* Fix      - Deactivating the plugin no longer cancels queued points, webhooks or emails.
+* Fix      - Upgrading no longer starts weekly emails or leagues on sites that never had them, and never doubles or skips the week it lands in.
+* Security - API keys can only call this plugin's routes, are read from the `X-WB-Gam-Key` header only, and cross-origin calls are limited to origins you allow with `wb_gam_api_cors_origins`.
+* Security - Importing events needs the "award points manually" capability, and event metadata sent over REST can no longer set its own point value.
+* Dev      - New filters `wb_gam_display_timezone`, `wb_gam_weekly_job_slot`, `wb_gam_api_cors_origins` and `wb_gam_allow_query_api_key` (returns true to accept the old `?api_key=` URL form).
 
 = 1.7.1 - December 2026 =
 

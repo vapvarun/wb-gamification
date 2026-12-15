@@ -199,9 +199,9 @@ final class DbUpgrader {
 	 * off the board. `total = earned - spent`, so `earned >= total` always: lifting `earned` to `total`
 	 * is a lower bound. It can never credit more than the member earned, and it never lowers anything.
 	 *
-	 * Bounded: each statement touches at most 5000 rows and rows leave the predicate as they are fixed,
-	 * so the loop ends. No index serves `earned < total`, so each pass scans the table; that is why a
-	 * lock option keeps concurrent requests from each running the whole loop, and why it runs once.
+	 * Bounded: it walks the primary key in ranges of at most 5000 rows, so each statement reads only its own
+	 * slice and the whole pass is linear in the table. A lock option keeps concurrent requests from each
+	 * running it, and the done flag makes it run once.
 	 *
 	 * @since 1.7.2
 	 */
@@ -224,10 +224,19 @@ final class DbUpgrader {
 		global $wpdb;
 		$totals = $wpdb->prefix . 'wb_gam_user_totals';
 
+		// Walk the primary key in ranges of at most 5000 rows. An unbounded `WHERE earned < total ... LIMIT`
+		// has no index to use, so every chunk rescanned the table from the start (quadratic on a big site).
+		$cursor = 0;
 		do {
 			// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.InterpolatedNotPrepared
-			$changed = (int) $wpdb->query( $wpdb->prepare( "UPDATE `{$totals}` SET earned = total WHERE earned < total LIMIT %d", 5000 ) );
-		} while ( 5000 === $changed );
+			$upper = (int) $wpdb->get_var( $wpdb->prepare( "SELECT MAX(user_id) FROM ( SELECT user_id FROM `{$totals}` WHERE user_id > %d ORDER BY user_id LIMIT %d ) r", $cursor, 5000 ) );
+			if ( $upper <= $cursor ) {
+				break;
+			}
+			// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.InterpolatedNotPrepared
+			$wpdb->query( $wpdb->prepare( "UPDATE `{$totals}` SET earned = total WHERE user_id > %d AND user_id <= %d AND earned < total", $cursor, $upper ) );
+			$cursor = $upper;
+		} while ( true );
 
 		update_option( $flag_key, gmdate( 'Y-m-d H:i:s' ), false );
 		delete_option( $lock_key );

@@ -3,7 +3,7 @@
   "plugin": {
     "slug": "wb-gamification",
     "name": "WB Gamification",
-    "version": "1.7.1",
+    "version": "1.7.2",
     "namespace": "WBGam\\",
     "main_file": "wb-gamification.php",
     "extends": null,
@@ -28,9 +28,9 @@
     "frontend_css_files": 47,
     "frontend_js_files": 60,
     "php_file_count": 202,
-    "integrations": 26,
+    "integrations": 27,
     "integration_triggers_total": 126,
-    "integration_adapter_classes": 11
+    "integration_adapter_classes": 12
   },
   "namespaces": {
     "rest": "wb-gamification/v1"
