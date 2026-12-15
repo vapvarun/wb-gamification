@@ -122,7 +122,8 @@ final class ApiKeyAuth {
 		 */
 		$allowed = (array) apply_filters( 'wb_gam_api_cors_origins', array() );
 
-		return in_array( $origin, $allowed, true );
+		// Core already knows this site's own origins (home, admin, and the `allowed_http_origins` filter).
+		return in_array( $origin, $allowed, true ) || (bool) is_allowed_http_origin( $origin );
 	}
 
 	/**
@@ -144,7 +145,8 @@ final class ApiKeyAuth {
 		}
 
 		$route = (string) $request->get_route();
-		if ( 0 === strpos( $route, '/wb-gamification/v1/' ) || '/wb-gamification/v1' === $route ) {
+		// /batch/v1 itself is only a carrier: each sub-request is dispatched on its own and meets this check.
+		if ( 0 === strpos( $route, '/wb-gamification/v1/' ) || '/wb-gamification/v1' === $route || '/batch/v1' === $route ) {
 			return $response;
 		}
 
@@ -269,15 +271,17 @@ final class ApiKeyAuth {
 		return array_map(
 			static function ( array $row ): array {
 				return array(
-					'id'         => (int) $row['id'],
-					'label'      => (string) $row['label'],
-					'user_id'    => (int) $row['user_id'],
-					'site_id'    => (string) ( $row['site_id'] ?? '' ),
-					'key_prefix' => (string) $row['key_prefix'],
-					'key_suffix' => (string) $row['key_suffix'],
-					'is_active'  => (int) $row['is_active'],
-					'created_at' => (string) $row['created_at'],
-					'last_used'  => $row['last_used'] ? (string) $row['last_used'] : null,
+					'id'             => (int) $row['id'],
+					'label'          => (string) $row['label'],
+					'user_id'        => (int) $row['user_id'],
+					'site_id'        => (string) ( $row['site_id'] ?? '' ),
+					'key_prefix'     => (string) $row['key_prefix'],
+					'key_suffix'     => (string) $row['key_suffix'],
+					'is_active'      => (int) $row['is_active'],
+					'created_at'     => (string) $row['created_at'],
+					'last_used'      => $row['last_used'] ? (string) $row['last_used'] : null,
+					'created_at_iso' => \WBGam\Engine\Clock::iso( (string) $row['created_at'] ),
+					'last_used_iso'  => \WBGam\Engine\Clock::iso( (string) ( $row['last_used'] ?? '' ) ),
 				);
 			},
 			$rows

@@ -372,6 +372,7 @@ final class Installer {
 			leaderboard_opt_out   TINYINT(1)      DEFAULT 0,
 			show_rank             TINYINT(1)      DEFAULT 1,
 			notification_mode     VARCHAR(20)     DEFAULT 'smart',
+			timezone              VARCHAR(64)     NOT NULL DEFAULT '',
 			PRIMARY KEY (user_id),
 			KEY idx_opt_out (leaderboard_opt_out)
 		) $charset;"

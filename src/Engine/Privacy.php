@@ -414,7 +414,7 @@ final class Privacy {
 			// Member preferences.
 			$prefs = $wpdb->get_row(
 				$wpdb->prepare(
-					"SELECT leaderboard_opt_out, show_rank, notification_mode FROM {$wpdb->prefix}wb_gam_member_prefs WHERE user_id = %d",
+					"SELECT * FROM {$wpdb->prefix}wb_gam_member_prefs WHERE user_id = %d",
 					$user_id
 				),
 				ARRAY_A
@@ -437,6 +437,10 @@ final class Privacy {
 						array(
 							'name'  => __( 'Notification Mode', 'wb-gamification' ),
 							'value' => $prefs['notification_mode'],
+						),
+						array(
+							'name'  => __( 'Time zone for times shown to me', 'wb-gamification' ),
+							'value' => '' !== (string) ( $prefs['timezone'] ?? '' ) ? $prefs['timezone'] : __( 'The site\'s time zone', 'wb-gamification' ),
 						),
 					),
 				);
@@ -811,6 +815,6 @@ final class Privacy {
 	 * @return string
 	 */
 	private static function site_time( $utc ): string {
-		return is_string( $utc ) && '' !== $utc ? get_date_from_gmt( $utc ) : '';
+		return is_string( $utc ) && '' !== $utc ? Clock::site_label( $utc, '', 'Y-m-d H:i:s' ) : '';
 	}
 }

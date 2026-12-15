@@ -579,10 +579,10 @@ final class PointsEngine {
 	 */
 	public static function ensure_total_row( int $user_id, string $type ): void {
 		global $wpdb;
-		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- Primary-key insert-if-absent on the plugin's own table.
+		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- Primary-key insert-if-absent on the plugin's own table. ON DUPLICATE KEY (not INSERT IGNORE) takes the exclusive row lock at once; INSERT IGNORE takes a shared lock, and two concurrent debits then deadlock on the FOR UPDATE that follows.
 		$wpdb->query(
 			$wpdb->prepare(
-				"INSERT IGNORE INTO {$wpdb->prefix}wb_gam_user_totals (user_id, point_type, total, earned) VALUES (%d, %s, 0, 0)", // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared
+				"INSERT IGNORE INTO {$wpdb->prefix}wb_gam_user_totals (user_id, point_type, total, earned) VALUES (%d, %s, 0, 0) ON DUPLICATE KEY UPDATE total = total", // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared
 				$user_id,
 				$type
 			)

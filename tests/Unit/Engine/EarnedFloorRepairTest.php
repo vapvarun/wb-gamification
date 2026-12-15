@@ -54,6 +54,22 @@ class EarnedFloorRepairTest extends TestCase {
 				return true;
 			}
 		);
+		defined( 'MINUTE_IN_SECONDS' ) || define( 'MINUTE_IN_SECONDS', 60 );
+		Functions\when( 'add_option' )->alias(
+			function ( $k, $v ) {
+				if ( array_key_exists( $k, $this->options ) ) {
+					return false;
+				}
+				$this->options[ $k ] = $v;
+				return true;
+			}
+		);
+		Functions\when( 'delete_option' )->alias(
+			function ( $k ) {
+				unset( $this->options[ $k ] );
+				return true;
+			}
+		);
 		global $wpdb;
 		$wpdb         = Mockery::mock();
 		$wpdb->prefix = 'wp_';
@@ -100,5 +116,20 @@ class EarnedFloorRepairTest extends TestCase {
 		$this->options['wb_gam_feature_earned_floor_v1'] = '1';
 		$this->run_step();
 		$this->assertSame( array(), $this->sql );
+	}
+
+	#[Test]
+	public function a_second_request_does_not_repeat_the_work_while_the_first_runs(): void {
+		$this->options['wb_gam_earned_floor_lock'] = time();
+		$this->run_step();
+		$this->assertSame( array(), $this->sql );
+	}
+
+	#[Test]
+	public function a_lock_left_by_a_dead_request_is_taken_over_and_released(): void {
+		$this->options['wb_gam_earned_floor_lock'] = time() - 3600;
+		$this->run_step();
+		$this->assertNotEmpty( $this->sql );
+		$this->assertArrayNotHasKey( 'wb_gam_earned_floor_lock', $this->options );
 	}
 }

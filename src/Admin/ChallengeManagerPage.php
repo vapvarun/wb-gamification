@@ -314,8 +314,8 @@ final class ChallengeManagerPage {
 									<td>
 										<?php
 										// Stored in UTC; show the owner's site date.
-										$start = ! empty( $c['starts_at'] ) ? get_date_from_gmt( $c['starts_at'], 'Y-m-d' ) : '-';
-										$end   = ! empty( $c['ends_at'] ) ? get_date_from_gmt( $c['ends_at'], 'Y-m-d' ) : '-';
+										$start = \WBGam\Engine\Clock::site_label( (string) ( $c['starts_at'] ?? '' ), '-', 'Y-m-d' );
+										$end   = \WBGam\Engine\Clock::site_label( (string) ( $c['ends_at'] ?? '' ), '-', 'Y-m-d' );
 										echo esc_html( $start . ' → ' . $end );
 										?>
 									</td>

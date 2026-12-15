@@ -21,6 +21,14 @@ defined( 'ABSPATH' ) || exit;
 final class SchedulingContext {
 
 	/**
+	 * The one Action Scheduler group every job of this plugin uses (Tools > Scheduled Actions shows them
+	 * together, filterable by this group).
+	 *
+	 * @since 1.7.2
+	 */
+	public const GROUP = 'wb-gamification';
+
+	/**
 	 * Is this a request where recurring schedules should be checked and armed?
 	 *
 	 * @return bool

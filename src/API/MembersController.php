@@ -351,6 +351,11 @@ class MembersController extends WP_REST_Controller {
 							'type' => 'string',
 							'enum' => \WBGam\Engine\MemberPrefs::NOTIFICATION_MODES,
 						),
+						'timezone'            => array(
+							'type'              => 'string',
+							'description'       => 'Zone the member sees times in (e.g. Asia/Kolkata, +05:30); empty follows the site.',
+							'validate_callback' => static fn( $value ) => '' === (string) $value || '' !== \WBGam\Engine\MemberPrefs::normalize_timezone( (string) $value ),
+						),
 					),
 				),
 			)
@@ -1126,6 +1131,7 @@ class MembersController extends WP_REST_Controller {
 				'show_rank'           => (bool) $prefs['show_rank'],
 				'leaderboard_opt_out' => (bool) $prefs['leaderboard_opt_out'],
 				'notification_mode'   => $prefs['notification_mode'],
+				'timezone'            => $prefs['timezone'],
 			);
 		}
 
@@ -1215,20 +1221,21 @@ class MembersController extends WP_REST_Controller {
 			static function ( array $row ): array {
 				$row = \WBGam\Engine\PointsEngine::with_history_message( $row );
 				return array(
-					'id'         => (int) $row['id'],
-					'event_id'   => $row['event_id'],
-					'action_id'  => $row['action_id'],
+					'id'             => (int) $row['id'],
+					'event_id'       => $row['event_id'],
+					'action_id'      => $row['action_id'],
 					// Human label resolved from the manifest registry so clients
 					// (JS blocks, mobile apps, support tools) don't have to
 					// duplicate the lookup. Falls back to a title-cased
 					// action_id when the source plugin is deactivated.
-					'label'      => \WBGam\Engine\Registry::label_for( (string) $row['action_id'] ),
-					'points'     => (int) $row['points'],
-					'point_type' => (string) ( $row['point_type'] ?? '' ),
-					'object_id'  => $row['object_id'] ? (int) $row['object_id'] : null,
+					'label'          => \WBGam\Engine\Registry::label_for( (string) $row['action_id'] ),
+					'points'         => (int) $row['points'],
+					'point_type'     => (string) ( $row['point_type'] ?? '' ),
+					'object_id'      => $row['object_id'] ? (int) $row['object_id'] : null,
 					// Staff note on a hand award or deduction; empty for every other row. Plain text: clients escape it on output.
-					'message'    => $row['message'],
-					'created_at' => $row['created_at'], // UTC, Y-m-d H:i:s.
+					'message'        => $row['message'],
+					'created_at'     => $row['created_at'], // UTC, Y-m-d H:i:s, no zone marker (kept for existing clients).
+					'created_at_iso' => \WBGam\Engine\Clock::iso( $row['created_at'] ), // Same moment, ISO 8601 with Z: read this one.
 				);
 			},
 			$rows
@@ -1376,13 +1383,14 @@ class MembersController extends WP_REST_Controller {
 				$actor_id = (int) ( $row['metadata']['admin_id'] ?? 0 );
 				$actor    = $actor_id ? get_userdata( $actor_id ) : false;
 				return array(
-					'id'         => $row['id'],
-					'action_id'  => $row['action_id'],
-					'label'      => \WBGam\Engine\Registry::label_for( (string) $row['action_id'] ),
-					'object_id'  => $row['object_id'] ? (int) $row['object_id'] : null,
-					'metadata'   => $row['metadata'],
-					'actor'      => $actor ? $actor->display_name : null,
-					'created_at' => $row['created_at'], // UTC, Y-m-d H:i:s.
+					'id'             => $row['id'],
+					'action_id'      => $row['action_id'],
+					'label'          => \WBGam\Engine\Registry::label_for( (string) $row['action_id'] ),
+					'object_id'      => $row['object_id'] ? (int) $row['object_id'] : null,
+					'metadata'       => $row['metadata'],
+					'actor'          => $actor ? $actor->display_name : null,
+					'created_at'     => $row['created_at'], // UTC, Y-m-d H:i:s, no zone marker (kept for existing clients).
+					'created_at_iso' => \WBGam\Engine\Clock::iso( $row['created_at'] ), // Same moment, ISO 8601 with Z: read this one.
 				);
 			},
 			$rows

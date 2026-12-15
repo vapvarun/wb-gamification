@@ -116,6 +116,7 @@ final class DbUpgrader {
 		self::ensure_earned_points();
 		self::ensure_earned_floor();
 		self::ensure_ledger_keep_default();
+		self::ensure_member_timezone_column();
 		self::ensure_point_type_singular();
 		self::ensure_leaderboard_cache_unique_key();
 		self::ensure_submissions_table();
@@ -161,6 +162,35 @@ final class DbUpgrader {
 	}
 
 	/**
+	 * Add `wb_gam_member_prefs.timezone`: the zone a member chose to see times in (1.7.2).
+	 *
+	 * Empty follows the site. One column on the table that already holds the member's other
+	 * choices, so there is no new table and no extra read on a profile page.
+	 *
+	 * @since 1.7.2
+	 */
+	private static function ensure_member_timezone_column(): void {
+		global $wpdb;
+		$flag_key = 'wb_gam_feature_member_timezone_v1';
+		if ( get_option( $flag_key ) ) {
+			return;
+		}
+		$table = $wpdb->prefix . 'wb_gam_member_prefs';
+		$cols  = (array) $wpdb->get_col( "SHOW COLUMNS FROM `{$table}`", 0 );
+		if ( ! $cols ) {
+			return; // Table missing: Installer creates it with the column.
+		}
+		if ( ! in_array( 'timezone', $cols, true ) ) {
+			$wpdb->query( "ALTER TABLE `{$table}` ADD COLUMN `timezone` VARCHAR(64) NOT NULL DEFAULT '' AFTER `notification_mode`" );
+			$cols = (array) $wpdb->get_col( "SHOW COLUMNS FROM `{$table}`", 0 );
+		}
+		// Remembered only once the column is really there, so a failed ALTER is retried, not forgotten.
+		if ( in_array( 'timezone', $cols, true ) ) {
+			update_option( $flag_key, gmdate( 'Y-m-d H:i:s' ), false );
+		}
+	}
+
+	/**
 	 * Lift `earned` to `total` where the 1.6.5 backfill left it lower (1.7.2).
 	 *
 	 * `ensure_earned_points()` built `earned` from the ledger, but the points pruner had already deleted
@@ -169,8 +199,9 @@ final class DbUpgrader {
 	 * off the board. `total = earned - spent`, so `earned >= total` always: lifting `earned` to `total`
 	 * is a lower bound. It can never credit more than the member earned, and it never lowers anything.
 	 *
-	 * Bounded: each statement touches at most CHUNK rows and rows leave the predicate as they are fixed,
-	 * so the loop ends. At 100k members that is a handful of primary-key range updates.
+	 * Bounded: each statement touches at most 5000 rows and rows leave the predicate as they are fixed,
+	 * so the loop ends. No index serves `earned < total`, so each pass scans the table; that is why a
+	 * lock option keeps concurrent requests from each running the whole loop, and why it runs once.
 	 *
 	 * @since 1.7.2
 	 */
@@ -178,6 +209,16 @@ final class DbUpgrader {
 		$flag_key = 'wb_gam_feature_earned_floor_v1';
 		if ( get_option( $flag_key ) ) {
 			return;
+		}
+
+		// One request does the work. add_option() is atomic; a lock older than 10 minutes belonged to a
+		// request that died, so it is taken over.
+		$lock_key = 'wb_gam_earned_floor_lock';
+		if ( ! add_option( $lock_key, time(), '', false ) ) {
+			if ( ( time() - (int) get_option( $lock_key ) ) < 10 * MINUTE_IN_SECONDS ) {
+				return;
+			}
+			update_option( $lock_key, time(), false );
 		}
 
 		global $wpdb;
@@ -189,6 +230,7 @@ final class DbUpgrader {
 		} while ( 5000 === $changed );
 
 		update_option( $flag_key, gmdate( 'Y-m-d H:i:s' ), false );
+		delete_option( $lock_key );
 	}
 
 	/**

@@ -430,11 +430,12 @@ class WebhooksController extends WP_REST_Controller {
 	 */
 	private function prepare_item( array $row ): array {
 		return array(
-			'id'         => (int) $row['id'],
-			'url'        => $row['url'],
-			'events'     => json_decode( $row['events'] ?? '[]', true ) ?: array(),
-			'is_active'  => (bool) $row['is_active'],
-			'created_at' => $row['created_at'],
+			'id'             => (int) $row['id'],
+			'url'            => $row['url'],
+			'events'         => json_decode( $row['events'] ?? '[]', true ) ?: array(),
+			'is_active'      => (bool) $row['is_active'],
+			'created_at'     => $row['created_at'],
+			'created_at_iso' => \WBGam\Engine\Clock::iso( $row['created_at'] ),
 		);
 	}
 
@@ -523,19 +524,23 @@ class WebhooksController extends WP_REST_Controller {
 			'title'      => 'wb-gamification-webhook',
 			'type'       => 'object',
 			'properties' => array(
-				'id'         => array( 'type' => 'integer' ),
-				'url'        => array(
+				'id'             => array( 'type' => 'integer' ),
+				'url'            => array(
 					'type'   => 'string',
 					'format' => 'uri',
 				),
-				'events'     => array(
+				'events'         => array(
 					'type'  => 'array',
 					'items' => array( 'type' => 'string' ),
 				),
-				'is_active'  => array( 'type' => 'boolean' ),
-				'created_at' => array(
+				'is_active'      => array( 'type' => 'boolean' ),
+				'created_at'     => array(
 					'type'        => 'string',
 					'description' => 'UTC, Y-m-d H:i:s.',
+				),
+				'created_at_iso' => array(
+					'type'        => array( 'string', 'null' ),
+					'description' => 'The same moment as ISO 8601 UTC (Z).',
 				),
 			),
 		);

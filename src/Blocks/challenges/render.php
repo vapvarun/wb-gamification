@@ -145,7 +145,7 @@ $wb_gam_format_deadline = static function ( string $iso ): string {
 	return sprintf(
 		/* translators: %s: absolute date (e.g. "May 31") */
 		__( 'Ends %s', 'wb-gamification' ),
-		wp_date( __( 'M j', 'wb-gamification' ), $ts )
+		\WBGam\Engine\Clock::date_label( $ts, '', __( 'M j', 'wb-gamification' ) )
 	);
 };
 

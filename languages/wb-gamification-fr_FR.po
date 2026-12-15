@@ -4,7 +4,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: WB Gamification 1.7.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/wb-gamification\n"
-"POT-Creation-Date: 2026-12-15T12:42:38+00:00\n"
+"POT-Creation-Date: 2026-12-15T13:22:50+00:00\n"
 "PO-Revision-Date: 2026-11-18T07:34:55+00:00\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: none\n"
@@ -1561,7 +1561,7 @@ msgid "Setup"
 msgstr "Configuration"
 
 #: src/Admin/AdminNav.php:518 src/Admin/SettingsPage.php:101
-#: src/API/AbilitiesRegistration.php:78 src/Engine/Installer.php:747
+#: src/API/AbilitiesRegistration.php:78 src/Engine/Installer.php:748
 msgid "Gamification"
 msgstr "Ludification"
 
@@ -1671,8 +1671,8 @@ msgstr "Meilleures actions par points"
 #: src/Admin/CommunityChallengesPage.php:334 src/Admin/ImportPage.php:146
 #: src/Admin/SettingsPage.php:1351 src/Admin/SettingsPage.php:1840
 #: src/Admin/SetupWizard.php:813 src/Admin/SubmissionsPage.php:157
-#: src/Engine/Privacy.php:326 src/Engine/Privacy.php:536
-#: src/Engine/Privacy.php:605
+#: src/Engine/Privacy.php:326 src/Engine/Privacy.php:540
+#: src/Engine/Privacy.php:609
 msgid "Action"
 msgstr "Action"
 
@@ -1695,8 +1695,8 @@ msgstr "Meilleurs gagnants - %d derniers jours"
 #: src/Admin/AnalyticsDashboard.php:331 src/Admin/BadgeAdminPage.php:492
 #: src/Admin/ImportPage.php:147 src/Admin/SettingsPage.php:1235
 #: src/Admin/SetupWizard.php:813 src/BuddyPress/ProfileIntegration.php:74
-#: src/CLI/MemberCommand.php:67 src/Engine/DbUpgrader.php:1465
-#: src/Engine/Installer.php:1190 src/Engine/Privacy.php:330
+#: src/CLI/MemberCommand.php:67 src/Engine/DbUpgrader.php:1483
+#: src/Engine/Installer.php:1191 src/Engine/Privacy.php:330
 #: src/Extensions/functions.php:514 src/Blocks/user-status-bar/edit.js:118
 msgid "Points"
 msgstr "Points"
@@ -1705,7 +1705,7 @@ msgstr "Points"
 #: src/Admin/AnalyticsDashboard.php:746 src/Admin/AnalyticsDashboard.php:903
 #: src/Admin/MembersPage.php:92 src/Admin/RedemptionStorePage.php:536
 #: src/Admin/StreaksPage.php:192 src/Admin/SubmissionsPage.php:156
-#: src/CLI/EmailCommand.php:84 src/Engine/Installer.php:1145
+#: src/CLI/EmailCommand.php:84 src/Engine/Installer.php:1146
 msgid "Member"
 msgstr "Membre"
 
@@ -1885,7 +1885,7 @@ msgstr "Tentatives"
 #: src/Admin/KudosModerationPage.php:348 src/Admin/MembersPage.php:99
 #: src/Admin/MultipliersPage.php:233 src/Admin/RedemptionStorePage.php:372
 #: src/Admin/RedemptionStorePage.php:416 src/Admin/RedemptionStorePage.php:540
-#: src/Admin/SettingsPage.php:2818 src/Engine/Privacy.php:548
+#: src/Admin/SettingsPage.php:2818 src/Engine/Privacy.php:552
 msgid "Status"
 msgstr "État"
 
@@ -2185,7 +2185,7 @@ msgstr ""
 "l’application qui l’utilise."
 
 #: src/Admin/ApiKeysPage.php:198 src/Admin/ApiKeysPage.php:221
-#: src/Engine/Privacy.php:621
+#: src/Engine/Privacy.php:625
 msgid "Site ID"
 msgstr "ID du site"
 
@@ -3669,7 +3669,7 @@ msgid "Message"
 msgstr "Message"
 
 #: src/Admin/KudosModerationPage.php:347 src/Admin/ManualAwardPage.php:410
-#: src/Engine/Privacy.php:338 src/Engine/Privacy.php:625
+#: src/Engine/Privacy.php:338 src/Engine/Privacy.php:629
 msgid "Date"
 msgstr "Date"
 
@@ -3881,7 +3881,7 @@ msgid "Positive to award, negative to deduct. Max ±%d per action."
 msgstr "Positif pour attribuer, négatif pour déduire. Maximum ±%d par action."
 
 #: src/Admin/ManualAwardPage.php:289 src/Admin/ManualAwardPage.php:408
-#: src/Engine/Privacy.php:334 src/Engine/Privacy.php:617
+#: src/Engine/Privacy.php:334 src/Engine/Privacy.php:621
 msgid "Currency"
 msgstr "Devise"
 
@@ -4908,7 +4908,7 @@ msgid "Network error. Please try again."
 msgstr "Erreur réseau. Veuillez réessayer."
 
 #: src/Admin/SettingsPage.php:85 src/Admin/SettingsPage.php:999
-#: src/Engine/MemberPrefs.php:162
+#: src/Engine/MemberPrefs.php:218
 msgid "Saved."
 msgstr "Enregistré."
 
@@ -5025,7 +5025,7 @@ msgid "Engagement settings saved."
 msgstr "Réglages d’engagement enregistrés."
 
 #. translators: %s = site name
-#: src/Admin/SettingsPage.php:538 src/Engine/WeeklyEmailEngine.php:542
+#: src/Admin/SettingsPage.php:538 src/Engine/WeeklyEmailEngine.php:538
 #, php-format
 msgid "Your week in %s"
 msgstr "Votre semaine sur %s"
@@ -5632,7 +5632,15 @@ msgid ""
 "window. Rewards that can be earned once, and actions that a badge counts, "
 "are always kept so members are never paid twice and never lose badge "
 "progress."
-msgstr "Par défaut : tout conserver. Les soldes ne changent jamais lorsque l'historique est purgé. Si vous indiquez un nombre de mois, les lignes d'historique plus anciennes sont supprimées chaque jour : la liste de l'historique des points, le bilan annuel et la carte de chaleur de 365 jours n'affichent alors que cette période. Les récompenses qui ne peuvent être gagnées qu'une fois et les actions comptées par un badge sont toujours conservées, afin qu'un membre ne soit jamais payé deux fois ni ne perde sa progression de badge."
+msgstr ""
+"Par défaut : tout conserver. Les soldes ne changent jamais lorsque "
+"l'historique est purgé. Si vous indiquez un nombre de mois, les lignes "
+"d'historique plus anciennes sont supprimées chaque jour : la liste de "
+"l'historique des points, le bilan annuel et la carte de chaleur de 365 jours "
+"n'affichent alors que cette période. Les récompenses qui ne peuvent être "
+"gagnées qu'une fois et les actions comptées par un badge sont toujours "
+"conservées, afin qu'un membre ne soit jamais payé deux fois ni ne perde sa "
+"progression de badge."
 
 #: src/Admin/SettingsPage.php:1468
 msgid "Keep event log for"
@@ -7248,11 +7256,11 @@ msgstr ""
 msgid "The text + optional URL the member submitted as proof."
 msgstr "Le texte et l'URL facultative envoyés par le membre comme preuve."
 
-#: src/Admin/SubmissionsPage.php:158 src/Engine/Privacy.php:540
+#: src/Admin/SubmissionsPage.php:158 src/Engine/Privacy.php:544
 msgid "Evidence"
 msgstr "Preuve"
 
-#: src/Admin/SubmissionsPage.php:159 src/Engine/Privacy.php:556
+#: src/Admin/SubmissionsPage.php:159 src/Engine/Privacy.php:560
 msgid "Submitted"
 msgstr "Soumise"
 
@@ -7299,7 +7307,7 @@ msgstr "Webhook enregistré."
 msgid "Failed to save the webhook."
 msgstr "Impossible d'enregistrer le webhook."
 
-#: src/Admin/WebhooksAdminPage.php:113 src/API/WebhooksController.php:512
+#: src/Admin/WebhooksAdminPage.php:113 src/API/WebhooksController.php:513
 msgid "You do not have permission to manage webhooks."
 msgstr "Vous n'avez pas l'autorisation de gérer les webhooks."
 
@@ -7612,20 +7620,20 @@ msgstr "Type de points inconnu."
 msgid "Action not found."
 msgstr "Action introuvable."
 
-#: src/API/ApiKeyAuth.php:153
+#: src/API/ApiKeyAuth.php:154
 msgid "This API key can only be used with the WB Gamification API."
 msgstr "Cette clé d'API ne peut être utilisée qu'avec l'API WB Gamification."
 
-#: src/API/ApiKeyAuth.php:187
+#: src/API/ApiKeyAuth.php:188
 msgid "Invalid or inactive API key."
 msgstr "Clé API non valide ou inactive."
 
-#: src/API/ApiKeyAuth.php:237
+#: src/API/ApiKeyAuth.php:238
 msgid "WB Gamification - API keys were rotated for security."
 msgstr ""
 "WB Gamification - Les clés API ont été renouvelées par mesure de sécurité."
 
-#: src/API/ApiKeyAuth.php:240
+#: src/API/ApiKeyAuth.php:241
 msgid ""
 "Your previously-issued API keys were stored in plaintext. They have been "
 "removed and you'll need to issue new keys for any paired remote sites. The "
@@ -7638,7 +7646,7 @@ msgstr ""
 "des clés : même les sauvegardes de la base de données et un accès "
 "administrateur à celle-ci ne permettent pas de les récupérer."
 
-#: src/API/ApiKeyAuth.php:244
+#: src/API/ApiKeyAuth.php:245
 msgid "Generate new keys"
 msgstr "Générer de nouvelles clés"
 
@@ -7740,13 +7748,13 @@ msgid "You have not earned this badge."
 msgstr "Vous n’avez pas obtenu ce badge."
 
 #: src/API/BadgeShareController.php:305 src/API/CredentialController.php:267
-#: src/API/MembersController.php:711 src/API/MembersController.php:752
-#: src/API/MembersController.php:824 src/API/MembersController.php:859
-#: src/API/MembersController.php:899 src/API/MembersController.php:927
-#: src/API/MembersController.php:987 src/API/MembersController.php:1083
-#: src/API/MembersController.php:1148 src/API/MembersController.php:1263
-#: src/API/MembersController.php:1312 src/API/MembersController.php:1334
-#: src/API/MembersController.php:1409 src/API/PointsController.php:230
+#: src/API/MembersController.php:716 src/API/MembersController.php:757
+#: src/API/MembersController.php:829 src/API/MembersController.php:864
+#: src/API/MembersController.php:904 src/API/MembersController.php:932
+#: src/API/MembersController.php:992 src/API/MembersController.php:1088
+#: src/API/MembersController.php:1154 src/API/MembersController.php:1270
+#: src/API/MembersController.php:1319 src/API/MembersController.php:1341
+#: src/API/MembersController.php:1417 src/API/PointsController.php:230
 #: src/API/RecapController.php:161 src/API/RecapController.php:192
 msgid "Member not found."
 msgstr "Membre introuvable."
@@ -7913,7 +7921,7 @@ msgstr "Vous n’avez pas l’autorisation de modérer les kudos."
 msgid "You must be logged in to give kudos."
 msgstr "Vous devez être connecté pour donner des kudos."
 
-#: src/API/KudosController.php:210 src/API/MembersController.php:971
+#: src/API/KudosController.php:210 src/API/MembersController.php:976
 msgid "You must be logged in."
 msgstr "Vous devez être connecté."
 
@@ -7989,11 +7997,11 @@ msgstr ""
 "Uniquement ces types d’événements, séparés par des virgules (par exemple "
 "streak_adjusted,streak_reset)."
 
-#: src/API/MembersController.php:494
+#: src/API/MembersController.php:499
 msgid "You do not have permission to manage members."
 msgstr "Vous n’avez pas l’autorisation de gérer les membres."
 
-#: src/API/MembersController.php:728
+#: src/API/MembersController.php:733
 msgid ""
 "This member is excluded by their role or by name in Settings > Access. "
 "Change it there to let them earn."
@@ -8001,43 +8009,43 @@ msgstr ""
 "Ce membre est exclu par son rôle ou son nom dans Réglages > Accès. Modifiez "
 "ce réglage pour lui permettre de gagner des points."
 
-#: src/API/MembersController.php:770
+#: src/API/MembersController.php:775
 msgid "Failed to reset points."
 msgstr "Échec de la réinitialisation des points."
 
-#: src/API/MembersController.php:905
+#: src/API/MembersController.php:910
 msgid "This member's profile is not public."
 msgstr "Le profil de ce membre n’est pas public."
 
-#: src/API/MembersController.php:933
+#: src/API/MembersController.php:938
 msgid "You do not have permission to view this member's activity history."
 msgstr ""
 "Vous n’avez pas l’autorisation de voir l’historique d’activité de ce membre."
 
-#: src/API/MembersController.php:951
+#: src/API/MembersController.php:956
 msgid "You must be logged in to view toasts."
 msgstr "Vous devez être connecté pour voir les notifications."
 
-#: src/API/MembersController.php:1049
+#: src/API/MembersController.php:1054
 msgid "Profile visibility is set on your community profile."
 msgstr "La visibilité du profil se configure dans votre profil communautaire."
 
-#: src/API/MembersController.php:1268
+#: src/API/MembersController.php:1275
 msgid "This member keeps their level and points private."
 msgstr "Ce membre garde son niveau et ses points privés."
 
-#: src/API/MembersController.php:1447
+#: src/API/MembersController.php:1455
 msgid "That notification position is not yours to acknowledge."
 msgstr "Vous ne pouvez pas confirmer cette position de notification."
 
 #. translators: %s: new level name
-#: src/API/MembersController.php:1500
+#: src/API/MembersController.php:1508
 #, php-format
 msgid "Level up: %s"
 msgstr "Nouveau niveau : %s"
 
 #. translators: %d: streak day count.
-#: src/API/MembersController.php:1504 src/Engine/NotificationBridge.php:595
+#: src/API/MembersController.php:1512 src/Engine/NotificationBridge.php:595
 #, php-format
 msgid "%d-day streak!"
 msgid_plural "%d-day streak!"
@@ -8268,7 +8276,7 @@ msgid "Could not delete rule."
 msgstr "Impossible de supprimer la règle."
 
 #. translators: %s: starts_at or ends_at.
-#: src/API/RulesController.php:432
+#: src/API/RulesController.php:433
 #, php-format
 msgid ""
 "\"%s\" must be a date such as 2026-10-04 or 2026-10-04 18:00 (site time)."
@@ -8276,19 +8284,19 @@ msgstr ""
 "« %s » doit être une date, par exemple 2026-10-04 ou 2026-10-04 18:00 (heure "
 "du site)."
 
-#: src/API/RulesController.php:440
+#: src/API/RulesController.php:441
 msgid "\"ends_at\" must be after \"starts_at\"."
 msgstr "« ends_at » doit être postérieur à « starts_at »."
 
 #. translators: %s = comma-separated list of valid condition types
-#: src/API/RulesController.php:469
+#: src/API/RulesController.php:470
 #, php-format
 msgid "A badge_condition rule needs at least one condition. Valid types: %s."
 msgstr ""
 "Une règle badge_condition nécessite au moins une condition. Types valides : "
 "%s."
 
-#: src/API/RulesController.php:533
+#: src/API/RulesController.php:534
 msgid "You do not have permission to manage rules."
 msgstr "Vous n’avez pas l’autorisation de gérer les règles."
 
@@ -8351,17 +8359,17 @@ msgstr "Impossible de mettre à jour le webhook."
 msgid "Could not delete webhook."
 msgstr "Impossible de supprimer le webhook."
 
-#: src/API/WebhooksController.php:457
+#: src/API/WebhooksController.php:458
 msgid "Enter a full https:// address."
 msgstr "Saisissez une adresse https:// complète."
 
-#: src/API/WebhooksController.php:462
+#: src/API/WebhooksController.php:463
 msgid "This address could not be found. Check it for typos and try again."
 msgstr ""
 "Cette adresse est introuvable. Vérifiez qu’elle ne contient pas de faute de "
 "frappe, puis réessayez."
 
-#: src/API/WebhooksController.php:465
+#: src/API/WebhooksController.php:466
 msgid ""
 "This address points at this server or a private network, so it cannot "
 "receive webhooks. Use a public https:// address."
@@ -8662,7 +8670,7 @@ msgstr "Meilleurs membres"
 
 #: src/Blocks/hub/render.php:246 src/Blocks/user-status-bar/render.php:134
 #: src/BuddyPress/ProfileIntegration.php:166 src/CLI/EmailCommand.php:83
-#: src/Engine/Installer.php:1140 src/Engine/ProfilePage.php:233
+#: src/Engine/Installer.php:1141 src/Engine/ProfilePage.php:233
 #: src/Engine/ProfilePage.php:476
 msgid "Newcomer"
 msgstr "Nouveau venu"
@@ -9066,19 +9074,19 @@ msgstr "Bravo, vous avez atteint tous les paliers ! Continuez ainsi !"
 msgid "Contribution heatmap"
 msgstr "Carte des contributions"
 
-#: src/Blocks/streak/render.php:236
+#: src/Blocks/streak/render.php:237
 msgctxt "short date format: month and day"
 msgid "M j"
 msgstr "j M"
 
 #. translators: 1: a label (an action, or a short date), 2: its detail (a moderator's reason, or an amount with the site's name for points).
-#: src/Blocks/streak/render.php:238 src/Engine/NotificationBridge.php:729
+#: src/Blocks/streak/render.php:239 src/Engine/NotificationBridge.php:729
 #, php-format
 msgid "%1$s: %2$s"
 msgstr "%1$s : %2$s"
 
 #. translators: %s = formatted date
-#: src/Blocks/streak/render.php:239
+#: src/Blocks/streak/render.php:240
 #, php-format
 msgid "%s: No activity"
 msgstr "%s : aucune activité"
@@ -9210,18 +9218,17 @@ msgstr "Kudos reçus"
 msgid "Peak Week"
 msgstr "Semaine record"
 
-#. translators: %s: the date the week starts on, in the site's date format, e.g. "9 November 2026".
-#: src/Blocks/year-recap/render.php:232
+#: src/Blocks/year-recap/render.php:233
 #, php-format
 msgid "Week of %s"
 msgstr "Semaine du %s"
 
-#: src/Blocks/year-recap/render.php:248
+#: src/Blocks/year-recap/render.php:249
 msgid "Most Active"
 msgstr "Plus actif"
 
 #. translators: %d: number of times the action was performed
-#: src/Blocks/year-recap/render.php:258
+#: src/Blocks/year-recap/render.php:259
 #, php-format
 msgid "%d time"
 msgid_plural "%d times"
@@ -9229,18 +9236,18 @@ msgstr[0] "%d fois"
 msgstr[1] "%d fois"
 
 #. translators: %d: number of badges earned
-#: src/Blocks/year-recap/render.php:275
+#: src/Blocks/year-recap/render.php:276
 #, php-format
 msgid "%d Badge Earned"
 msgid_plural "%d Badges Earned"
 msgstr[0] "%d badge obtenu"
 msgstr[1] "%d badges obtenus"
 
-#: src/Blocks/year-recap/render.php:294
+#: src/Blocks/year-recap/render.php:295
 msgid "Share Your Year"
 msgstr "Partager votre année"
 
-#: src/Blocks/year-recap/render.php:295
+#: src/Blocks/year-recap/render.php:296
 msgid "Link copied!"
 msgstr "Lien copié !"
 
@@ -9515,7 +9522,9 @@ msgstr "Attribuer et retirer des points"
 
 #: src/Engine/Capabilities.php:109
 msgid "Manually give or remove members' points, and import points history."
-msgstr "Attribuer ou retirer manuellement des points aux membres, et importer l'historique des points."
+msgstr ""
+"Attribuer ou retirer manuellement des points aux membres, et importer "
+"l'historique des points."
 
 #: src/Engine/Capabilities.php:112
 msgid "Manage members"
@@ -9766,14 +9775,14 @@ msgstr "Résultats des soumissions"
 msgid "A submission of yours was reviewed."
 msgstr "L’une de vos soumissions a été examinée."
 
-#: src/Engine/DbUpgrader.php:1466 src/Engine/Installer.php:1191
+#: src/Engine/DbUpgrader.php:1484 src/Engine/Installer.php:1192
 #: src/Services/PointTypeService.php:123 src/Services/PointTypeService.php:141
 msgid "Point"
 msgid_plural "Points"
 msgstr[0] "Point"
 msgstr[1] "Points"
 
-#: src/Engine/DbUpgrader.php:1468 src/Engine/Installer.php:1192
+#: src/Engine/DbUpgrader.php:1486 src/Engine/Installer.php:1193
 msgid ""
 "Primary points currency. Renamable; the slug stays as `points` for back-"
 "compat."
@@ -9851,313 +9860,313 @@ msgstr "Phase d'annulation inconnue \"%s\"."
 msgid "Removing a page of imported events was rolled back."
 msgstr "La suppression d'une page d'événements importés a été annulée."
 
-#: src/Engine/Installer.php:796
+#: src/Engine/Installer.php:797
 msgid "Century Club"
 msgstr "Club des Cent"
 
-#: src/Engine/Installer.php:796
+#: src/Engine/Installer.php:797
 msgid "Earned your first 100 points."
 msgstr "Vous avez gagné vos 100 premiers points."
 
-#: src/Engine/Installer.php:797
+#: src/Engine/Installer.php:798
 msgid "Five Hundred Strong"
 msgstr "Cinq Cents au Compteur"
 
-#: src/Engine/Installer.php:797
+#: src/Engine/Installer.php:798
 msgid "Reached 500 total points."
 msgstr "Vous avez atteint 500 points au total."
 
-#: src/Engine/Installer.php:798
+#: src/Engine/Installer.php:799
 msgid "Thousand Points Club"
 msgstr "Club des Mille"
 
-#: src/Engine/Installer.php:798
+#: src/Engine/Installer.php:799
 msgid "Earned 1,000 total points."
 msgstr "Vous avez gagné 1 000 points au total."
 
-#: src/Engine/Installer.php:799
+#: src/Engine/Installer.php:800
 msgid "Five Thousand Strong"
 msgstr "Cinq Mille au Compteur"
 
-#: src/Engine/Installer.php:799
+#: src/Engine/Installer.php:800
 msgid "Reached 5,000 total points."
 msgstr "Vous avez atteint 5 000 points au total."
 
-#: src/Engine/Installer.php:800
+#: src/Engine/Installer.php:801
 msgid "Ten Thousand Club"
 msgstr "Club des Dix Mille"
 
-#: src/Engine/Installer.php:800
+#: src/Engine/Installer.php:801
 msgid "Earned 10,000 total points."
 msgstr "Vous avez gagné 10 000 points au total."
 
-#: src/Engine/Installer.php:803
+#: src/Engine/Installer.php:804
 msgid "Welcome Aboard"
 msgstr "Bienvenue à bord"
 
-#: src/Engine/Installer.php:803
+#: src/Engine/Installer.php:804
 msgid "Joined the community."
 msgstr "Vous avez rejoint la communauté."
 
-#: src/Engine/Installer.php:804
+#: src/Engine/Installer.php:805
 msgid "First Post"
 msgstr "Premier article"
 
-#: src/Engine/Installer.php:804
+#: src/Engine/Installer.php:805
 msgid "Published your very first post."
 msgstr "Vous avez publié votre tout premier article."
 
-#: src/Engine/Installer.php:805
+#: src/Engine/Installer.php:806
 msgid "Prolific Writer"
 msgstr "Auteur prolifique"
 
-#: src/Engine/Installer.php:805
+#: src/Engine/Installer.php:806
 msgid "Published 10 posts."
 msgstr "10 articles publiés."
 
-#: src/Engine/Installer.php:806
+#: src/Engine/Installer.php:807
 msgid "Content Creator"
 msgstr "Créateur de contenu"
 
-#: src/Engine/Installer.php:806
+#: src/Engine/Installer.php:807
 msgid "Published 25 posts - a committed contributor."
 msgstr "25 articles publiés - un contributeur engagé."
 
-#: src/Engine/Installer.php:807
+#: src/Engine/Installer.php:808
 msgid "First Comment"
 msgstr "Premier commentaire"
 
-#: src/Engine/Installer.php:807
+#: src/Engine/Installer.php:808
 msgid "Left your first comment."
 msgstr "Vous avez laissé votre premier commentaire."
 
-#: src/Engine/Installer.php:808
+#: src/Engine/Installer.php:809
 msgid "Engaged Reader"
 msgstr "Lecteur engagé"
 
-#: src/Engine/Installer.php:808
+#: src/Engine/Installer.php:809
 msgid "Left 10 comments - always adding to the conversation."
 msgstr "10 commentaires laissés - toujours là pour enrichir la conversation."
 
-#: src/Engine/Installer.php:811
+#: src/Engine/Installer.php:812
 msgid "First Update"
 msgstr "Première mise à jour"
 
-#: src/Engine/Installer.php:811
+#: src/Engine/Installer.php:812
 msgid "Posted your first activity update."
 msgstr "Vous avez publié votre première mise à jour d'activité."
 
-#: src/Engine/Installer.php:812
+#: src/Engine/Installer.php:813
 msgid "Active Member"
 msgstr "Membre actif"
 
-#: src/Engine/Installer.php:812
+#: src/Engine/Installer.php:813
 msgid "Posted 10 activity updates."
 msgstr "10 mises à jour d'activité publiées."
 
-#: src/Engine/Installer.php:813
+#: src/Engine/Installer.php:814
 msgid "Community Voice"
 msgstr "Voix de la communauté"
 
-#: src/Engine/Installer.php:813
+#: src/Engine/Installer.php:814
 msgid "Posted 50 activity updates - your voice shapes this community."
 msgstr ""
 "50 mises à jour d'activité publiées - votre voix façonne cette communauté."
 
-#: src/Engine/Installer.php:814
+#: src/Engine/Installer.php:815
 msgid "First Connection"
 msgstr "Première connexion"
 
-#: src/Engine/Installer.php:814
+#: src/Engine/Installer.php:815
 msgid "Made your first friend."
 msgstr "Vous vous êtes fait votre premier ami."
 
-#: src/Engine/Installer.php:815
+#: src/Engine/Installer.php:816
 msgid "Social Connector"
 msgstr "Connecteur social"
 
-#: src/Engine/Installer.php:815
+#: src/Engine/Installer.php:816
 msgid "Made 10 connections - growing the community network."
 msgstr "10 connexions établies - le réseau de la communauté grandit."
 
-#: src/Engine/Installer.php:816
+#: src/Engine/Installer.php:817
 msgid "Group Creator"
 msgstr "Créateur de groupe"
 
-#: src/Engine/Installer.php:816
+#: src/Engine/Installer.php:817
 msgid "Created your first group."
 msgstr "Vous avez créé votre premier groupe."
 
-#: src/Engine/Installer.php:817
+#: src/Engine/Installer.php:818
 msgid "Team Player"
 msgstr "Esprit d'équipe"
 
-#: src/Engine/Installer.php:817
+#: src/Engine/Installer.php:818
 msgid "Joined 3 or more groups."
 msgstr "Vous avez rejoint 3 groupes ou plus."
 
-#: src/Engine/Installer.php:818
+#: src/Engine/Installer.php:819
 msgid "Profile Pro"
 msgstr "Profil complet"
 
-#: src/Engine/Installer.php:818
+#: src/Engine/Installer.php:819
 msgid "Completed your extended profile."
 msgstr "Vous avez complété votre profil étendu."
 
-#: src/Engine/Installer.php:819
+#: src/Engine/Installer.php:820
 msgid "Reaction Magnet"
 msgstr "Aimant à réactions"
 
-#: src/Engine/Installer.php:819
+#: src/Engine/Installer.php:820
 msgid "Received 10 reactions on your activity."
 msgstr "10 réactions reçues sur votre activité."
 
-#: src/Engine/Installer.php:820
+#: src/Engine/Installer.php:821
 msgid "Comment Champion"
 msgstr "Champion des commentaires"
 
-#: src/Engine/Installer.php:820
+#: src/Engine/Installer.php:821
 msgid "Commented on 20 activity updates."
 msgstr "20 mises à jour d'activité commentées."
 
-#: src/Engine/Installer.php:821
+#: src/Engine/Installer.php:822
 msgid "Poll Pioneer"
 msgstr "Pionnier des sondages"
 
-#: src/Engine/Installer.php:821
+#: src/Engine/Installer.php:822
 msgid "Created your first poll."
 msgstr "Vous avez créé votre premier sondage."
 
-#: src/Engine/Installer.php:822
+#: src/Engine/Installer.php:823
 msgid "Blog Publisher"
 msgstr "Éditeur de blog"
 
-#: src/Engine/Installer.php:822
+#: src/Engine/Installer.php:823
 msgid "Published your first member blog post."
 msgstr "Vous avez publié votre premier article de blog de membre."
 
-#: src/Engine/Installer.php:825
+#: src/Engine/Installer.php:826
 msgid "Early Adopter"
 msgstr "Pionnier"
 
-#: src/Engine/Installer.php:825
+#: src/Engine/Installer.php:826
 msgid "One of the first members of this community."
 msgstr "L'un des premiers membres de cette communauté."
 
-#: src/Engine/Installer.php:826
+#: src/Engine/Installer.php:827
 msgid "Founding Member"
 msgstr "Membre fondateur"
 
-#: src/Engine/Installer.php:826
+#: src/Engine/Installer.php:827
 msgid "A founding member - here from the very beginning."
 msgstr "Un membre fondateur - présent depuis le tout début."
 
-#: src/Engine/Installer.php:827
+#: src/Engine/Installer.php:828
 msgid "Top Contributor"
 msgstr "Contributeur de premier plan"
 
-#: src/Engine/Installer.php:827
+#: src/Engine/Installer.php:828
 msgid "Recognized as a top community contributor."
 msgstr "Reconnu comme l'un des meilleurs contributeurs de la communauté."
 
-#: src/Engine/Installer.php:828
+#: src/Engine/Installer.php:829
 msgid "Mentor"
 msgstr "Mentor"
 
-#: src/Engine/Installer.php:828
+#: src/Engine/Installer.php:829
 msgid "Helped guide and support other community members."
 msgstr "A aidé à guider et à soutenir d'autres membres de la communauté."
 
-#: src/Engine/Installer.php:829
+#: src/Engine/Installer.php:830
 msgid "Kudos Champion"
 msgstr "Champion des kudos"
 
-#: src/Engine/Installer.php:829
+#: src/Engine/Installer.php:830
 msgid "Recognized for spreading positivity across the community."
 msgstr "Reconnu pour avoir répandu la positivité dans la communauté."
 
-#: src/Engine/Installer.php:830
+#: src/Engine/Installer.php:831
 msgid "Event Host"
 msgstr "Organisateur d'événements"
 
-#: src/Engine/Installer.php:830
+#: src/Engine/Installer.php:831
 msgid "Hosted a community event."
 msgstr "Vous avez organisé un événement de la communauté."
 
-#: src/Engine/Installer.php:831
+#: src/Engine/Installer.php:832
 msgid "Community Veteran"
 msgstr "Vétéran de la communauté"
 
-#: src/Engine/Installer.php:831
+#: src/Engine/Installer.php:832
 msgid "A long-standing, valued member of this community."
 msgstr "Un membre de longue date, très apprécié de cette communauté."
 
-#: src/Engine/Installer.php:834
+#: src/Engine/Installer.php:835
 msgid "1-Year Member"
 msgstr "Membre depuis 1 an"
 
-#: src/Engine/Installer.php:834
+#: src/Engine/Installer.php:835
 msgid "Has been part of this community for one year."
 msgstr "Fait partie de cette communauté depuis un an."
 
-#: src/Engine/Installer.php:835
+#: src/Engine/Installer.php:836
 msgid "2-Year Member"
 msgstr "Membre depuis 2 ans"
 
-#: src/Engine/Installer.php:835
+#: src/Engine/Installer.php:836
 msgid "A two-year member - a valued, long-standing contributor."
 msgstr "Membre depuis deux ans - un contributeur précieux et de longue date."
 
-#: src/Engine/Installer.php:836
+#: src/Engine/Installer.php:837
 msgid "5-Year Member"
 msgstr "Membre depuis 5 ans"
 
-#: src/Engine/Installer.php:836
+#: src/Engine/Installer.php:837
 msgid "Five years and counting - a true community pillar."
 msgstr "Cinq ans et ça continue - un véritable pilier de la communauté."
 
-#: src/Engine/Installer.php:837
+#: src/Engine/Installer.php:838
 msgid "10-Year Member"
 msgstr "Membre depuis 10 ans"
 
-#: src/Engine/Installer.php:837
+#: src/Engine/Installer.php:838
 msgid "A decade of community membership - legendary status."
 msgstr "Une décennie dans la communauté - un statut légendaire."
 
-#: src/Engine/Installer.php:840
+#: src/Engine/Installer.php:841
 msgid "First Champion"
 msgstr "Premier champion"
 
-#: src/Engine/Installer.php:840
+#: src/Engine/Installer.php:841
 msgid "The first member of this community to reach Champion rank."
 msgstr "Le premier membre de cette communauté à atteindre le rang de Champion."
 
-#: src/Engine/Installer.php:841
+#: src/Engine/Installer.php:842
 msgid "First to 10,000"
 msgstr "Premier à 10 000"
 
-#: src/Engine/Installer.php:841
+#: src/Engine/Installer.php:842
 msgid "The first member to earn 10,000 total points in this community."
 msgstr ""
 "Le premier membre à gagner 10 000 points au total dans cette communauté."
 
-#: src/Engine/Installer.php:842
+#: src/Engine/Installer.php:843
 msgid "Century Streak Pioneer"
 msgstr "Pionnier de la série de cent jours"
 
-#: src/Engine/Installer.php:842
+#: src/Engine/Installer.php:843
 msgid "The first member to reach a 100-day activity streak."
 msgstr "Le premier membre à atteindre une série d'activité de 100 jours."
 
-#: src/Engine/Installer.php:1150 src/Blocks/user-status-bar/edit.js:122
+#: src/Engine/Installer.php:1151 src/Blocks/user-status-bar/edit.js:122
 msgid "Contributor"
 msgstr "Contributeur"
 
-#: src/Engine/Installer.php:1155
+#: src/Engine/Installer.php:1156
 msgid "Regular"
 msgstr "Habitué"
 
-#: src/Engine/Installer.php:1160
+#: src/Engine/Installer.php:1161
 msgid "Champion"
 msgstr "Champion"
 
@@ -10190,7 +10199,7 @@ msgstr "Kudos introuvable."
 msgid "This kudos is already revoked."
 msgstr "Ce kudos est déjà révoqué."
 
-#: src/Engine/LeaderboardEngine.php:1848
+#: src/Engine/LeaderboardEngine.php:1889
 msgid ""
 "The fragment must start with \" AND \" and have one value for each "
 "placeholder. It was ignored."
@@ -10199,7 +10208,7 @@ msgstr ""
 "espace réservé. Il a été ignoré."
 
 #. translators: %s: points earned this week, e.g. "40 Points".
-#: src/Engine/LeaderboardNudge.php:446
+#: src/Engine/LeaderboardNudge.php:439
 #, php-format
 msgid "You're #1 on the leaderboard this week with %s. Keep it up!"
 msgstr ""
@@ -10207,42 +10216,50 @@ msgstr ""
 "ainsi !"
 
 #. translators: 1: rank, 2: points this week, e.g. "40 Points", 3: points needed for the next rank.
-#: src/Engine/LeaderboardNudge.php:454
+#: src/Engine/LeaderboardNudge.php:447
 #, php-format
 msgid "You're #%1$d this week with %2$s. Just %3$s more to move up!"
 msgstr "Vous êtes n° %1$d cette semaine avec %2$s. Plus que %3$s pour monter !"
 
 #. translators: 1: rank, 2: points this week, e.g. "40 Points".
-#: src/Engine/LeaderboardNudge.php:463
+#: src/Engine/LeaderboardNudge.php:456
 #, php-format
 msgid "You're #%1$d this week with %2$s."
 msgstr "Vous êtes n° %1$d cette semaine avec %2$s."
 
 #. translators: %s: site name
-#: src/Engine/LeaderboardNudge.php:484
+#: src/Engine/LeaderboardNudge.php:477
 #, php-format
 msgid "Your weekly community ranking at %s"
 msgstr "Votre classement hebdomadaire sur %s"
 
-#: src/Engine/MemberPrefs.php:152
+#: src/Engine/MemberPrefs.php:208
 msgid "Show my level and points on my profile"
 msgstr "Afficher mon niveau et mes points sur mon profil"
 
-#: src/Engine/MemberPrefs.php:153
+#: src/Engine/MemberPrefs.php:209
 msgid "Show me on leaderboards"
 msgstr "M’afficher dans les classements"
 
-#: src/Engine/MemberPrefs.php:154
+#: src/Engine/MemberPrefs.php:210
 msgid "Email me about my rewards"
 msgstr "M’envoyer un e-mail au sujet de mes récompenses"
 
-#: src/Engine/MemberPrefs.php:161 src/Engine/ProfilePage.php:544
+#: src/Engine/MemberPrefs.php:217 src/Engine/ProfilePage.php:544
 msgid "Could not save. Please try again."
 msgstr "Impossible d’enregistrer. Veuillez réessayer."
 
-#: src/Engine/MemberPrefs.php:164
+#: src/Engine/MemberPrefs.php:220
 msgid "Your gamification choices"
 msgstr "Vos choix de gamification"
+
+#: src/Engine/MemberPrefs.php:232
+msgid "Show times in"
+msgstr "Afficher les heures en"
+
+#: src/Engine/MemberPrefs.php:235 src/Engine/Privacy.php:443
+msgid "The site's time zone"
+msgstr "Le fuseau horaire du site"
 
 #: src/Engine/MemberSurface.php:77
 msgid "View full dashboard"
@@ -10637,148 +10654,152 @@ msgstr "Affichage du rang"
 msgid "Notification Mode"
 msgstr "Mode de notification"
 
-#: src/Engine/Privacy.php:448
+#: src/Engine/Privacy.php:442
+msgid "Time zone for times shown to me"
+msgstr "Fuseau horaire des heures qui me sont affichées"
+
+#: src/Engine/Privacy.php:452
 msgid "Public profile enabled (per-user)"
 msgstr "Profil public activé (par utilisateur)"
 
-#: src/Engine/Privacy.php:449
+#: src/Engine/Privacy.php:453
 msgid "Login bonus streak (current)"
 msgstr "Série de bonus de connexion (en cours)"
 
-#: src/Engine/Privacy.php:450
+#: src/Engine/Privacy.php:454
 msgid "Login bonus streak (best)"
 msgstr "Série de bonus de connexion (record)"
 
-#: src/Engine/Privacy.php:451
+#: src/Engine/Privacy.php:455
 msgid "Login bonus last awarded"
 msgstr "Dernière attribution du bonus de connexion"
 
-#: src/Engine/Privacy.php:452
+#: src/Engine/Privacy.php:456
 msgid "Week of the last leaderboard nudge"
 msgstr "Semaine du dernier rappel du classement"
 
-#: src/Engine/Privacy.php:453
+#: src/Engine/Privacy.php:457
 msgid "Seen first-earn welcome toast"
 msgstr "Notification de bienvenue du premier gain vue"
 
-#: src/Engine/Privacy.php:454
+#: src/Engine/Privacy.php:458
 msgid "Dismissed admin welcome card"
 msgstr "Carte de bienvenue de l’administration ignorée"
 
-#: src/Engine/Privacy.php:455
+#: src/Engine/Privacy.php:459
 msgid "Dismissed admin setup checklist"
 msgstr "Liste de contrôle de configuration de l’administration ignorée"
 
-#: src/Engine/Privacy.php:456
+#: src/Engine/Privacy.php:460
 msgid "Seen the setup wizard"
 msgstr "Assistant de configuration vu"
 
-#: src/Engine/Privacy.php:457
+#: src/Engine/Privacy.php:461
 msgid "Current level ID (cached)"
 msgstr "ID du niveau actuel (en cache)"
 
-#: src/Engine/Privacy.php:458
+#: src/Engine/Privacy.php:462
 msgid "Current level name (cached)"
 msgstr "Nom du niveau actuel (en cache)"
 
-#: src/Engine/Privacy.php:459
+#: src/Engine/Privacy.php:463
 msgid "Cohort league tier"
 msgstr "Palier de ligue de cohorte"
 
-#: src/Engine/Privacy.php:462
+#: src/Engine/Privacy.php:466
 msgid "Personal record - best day"
 msgstr "Record personnel - meilleur jour"
 
-#: src/Engine/Privacy.php:463
+#: src/Engine/Privacy.php:467
 msgid "Personal record - best week"
 msgstr "Record personnel - meilleure semaine"
 
-#: src/Engine/Privacy.php:464
+#: src/Engine/Privacy.php:468
 msgid "Personal record - best month"
 msgstr "Record personnel - meilleur mois"
 
-#: src/Engine/Privacy.php:465
+#: src/Engine/Privacy.php:469
 msgid "Personal record - points today"
 msgstr "Record personnel - points aujourd’hui"
 
-#: src/Engine/Privacy.php:466
+#: src/Engine/Privacy.php:470
 msgid "Personal record - points this week"
 msgstr "Record personnel - points cette semaine"
 
-#: src/Engine/Privacy.php:467
+#: src/Engine/Privacy.php:471
 msgid "Personal record - points this month"
 msgstr "Record personnel - points ce mois-ci"
 
-#: src/Engine/Privacy.php:468
+#: src/Engine/Privacy.php:472
 msgid "Excluded from earning (sandboxed)"
 msgstr "Exclu des gains (isolé)"
 
-#: src/Engine/Privacy.php:474
+#: src/Engine/Privacy.php:478
 msgid "Staff note on the most recent manual award"
 msgstr "Note de l’équipe sur la dernière attribution manuelle"
 
-#: src/Engine/Privacy.php:475
+#: src/Engine/Privacy.php:479
 msgid "Points last decayed at"
 msgstr "Dernière décroissance des points"
 
-#: src/Engine/Privacy.php:476
+#: src/Engine/Privacy.php:480
 msgid "Re-engagement nudge last sent"
 msgstr "Dernière relance de réengagement envoyée"
 
-#: src/Engine/Privacy.php:477
+#: src/Engine/Privacy.php:481
 msgid "Dismissed the setup-wizard notice"
 msgstr "Notification de l’assistant de configuration ignorée"
 
-#: src/Engine/Privacy.php:478
+#: src/Engine/Privacy.php:482
 msgid "Federate achievements to the fediverse (opt-in)"
 msgstr "Fédération des réalisations vers le fédiverse (facultatif)"
 
 #. translators: %s: notification delivery channel, e.g. "footer".
-#: src/Engine/Privacy.php:488
+#: src/Engine/Privacy.php:492
 #, php-format
 msgid "Notification read cursor (%s)"
 msgstr "Position de lecture des notifications (%s)"
 
-#: src/Engine/Privacy.php:511
+#: src/Engine/Privacy.php:515
 msgid "Gamification Personal Settings"
 msgstr "Réglages personnels de la gamification"
 
-#: src/Engine/Privacy.php:532
+#: src/Engine/Privacy.php:536
 msgid "Achievement Submissions"
 msgstr "Soumissions de réalisations"
 
-#: src/Engine/Privacy.php:544
+#: src/Engine/Privacy.php:548
 msgid "Evidence URL"
 msgstr "URL de la preuve"
 
-#: src/Engine/Privacy.php:552
+#: src/Engine/Privacy.php:556
 msgid "Reviewer notes"
 msgstr "Notes du réviseur"
 
-#: src/Engine/Privacy.php:560
+#: src/Engine/Privacy.php:564
 msgid "Reviewed"
 msgstr "Examiné"
 
-#: src/Engine/Privacy.php:601
+#: src/Engine/Privacy.php:605
 msgid "Activity Event Log"
 msgstr "Journal des événements d’activité"
 
-#: src/Engine/Privacy.php:609
+#: src/Engine/Privacy.php:613
 msgid "Object ID"
 msgstr "ID de l’objet"
 
-#: src/Engine/Privacy.php:613
+#: src/Engine/Privacy.php:617
 msgid "Metadata"
 msgstr "Métadonnées"
 
 #. translators: %s: database table holding the member's data.
-#: src/Engine/Privacy.php:697
+#: src/Engine/Privacy.php:701
 #, php-format
 msgid "Gamification - %s"
 msgstr "Gamification - %s"
 
 #. translators: %d = number of database rows removed
-#: src/Engine/Privacy.php:798
+#: src/Engine/Privacy.php:802
 #, php-format
 msgid "Gamification data removed (%d rows)."
 msgstr "Données de gamification supprimées (%d lignes)."
@@ -11198,7 +11219,7 @@ msgid "Use code:"
 msgstr "Code à utiliser :"
 
 #. translators: 1: points needed, 2: next level name
-#: src/Engine/StatusRetentionEngine.php:279
+#: src/Engine/StatusRetentionEngine.php:275
 #, php-format
 msgid "Earn %1$s more points this week to reach %2$s!"
 msgstr "Gagnez encore %1$s points cette semaine pour atteindre %2$s !"
@@ -11230,13 +11251,13 @@ msgid "reward"
 msgstr "récompense"
 
 #. translators: %s: the weekly recap email subject.
-#: src/Engine/WeeklyEmailEngine.php:551
+#: src/Engine/WeeklyEmailEngine.php:547
 #, php-format
 msgid "%s - Personal best!"
 msgstr "%s - Record personnel !"
 
 #. translators: %s: the weekly recap email subject.
-#: src/Engine/WeeklyEmailEngine.php:554
+#: src/Engine/WeeklyEmailEngine.php:550
 #, php-format
 msgid "%s - Streak active"
 msgstr "%s - Série en cours"

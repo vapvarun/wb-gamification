@@ -404,12 +404,13 @@ class RulesController extends WP_REST_Controller {
 	 */
 	private function prepare_item( array $row ): array {
 		return array(
-			'id'          => (int) $row['id'],
-			'rule_type'   => $row['rule_type'],
-			'target_id'   => $row['target_id'],
-			'rule_config' => json_decode( $row['rule_config'] ?? '{}', true ) ?: array(),
-			'is_active'   => (bool) $row['is_active'],
-			'created_at'  => $row['created_at'],
+			'id'             => (int) $row['id'],
+			'rule_type'      => $row['rule_type'],
+			'target_id'      => $row['target_id'],
+			'rule_config'    => json_decode( $row['rule_config'] ?? '{}', true ) ?: array(),
+			'is_active'      => (bool) $row['is_active'],
+			'created_at'     => $row['created_at'],
+			'created_at_iso' => \WBGam\Engine\Clock::iso( $row['created_at'] ),
 		);
 	}
 
@@ -544,17 +545,21 @@ class RulesController extends WP_REST_Controller {
 			'title'      => 'wb-gamification-rule',
 			'type'       => 'object',
 			'properties' => array(
-				'id'          => array( 'type' => 'integer' ),
-				'rule_type'   => array(
+				'id'             => array( 'type' => 'integer' ),
+				'rule_type'      => array(
 					'type' => 'string',
 					'enum' => self::VALID_RULE_TYPES,
 				),
-				'target_id'   => array( 'type' => array( 'string', 'null' ) ),
-				'rule_config' => array( 'type' => 'object' ),
-				'is_active'   => array( 'type' => 'boolean' ),
-				'created_at'  => array(
+				'target_id'      => array( 'type' => array( 'string', 'null' ) ),
+				'rule_config'    => array( 'type' => 'object' ),
+				'is_active'      => array( 'type' => 'boolean' ),
+				'created_at'     => array(
 					'type'        => 'string',
 					'description' => 'UTC, Y-m-d H:i:s.',
+				),
+				'created_at_iso' => array(
+					'type'        => array( 'string', 'null' ),
+					'description' => 'The same moment as ISO 8601 UTC (Z).',
 				),
 			),
 		);

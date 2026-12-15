@@ -142,6 +142,37 @@ report "date_i18n" "$(grep -rnE '\bdate_i18n\(' $SRC --include='*.php' 2>/dev/nu
 # shellcheck disable=SC2086
 report "UTC grouped by UTC day" "$(grep -rnE "(DATE|DATE_FORMAT|YEARWEEK|HOUR|DAYOFWEEK)\(\s*[a-z_.]*_at\b" $SRC --include='*.php' 2>/dev/null | grep -v 'sql_utc_to_local')"
 
+# ─────────────────────────────────────────────────────────────────────────────────────────────
+# PART 3 - one clock for schedules, display and the API (1.7.2)
+#
+# WordPress core has no helper for these, so Clock and WeeklySchedule are the only places allowed to
+# do them. Three constructs, each a way the "different ways" bug came back before:
+#
+#   4. strtotime( 'next monday ... UTC' ) and friends: a fixed UTC instant for a weekly job. The job
+#      then runs on the wrong local day on every site off UTC. Use WeeklySchedule / Clock::next_site_weekday().
+#   5. wp_date( ... ) / get_date_from_gmt( ... ) shown to a person: four hand-rolled copies drifted
+#      (date-only columns, naive strings, per-page formats). Use Clock::date_label().
+#   6. a raw UTC column in REST output with no ISO sibling: a client reads "2026-07-14 12:00:00" in its
+#      own zone. Emit Clock::iso() next to it (<field>_iso).
+#
+# Calendar arithmetic on the site clock (wp_date( 'Y' ), wp_date( 'w' )) is not display and is allowed.
+# Same override: `// @clock-ok: <reason>` within the 16 lines above.
+OWN='src/Engine/Clock\.php|src/Engine/WeeklySchedule\.php'
+# shellcheck disable=SC2086
+report "weekday pinned to UTC" "$(grep -rnE "strtotime\([^)]*(monday|tuesday|wednesday|thursday|friday|saturday|sunday)[^)]*UTC" $SRC --include='*.php' 2>/dev/null | grep -vE "^($OWN):")"
+# shellcheck disable=SC2086
+report "raw date display" "$(grep -rnE "get_date_from_gmt\(|wp_date\(\s*(get_option|\(string\)\s*get_option|_x\(|__\(|\\\$[a-z_]*format)" $SRC --include='*.php' 2>/dev/null | grep -vE "^($OWN):")"
+# A REST field carrying a stored UTC column must have its _iso sibling within 3 lines.
+while IFS= read -r hit; do
+  [ -z "$hit" ] && continue
+  file="${hit%%:*}"; rest="${hit#*:}"; line="${rest%%:*}"
+  code="$(sed -n "${line}p" "$file")"
+  case "$(echo "$code" | sed 's/^[[:space:]]*//')" in '//'*|'*'*|'/*'*) continue ;; esac
+  sed -n "$(( line > 16 ? line - 16 : 1 )),$((line - 1))p" "$file" | grep -q '@clock-ok' && continue
+  sed -n "$((line - 3 < 1 ? 1 : line - 3)),$((line + 3))p" "$file" | grep -q '_iso' && continue
+  report "REST UTC field without _iso" "${file}:${line}:${code}"
+done < <(grep -rnE '\x27(created_at|starts_at|ends_at|last_used|earned_at)\x27\s*=>\s*(\(string\)\s*)?\$row\[' src/API --include='*.php' 2>/dev/null)
+
 if [ "$php_fail" -eq 1 ]; then
   echo ""
   fail=1
@@ -151,5 +182,5 @@ if [ "$fail" -eq 1 ]; then
   exit 1
 fi
 
-echo "✓ Clock contract - UTC storage: no database clock, no site-local moment, no UTC-day grouping"
+echo "✓ Clock contract - UTC storage; one clock for schedules, display and REST dates"
 exit 0

@@ -368,16 +368,18 @@ final class ApiKeysController extends WP_REST_Controller {
 		$prefix = (string) ( $row['key_prefix'] ?? '' );
 		$suffix = (string) ( $row['key_suffix'] ?? '' );
 		return array(
-			'id'          => isset( $row['id'] ) ? (int) $row['id'] : 0,
-			'label'       => isset( $row['label'] ) ? (string) $row['label'] : '',
-			'site_id'     => isset( $row['site_id'] ) ? (string) $row['site_id'] : '',
-			'user_id'     => isset( $row['user_id'] ) ? (int) $row['user_id'] : 0,
-			'key_prefix'  => $prefix,
-			'key_suffix'  => $suffix,
-			'key_preview' => '' !== $prefix ? ( $prefix . '…' . $suffix ) : '',
-			'active'      => ! empty( $row['is_active'] ),
-			'created_at'  => isset( $row['created_at'] ) ? (string) $row['created_at'] : '',
-			'last_used'   => isset( $row['last_used'] ) ? (string) ( $row['last_used'] ?? '' ) : '',
+			'id'             => isset( $row['id'] ) ? (int) $row['id'] : 0,
+			'label'          => isset( $row['label'] ) ? (string) $row['label'] : '',
+			'site_id'        => isset( $row['site_id'] ) ? (string) $row['site_id'] : '',
+			'user_id'        => isset( $row['user_id'] ) ? (int) $row['user_id'] : 0,
+			'key_prefix'     => $prefix,
+			'key_suffix'     => $suffix,
+			'key_preview'    => '' !== $prefix ? ( $prefix . '…' . $suffix ) : '',
+			'active'         => ! empty( $row['is_active'] ),
+			'created_at'     => isset( $row['created_at'] ) ? (string) $row['created_at'] : '',
+			'last_used'      => isset( $row['last_used'] ) ? (string) ( $row['last_used'] ?? '' ) : '',
+			'created_at_iso' => \WBGam\Engine\Clock::iso( (string) ( $row['created_at'] ?? '' ) ),
+			'last_used_iso'  => \WBGam\Engine\Clock::iso( (string) ( $row['last_used'] ?? '' ) ),
 		);
 	}
 
@@ -392,48 +394,58 @@ final class ApiKeysController extends WP_REST_Controller {
 			'title'      => 'wb-gamification-api-key',
 			'type'       => 'object',
 			'properties' => array(
-				'id'          => array(
+				'id'             => array(
 					'type'        => 'integer',
 					'description' => 'Stable row id used for revoke + delete.',
 					'readonly'    => true,
 				),
-				'key_prefix'  => array(
+				'key_prefix'     => array(
 					'type'        => 'string',
 					'description' => 'First 14 characters ("wbgam_" + 8 chars). Safe to display.',
 					'readonly'    => true,
 				),
-				'key_suffix'  => array(
+				'key_suffix'     => array(
 					'type'        => 'string',
 					'description' => 'Last 4 characters. Safe to display.',
 					'readonly'    => true,
 				),
-				'key_preview' => array(
+				'key_preview'    => array(
 					'type'        => 'string',
 					'description' => 'prefix + ellipsis + suffix, ready for tables.',
 					'readonly'    => true,
 				),
-				'secret'      => array(
+				'secret'         => array(
 					'type'        => 'string',
 					'description' => 'Full key value - present ONLY in the create response. Never returned by GET.',
 					'readonly'    => true,
 				),
-				'label'       => array( 'type' => 'string' ),
-				'site_id'     => array( 'type' => 'string' ),
-				'user_id'     => array(
+				'label'          => array( 'type' => 'string' ),
+				'site_id'        => array( 'type' => 'string' ),
+				'user_id'        => array(
 					'type'     => 'integer',
 					'readonly' => true,
 				),
-				'active'      => array(
+				'active'         => array(
 					'type'     => 'boolean',
 					'readonly' => true,
 				),
-				'created_at'  => array(
+				'created_at'     => array(
 					'type'        => 'string',
 					'format'      => 'date-time',
 					'description' => 'UTC, Y-m-d H:i:s.',
 					'readonly'    => true,
 				),
-				'last_used'   => array(
+				'created_at_iso' => array(
+					'type'        => array( 'string', 'null' ),
+					'description' => 'The same moment as ISO 8601 UTC (Z).',
+					'readonly'    => true,
+				),
+				'last_used_iso'  => array(
+					'type'        => array( 'string', 'null' ),
+					'description' => 'The same moment as ISO 8601 UTC (Z), null when never used.',
+					'readonly'    => true,
+				),
+				'last_used'      => array(
 					'type'        => 'string',
 					'format'      => 'date-time',
 					'description' => 'UTC, Y-m-d H:i:s.',

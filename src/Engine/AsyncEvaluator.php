@@ -134,7 +134,7 @@ final class AsyncEvaluator {
 			// chunk. process_batch() already iterates a batch, so several smaller
 			// batches are handled identically to one large batch.
 			foreach ( self::chunk_queue( self::$queue ) as $chunk ) {
-				as_enqueue_async_action( self::HOOK, [ $chunk ], 'wb_gamification' );
+				as_enqueue_async_action( self::HOOK, [ $chunk ], SchedulingContext::GROUP );
 			}
 		}
 

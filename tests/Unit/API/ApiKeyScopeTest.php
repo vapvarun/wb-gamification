@@ -61,7 +61,7 @@ class ApiKeyScopeTest extends TestCase {
 	public function a_key_request_outside_the_plugin_namespace_is_refused(): void {
 		$this->key_authenticated( true );
 
-		foreach ( array( '/wp/v2/users', '/wp/v2/users/me', '/batch/v1', '/wb-gamification-evil/v1/x', '/other/wb-gamification/v1/x' ) as $route ) {
+		foreach ( array( '/wp/v2/users', '/wp/v2/users/me', '/wb-gamification-evil/v1/x', '/other/wb-gamification/v1/x' ) as $route ) {
 			$out = ApiKeyAuth::restrict_to_plugin_routes( null, array(), $this->request( $route ) );
 			$this->assertInstanceOf( \WP_Error::class, $out, "{$route} must be refused for a key." );
 			$this->assertSame( 'wb_gam_api_key_scope', $out->get_error_code() );
@@ -72,7 +72,7 @@ class ApiKeyScopeTest extends TestCase {
 	public function a_key_request_inside_the_plugin_namespace_passes(): void {
 		$this->key_authenticated( true );
 
-		foreach ( array( '/wb-gamification/v1/members/me', '/wb-gamification/v1/events' ) as $route ) {
+		foreach ( array( '/wb-gamification/v1/members/me', '/wb-gamification/v1/events', '/batch/v1' ) as $route ) {
 			$this->assertNull( ApiKeyAuth::restrict_to_plugin_routes( null, array(), $this->request( $route ) ) );
 		}
 	}
@@ -103,6 +103,7 @@ class ApiKeyScopeTest extends TestCase {
 
 	#[Test]
 	public function cors_origin_is_allowed_only_from_the_allowlist(): void {
+		Functions\when( 'is_allowed_http_origin' )->justReturn( '' ); // Core: not one of this site's own origins.
 		Functions\when( 'apply_filters' )->alias( static fn( $hook, $value ) => 'wb_gam_api_cors_origins' === $hook ? array( 'https://app.example.com' ) : $value );
 
 		$this->assertTrue( ApiKeyAuth::origin_allowed( 'https://app.example.com' ) );
@@ -112,6 +113,7 @@ class ApiKeyScopeTest extends TestCase {
 
 	#[Test]
 	public function by_default_no_origin_is_allowed(): void {
+		Functions\when( 'is_allowed_http_origin' )->justReturn( '' );
 		$this->assertFalse( ApiKeyAuth::origin_allowed( 'https://app.example.com' ) );
 	}
 }

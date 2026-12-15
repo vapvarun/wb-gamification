@@ -146,7 +146,7 @@ BlockHooks::before( 'kudos-feed', $wb_gam_attrs );
 					<?php $wb_gam_kudo_ts = (int) strtotime( (string) ( $wb_gam_item['created_at'] ?? 'now' ) . ' UTC' ); // created_at is UTC. ?>
 					<time class="wb-gam-kudos-feed__time"
 						datetime="<?php echo esc_attr( gmdate( 'c', $wb_gam_kudo_ts ) ); ?>"
-						title="<?php echo esc_attr( wp_date( get_option( 'date_format' ) . ' ' . get_option( 'time_format' ), $wb_gam_kudo_ts ) ); ?>">
+						title="<?php echo esc_attr( \WBGam\Engine\Clock::date_label( $wb_gam_kudo_ts ) ); ?>">
 						<?php
 						/* translators: %s: human-readable time difference. */
 						echo esc_html( sprintf( __( '%s ago', 'wb-gamification' ), human_time_diff( $wb_gam_kudo_ts, time() ) ) );

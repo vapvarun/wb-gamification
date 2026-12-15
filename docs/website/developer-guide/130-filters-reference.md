@@ -204,6 +204,8 @@ These fire on every block, not just one slug.
 | `wb_gam_manifest_paths` | The directories scanned for `*.php` action manifest files. Add a path to register custom action manifests. | `string[] $paths` | `array` directory paths |
 | `wb_gam_block_manifests` | The absolute paths to `block.json` files discovered during block registration. | `array $manifests` | `array` manifest paths |
 | `wb_gam_deactivation_collector_url` | The endpoint the anonymous deactivation-feedback entry is forwarded to. Default `''` (kept in the local option only). | `string $url`, `array $entry` | `string` collector URL |
+| `wb_gam_display_timezone` | The time zone a time is shown in. Starts as the member's own choice (Profile > Show times in), else the site's. Return a `DateTimeZone` to override for one person or one site. Storage stays UTC. Added in 1.7.2 (member setting). | `DateTimeZone $zone`, `int $user_id` | `DateTimeZone` |
+| `wb_gam_weekly_job_slot` | The weekday and site-local time one weekly job runs. Defaults: cohort assign Monday 00:05, cohort process Sunday 23:00, nudge Monday 08:00, weekly email Monday 08:30, credential expiry Friday 06:00, status retention Wednesday 18:00. A value that is not a weekday name and `H:i` is ignored. Added in 1.7.2. | `array{string,string} $slot`, `string $hook` | `array` `[ 'monday', '08:30' ]` |
 | `wb_gam_utc_migration_page_size` | Row batch size for the one-time UTC storage migration, floored at 100. Default `5000`. | `int $size` | `int` batch size |
 
 ## Usage examples (1.5.2 filters)

@@ -47,7 +47,7 @@ final class BadgeOgImage {
 		}
 
 		$issued_label = $issued_dt
-			? wp_date( get_option( 'date_format' ), $issued_dt->getTimestamp() )
+			? \WBGam\Engine\Clock::site_label( $issued_dt->getTimestamp(), '', (string) get_option( 'date_format' ) )
 			: '';
 		$accent       = self::accent_color();
 

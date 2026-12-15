@@ -768,7 +768,7 @@ final class AnalyticsDashboard {
 				printf(
 					/* translators: %s: timestamp */
 					esc_html__( 'Intelligence signals last computed: %s. Cron runs daily; force a refresh per-user via the REST endpoint or `wp eval` if you need fresher data.', 'wb-gamification' ),
-					'<code>' . esc_html( get_date_from_gmt( $last_computed ) ) . '</code>'
+					'<code>' . esc_html( \WBGam\Engine\Clock::date_label( (string) $last_computed ) ) . '</code>'
 				);
 				?>
 			</p>

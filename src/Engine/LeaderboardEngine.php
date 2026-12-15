@@ -58,7 +58,21 @@ final class LeaderboardEngine {
 	 *
 	 * @var string
 	 */
-	public const AS_GROUP = 'wb_gam_leaderboard';
+	public const AS_GROUP = SchedulingContext::GROUP;
+
+	/**
+	 * Option holding a fingerprint of what the last snapshot was built from (see write_snapshot()).
+	 *
+	 * @var string
+	 */
+	private const SNAPSHOT_STATE_OPTION = 'wb_gam_snapshot_state';
+
+	/**
+	 * Option holding when an idle tick last confirmed the snapshot still matches the ledger (UTC timestamp).
+	 *
+	 * @var string
+	 */
+	private const SNAPSHOT_VERIFIED_OPTION = 'wb_gam_snapshot_verified_at';
 
 	/**
 	 * Extra candidate rows fetched inside the derived table, so orphans cannot shorten a board.
@@ -109,6 +123,8 @@ final class LeaderboardEngine {
 		add_action( 'wb_gam_points_awarded_batch', array( __CLASS__, 'invalidate_rows' ), 5, 0 );
 		// A revoke removes ledger rows, so it moves the same derived data (ranks, KPIs).
 		add_action( 'wb_gam_points_revoked', array( __CLASS__, 'invalidate_rows' ), 5, 0 );
+		// A revoke deletes ledger rows without moving the highest id, so it must force the next snapshot.
+		add_action( 'wb_gam_points_revoked', array( __CLASS__, 'forget_snapshot_state' ), 5, 0 );
 
 		// Hook the snapshot writer to the recurring event.
 		add_action( 'wb_gam_leaderboard_snapshot', array( __CLASS__, 'write_snapshot' ) );
@@ -140,6 +156,11 @@ final class LeaderboardEngine {
 
 		if ( ! function_exists( 'as_schedule_recurring_action' ) || ! function_exists( 'as_has_scheduled_action' ) ) {
 			return;
+		}
+
+		// Before 1.7.2 the recurring snapshot lived in its own group; move it, or two would run.
+		if ( function_exists( 'as_unschedule_all_actions' ) && as_has_scheduled_action( 'wb_gam_leaderboard_snapshot', array(), 'wb_gam_leaderboard' ) ) {
+			as_unschedule_all_actions( 'wb_gam_leaderboard_snapshot', array(), 'wb_gam_leaderboard' );
 		}
 
 		// Guarded with as_has_scheduled_action() per the AS-schedule guard
@@ -194,6 +215,15 @@ final class LeaderboardEngine {
 		// count is still never recomputed per award (Basecamp 10552403708).
 		wp_cache_set_last_changed( 'wb_gam_lb_members' );
 		self::invalidate_rows();
+	}
+
+	/**
+	 * Make the next snapshot tick rebuild (a revoke moves no ledger id, so the idle skip cannot see it).
+	 *
+	 * @since 1.7.2
+	 */
+	public static function forget_snapshot_state(): void {
+		delete_option( self::SNAPSHOT_STATE_OPTION );
 	}
 
 	/**
@@ -1029,6 +1059,25 @@ final class LeaderboardEngine {
 		$cache_table  = $wpdb->prefix . 'wb_gam_leaderboard_cache';
 		$points_table = $wpdb->prefix . 'wb_gam_points';
 
+		// Idle skip: the tick fires every 5 minutes, but a quiet community changes nothing between ticks.
+		// Nothing to rebuild when the newest ledger row, the day/week/month boundaries and the hour are
+		// all unchanged (the hour is the ceiling on staleness for changes that move no ledger id, such as
+		// an owner's exclusion list). One indexed MAX(id) read instead of 3 periods x every point type.
+		$state = array(
+			(int) $wpdb->get_var( "SELECT MAX(id) FROM {$points_table}" ), // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared
+			self::get_period_start( 'day' ),
+			self::get_period_start( 'week' ),
+			self::get_period_start( 'month' ),
+			(int) floor( Clock::now() / HOUR_IN_SECONDS ),
+		);
+		$state = md5( (string) wp_json_encode( $state ) );
+		if ( get_option( self::SNAPSHOT_STATE_OPTION ) === $state ) {
+			// Still true as of now. Readers judge freshness by this stamp too, otherwise a quiet site would
+			// send every board read to the live ledger query once the rows are 10 minutes old.
+			update_option( self::SNAPSHOT_VERIFIED_OPTION, time(), false );
+			return;
+		}
+
 		// Snapshot start time - every row written this tick will have
 		// updated_at >= $started. After all (period × currency) inserts
 		// finish, anything older than $started is a straggler from the
@@ -1144,6 +1193,8 @@ final class LeaderboardEngine {
 				$started
 			)
 		);
+
+		update_option( self::SNAPSHOT_STATE_OPTION, $state, false );
 	}
 
 	// ── Private helpers ────────────────────────────────────────────────────────
@@ -1257,7 +1308,8 @@ final class LeaderboardEngine {
 		if ( null === $built_at ) {
 			return null;
 		}
-		$built_at = (int) strtotime( $built_at . ' UTC' );
+		// The rows may be older than the data they describe is stale: an idle tick re-confirms them.
+		$built_at = max( (int) strtotime( $built_at . ' UTC' ), (int) get_option( self::SNAPSHOT_VERIFIED_OPTION, 0 ) );
 
 		// Bounded staleness is the ONLY freshness rule. A leaderboard is a
 		// materialised view: it is allowed to be up to one rebuild-interval

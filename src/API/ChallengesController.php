@@ -501,16 +501,18 @@ class ChallengesController extends WP_REST_Controller {
 	 */
 	private function prepare_challenge_row( array $row ): array {
 		return array(
-			'id'           => (int) $row['id'],
-			'title'        => $row['title'],
-			'type'         => $row['type'],
-			'action_id'    => $row['action_id'],
-			'target'       => (int) $row['target'],
-			'bonus_points' => (int) $row['bonus_points'],
-			'period'       => $row['period'],
-			'starts_at'    => $row['starts_at'] ?: null,
-			'ends_at'      => $row['ends_at'] ?: null,
-			'status'       => $row['status'],
+			'id'            => (int) $row['id'],
+			'title'         => $row['title'],
+			'type'          => $row['type'],
+			'action_id'     => $row['action_id'],
+			'target'        => (int) $row['target'],
+			'bonus_points'  => (int) $row['bonus_points'],
+			'period'        => $row['period'],
+			'starts_at'     => $row['starts_at'] ?: null,
+			'ends_at'       => $row['ends_at'] ?: null,
+			'starts_at_iso' => \WBGam\Engine\Clock::iso( $row['starts_at'] ),
+			'ends_at_iso'   => \WBGam\Engine\Clock::iso( $row['ends_at'] ),
+			'status'        => $row['status'],
 		);
 	}
 
@@ -525,21 +527,23 @@ class ChallengesController extends WP_REST_Controller {
 			'title'      => 'wb-gamification-challenge',
 			'type'       => 'object',
 			'properties' => array(
-				'id'           => array( 'type' => 'integer' ),
-				'title'        => array( 'type' => 'string' ),
-				'type'         => array(
+				'id'            => array( 'type' => 'integer' ),
+				'title'         => array( 'type' => 'string' ),
+				'type'          => array(
 					'type' => 'string',
 					'enum' => array( 'individual', 'team' ),
 				),
-				'action_id'    => array( 'type' => 'string' ),
-				'target'       => array( 'type' => 'integer' ),
-				'bonus_points' => array( 'type' => 'integer' ),
-				'period'       => array( 'type' => 'string' ),
-				'starts_at'    => array( 'type' => array( 'string', 'null' ) ),
-				'ends_at'      => array( 'type' => array( 'string', 'null' ) ),
-				'progress'     => array( 'type' => 'integer' ),
-				'progress_pct' => array( 'type' => 'number' ),
-				'completed'    => array( 'type' => 'boolean' ),
+				'action_id'     => array( 'type' => 'string' ),
+				'target'        => array( 'type' => 'integer' ),
+				'bonus_points'  => array( 'type' => 'integer' ),
+				'period'        => array( 'type' => 'string' ),
+				'starts_at'     => array( 'type' => array( 'string', 'null' ) ),
+				'ends_at'       => array( 'type' => array( 'string', 'null' ) ),
+				'starts_at_iso' => array( 'type' => array( 'string', 'null' ) ),
+				'ends_at_iso'   => array( 'type' => array( 'string', 'null' ) ),
+				'progress'      => array( 'type' => 'integer' ),
+				'progress_pct'  => array( 'type' => 'number' ),
+				'completed'     => array( 'type' => 'boolean' ),
 			),
 		);
 	}

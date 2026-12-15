@@ -1128,6 +1128,8 @@ register_deactivation_hook(
 		wp_clear_scheduled_hook( \WBGam\Engine\NotificationBridge::PRUNE_CRON );
 
 		// The 1.6.8 activity-card backfill runs through Action Scheduler, falling back to WP-Cron.
+		// Only recurring and chained jobs are cancelled (each engine's own deactivate() above). Queued awards,
+		// webhooks and emails are NOT: the member was already told yes, and they run after reactivation.
 		if ( function_exists( 'as_unschedule_all_actions' ) ) {
 			as_unschedule_all_actions( \WBGam\BuddyPress\Stream\Backfiller::HOOK );
 		}

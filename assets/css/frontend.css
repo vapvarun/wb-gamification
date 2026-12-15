@@ -532,6 +532,21 @@
 	accent-color: var(--wb-gam-color-accent, #2271b1);
 }
 
+.wb-gam-member-prefs__zone {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: var(--wb-gam-space-sm, 8px);
+	margin: var(--wb-gam-space-sm, 8px) 0 0;
+	color: var(--wb-gam-color-text, #1e1e1e);
+}
+
+.wb-gam-member-prefs__zone select {
+	min-height: 40px;
+	max-width: 100%;
+	min-width: 0;
+}
+
 @media (max-width: 640px) {
 	.wb-gam-profile-privacy__row {
 		flex-direction: column;

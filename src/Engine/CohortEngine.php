@@ -201,16 +201,9 @@ final class CohortEngine {
 	 * Schedule the weekly cohort cron events on plugin activation.
 	 */
 	public static function activate(): void {
-		if ( ! wp_next_scheduled( self::CRON_ASSIGN ) ) {
-			// Next Monday 00:05 UTC.
-			$next_monday = strtotime( 'next monday 00:05:00 UTC' );
-			wp_schedule_event( $next_monday, 'weekly', self::CRON_ASSIGN );
-		}
-		if ( ! wp_next_scheduled( self::CRON_PROCESS ) ) {
-			// Next Sunday 23:00 UTC.
-			$next_sunday = strtotime( 'next sunday 23:00:00 UTC' );
-			wp_schedule_event( $next_sunday, 'weekly', self::CRON_PROCESS );
-		}
+		// Monday 00:05 and Sunday 23:00 on the SITE clock (see WeeklySchedule).
+		WeeklySchedule::ensure( self::CRON_ASSIGN );
+		WeeklySchedule::ensure( self::CRON_PROCESS );
 	}
 
 	/**

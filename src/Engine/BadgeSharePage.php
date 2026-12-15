@@ -243,7 +243,7 @@ final class BadgeSharePage {
 	 */
 	private static function render_share_body( array $badge, \WP_User $user, string $linkedin_url, string $cred_url, ?\DateTime $issued_dt, string $share_url ): void {
 		$issued_label = $issued_dt
-			? wp_date( get_option( 'date_format' ), $issued_dt->getTimestamp() )
+			? \WBGam\Engine\Clock::date_label( $issued_dt->getTimestamp(), '', (string) get_option( 'date_format' ) )
 			: '';
 
 		$site_name   = get_bloginfo( 'name' );

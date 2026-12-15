@@ -289,7 +289,7 @@ final class WebhookDispatcher {
 			array(
 				'event'      => $event_type,
 				'site_url'   => get_site_url(),
-				'timestamp'  => $event ? $event->created_at : gmdate( 'Y-m-d\TH:i:s\Z' ),
+				'timestamp'  => ( $event ? Clock::iso( $event->created_at ) : null ) ?? gmdate( 'Y-m-d\TH:i:s\Z' ), // One shape: ISO 8601 UTC.
 				'user_id'    => $user_id,
 				'user_email' => $user ? $user->user_email : '',
 				'data'       => $data,

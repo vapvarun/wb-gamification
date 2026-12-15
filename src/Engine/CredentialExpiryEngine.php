@@ -81,11 +81,7 @@ final class CredentialExpiryEngine {
 	 * Schedule the weekly credential expiry check on plugin activation.
 	 */
 	public static function activate(): void {
-		if ( ! wp_next_scheduled( self::CRON_HOOK ) ) {
-			// Every Friday at 06:00 UTC (spread away from Monday cron cluster).
-			$next = strtotime( 'next friday 06:00:00 UTC' );
-			wp_schedule_event( $next, 'weekly', self::CRON_HOOK );
-		}
+		WeeklySchedule::ensure( self::CRON_HOOK ); // Friday 06:00 on the site clock (away from the Monday cluster).
 	}
 
 	/**
@@ -200,10 +196,10 @@ final class CredentialExpiryEngine {
 			// tick) would queue the same page twice and double-notify every
 			// member on it.
 			$queued = function_exists( 'as_has_scheduled_action' )
-				&& as_has_scheduled_action( self::AS_PAGE_HOOK, $page_args, 'wb_gam_credential_expiry' );
+				&& as_has_scheduled_action( self::AS_PAGE_HOOK, $page_args );
 
 			if ( ! $queued ) {
-				as_schedule_single_action( time() + 60, self::AS_PAGE_HOOK, $page_args, 'wb_gam_credential_expiry' );
+				as_schedule_single_action( time() + 60, self::AS_PAGE_HOOK, $page_args, SchedulingContext::GROUP );
 			}
 			return;
 		}
