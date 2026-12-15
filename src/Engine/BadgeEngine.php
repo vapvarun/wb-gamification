@@ -337,6 +337,29 @@ final class BadgeEngine {
 	}
 
 	/**
+	 * The actions an active badge counts ("publish 100 posts"), from the same cached rules list the
+	 * evaluator reads. The points pruner keeps these rows: a count that loses its history can never
+	 * reach its target.
+	 *
+	 * @return string[] Action ids.
+	 */
+	public static function counted_action_ids(): array {
+		$ids = array();
+		foreach ( self::get_active_rules() as $rule ) {
+			$config = json_decode( (string) ( $rule['rule_config'] ?? '' ), true );
+			if ( ! is_array( $config ) ) {
+				continue;
+			}
+			foreach ( BadgeRule::conditions( $config ) as $condition ) {
+				if ( 'action_count' === ( $condition['type'] ?? '' ) && ! empty( $condition['action_id'] ) ) {
+					$ids[] = (string) $condition['action_id'];
+				}
+			}
+		}
+		return array_values( array_unique( $ids ) );
+	}
+
+	/**
 	 * Daily pass: evaluate the badges that only the calendar can complete.
 	 *
 	 * Keyset-paged over members, one Action Scheduler job per page, each scheduling its successor.

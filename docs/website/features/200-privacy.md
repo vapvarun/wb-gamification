@@ -73,4 +73,8 @@ Admins can:
 
 ## Data Retention
 
-By default, point event logs are kept indefinitely. On large sites, this can add up to significant database storage over time. Use the WP-CLI log prune command to delete raw event logs older than a specified date. Point totals, badge records, and level state are not affected by pruning - only the detailed event log entries are removed.
+By default, the points history (the per-award rows) is kept in full. On large sites it grows over time, so Settings > Points lets you set **Keep points history for** a number of months; **0 keeps everything**.
+
+Pruning never changes a balance, a level or a badge a member already holds. It does remove the older history rows, so the points-history list, the year recap and the 365-day heatmap then show only the window you chose. Rewards that can be earned once, and actions that an active badge counts, are always kept, so a member is never paid twice and never loses badge progress.
+
+The separate event log (the audit record) is pruned after 12 months by default. Events created by an import are kept until you undo that import.

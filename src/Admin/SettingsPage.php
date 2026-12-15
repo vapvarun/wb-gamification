@@ -347,7 +347,7 @@ final class SettingsPage {
 		// phpcs:disable WordPress.Security.NonceVerification.Missing -- Nonce verified by check_admin_referer() in handle_save().
 		// Also save log retention.
 		if ( isset( $_POST['wb_gam_log_retention_months'] ) ) {
-			$months = max( 1, min( 24, absint( wp_unslash( $_POST['wb_gam_log_retention_months'] ) ) ) );
+			$months = max( 0, min( 24, absint( wp_unslash( $_POST['wb_gam_log_retention_months'] ) ) ) ); // 0 = keep everything.
 			update_option( 'wb_gam_log_retention_months', $months );
 		}
 		if ( isset( $_POST['wb_gam_events_retention_months'] ) ) {
@@ -1453,14 +1453,14 @@ final class SettingsPage {
 										type="number"
 										name="wb_gam_log_retention_months"
 										id="wb-gam-log-retention-months"
-										value="<?php echo esc_attr( (string) (int) get_option( 'wb_gam_log_retention_months', 6 ) ); ?>"
-										min="1"
+										value="<?php echo esc_attr( (string) (int) get_option( 'wb_gam_log_retention_months', 0 ) ); ?>"
+										min="0"
 										max="24"
 										class="wb-gam-input-narrow"
 									>
-									<?php esc_html_e( 'months', 'wb-gamification' ); ?>
+									<?php esc_html_e( 'months (0 keeps everything)', 'wb-gamification' ); ?>
 									<p class="description">
-										<?php esc_html_e( 'Older points-history rows are pruned daily by WP-Cron.', 'wb-gamification' ); ?>
+										<?php esc_html_e( 'Default: keep everything. Balances never change when history is pruned. If you set a number of months, older history rows are deleted daily, so the points-history list, the year recap and the 365-day heatmap show only that window. Rewards that can be earned once, and actions that a badge counts, are always kept so members are never paid twice and never lose badge progress.', 'wb-gamification' ); ?>
 									</p>
 								</td>
 							</tr>

@@ -114,6 +114,8 @@ final class DbUpgrader {
 		self::ensure_leaderboard_cache_prev_rank_column();
 		self::ensure_user_totals_table();
 		self::ensure_earned_points();
+		self::ensure_earned_floor();
+		self::ensure_ledger_keep_default();
 		self::ensure_point_type_singular();
 		self::ensure_leaderboard_cache_unique_key();
 		self::ensure_submissions_table();
@@ -132,6 +134,61 @@ final class DbUpgrader {
 		self::ensure_badge_rule_groups();
 		self::ensure_engine_badges_become_rules();
 		UtcStorageMigration::boot();
+	}
+
+	/**
+	 * Return an accidental "keep 6 months" retention to the keep-everything default (1.7.2).
+	 *
+	 * Until 1.7.2 the Points settings form re-saved the value it displayed (6) every time an owner saved
+	 * the tab, so a stored 6 is almost never a choice the owner made. Left alone it keeps deleting the
+	 * member-facing history (list, recap, heatmap) the owner never asked to lose. Exactly 6 is reset;
+	 * every other number is a deliberate choice and stays. Runs once, so an owner who later picks 6 on
+	 * purpose keeps it. The worst case of resetting is more storage, never lost data.
+	 *
+	 * @since 1.7.2
+	 */
+	private static function ensure_ledger_keep_default(): void {
+		$flag_key = 'wb_gam_feature_ledger_keep_v1';
+		if ( get_option( $flag_key ) ) {
+			return;
+		}
+
+		if ( 6 === (int) get_option( 'wb_gam_log_retention_months', 0 ) ) {
+			delete_option( 'wb_gam_log_retention_months' );
+		}
+
+		update_option( $flag_key, gmdate( 'Y-m-d H:i:s' ), false );
+	}
+
+	/**
+	 * Lift `earned` to `total` where the 1.6.5 backfill left it lower (1.7.2).
+	 *
+	 * `ensure_earned_points()` built `earned` from the ledger, but the points pruner had already deleted
+	 * the older rows on sites that kept the 6-month default, so those members held a balance and an
+	 * `earned` of zero. Levels and the all-time board read `earned`, so they sat at the lowest level and
+	 * off the board. `total = earned - spent`, so `earned >= total` always: lifting `earned` to `total`
+	 * is a lower bound. It can never credit more than the member earned, and it never lowers anything.
+	 *
+	 * Bounded: each statement touches at most CHUNK rows and rows leave the predicate as they are fixed,
+	 * so the loop ends. At 100k members that is a handful of primary-key range updates.
+	 *
+	 * @since 1.7.2
+	 */
+	private static function ensure_earned_floor(): void {
+		$flag_key = 'wb_gam_feature_earned_floor_v1';
+		if ( get_option( $flag_key ) ) {
+			return;
+		}
+
+		global $wpdb;
+		$totals = $wpdb->prefix . 'wb_gam_user_totals';
+
+		do {
+			// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.InterpolatedNotPrepared
+			$changed = (int) $wpdb->query( $wpdb->prepare( "UPDATE `{$totals}` SET earned = total WHERE earned < total LIMIT %d", 5000 ) );
+		} while ( 5000 === $changed );
+
+		update_option( $flag_key, gmdate( 'Y-m-d H:i:s' ), false );
 	}
 
 	/**

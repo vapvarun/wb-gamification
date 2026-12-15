@@ -44,11 +44,11 @@ class DoctorCommand {
 	 *
 	 * @var array{pass: int, warn: int, fail: int}
 	 */
-	private array $counts = [
+	private array $counts = array(
 		'pass' => 0,
 		'warn' => 0,
 		'fail' => 0,
-	];
+	);
 
 	/**
 	 * Whether to show passing check details.
@@ -179,7 +179,7 @@ class DoctorCommand {
 
 		global $wpdb;
 
-		$expected_tables = [
+		$expected_tables = array(
 			'wb_gam_events',
 			'wb_gam_points',
 			'wb_gam_user_badges',
@@ -198,9 +198,9 @@ class DoctorCommand {
 			'wb_gam_redemption_items',
 			'wb_gam_redemptions',
 			'wb_gam_leaderboard_cache',
-		];
+		);
 
-		$missing = [];
+		$missing = array();
 		foreach ( $expected_tables as $table ) {
 			$full = $wpdb->prefix . $table;
 			// phpcs:ignore WordPress.DB.DirectDatabaseQuery.NoCaching
@@ -290,10 +290,10 @@ class DoctorCommand {
 		$rules = $wpdb->get_results(
 			"SELECT target_id, rule_config FROM {$wpdb->prefix}wb_gam_rules WHERE rule_type = 'badge_condition' AND is_active = 1",
 			ARRAY_A
-		) ?: [];
+		) ?: array();
 
 		$actions    = Registry::get_actions();
-		$orphaned   = [];
+		$orphaned   = array();
 		$auto_count = 0;
 
 		foreach ( $rules as $rule ) {
@@ -417,7 +417,7 @@ class DoctorCommand {
 		}
 
 		// Check for actions with 0 default points.
-		$zero_pts = [];
+		$zero_pts = array();
 		foreach ( $actions as $id => $action ) {
 			$pts = (int) get_option( 'wb_gam_points_' . $id, $action['default_points'] ?? 0 );
 			if ( 0 === $pts ) {
@@ -430,7 +430,7 @@ class DoctorCommand {
 		}
 
 		// Check for disabled actions.
-		$disabled = [];
+		$disabled = array();
 		foreach ( $actions as $id => $action ) {
 			if ( ! (bool) get_option( 'wb_gam_enabled_' . $id, true ) ) {
 				$disabled[] = $id;
@@ -444,7 +444,7 @@ class DoctorCommand {
 		}
 
 		// Category breakdown.
-		$cats = [];
+		$cats = array();
 		foreach ( $actions as $action ) {
 			$cat          = $action['category'] ?? 'uncategorized';
 			$cats[ $cat ] = ( $cats[ $cat ] ?? 0 ) + 1;
@@ -478,12 +478,12 @@ class DoctorCommand {
 		$this->section( 'Core WordPress Triggers' );
 
 		$actions  = Registry::get_actions();
-		$required = [
+		$required = array(
 			'wp_publish_post'  => 'first_post / prolific_writer / content_creator',
 			'wp_leave_comment' => 'first_comment / engaged_reader',
-		];
+		);
 
-		$missing = [];
+		$missing = array();
 		foreach ( $required as $action_id => $badges ) {
 			if ( ! isset( $actions[ $action_id ] ) ) {
 				$missing[] = $action_id . ' (badges: ' . $badges . ')';
@@ -514,7 +514,7 @@ class DoctorCommand {
 		$this->section( 'Duplicate Hook Check' );
 
 		$actions  = Registry::get_actions();
-		$hook_map = []; // hook => [ action_id, ... ]
+		$hook_map = array(); // hook => [ action_id, ... ]
 
 		foreach ( $actions as $id => $action ) {
 			$hook = $action['hook'] ?? '';
@@ -533,7 +533,7 @@ class DoctorCommand {
 		foreach ( $multi as $hook => $ids ) {
 			// Known intentional duplicates: first-time bonuses and give/receive patterns
 			// (different users awarded on same hook - giver vs receiver).
-			$known_ok = [
+			$known_ok = array(
 				'woocommerce_order_status_completed' => 'first-time bonus',
 				'mepr-event-signup-completed'        => 'first-time bonus',
 				'give_complete_purchase'             => 'first-time bonus',
@@ -543,7 +543,7 @@ class DoctorCommand {
 				'mvs_user_followed'                  => 'give/receive pattern (different users)',
 				'mvs_favorite_toggled'               => 'give/receive pattern (different users)',
 				'mvs_challenge_finalized'            => 'placement awards (1st/2nd/3rd)',
-			];
+			);
 
 			if ( isset( $known_ok[ $hook ] ) ) {
 				$this->pass( $hook . ' → ' . implode( ', ', $ids ) . ' (' . $known_ok[ $hook ] . ')' );
@@ -561,8 +561,8 @@ class DoctorCommand {
 	private function check_settings(): void {
 		$this->section( 'Settings' );
 
-		$retention = (int) get_option( 'wb_gam_log_retention_months', 6 );
-		$this->pass( 'Log retention: ' . $retention . ' months' );
+		$retention = (int) get_option( 'wb_gam_log_retention_months', 0 );
+		$this->pass( 'Points history: ' . ( $retention > 0 ? 'pruned after ' . $retention . ' months' : 'kept in full' ) );
 
 		$wizard = get_option( 'wb_gam_wizard_complete' );
 		if ( $wizard ) {
@@ -587,8 +587,8 @@ class DoctorCommand {
 		$this->pass( "Daily limit: $daily, Receiver pts: $recv, Giver pts: $giver" );
 
 		// Check for orphaned old option names.
-		$old_names = [ 'wb_gam_kudos_cooldown', 'wb_gam_kudos_max_per_day', 'wb_gam_kudos_points' ];
-		$orphans   = [];
+		$old_names = array( 'wb_gam_kudos_cooldown', 'wb_gam_kudos_max_per_day', 'wb_gam_kudos_points' );
+		$orphans   = array();
 		foreach ( $old_names as $old ) {
 			if ( false !== get_option( $old ) ) {
 				$orphans[] = $old;
@@ -633,7 +633,7 @@ class DoctorCommand {
 	private function check_integrations(): void {
 		$this->section( 'Integrations' );
 
-		$integrations = [
+		$integrations = array(
 			'BuddyPress'          => function_exists( 'buddypress' ),
 			'bbPress'             => function_exists( 'bbpress' ),
 			'WooCommerce'         => class_exists( 'WooCommerce' ),
@@ -643,10 +643,10 @@ class DoctorCommand {
 			'GiveWP'              => class_exists( 'Give' ),
 			'The Events Calendar' => class_exists( 'Tribe__Events__Main' ),
 			'WPMediaVerse'        => defined( 'MVS_VERSION' ),
-		];
+		);
 
-		$active   = [];
-		$inactive = [];
+		$active   = array();
+		$inactive = array();
 
 		foreach ( $integrations as $name => $detected ) {
 			if ( $detected ) {
@@ -686,10 +686,10 @@ class DoctorCommand {
 
 		// Verify manifest files load without error.
 		$manifest_dir = WB_GAM_PATH . 'integrations/';
-		$manifests    = glob( $manifest_dir . '*.php' ) ?: [];
+		$manifests    = glob( $manifest_dir . '*.php' ) ?: array();
 		$this->pass( count( $manifests ) . ' first-party manifests: ' . implode( ', ', array_map( fn( $f ) => basename( $f, '.php' ), $manifests ) ) );
 
-		$contrib = glob( $manifest_dir . 'contrib/*.php' ) ?: [];
+		$contrib = glob( $manifest_dir . 'contrib/*.php' ) ?: array();
 		if ( ! empty( $contrib ) ) {
 			$this->pass( count( $contrib ) . ' contrib manifests: ' . implode( ', ', array_map( fn( $f ) => basename( $f, '.php' ), $contrib ) ) );
 		}
@@ -715,7 +715,7 @@ class DoctorCommand {
 		$this->pass( $count . ' REST routes registered' );
 
 		// Check key endpoints exist.
-		$required = [
+		$required = array(
 			'/wb-gamification/v1/members',
 			'/wb-gamification/v1/points',
 			'/wb-gamification/v1/badges',
@@ -723,9 +723,9 @@ class DoctorCommand {
 			'/wb-gamification/v1/actions',
 			'/wb-gamification/v1/challenges',
 			'/wb-gamification/v1/kudos',
-		];
+		);
 
-		$missing = [];
+		$missing = array();
 		foreach ( $required as $route ) {
 			$found = false;
 			foreach ( array_keys( $routes ) as $r ) {
@@ -754,10 +754,10 @@ class DoctorCommand {
 	private function check_cron(): void {
 		$this->section( 'Cron Jobs' );
 
-		$expected = [
+		$expected = array(
 			'wb_gam_prune_logs'           => 'Log pruner',
 			'wb_gam_leaderboard_snapshot' => 'Leaderboard snapshot',
-		];
+		);
 
 		foreach ( $expected as $hook => $label ) {
 			$next = wp_next_scheduled( $hook );
@@ -1008,8 +1008,9 @@ class DoctorCommand {
 	 * Found by chasing precisely that: nine members on the QA database had a totals row that did not
 	 * match their ledger, one by 515 points, and the two boards disagreed about who was even on them.
 	 *
-	 * --fix recomputes the drifted rows from the ledger, which is the authority: the ledger is the
-	 * append-only record of what happened; the total is a cache of it.
+	 * A total BELOW its ledger is corruption and --fix lifts it. A total ABOVE the ledger is normal once
+	 * history has been pruned or imported (the pruner deliberately leaves totals alone), so it is neither
+	 * reported nor lowered: the total is the balance, the ledger is history that may be incomplete.
 	 */
 	private function check_totals_match_ledger(): void {
 		$this->section( 'Points totals vs ledger' );
@@ -1029,13 +1030,13 @@ class DoctorCommand {
 			   LEFT JOIN ( SELECT user_id, point_type, SUM(points) led, SUM( IF( is_spend = 0, points, 0 ) ) earned
 			                 FROM {$points} GROUP BY user_id, point_type ) l
 			          ON l.user_id = t.user_id AND l.point_type = t.point_type
-			  WHERE t.total <> COALESCE( l.led, 0 ) OR t.earned <> COALESCE( l.earned, 0 )
+			  WHERE t.total < COALESCE( l.led, 0 ) OR t.earned < COALESCE( l.earned, 0 )
 			  ORDER BY ABS( t.total - COALESCE( l.led, 0 ) ) DESC",
 			ARRAY_A
 		);
 
 		if ( ! $drifted ) {
-			$this->pass( 'Every wb_gam_user_totals row matches the ledger' );
+			$this->pass( 'No wb_gam_user_totals row is below its ledger' );
 			return;
 		}
 
@@ -1064,17 +1065,19 @@ class DoctorCommand {
 		}
 
 		if ( ! $this->fix ) {
-			WP_CLI::line( '    → run with --fix to recompute these from the ledger.' );
+			WP_CLI::line( '    → run with --fix to lift these to what the ledger proves (it never lowers a balance).' );
 			return;
 		}
 
 		foreach ( $drifted as $row ) {
+			// Raise only: a total can legitimately sit ABOVE the ledger (history pruned, history imported),
+			// so the repair never lowers a member's balance. It lifts a figure the ledger proves is too low.
 			// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
 			$wpdb->update(
 				$totals,
 				array(
-					'total'  => (int) $row['ledger_says'],
-					'earned' => (int) $row['ledger_earned'],
+					'total'  => max( (int) $row['totals_says'], (int) $row['ledger_says'] ),
+					'earned' => max( (int) $row['earned_says'], (int) $row['ledger_earned'] ),
 				),
 				array(
 					'user_id'    => (int) $row['user_id'],
@@ -1210,7 +1213,7 @@ class DoctorCommand {
 		// Check essential frontend features.
 		$blocks_dir = WB_GAM_PATH . 'build/Blocks/';
 		if ( is_dir( $blocks_dir ) ) {
-			$blocks = glob( $blocks_dir . '*/block.json' ) ?: [];
+			$blocks = glob( $blocks_dir . '*/block.json' ) ?: array();
 			$this->pass( count( $blocks ) . ' Gutenberg blocks registered' );
 		} else {
 			$this->warn( 'No build/Blocks/ directory - run `npm run build` to compile blocks' );
@@ -1229,12 +1232,12 @@ class DoctorCommand {
 		}
 
 		// Check for competing gamification plugins.
-		$competitors = [
+		$competitors = array(
 			'mycred/mycred.php'       => 'myCred',
 			'gamipress/gamipress.php' => 'GamiPress',
 			'badgeos/badgeos.php'     => 'BadgeOS',
-		];
-		$conflicts   = [];
+		);
+		$conflicts   = array();
 		foreach ( $competitors as $file => $name ) {
 			if ( is_plugin_active( $file ) ) {
 				$conflicts[] = $name;

@@ -9,7 +9,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-03T17:19:16+00:00\n"
+"POT-Creation-Date: 2026-12-15T12:42:38+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: wb-gamification\n"
@@ -1477,7 +1477,7 @@ msgstr ""
 #: src/Admin/SetupWizard.php:813
 #: src/BuddyPress/ProfileIntegration.php:74
 #: src/CLI/MemberCommand.php:67
-#: src/Engine/DbUpgrader.php:1408
+#: src/Engine/DbUpgrader.php:1465
 #: src/Engine/Installer.php:1190
 #: src/Engine/Privacy.php:330
 #: src/Extensions/functions.php:514
@@ -4923,16 +4923,19 @@ msgid "Keep points history for"
 msgstr ""
 
 #: src/Admin/SettingsPage.php:1461
-#: src/Admin/SettingsPage.php:1479
-msgid "months"
+msgid "months (0 keeps everything)"
 msgstr ""
 
 #: src/Admin/SettingsPage.php:1463
-msgid "Older points-history rows are pruned daily by WP-Cron."
+msgid "Default: keep everything. Balances never change when history is pruned. If you set a number of months, older history rows are deleted daily, so the points-history list, the year recap and the 365-day heatmap show only that window. Rewards that can be earned once, and actions that a badge counts, are always kept so members are never paid twice and never lose badge progress."
 msgstr ""
 
 #: src/Admin/SettingsPage.php:1468
 msgid "Keep event log for"
+msgstr ""
+
+#: src/Admin/SettingsPage.php:1479
+msgid "months"
 msgstr ""
 
 #: src/Admin/SettingsPage.php:1481
@@ -6440,19 +6443,23 @@ msgstr ""
 msgid "Action not found."
 msgstr ""
 
-#: src/API/ApiKeyAuth.php:119
+#: src/API/ApiKeyAuth.php:153
+msgid "This API key can only be used with the WB Gamification API."
+msgstr ""
+
+#: src/API/ApiKeyAuth.php:187
 msgid "Invalid or inactive API key."
 msgstr ""
 
-#: src/API/ApiKeyAuth.php:168
+#: src/API/ApiKeyAuth.php:237
 msgid "WB Gamification - API keys were rotated for security."
 msgstr ""
 
-#: src/API/ApiKeyAuth.php:171
+#: src/API/ApiKeyAuth.php:240
 msgid "Your previously-issued API keys were stored in plaintext. They have been removed and you'll need to issue new keys for any paired remote sites. The new storage format hashes keys at rest - even DB backups and admin DB access cannot recover them."
 msgstr ""
 
-#: src/API/ApiKeyAuth.php:175
+#: src/API/ApiKeyAuth.php:244
 msgid "Generate new keys"
 msgstr ""
 
@@ -6555,10 +6562,10 @@ msgstr ""
 #: src/API/MembersController.php:987
 #: src/API/MembersController.php:1083
 #: src/API/MembersController.php:1148
-#: src/API/MembersController.php:1256
-#: src/API/MembersController.php:1305
-#: src/API/MembersController.php:1327
-#: src/API/MembersController.php:1402
+#: src/API/MembersController.php:1263
+#: src/API/MembersController.php:1312
+#: src/API/MembersController.php:1334
+#: src/API/MembersController.php:1409
 #: src/API/PointsController.php:230
 #: src/API/RecapController.php:161
 #: src/API/RecapController.php:192
@@ -6671,11 +6678,15 @@ msgstr ""
 msgid "You are not allowed to record gamification events."
 msgstr ""
 
-#: src/API/EventsController.php:327
+#: src/API/EventsController.php:325
+msgid "You are not allowed to import points history."
+msgstr ""
+
+#: src/API/EventsController.php:346
 msgid "No events supplied."
 msgstr ""
 
-#: src/API/EventsController.php:330
+#: src/API/EventsController.php:349
 msgid "Import at most 500 events per request."
 msgstr ""
 
@@ -6804,22 +6815,22 @@ msgstr ""
 msgid "Profile visibility is set on your community profile."
 msgstr ""
 
-#: src/API/MembersController.php:1261
+#: src/API/MembersController.php:1268
 msgid "This member keeps their level and points private."
 msgstr ""
 
-#: src/API/MembersController.php:1440
+#: src/API/MembersController.php:1447
 msgid "That notification position is not yours to acknowledge."
 msgstr ""
 
 #. translators: %s: new level name
-#: src/API/MembersController.php:1493
+#: src/API/MembersController.php:1500
 #, php-format
 msgid "Level up: %s"
 msgstr ""
 
 #. translators: %d: streak day count.
-#: src/API/MembersController.php:1497
+#: src/API/MembersController.php:1504
 #: src/Engine/NotificationBridge.php:595
 #, php-format
 msgid "%d-day streak!"
@@ -7410,7 +7421,7 @@ msgstr ""
 #: src/CLI/EmailCommand.php:83
 #: src/Engine/Installer.php:1140
 #: src/Engine/ProfilePage.php:233
-#: src/Engine/ProfilePage.php:456
+#: src/Engine/ProfilePage.php:476
 msgid "Newcomer"
 msgstr ""
 
@@ -7618,8 +7629,8 @@ msgstr ""
 #: src/Blocks/leaderboard/render.php:226
 #: src/BuddyPress/DirectoryIntegration.php:197
 #: src/Engine/ProfilePage.php:220
-#: src/Engine/ProfilePage.php:436
-#: src/Engine/ProfilePage.php:453
+#: src/Engine/ProfilePage.php:456
+#: src/Engine/ProfilePage.php:473
 #, php-format
 msgid "%d badge"
 msgid_plural "%d badges"
@@ -7812,20 +7823,20 @@ msgstr ""
 msgid "Contribution heatmap"
 msgstr ""
 
-#: src/Blocks/streak/render.php:235
+#: src/Blocks/streak/render.php:236
 msgctxt "short date format: month and day"
 msgid "M j"
 msgstr ""
 
 #. translators: 1: a label (an action, or a short date), 2: its detail (a moderator's reason, or an amount with the site's name for points).
-#: src/Blocks/streak/render.php:237
+#: src/Blocks/streak/render.php:238
 #: src/Engine/NotificationBridge.php:729
 #, php-format
 msgid "%1$s: %2$s"
 msgstr ""
 
 #. translators: %s = formatted date
-#: src/Blocks/streak/render.php:238
+#: src/Blocks/streak/render.php:239
 #, php-format
 msgid "%s: No activity"
 msgstr ""
@@ -8259,7 +8270,7 @@ msgid "Award & revoke points"
 msgstr ""
 
 #: src/Engine/Capabilities.php:109
-msgid "Manually give or remove members' points."
+msgid "Manually give or remove members' points, and import points history."
 msgstr ""
 
 #: src/Engine/Capabilities.php:112
@@ -8503,7 +8514,7 @@ msgstr ""
 msgid "A submission of yours was reviewed."
 msgstr ""
 
-#: src/Engine/DbUpgrader.php:1409
+#: src/Engine/DbUpgrader.php:1466
 #: src/Engine/Installer.php:1191
 #: src/Services/PointTypeService.php:123
 #: src/Services/PointTypeService.php:141
@@ -8512,7 +8523,7 @@ msgid_plural "Points"
 msgstr[0] ""
 msgstr[1] ""
 
-#: src/Engine/DbUpgrader.php:1411
+#: src/Engine/DbUpgrader.php:1468
 #: src/Engine/Installer.php:1192
 msgid "Primary points currency. Renamable; the slug stays as `points` for back-compat."
 msgstr ""
@@ -8900,23 +8911,23 @@ msgstr ""
 msgid "You are sending kudos too quickly. Please try again in a moment."
 msgstr ""
 
-#: src/Engine/KudosEngine.php:259
+#: src/Engine/KudosEngine.php:260
 msgid "You have sent the most kudos allowed for today."
 msgstr ""
 
-#: src/Engine/KudosEngine.php:309
+#: src/Engine/KudosEngine.php:310
 msgid "Could not record kudos. Please try again."
 msgstr ""
 
-#: src/Engine/KudosEngine.php:594
+#: src/Engine/KudosEngine.php:596
 msgid "Kudos not found."
 msgstr ""
 
-#: src/Engine/KudosEngine.php:597
+#: src/Engine/KudosEngine.php:599
 msgid "This kudos is already revoked."
 msgstr ""
 
-#: src/Engine/LeaderboardEngine.php:1841
+#: src/Engine/LeaderboardEngine.php:1848
 msgid "The fragment must start with \" AND \" and have one value for each placeholder. It was ignored."
 msgstr ""
 
@@ -8957,7 +8968,7 @@ msgid "Email me about my rewards"
 msgstr ""
 
 #: src/Engine/MemberPrefs.php:161
-#: src/Engine/ProfilePage.php:524
+#: src/Engine/ProfilePage.php:544
 msgid "Could not save. Please try again."
 msgstr ""
 
@@ -9529,36 +9540,36 @@ msgid "%1$s has earned %2$s."
 msgstr ""
 
 #. translators: 1: amount, 2: currency, 3: badge count with label, 4: level
-#: src/Engine/ProfilePage.php:448
+#: src/Engine/ProfilePage.php:468
 #, php-format
 msgid "%1$d %2$s · %3$s · %4$s"
 msgstr ""
 
-#: src/Engine/ProfilePage.php:515
+#: src/Engine/ProfilePage.php:535
 msgid "This profile is visible to anyone with the link."
 msgstr ""
 
-#: src/Engine/ProfilePage.php:516
+#: src/Engine/ProfilePage.php:536
 msgid "Only you and site admins can see this profile."
 msgstr ""
 
-#: src/Engine/ProfilePage.php:517
+#: src/Engine/ProfilePage.php:537
 msgid "Make profile public"
 msgstr ""
 
-#: src/Engine/ProfilePage.php:518
+#: src/Engine/ProfilePage.php:538
 msgid "Make profile private"
 msgstr ""
 
-#: src/Engine/ProfilePage.php:530
+#: src/Engine/ProfilePage.php:550
 msgid "Profile visibility"
 msgstr ""
 
-#: src/Engine/ProfilePage.php:545
+#: src/Engine/ProfilePage.php:565
 msgid "Saving…"
 msgstr ""
 
-#: src/Engine/ProfilePage.php:553
+#: src/Engine/ProfilePage.php:573
 msgid "Note: public profiles are currently turned off site-wide by the administrator, so your profile is hidden regardless of this setting."
 msgstr ""
 

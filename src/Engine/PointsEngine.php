@@ -569,6 +569,53 @@ final class PointsEngine {
 	}
 
 	/**
+	 * Make sure the member has a balance row for a currency, so there is always a row to lock.
+	 *
+	 * Two first-time debits for the same member must serialise on something; with no row there is
+	 * nothing to lock and both read zero. A no-op once the row exists.
+	 *
+	 * @param int    $user_id User.
+	 * @param string $type    Resolved point type slug.
+	 */
+	public static function ensure_total_row( int $user_id, string $type ): void {
+		global $wpdb;
+		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- Primary-key insert-if-absent on the plugin's own table.
+		$wpdb->query(
+			$wpdb->prepare(
+				"INSERT IGNORE INTO {$wpdb->prefix}wb_gam_user_totals (user_id, point_type, total, earned) VALUES (%d, %s, 0, 0)", // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared
+				$user_id,
+				$type
+			)
+		);
+	}
+
+	/**
+	 * The member's spendable balance, read under a row lock. Call inside a transaction.
+	 *
+	 * `wb_gam_user_totals` is the balance: insert_point_row() bumps it inside the same transaction as
+	 * every ledger row. The ledger is history, and history may be pruned (LogPruner), so summing it
+	 * answered "how much history is left", not "how much does this member hold". A member who held
+	 * 500 points was refused a 400-point spend once their older rows were gone.
+	 *
+	 * @param int    $user_id User.
+	 * @param string $type    Resolved point type slug.
+	 * @return int Current balance.
+	 */
+	public static function lock_balance( int $user_id, string $type ): int {
+		global $wpdb;
+		self::ensure_total_row( $user_id, $type );
+
+		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- Row lock; must read current data, never a cache.
+		return (int) $wpdb->get_var(
+			$wpdb->prepare(
+				"SELECT total FROM {$wpdb->prefix}wb_gam_user_totals WHERE user_id = %d AND point_type = %s FOR UPDATE", // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared
+				$user_id,
+				$type
+			)
+		);
+	}
+
+	/**
 	 * Debit points from a user's balance - atomic + audited.
 	 *
 	 * Goes through the same unified write path as {@see award()}: every
@@ -648,13 +695,7 @@ final class PointsEngine {
 				// Atomic balance check with row lock - prevents the TOCTOU
 				// race where two concurrent debits both read balance=N,
 				// both subtract, and the balance lands at N - 2*amount.
-				$balance = (int) $wpdb->get_var(
-					$wpdb->prepare(
-						"SELECT COALESCE(SUM(points), 0) FROM {$wpdb->prefix}wb_gam_points WHERE user_id = %d AND point_type = %s FOR UPDATE",
-						$user_id,
-						$resolved_type
-					)
-				);
+				$balance = self::lock_balance( $user_id, $resolved_type );
 
 				if ( $balance < $amount ) {
 					// A member spending more than they hold is ordinary: the caller answers it (400

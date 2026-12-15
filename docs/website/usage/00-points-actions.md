@@ -56,7 +56,7 @@ Limits stop farming without blocking real activity. Good starting points: a few 
 Two cards sit below the actions, and these do have a **Save** button:
 
 - **Point expiry** takes points away from members who have been inactive for a set time. It is off by default. See [Point Expiry](../features/230-point-expiry.md).
-- **Log retention** sets how long the points history keeps rows: **Keep points history for** 1 to 24 months (6 by default). Older rows are removed once a day. The events table, which totals are rebuilt from, is never trimmed.
+- **Log retention** sets how long the points history keeps rows: **Keep points history for** 0 to 24 months. The default, 0, keeps everything. With a number of months set, older rows are removed once a day, except rewards that can be earned once and actions that a badge counts. Balances are never changed by pruning. The separate event log keeps 12 months by default (**Keep event log for**).
 
 ## For developers
 
