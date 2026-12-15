@@ -1773,10 +1773,11 @@ final class PointsEngine {
 			// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
 			$rows = $wpdb->get_results(
 				$wpdb->prepare(
-					"SELECT action_id, points, point_type, created_at
-					   FROM {$wpdb->prefix}wb_gam_points
-					  WHERE user_id = %d AND point_type = %s
-					  ORDER BY created_at DESC
+					'SELECT p.action_id, p.points, p.point_type, p.created_at, ' . self::HISTORY_NOTE_COLUMN . "
+					   FROM {$wpdb->prefix}wb_gam_points p
+					   LEFT JOIN {$wpdb->prefix}wb_gam_events e ON e.id = p.event_id
+					  WHERE p.user_id = %d AND p.point_type = %s
+					  ORDER BY p.created_at DESC
 					  LIMIT %d",
 					$user_id,
 					$resolved,
@@ -1788,10 +1789,11 @@ final class PointsEngine {
 			// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
 			$rows = $wpdb->get_results(
 				$wpdb->prepare(
-					"SELECT action_id, points, point_type, created_at
-					   FROM {$wpdb->prefix}wb_gam_points
-					  WHERE user_id = %d
-					  ORDER BY created_at DESC
+					'SELECT p.action_id, p.points, p.point_type, p.created_at, ' . self::HISTORY_NOTE_COLUMN . "
+					   FROM {$wpdb->prefix}wb_gam_points p
+					   LEFT JOIN {$wpdb->prefix}wb_gam_events e ON e.id = p.event_id
+					  WHERE p.user_id = %d
+					  ORDER BY p.created_at DESC
 					  LIMIT %d",
 					$user_id,
 					$limit
@@ -1800,7 +1802,46 @@ final class PointsEngine {
 			);
 		}
 
-		return $rows ?: array();
+		return array_map( array( __CLASS__, 'with_history_message' ), $rows ?: array() );
+	}
+
+	/**
+	 * The event column a history query selects so a hand award's note can be shown.
+	 *
+	 * Only hand awards and deductions carry a staff note; for every other row the metadata is not
+	 * selected at all, so nothing else an event stores can reach a member's history.
+	 */
+	public const HISTORY_NOTE_COLUMN = "CASE WHEN p.action_id IN ( 'manual_award', 'manual_admin_deduct' ) THEN e.metadata END AS note_metadata";
+
+	/**
+	 * Longest note a history row carries.
+	 */
+	private const HISTORY_NOTE_MAX = 500;
+
+	/**
+	 * Turn the selected event metadata into the row's `message` and drop the raw column.
+	 *
+	 * The note is kept as text; the surface that prints it escapes it. Used by every surface that lists
+	 * history (the block, the shortcode, the REST endpoint) so they read one rule.
+	 *
+	 * @param array<string, mixed> $row A history row selected with HISTORY_NOTE_COLUMN.
+	 * @return array<string, mixed> The row with `message` and without `note_metadata`.
+	 */
+	public static function with_history_message( array $row ): array {
+		$meta = $row['note_metadata'] ?? null;
+		unset( $row['note_metadata'] );
+
+		$row['message'] = '';
+		$data           = is_string( $meta ) && '' !== $meta ? json_decode( $meta, true ) : null;
+		if ( is_array( $data ) ) {
+			$text = trim( (string) ( $data['note'] ?? '' ) );
+			if ( '' === $text ) {
+				$text = trim( (string) ( $data['reason'] ?? '' ) );
+			}
+			$row['message'] = mb_substr( $text, 0, self::HISTORY_NOTE_MAX );
+		}
+
+		return $row;
 	}
 
 	// ── Private rate-limit helpers ────────────────────────────────────────────

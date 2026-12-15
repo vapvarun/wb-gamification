@@ -1165,10 +1165,11 @@ class MembersController extends WP_REST_Controller {
 		$rows = null !== $type_scope
 			? $wpdb->get_results(
 				$wpdb->prepare(
-					"SELECT id, event_id, action_id, points, point_type, object_id, created_at
-					   FROM {$wpdb->prefix}wb_gam_points
-					  WHERE user_id = %d AND point_type = %s
-					  ORDER BY created_at DESC
+					'SELECT p.id, p.event_id, p.action_id, p.points, p.point_type, p.object_id, p.created_at, ' . \WBGam\Engine\PointsEngine::HISTORY_NOTE_COLUMN . "
+					   FROM {$wpdb->prefix}wb_gam_points p
+					   LEFT JOIN {$wpdb->prefix}wb_gam_events e ON e.id = p.event_id
+					  WHERE p.user_id = %d AND p.point_type = %s
+					  ORDER BY p.created_at DESC
 					  LIMIT %d OFFSET %d",
 					$user_id,
 					$type_scope,
@@ -1179,10 +1180,11 @@ class MembersController extends WP_REST_Controller {
 			)
 			: $wpdb->get_results(
 				$wpdb->prepare(
-					"SELECT id, event_id, action_id, points, point_type, object_id, created_at
-					   FROM {$wpdb->prefix}wb_gam_points
-					  WHERE user_id = %d
-					  ORDER BY created_at DESC
+					'SELECT p.id, p.event_id, p.action_id, p.points, p.point_type, p.object_id, p.created_at, ' . \WBGam\Engine\PointsEngine::HISTORY_NOTE_COLUMN . "
+					   FROM {$wpdb->prefix}wb_gam_points p
+					   LEFT JOIN {$wpdb->prefix}wb_gam_events e ON e.id = p.event_id
+					  WHERE p.user_id = %d
+					  ORDER BY p.created_at DESC
 					  LIMIT %d OFFSET %d",
 					$user_id,
 					$per_page,
@@ -1209,6 +1211,7 @@ class MembersController extends WP_REST_Controller {
 
 		$history = array_map(
 			static function ( array $row ): array {
+				$row = \WBGam\Engine\PointsEngine::with_history_message( $row );
 				return array(
 					'id'         => (int) $row['id'],
 					'event_id'   => $row['event_id'],
@@ -1221,6 +1224,8 @@ class MembersController extends WP_REST_Controller {
 					'points'     => (int) $row['points'],
 					'point_type' => (string) ( $row['point_type'] ?? '' ),
 					'object_id'  => $row['object_id'] ? (int) $row['object_id'] : null,
+					// Staff note on a hand award or deduction; empty for every other row. Plain text: clients escape it on output.
+					'message'    => $row['message'],
 					'created_at' => $row['created_at'], // UTC, Y-m-d H:i:s.
 				);
 			},
