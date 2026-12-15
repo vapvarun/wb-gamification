@@ -421,7 +421,7 @@ final class CohortEngine {
 
 		// TWO queries for the whole page, not two per cohort. Excluded members neither move nor count.
 		[ $promo_excl_sql, $promo_excl_values ] = PointsEngine::exclusion_sql( 'cm' );
-		$ph                                    = implode( ',', array_fill( 0, count( $cohort_ids ), '%s' ) );
+		$ph                                     = implode( ',', array_fill( 0, count( $cohort_ids ), '%s' ) );
 		// phpcs:disable WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- $ph is implode of '%s' placeholders.
 		$rows = $wpdb->get_results(
 			$wpdb->prepare(

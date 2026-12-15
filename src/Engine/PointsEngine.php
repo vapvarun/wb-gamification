@@ -1773,6 +1773,7 @@ final class PointsEngine {
 			// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
 			$rows = $wpdb->get_results(
 				$wpdb->prepare(
+					// phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared -- HISTORY_NOTE_COLUMN is a fixed class constant, never user input.
 					'SELECT p.action_id, p.points, p.point_type, p.created_at, ' . self::HISTORY_NOTE_COLUMN . "
 					   FROM {$wpdb->prefix}wb_gam_points p
 					   LEFT JOIN {$wpdb->prefix}wb_gam_events e ON e.id = p.event_id
@@ -1789,6 +1790,7 @@ final class PointsEngine {
 			// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
 			$rows = $wpdb->get_results(
 				$wpdb->prepare(
+					// phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared -- HISTORY_NOTE_COLUMN is a fixed class constant, never user input.
 					'SELECT p.action_id, p.points, p.point_type, p.created_at, ' . self::HISTORY_NOTE_COLUMN . "
 					   FROM {$wpdb->prefix}wb_gam_points p
 					   LEFT JOIN {$wpdb->prefix}wb_gam_events e ON e.id = p.event_id

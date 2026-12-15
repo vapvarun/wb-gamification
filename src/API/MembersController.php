@@ -1165,6 +1165,7 @@ class MembersController extends WP_REST_Controller {
 		$rows = null !== $type_scope
 			? $wpdb->get_results(
 				$wpdb->prepare(
+					// phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared -- HISTORY_NOTE_COLUMN is a fixed class constant, never user input.
 					'SELECT p.id, p.event_id, p.action_id, p.points, p.point_type, p.object_id, p.created_at, ' . \WBGam\Engine\PointsEngine::HISTORY_NOTE_COLUMN . "
 					   FROM {$wpdb->prefix}wb_gam_points p
 					   LEFT JOIN {$wpdb->prefix}wb_gam_events e ON e.id = p.event_id
@@ -1180,6 +1181,7 @@ class MembersController extends WP_REST_Controller {
 			)
 			: $wpdb->get_results(
 				$wpdb->prepare(
+					// phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared -- HISTORY_NOTE_COLUMN is a fixed class constant, never user input.
 					'SELECT p.id, p.event_id, p.action_id, p.points, p.point_type, p.object_id, p.created_at, ' . \WBGam\Engine\PointsEngine::HISTORY_NOTE_COLUMN . "
 					   FROM {$wpdb->prefix}wb_gam_points p
 					   LEFT JOIN {$wpdb->prefix}wb_gam_events e ON e.id = p.event_id
