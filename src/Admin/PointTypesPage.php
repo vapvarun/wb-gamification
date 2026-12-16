@@ -83,8 +83,8 @@ final class PointTypesPage {
 	public static function register_page(): void {
 		add_submenu_page(
 			'wb-gamification',
-			__( 'Point Types', 'wb-gamification' ),
-			__( 'Point Types', 'wb-gamification' ),
+			__( 'Point types', 'wb-gamification' ),
+			__( 'Point types', 'wb-gamification' ),
 			'manage_options',
 			'wb-gam-point-types',
 			array( __CLASS__, 'render_page' )
@@ -102,7 +102,7 @@ final class PointTypesPage {
 			<hr class="wp-header-end" />
 			<header class="wbgam-page-header">
 				<div class="wbgam-page-header__main">
-					<h1 class="wbgam-page-header__title"><?php esc_html_e( 'Point Types', 'wb-gamification' ); ?></h1>
+					<h1 class="wbgam-page-header__title"><?php esc_html_e( 'Point types', 'wb-gamification' ); ?></h1>
 					<p class="wbgam-page-header__desc"><?php esc_html_e( 'Define the point currencies your site supports - e.g. Points for general activity, XP for learning, Coins for the redemption store. Each currency has its own ledger; balances stay isolated. The default currency is used when an action does not specify a type.', 'wb-gamification' ); ?></p>
 				</div>
 			</header>

@@ -67,6 +67,12 @@
 }
 .wbgam-setup__step.is-current .wbgam-setup__step-num { background: var(--wbgam-primary); color: #fff; }
 .wbgam-setup__step.is-done .wbgam-setup__step-num { background: var(--wbgam-success-bg); color: var(--wbgam-success-dark); }
+/* The step heading takes focus for screen readers; it is not a field. */
+.wbgam-setup h2[tabindex="-1"]:focus,
+.wbgam-setup h2[tabindex="-1"]:focus-visible {
+	outline: 0;
+	box-shadow: none;
+}
 .wbgam-setup__step:focus-visible,
 .wbgam-setup__skip:focus-visible { outline: 2px solid var(--wbgam-primary); outline-offset: 2px; }
 .wbgam-setup__skip {

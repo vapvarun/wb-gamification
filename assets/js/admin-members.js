@@ -86,7 +86,7 @@
 			return;
 		}
 
-		var table = el( 'table', 'widefat striped wb-gam-members__grid' );
+		var table = el( 'table', 'wbgam-table wb-gam-members__grid' );
 		var thead = el( 'thead' );
 		var hr = el( 'tr' );
 		[ i18n.member, i18n.points, i18n.level, i18n.badges, i18n.status, i18n.actions ].forEach( function ( label ) {

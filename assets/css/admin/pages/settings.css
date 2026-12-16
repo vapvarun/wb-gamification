@@ -138,7 +138,7 @@ details[open] > summary.wbgam-settings-nav-group__label::after {
 }
 
 summary.wbgam-settings-nav-group__label:focus-visible {
-	outline: 2px solid var(--wbgam-wp-blue);
+	outline: 2px solid var(--wbgam-primary);
 	outline-offset: -2px;
 }
 
@@ -159,6 +159,12 @@ details.wbgam-settings-nav-group .wbgam-settings-nav-item {
 }
 
 .wbgam-shell > .wbgam-settings-content > .wrap {
+	margin: 0;
+}
+
+/* The Settings page wraps the shell instead of sitting inside it: same frame as every other screen. */
+#wb-gam-settings.wrap.wbgam-wrap {
+	max-width: none;
 	margin: 0;
 }
 
@@ -191,9 +197,9 @@ details.wbgam-settings-nav-group .wbgam-settings-nav-item {
 }
 
 .wbgam-settings-nav-item.is-active {
-	color: var(--wbgam-wp-blue);
-	background: var(--wbgam-wp-blue-bg);
-	border-left-color: var(--wbgam-wp-blue);
+	color: var(--wbgam-primary);
+	background: var(--wbgam-primary-light);
+	border-left-color: var(--wbgam-primary);
 	font-weight: 600;
 }
 

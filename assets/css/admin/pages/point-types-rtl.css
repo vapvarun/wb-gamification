@@ -91,3 +91,8 @@
 .wbgam-table td > code {
 	white-space: nowrap;
 }
+
+/* Edit and Delete sit on one line until the edit form is open. */
+.wb-gam-pt-actions:not(:has([open])) {
+	flex-wrap: nowrap;
+}

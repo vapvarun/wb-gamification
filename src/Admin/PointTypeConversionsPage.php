@@ -108,7 +108,7 @@ final class PointTypeConversionsPage {
 				<hr class="wp-header-end" />
 				<header class="wbgam-page-header">
 					<div class="wbgam-page-header__main">
-						<h1 class="wbgam-page-header__title"><?php esc_html_e( 'Currency Conversions', 'wb-gamification' ); ?></h1>
+						<h1 class="wbgam-page-header__title"><?php esc_html_e( 'Conversions', 'wb-gamification' ); ?></h1>
 						<p class="wbgam-page-header__desc"><?php esc_html_e( 'Define exchange rates between point currencies - e.g. 100 Points → 1 Coin. Members convert their balance via the Hub block or REST API.', 'wb-gamification' ); ?></p>
 					</div>
 				</header>
@@ -139,7 +139,7 @@ final class PointTypeConversionsPage {
 			<hr class="wp-header-end" />
 			<header class="wbgam-page-header">
 				<div class="wbgam-page-header__main">
-					<h1 class="wbgam-page-header__title"><?php esc_html_e( 'Currency Conversions', 'wb-gamification' ); ?></h1>
+					<h1 class="wbgam-page-header__title"><?php esc_html_e( 'Conversions', 'wb-gamification' ); ?></h1>
 					<p class="wbgam-page-header__desc"><?php esc_html_e( 'Define exchange rates between point currencies - e.g. 100 Points → 1 Coin. Members convert their balance via the Hub block or REST API. Defaults are permissive - only set cooldown / daily cap if your economy needs it.', 'wb-gamification' ); ?></p>
 				</div>
 			</header>
@@ -151,7 +151,7 @@ final class PointTypeConversionsPage {
 				</div>
 				<div class="wbgam-card-body">
 					<?php if ( empty( $rules ) ) : ?>
-						<p class="wbgam-text-muted"><?php esc_html_e( 'No conversion rules yet. Add one below.', 'wb-gamification' ); ?></p>
+						<div class="wbgam-empty"><p><?php esc_html_e( 'No conversion rules yet. Add one below.', 'wb-gamification' ); ?></p></div>
 					<?php else : ?>
 						<div class="wbgam-table-scroll">
 							<table class="wbgam-table">

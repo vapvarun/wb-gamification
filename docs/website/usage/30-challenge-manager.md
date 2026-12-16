@@ -1,4 +1,4 @@
-# Challenge Manager
+# Challenges
 
 Go to **Gamification > Rewards > Challenges** in your admin menu.
 
@@ -6,7 +6,7 @@ Challenges give members a time-limited goal: perform a specific action a set num
 
 ## Individual vs Community Challenges
 
-*Unified in 1.4.0.* The Challenge Manager page now has two tabs:
+*Unified in 1.4.0.* The Challenges screen now has two tabs:
 
 - **Individual Challenges** - each member works toward their own copy of the goal. Points and bonuses are awarded per member.
 - **Community Challenges** - the whole community works toward one shared goal. Every member's contribution counts toward the collective target.

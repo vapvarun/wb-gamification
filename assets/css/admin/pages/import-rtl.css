@@ -4,7 +4,7 @@
  * Token-driven; light + dark via the shared admin tokens.
  */
 
-.wb-gam-import {
+.wb-gam-import__app {
 	max-width: 900px;
 }
 
@@ -85,11 +85,6 @@
 .wb-gam-import__note,
 .wb-gam-import__ingest,
 .wb-gam-import__loading,
-.wb-gam-import__empty {
-	margin: var(--wb-gam-space-sm, 8px) 0 0;
-	color: var(--wb-gam-color-text-light, #646970);
-	font-size: 13px;
-}
 
 .wb-gam-import__ingest {
 	font-family: monospace;
@@ -134,7 +129,7 @@
 	display: block;
 	width: 100%;
 	height: 12px;
-	accent-color: var(--wb-gam-color-accent, #2563eb);
+	accent-color: var(--wbgam-primary);
 }
 
 .wb-gam-import__alert {

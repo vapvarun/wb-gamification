@@ -38,9 +38,9 @@
 	--wbgam-text: #1e1e1e;
 	--wbgam-text-secondary: #6b7280;
 	--wbgam-text-muted: #6b7280; /* 4.8:1 on white (AA); #9ca3af was 2.5:1, Basecamp 10555854583. */
-	--wbgam-primary: #2563eb;
-	--wbgam-primary-hover: #1d4ed8;
-	--wbgam-primary-light: #eff6ff;
+	--wbgam-primary: #5b4cdb;
+	--wbgam-primary-hover: #4a3cc0;
+	--wbgam-primary-light: #f0eefc;
 	--wbgam-success: #059669;
 	--wbgam-success-bg: #ecfdf5;
 	--wbgam-warning: #d97706;
@@ -65,8 +65,8 @@
 	--wbgam-indigo: #6366f1;
 
 	/* Primary / blue steps + WordPress-admin blues */
-	--wbgam-primary-dark: #1e40af;
-	--wbgam-primary-bg-strong: #dbeafe;
+	--wbgam-primary-dark: #3d31a3;
+	--wbgam-primary-bg-strong: #e4e0fa;
 	--wbgam-wp-blue: #2271b1;
 	--wbgam-wp-blue-dark: #0073aa;
 	--wbgam-wp-blue-bg: #f0f6fc;
@@ -188,7 +188,7 @@
  * tokens; if a rule wants the original premium-purple
  * (#6c63ff), it will find it here. */
 :root {
-	--wb-gam-primary:        #6c63ff;
+	--wb-gam-primary:        var(--wbgam-primary);
 	--wb-gam-primary-light:  #ede9fe;
 	--wb-gam-gold:           #f59e0b;
 	--wb-gam-silver:         #9ca3af;
@@ -208,4 +208,15 @@
  */
 :root {
 	--wbgam-btn-spinner-size: 16px;
+}
+
+/* One accent in wp-admin. The member-facing tokens follow the theme (and the owner's Appearance
+ * colour); set on body, this outranks their :root values on the plugin's own screens, dialogs included. */
+body {
+	--wb-gam-primary: var(--wbgam-primary);
+	--wb-gam-color-accent: var(--wbgam-primary);
+	--wb-gam-pop-accent: var(--wbgam-primary);
+	--wb-gam-pop-accent-hover: var(--wbgam-primary-hover);
+	--wb-gam-pop-accent-fg: #ffffff;
+	--wb-gam-pop-danger: var(--wbgam-danger);
 }

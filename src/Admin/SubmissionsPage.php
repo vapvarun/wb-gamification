@@ -89,7 +89,7 @@ final class SubmissionsPage {
 			<hr class="wp-header-end" />
 			<header class="wbgam-page-header">
 				<div class="wbgam-page-header__main">
-					<h1 class="wbgam-page-header__title"><?php esc_html_e( 'Submission Queue', 'wb-gamification' ); ?></h1>
+					<h1 class="wbgam-page-header__title"><?php esc_html_e( 'Submissions', 'wb-gamification' ); ?></h1>
 					<p class="wbgam-page-header__desc">
 						<?php
 						printf(

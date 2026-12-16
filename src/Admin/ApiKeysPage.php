@@ -103,8 +103,8 @@ final class ApiKeysPage {
 	public static function register_page(): void {
 		add_submenu_page(
 			'wb-gamification',
-			__( 'API Keys', 'wb-gamification' ),
-			__( 'API Keys', 'wb-gamification' ),
+			__( 'API keys', 'wb-gamification' ),
+			__( 'API keys', 'wb-gamification' ),
 			'manage_options',
 			'wb-gam-api-keys',
 			array( __CLASS__, 'render_page' )
@@ -123,7 +123,7 @@ final class ApiKeysPage {
 			<hr class="wp-header-end" />
 			<header class="wbgam-page-header">
 				<div class="wbgam-page-header__main">
-					<h1 class="wbgam-page-header__title"><?php esc_html_e( 'API Keys', 'wb-gamification' ); ?></h1>
+					<h1 class="wbgam-page-header__title"><?php esc_html_e( 'API keys', 'wb-gamification' ); ?></h1>
 					<p class="wbgam-page-header__desc"><?php esc_html_e( 'Generate API keys for remote sites to connect to this gamification center. Keys authenticate via the X-WB-Gam-Key header.', 'wb-gamification' ); ?></p>
 				</div>
 			</header>

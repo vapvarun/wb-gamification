@@ -51,8 +51,8 @@ final class KudosModerationPage {
 		}
 		add_submenu_page(
 			'wb-gamification',
-			__( 'Kudos Moderation', 'wb-gamification' ),
-			__( 'Kudos Moderation', 'wb-gamification' ),
+			__( 'Kudos moderation', 'wb-gamification' ),
+			__( 'Kudos moderation', 'wb-gamification' ),
 			'wb_gam_manage_members',
 			self::PAGE_SLUG,
 			array( __CLASS__, 'render_page' )
@@ -213,7 +213,7 @@ final class KudosModerationPage {
 			<hr class="wp-header-end" />
 			<header class="wbgam-page-header">
 				<div class="wbgam-page-header__main">
-					<h1 class="wbgam-page-header__title"><?php esc_html_e( 'Kudos Moderation', 'wb-gamification' ); ?></h1>
+					<h1 class="wbgam-page-header__title"><?php esc_html_e( 'Kudos moderation', 'wb-gamification' ); ?></h1>
 					<p class="wbgam-page-header__desc"><?php esc_html_e( 'Browse kudos and revoke abusive or mistaken ones. Revoking reverses the points both members received and hides the kudos from the feed - the row is kept and the change is audited. Kudos limits and point values are set under Members > Kudos settings.', 'wb-gamification' ); ?></p>
 				</div>
 			</header>

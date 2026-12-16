@@ -408,6 +408,17 @@ dialog.wb-gam-dialog[open] {
 	gap: 12px;
 	padding: 20px 24px 4px 12px;
 }
+/* No title: the close sits in the corner instead of on an empty row. */
+.wb-gam-dialog__header:not(:has(.wb-gam-dialog__title)) {
+	position: absolute;
+	inset-block-start: 8px;
+	inset-inline-end: 8px;
+	padding: 0;
+}
+.wb-gam-dialog__header:not(:has(.wb-gam-dialog__title)) + .wb-gam-dialog__body {
+	padding-block-start: 24px;
+	padding-inline-end: 56px;
+}
 .wb-gam-dialog__title {
 	margin: 4px 0 0;
 	font-size: 18px;

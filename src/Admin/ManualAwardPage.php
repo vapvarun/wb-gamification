@@ -125,8 +125,8 @@ final class ManualAwardPage {
 	public static function add_submenu(): void {
 		add_submenu_page(
 			'wb-gamification',
-			__( 'Award Points', 'wb-gamification' ),
-			__( 'Award Points', 'wb-gamification' ),
+			__( 'Award points', 'wb-gamification' ),
+			__( 'Award points', 'wb-gamification' ),
 			'wb_gam_award_manual',
 			'wb-gamification-award',
 			array( __CLASS__, 'render_page' )
@@ -152,7 +152,7 @@ final class ManualAwardPage {
 			<hr class="wp-header-end" />
 			<header class="wbgam-page-header">
 				<div class="wbgam-page-header__main">
-					<h1 class="wbgam-page-header__title"><?php esc_html_e( 'Award Points', 'wb-gamification' ); ?></h1>
+					<h1 class="wbgam-page-header__title"><?php esc_html_e( 'Award points', 'wb-gamification' ); ?></h1>
 					<p class="wbgam-page-header__desc"><?php esc_html_e( 'Manually grant or deduct points from any user. All awards go through the standard engine so hooks, badges, and streaks fire normally.', 'wb-gamification' ); ?></p>
 				</div>
 			</header>

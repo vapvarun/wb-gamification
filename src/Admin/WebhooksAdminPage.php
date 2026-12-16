@@ -268,7 +268,7 @@ final class WebhooksAdminPage {
 				</div>
 				<div class="wbgam-card-body">
 					<?php if ( empty( $webhooks ) ) : ?>
-						<p class="wbgam-text-muted"><?php esc_html_e( 'No webhooks configured yet. Add one above.', 'wb-gamification' ); ?></p>
+						<div class="wbgam-empty"><p><?php esc_html_e( 'No webhooks configured yet. Add one above.', 'wb-gamification' ); ?></p></div>
 					<?php else : ?>
 						<div class="wbgam-table-scroll">
 							<table class="wbgam-table">

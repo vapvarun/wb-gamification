@@ -355,7 +355,7 @@
 		}
 
 		if ( confirm ) {
-			const ok = await utils.confirmAction( { message: confirm, tone: 'danger' } );
+			const ok = await utils.confirmAction( { message: confirm, confirmText: button.textContent.trim(), tone: 'danger' } );
 			if ( ! ok ) {
 				return;
 			}

@@ -145,7 +145,7 @@ final class LevelsPage {
 			<div class="wbgam-settings-card__body">
 				<form data-wb-gam-levels-bulk-form>
 					<div class="wbgam-table-scroll">
-						<table class="widefat striped wb-gam-levels-table wbgam-table-reset wbgam-table-reset--full">
+						<table class="wbgam-table wb-gam-levels-table wbgam-table-reset wbgam-table-reset--full">
 							<thead>
 							<tr>
 								<th><?php esc_html_e( 'Level Name', 'wb-gamification' ); ?></th>

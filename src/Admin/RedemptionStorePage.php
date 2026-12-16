@@ -112,8 +112,8 @@ final class RedemptionStorePage {
 	public static function register_page(): void {
 		add_submenu_page(
 			'wb-gamification',
-			__( 'Redemption Store', 'wb-gamification' ),
-			__( 'Redemption Store', 'wb-gamification' ),
+			__( 'Redemption store', 'wb-gamification' ),
+			__( 'Redemption store', 'wb-gamification' ),
 			'wb_gam_manage_rewards',
 			'wb-gam-redemption',
 			array( __CLASS__, 'render_page' )
@@ -190,7 +190,7 @@ final class RedemptionStorePage {
 			<hr class="wp-header-end" />
 			<header class="wbgam-page-header">
 				<div class="wbgam-page-header__main">
-					<h1 class="wbgam-page-header__title"><?php esc_html_e( 'Redemption Store', 'wb-gamification' ); ?></h1>
+					<h1 class="wbgam-page-header__title"><?php esc_html_e( 'Redemption store', 'wb-gamification' ); ?></h1>
 					<p class="wbgam-page-header__desc"><?php esc_html_e( 'Create rewards that members can purchase with earned points.', 'wb-gamification' ); ?></p>
 				</div>
 			</header>

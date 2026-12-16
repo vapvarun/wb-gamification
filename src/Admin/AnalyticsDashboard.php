@@ -188,7 +188,7 @@ final class AnalyticsDashboard {
 			<hr class="wp-header-end" />
 			<header class="wbgam-page-header">
 				<div class="wbgam-page-header__main">
-					<h1 class="wbgam-page-header__title"><?php esc_html_e( 'Gamification Analytics', 'wb-gamification' ); ?></h1>
+					<h1 class="wbgam-page-header__title"><?php esc_html_e( 'Analytics', 'wb-gamification' ); ?></h1>
 					<p class="wbgam-page-header__desc"><?php esc_html_e( 'Engagement at a glance - points awarded, badges earned, streaks, kudos and challenge completion across your community.', 'wb-gamification' ); ?></p>
 				</div>
 			</header>
@@ -283,7 +283,7 @@ final class AnalyticsDashboard {
 					<?php if ( empty( $stats['top_actions'] ) ) : ?>
 						<?php self::render_no_data(); ?>
 					<?php else : ?>
-						<table class="widefat striped">
+						<table class="wbgam-table">
 							<thead>
 								<tr>
 									<th><?php esc_html_e( 'Action', 'wb-gamification' ); ?></th>
@@ -330,7 +330,7 @@ final class AnalyticsDashboard {
 						$pt_record_analytics = $pt_service->get( $pt_service->default_slug() );
 						$points_label_admin  = (string) ( $pt_record_analytics['label'] ?? __( 'Points', 'wb-gamification' ) );
 						?>
-						<table class="widefat striped">
+						<table class="wbgam-table">
 							<thead>
 								<tr>
 									<th><?php esc_html_e( 'Member', 'wb-gamification' ); ?></th>
@@ -693,7 +693,7 @@ final class AnalyticsDashboard {
 				<?php if ( empty( $at_risk ) ) : ?>
 					<p class="description"><?php esc_html_e( 'No members above the high-risk threshold (0.7). Either your community is exceptionally engaged or the projection cron hasn\'t finished its first pass - check back tomorrow.', 'wb-gamification' ); ?></p>
 				<?php else : ?>
-					<table class="widefat striped">
+					<table class="wbgam-table">
 						<thead>
 							<tr>
 								<th><?php esc_html_e( 'Member', 'wb-gamification' ); ?></th>
@@ -740,7 +740,7 @@ final class AnalyticsDashboard {
 				<?php if ( empty( $anomalies ) ) : ?>
 					<p class="description"><?php esc_html_e( 'No members flagged. Anomaly detection requires >500 events in 30 days AND <3 distinct actions; communities below those volumes simply won\'t trip the heuristic.', 'wb-gamification' ); ?></p>
 				<?php else : ?>
-					<table class="widefat striped">
+					<table class="wbgam-table">
 						<thead>
 							<tr>
 								<th><?php esc_html_e( 'Member', 'wb-gamification' ); ?></th>
@@ -803,7 +803,7 @@ final class AnalyticsDashboard {
 			<p class="description">
 				<?php esc_html_e( 'These events were rejected because the action_id was not registered with the engine. Usually means a typo in custom code, a deactivated integration plugin, or a manifest that did not load. Each row aggregates all firings of that ID.', 'wb-gamification' ); ?>
 			</p>
-			<table class="widefat striped">
+			<table class="wbgam-table">
 				<thead>
 					<tr>
 						<th><?php esc_html_e( 'Action ID', 'wb-gamification' ); ?></th>
@@ -896,7 +896,7 @@ final class AnalyticsDashboard {
 				);
 				?>
 			</p>
-			<table class="widefat striped">
+			<table class="wbgam-table">
 				<thead>
 					<tr>
 						<th><?php esc_html_e( 'Side effect', 'wb-gamification' ); ?></th>

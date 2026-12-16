@@ -76,7 +76,7 @@
 	 */
 	function table( cols, rows ) {
 		var wrap = el( 'div', 'wb-gam-import__table-wrap' );
-		var tbl = el( 'table', 'widefat striped wb-gam-import__table' );
+		var tbl = el( 'table', 'wbgam-table wb-gam-import__table' );
 		var head = el( 'tr' );
 		cols.forEach( function ( c ) {
 			head.appendChild( el( 'th', null, c.label ) );
@@ -445,7 +445,7 @@
 		clear( app );
 		var any = sources.some( function ( s ) { return s.available || s.imported; } );
 		if ( ! any ) {
-			app.appendChild( el( 'p', 'wb-gam-import__empty', t( 'noSources', 'No source data found.' ) ) );
+			app.appendChild( el( 'div', 'wbgam-empty', t( 'noSources', 'No source data found.' ) ) );
 			return;
 		}
 

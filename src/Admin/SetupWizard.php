@@ -665,7 +665,7 @@ final class SetupWizard {
 			4 => __( 'Review and launch', 'wb-gamification' ),
 		);
 		?>
-		<div class="wrap wbgam-setup" data-wbgam-setup>
+		<div class="wrap wbgam-wrap wbgam-setup" data-wbgam-setup>
 			<form method="post" data-wbgam-setup-form>
 				<?php wp_nonce_field( self::NONCE_ACTION ); ?>
 
