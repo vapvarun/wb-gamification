@@ -18,7 +18,8 @@
 /* KPI grid */
 .wb-gam-analytics__kpi-grid {
 	display: grid;
-	grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+	/* Six cards: two even rows, never five and one. */
+	grid-template-columns: repeat(3, minmax(0, 1fr));
 	gap: 1rem;
 	margin-block-end: 1.5rem;
 }
@@ -140,4 +141,10 @@
 	vertical-align: middle;
 	border-radius: 50%;
 	margin-inline-end: 0.375rem;
+}
+
+@media (max-width: 782px) {
+	.wb-gam-analytics__kpi-grid {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
 }

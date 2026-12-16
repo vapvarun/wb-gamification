@@ -553,10 +553,9 @@ final class SettingsPage {
 			<div class="wbgam-card wbgam-stack-block">
 				<div class="wbgam-card-header">
 					<h2 class="wbgam-card-title">
-						<span class="icon-gift" aria-hidden="true"></span>
-						<?php esc_html_e( 'Daily Login Bonus', 'wb-gamification' ); ?>
+						<span class="icon-trophy" aria-hidden="true"></span>
+						<?php esc_html_e( 'Leaderboard', 'wb-gamification' ); ?>
 					</h2>
-					<p class="wbgam-card-desc"><?php esc_html_e( 'Reward members for logging in on consecutive days. The tier ladder lists day thresholds and the points awarded when a member reaches each one.', 'wb-gamification' ); ?></p>
 				</div>
 				<div class="wbgam-card-body">
 					<label class="wbgam-checkbox-option wbgam-stack-block">
@@ -564,6 +563,18 @@ final class SettingsPage {
 						<span><?php esc_html_e( 'Show logged-out visitors a top-3 leaderboard on the hub', 'wb-gamification' ); ?></span>
 						<span class="description"><?php esc_html_e( 'Social proof that invites visitors to join. Members who opt out of the leaderboard never appear. Turn off for a private community.', 'wb-gamification' ); ?></span>
 					</label>
+				</div>
+			</div>
+
+			<div class="wbgam-card wbgam-stack-block">
+				<div class="wbgam-card-header">
+					<h2 class="wbgam-card-title">
+						<span class="icon-gift" aria-hidden="true"></span>
+						<?php esc_html_e( 'Daily Login Bonus', 'wb-gamification' ); ?>
+					</h2>
+					<p class="wbgam-card-desc"><?php esc_html_e( 'Reward members for logging in on consecutive days. The tier ladder lists day thresholds and the points awarded when a member reaches each one.', 'wb-gamification' ); ?></p>
+				</div>
+				<div class="wbgam-card-body">
 					<label class="wbgam-checkbox-option wbgam-stack-block">
 						<input type="checkbox" name="wb_gam_login_bonus_enabled" value="1" <?php checked( $login_enabled ); ?> />
 						<span><?php esc_html_e( 'Award a daily login bonus', 'wb-gamification' ); ?></span>
@@ -2210,7 +2221,7 @@ final class SettingsPage {
 			<div class="wbgam-card-body">
 				<input type="hidden" name="wb_gam_caps_form" value="1" />
 				<div class="wb-gam-caps-matrix__scroll">
-					<table class="wp-list-table widefat fixed striped wb-gam-caps-matrix">
+					<table class="widefat striped wb-gam-caps-matrix">
 						<thead>
 							<tr>
 								<th scope="col"><?php esc_html_e( 'Capability', 'wb-gamification' ); ?></th>

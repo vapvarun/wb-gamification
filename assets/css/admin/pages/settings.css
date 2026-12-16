@@ -412,7 +412,7 @@ details.wbgam-settings-nav-group .wbgam-settings-nav-item {
 
 .wb-gam-admin-kpi-strip {
 	display: grid;
-	grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+	grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
 	gap: var(--wbgam-gap-sm);
 	margin-block-end: 1.5rem;
 }
@@ -869,7 +869,6 @@ details.wbgam-settings-nav-group .wbgam-settings-nav-item {
 }
 
 .wb-gam-levels-table {
-	max-width: 600px;
 	width: 100%;
 }
 
@@ -1124,6 +1123,37 @@ details.wbgam-settings-nav-group .wbgam-settings-nav-item {
 .wb-gam-caps-matrix td {
 	text-align: center;
 	vertical-align: middle;
+}
+
+/* Many roles do not fit as columns (assets/js/admin-shell.js stacks the table): one card per
+   capability, with "checkbox + role" laid out in as many columns as there is room for. */
+.wbgam-wrap .wb-gam-caps-matrix.is-stacked > tbody > tr {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+	padding: 12px 0;
+}
+
+.wbgam-wrap .wb-gam-caps-matrix.is-stacked > tbody > tr > th {
+	grid-column: 1 / -1;
+	align-items: flex-start;
+	text-align: start;
+}
+
+.wbgam-wrap .wb-gam-caps-matrix.is-stacked > tbody > tr > th::before {
+	content: none;
+}
+
+.wbgam-wrap .wb-gam-caps-matrix.is-stacked > tbody > tr > td {
+	flex-direction: row-reverse;
+	flex-wrap: nowrap;
+	justify-content: flex-end;
+	min-height: 40px;
+}
+
+.wbgam-wrap .wb-gam-caps-matrix.is-stacked > tbody > tr > td::before {
+	margin-inline-end: 0;
+	text-transform: none;
+	letter-spacing: 0;
 }
 
 /* ── Earning: actions by plugin (1.7.0) ─────────────────────────────────── */

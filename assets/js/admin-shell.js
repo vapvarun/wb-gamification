@@ -22,12 +22,20 @@
 		} );
 		// Settings sections switch without a page load, so picking one has to close the menu.
 		menu.addEventListener( 'click', function ( event ) {
-			var link = event.target.closest( 'a' );
-			if ( link ) {
+			if ( event.target.closest( 'a' ) ) {
 				setOpen( false );
-				toggle.querySelector( '.wbgam-nav-toggle__current' ).textContent = link.textContent.trim();
 			}
 		} );
+		// The button names the highlighted item, however it got highlighted (click, #hash on load, back button).
+		var current = toggle.querySelector( '.wbgam-nav-toggle__current' );
+		var name = function () {
+			var active = menu.querySelector( '.wbgam-settings-nav-item.is-active' );
+			if ( active ) {
+				current.textContent = active.textContent.trim();
+			}
+		};
+		new MutationObserver( name ).observe( menu, { attributes: true, attributeFilter: [ 'class' ], subtree: true } );
+		name();
 		menu.addEventListener( 'keydown', function ( event ) {
 			if ( 'Escape' === event.key && menu.classList.contains( 'is-open' ) ) {
 				setOpen( false );

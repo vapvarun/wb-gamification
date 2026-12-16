@@ -998,6 +998,8 @@ final class AnalyticsDashboard {
 		$max   = max( $filled ) ?: 1;
 		$total = array_sum( $filled );
 		$days  = array_keys( $filled );
+		// The keys are site-calendar days: show each in the site's date format.
+		$label = static fn( string $day ): string => Clock::site_label( ( new \DateTimeImmutable( $day, wp_timezone() ) )->getTimestamp(), $day, get_option( 'date_format' ) );
 		$first = (string) reset( $days );
 		$last  = (string) end( $days );
 
@@ -1012,8 +1014,8 @@ final class AnalyticsDashboard {
 			__( 'Daily points. Busiest day: %1$s points. Total: %2$s points, %3$s to %4$s.', 'wb-gamification' ),
 			number_format_i18n( $max ),
 			number_format_i18n( $total ),
-			$first,
-			$last
+			$label( $first ),
+			$label( $last )
 		);
 
 		echo '<div class="wb-gam-analytics__chart">';
@@ -1033,7 +1035,7 @@ final class AnalyticsDashboard {
 				sprintf(
 					/* translators: 1: date, 2: points earned that day (a number). */
 					__( '%1$s: %2$s pts', 'wb-gamification' ),
-					$day,
+					$label( $day ),
 					number_format_i18n( $pts )
 				)
 			);
@@ -1048,7 +1050,7 @@ final class AnalyticsDashboard {
 		// million and the chart looks identical.
 		echo '<div class="wb-gam-analytics__chart-axis">';
 		echo '<span class="wb-gam-analytics__chart-max">' . esc_html( sprintf( /* translators: %s: highest daily points total. */ __( 'peak %s', 'wb-gamification' ), number_format_i18n( $max ) ) ) . '</span>';
-		echo '<span class="wb-gam-analytics__chart-dates"><span>' . esc_html( $first ) . '</span><span>' . esc_html( $last ) . '</span></span>';
+		echo '<span class="wb-gam-analytics__chart-dates"><span>' . esc_html( $label( $first ) ) . '</span><span>' . esc_html( $label( $last ) ) . '</span></span>';
 		echo '</div>';
 
 		echo '</div>';

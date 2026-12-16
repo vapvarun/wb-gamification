@@ -1028,6 +1028,35 @@
 	}
 }
 
+/* Row actions stay on one line while the table is in columns. */
+.wbgam-wrap table:not(.is-stacked) td:has(> button) {
+	white-space: nowrap;
+}
+
+.wbgam-wrap .is-stacked .wb-gam-streaks-table__actions {
+	flex-wrap: wrap;
+	justify-content: flex-end;
+}
+
+/* One primary colour: core's .button-primary takes the plugin's. */
+.wbgam-wrap .button.button-primary {
+	background: var(--wb-gam-primary);
+	border-color: var(--wb-gam-primary);
+	color: var(--wbgam-card-bg);
+}
+
+.wbgam-wrap .button.button-primary:hover,
+.wbgam-wrap .button.button-primary:focus {
+	filter: brightness(0.92);
+	color: var(--wbgam-card-bg);
+}
+
+/* A footer directly in a card lines up with the card body. */
+.wbgam-wrap .wbgam-card > .wbgam-card-footer {
+	margin: 0;
+	padding: 16px 20px;
+}
+
 /* Member picker: search box above its results, both the same width. */
 .wbgam-wrap [data-wb-gam-user-picker] {
 	display: flex;

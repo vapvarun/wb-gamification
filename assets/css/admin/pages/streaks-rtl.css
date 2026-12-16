@@ -48,7 +48,7 @@
 /* Adjust, Reset and History wrap in a narrow admin column instead of widening the table. */
 .wb-gam-streaks-table__actions {
 	display: flex;
-	flex-wrap: wrap;
+	flex-wrap: nowrap;
 	gap: var(--wb-gam-space-xs, 4px);
 }
 
