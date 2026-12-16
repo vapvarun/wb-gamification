@@ -1203,7 +1203,7 @@ details.wbgam-settings-nav-group .wbgam-settings-nav-item {
 .wbgam-earn-head,
 .wbgam-earn-row {
 	display: grid;
-	grid-template-columns: 48px minmax(0, 1fr) 104px minmax(120px, 160px) 104px;
+	grid-template-columns: 48px minmax(0, 1fr) 200px 112px 88px;
 	gap: var(--wbgam-gap-sm);
 	align-items: center;
 	padding-inline: var(--wbgam-card-padding);
@@ -1225,7 +1225,12 @@ details.wbgam-settings-nav-group .wbgam-settings-nav-item {
 .wbgam-earn-row[data-off] .wbgam-earn-row__action { opacity: 0.6; }
 .wbgam-earn-row__action { display: flex; flex-wrap: wrap; align-items: center; gap: 4px var(--wbgam-gap-xs); min-width: 0; }
 .wbgam-earn-row__desc { flex-basis: 100%; color: var(--wbgam-text-muted); font-size: var(--wbgam-fs-sm); line-height: var(--wbgam-lh-snug); }
-.wbgam-earn-row__points { display: flex; flex-wrap: wrap; gap: var(--wbgam-gap-xs); align-items: center; }
+.wbgam-earn-row__points { display: flex; gap: var(--wbgam-gap-xs); align-items: center; }
+/* Number and point type side by side: one line, one height, lined up with the limit button. */
+.wbgam-earn-row__points input { flex: 0 0 72px; width: 72px; min-height: 40px; margin: 0; }
+.wbgam-earn-row__points select { flex: 1; min-width: 0; min-height: 40px; margin: 0; }
+.wbgam-earn-row__submit { display: flex; justify-content: center; }
+.wbgam-earn-head > :last-child { text-align: center; }
 .wbgam-earn-row__label { display: none; }
 .wbgam-earn-row__submit label { display: inline-flex; gap: var(--wbgam-gap-xs); align-items: center; min-height: 40px; }
 .wbgam-earn-row__na { color: var(--wbgam-text-muted); font-size: var(--wbgam-fs-sm); }
@@ -1244,6 +1249,8 @@ details.wbgam-settings-nav-group .wbgam-settings-nav-item {
 	cursor: pointer;
 	list-style: none;
 }
+/* Same box as the number and the point type beside it. */
+.wbgam-earn-limit > summary { display: flex; box-sizing: border-box; width: max-content; height: 40px; }
 .wbgam-earn-limit > summary::-webkit-details-marker { display: none; }
 .wbgam-earn-limit > summary:focus-visible { outline: 2px solid var(--wbgam-primary); outline-offset: 2px; }
 .wbgam-earn-limit__panel {
@@ -1290,8 +1297,8 @@ details.wbgam-settings-nav-group .wbgam-settings-nav-item {
 }
 .wbgam-earn-status .wbgam-btn--secondary:hover { background: rgba(255, 255, 255, 0.16); }
 
-@media (max-width: 640px) {
-	.wbgam-earn-toolbar__count { margin-inline-start: 0; flex-basis: 100%; }
+/* Up to iPad landscape the five columns do not fit: each action stacks. */
+@media (max-width: 1280px) {
 	.wbgam-earn-head { display: none; }
 	.wbgam-earn-row {
 		grid-template-columns: 1fr auto;
@@ -1307,6 +1314,12 @@ details.wbgam-settings-nav-group .wbgam-settings-nav-item {
 	.wbgam-earn-row__points .wbgam-earn-row__label { flex-basis: 100%; }
 	.wbgam-earn-limit > summary { width: 100%; }
 	.wbgam-earn-limit__panel { position: static; width: auto; margin-block-start: 4px; box-shadow: none; }
+	.wbgam-earn-row__points { flex-wrap: wrap; }
+	.wbgam-earn-row__submit { justify-content: flex-start; }
+}
+
+@media (max-width: 640px) {
+	.wbgam-earn-toolbar__count { margin-inline-start: 0; flex-basis: 100%; }
 	.wbgam-earn-status { inset-inline: 16px; }
 }
 
