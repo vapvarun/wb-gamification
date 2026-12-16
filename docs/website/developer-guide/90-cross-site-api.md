@@ -62,15 +62,7 @@ The `?api_key=` query parameter stopped working in 1.7.2 because URLs are writte
 
 ### Browser (CORS) access
 
-By default no cross-origin browser request is answered. To let a browser app on another origin call the API with a key, list its exact origin:
-
-```php
-add_filter( 'wb_gam_api_cors_origins', fn() => array( 'https://app.example.com' ) );
-```
-
-### Authentication Priority
-
-API key auth runs at `rest_authentication_errors` priority 20, after WordPress's own cookie/nonce auth. If a valid cookie session already exists, the API key is ignored. This means the same endpoint works for both browser sessions and remote API callers.
+A browser app on another origin can call the API with the `X-WB-Gam-Key` header. WordPress itself answers cross-origin REST requests; the plugin only adds its header to the allowed list. CORS is not an access control here: the key is. Never put a key with award rights in public JavaScript.
 
 ## Site ID Tracking
 
@@ -88,19 +80,6 @@ The `site_id` is also exposed in the `capabilities` response so remote clients c
   "can": { "submit_events": true, "award_points": false }
 }
 ```
-
-## CORS Headers
-
-When a request is authenticated via API key, the plugin automatically adds CORS headers allowing cross-origin requests:
-
-```
-Access-Control-Allow-Origin: <request origin>
-Access-Control-Allow-Credentials: true
-Access-Control-Allow-Headers: X-WB-Gam-Key, Content-Type, Authorization, X-WP-Nonce
-Access-Control-Allow-Methods: GET, POST, PUT, PATCH, DELETE, OPTIONS
-```
-
-This enables browser-based JavaScript on remote origins to call the gamification center directly.
 
 ## Capabilities Discovery
 

@@ -83,8 +83,14 @@ class MemberTimezoneTest extends TestCase {
 			public function get_var( $sql ) {
 				return $this->t->lookup( $sql );
 			}
-			public function get_row() {
-				return null;
+			public function get_row( $sql ) {
+				$zone = $this->t->lookup( $sql );
+				return null === $zone ? null : array(
+					'leaderboard_opt_out' => 0,
+					'show_rank'           => 1,
+					'notification_mode'   => 'smart',
+					'timezone'            => $zone,
+				);
 			}
 		};
 	}

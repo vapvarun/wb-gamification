@@ -3,7 +3,7 @@ journey: api-key-scope-and-import-access
 plugin: wb-gamification
 priority: critical
 roles: [administrator, manager]
-covers: [api-key-scope, query-api-key, cors-allowlist, events-import-capability, metadata-control-keys]
+covers: [api-key-scope, query-api-key, cors-key-header, events-import-capability, metadata-control-keys]
 prerequisites:
   - "Site reachable at $SITE_URL"
   - "WP-CLI available from the site root"
@@ -28,10 +28,10 @@ accepted `_import` and `points` in request metadata.
 - **Expect**: not 200 (403, no key read). With `add_filter( 'wb_gam_allow_query_api_key', '__return_true' )` it returns 200.
 - **On fail**: `ApiKeyAuth::get_key_from_request()`.
 
-### 3. No reflected CORS from the plugin
-- **Action**: send `Origin: https://evil.example.net` with a key.
-- **Expect**: this plugin adds no `Access-Control-*` header unless the origin is in `wb_gam_api_cors_origins` (core's own `rest_send_cors_headers` is separate).
-- **On fail**: `ApiKeyAuth::origin_allowed()`.
+### 3. A browser on another origin can send the key
+- **Action**: from a page on another origin, `fetch()` `/wp-json/wb-gamification/v1/capabilities` with the `X-WB-Gam-Key` header.
+- **Expect**: the preflight lists `X-WB-Gam-Key` in `Access-Control-Allow-Headers` and the request returns 200.
+- **On fail**: `ApiKeyAuth::allow_key_header()`.
 
 ### 4. Import needs `wb_gam_award_manual`
 - **Action**: as a user holding only `wb_gam_manage_members`, POST `/events/import`; as one holding `wb_gam_award_manual`, POST with `metadata: { _import: 1, points: 99999 }` and row `points: 7`.
@@ -42,5 +42,5 @@ accepted `_import` and `points` in request metadata.
 
 1. A key never reaches a route outside `/wb-gamification/v1`, including batch sub-requests.
 2. The key is read from the header only unless the site opts in.
-3. No plugin-added CORS header for an unlisted origin.
+3. A cross-origin request with the key header succeeds.
 4. Import needs the award cap, and clients cannot set engine control keys.

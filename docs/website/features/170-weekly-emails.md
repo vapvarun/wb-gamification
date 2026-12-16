@@ -19,7 +19,7 @@ The email is sent from your site's admin email address, with your site title as 
 2. In **Weekly Recap Email**, tick or untick **Send the weekly recap email**.
 3. Optionally change the **Subject line**.
 
-Emails go out every Monday at 08:30 UTC via WordPress cron (`wb_gam_weekly_email`), to members who earned points in the last 7 days. A member whose week had no points and no badges is skipped. The day and time are fixed.
+Emails go out every Monday at 08:30 on your site's clock via WordPress cron (`wb_gam_weekly_email`), to members who earned points in the last 7 days. A member whose week had no points and no badges is skipped. Developers can move the time with the `wb_gam_weekly_job_slot` filter.
 
 Weekly Recap Emails are on by default.
 

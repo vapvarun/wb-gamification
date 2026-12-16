@@ -8,7 +8,7 @@
  * applies one back. Lets owners move a tuned config from staging to production
  * without hand-copying dozens of options.
  *
- * Deliberately excludes runtime / derived / schema state (db version, feature
+ * Deliberately excludes secrets (licence key and the like) and runtime / derived / schema state (db version, feature
  * schema gates, caches, snapshots, flush markers, wizard flags) so an import
  * never corrupts the target site's migration state.
  *
@@ -49,6 +49,18 @@ final class SettingsIO {
 		'/_v\d+$/',
 		'/wizard_complete$/',
 		'/_endpoint_v/',
+		// Secrets and consent stay on the site that entered them.
+		'/license|secret|token|password|api_key/',
+		// What this site has already run; importing it would skip or repeat work there.
+		'/_version$/',
+		'/_last_run$/',
+		'/_since$/',
+		'/_seeded$/',
+		'/_weekly_slots$/',
+		'/^wb_gam_migrated_/',
+		'/_goal_reached_/',
+		'/_backfill_/',
+		'/_pending_setup_redirect$/',
 	);
 
 	/**
@@ -128,8 +140,6 @@ final class SettingsIO {
 			update_option( $name, $value );
 			++$applied;
 		}
-
-		// Access exclusions may have changed; drop the per-request resolve cache.
 
 		return array(
 			'ok'      => true,

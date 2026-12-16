@@ -100,6 +100,7 @@ Per-user notification and privacy preferences. One row per user; missing row = a
 | `leaderboard_opt_out` | TINYINT(1) | 0 | `1` = hidden from public leaderboard |
 | `show_rank` | TINYINT(1) | 1 | `0` = hide rank badge on profile and directory |
 | `notification_mode` | VARCHAR(20) | `smart` | `smart`, `all`, `none` |
+| `timezone` | VARCHAR(64) | empty | The zone the member chose for displayed times. Empty follows the site. Added in 1.7.2. |
 
 **Index:** `idx_opt_out (leaderboard_opt_out)`
 

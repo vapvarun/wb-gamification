@@ -22,7 +22,7 @@ use ReflectionMethod;
 use WBGam\API\ApiKeyAuth;
 
 /**
- * Pins the route scope, the header-only key, and the CORS allowlist.
+ * Pins the route scope, the header-only key, and the preflight header.
  */
 class ApiKeyScopeTest extends TestCase {
 
@@ -102,18 +102,7 @@ class ApiKeyScopeTest extends TestCase {
 	}
 
 	#[Test]
-	public function cors_origin_is_allowed_only_from_the_allowlist(): void {
-		Functions\when( 'is_allowed_http_origin' )->justReturn( '' ); // Core: not one of this site's own origins.
-		Functions\when( 'apply_filters' )->alias( static fn( $hook, $value ) => 'wb_gam_api_cors_origins' === $hook ? array( 'https://app.example.com' ) : $value );
-
-		$this->assertTrue( ApiKeyAuth::origin_allowed( 'https://app.example.com' ) );
-		$this->assertFalse( ApiKeyAuth::origin_allowed( 'https://evil.example.net' ) );
-		$this->assertFalse( ApiKeyAuth::origin_allowed( '' ) );
-	}
-
-	#[Test]
-	public function by_default_no_origin_is_allowed(): void {
-		Functions\when( 'is_allowed_http_origin' )->justReturn( '' );
-		$this->assertFalse( ApiKeyAuth::origin_allowed( 'https://app.example.com' ) );
+	public function a_browser_may_send_the_key_header_on_top_of_cores_list(): void {
+		$this->assertSame( array( 'Authorization', 'X-WB-Gam-Key' ), ApiKeyAuth::allow_key_header( array( 'Authorization' ) ) );
 	}
 }

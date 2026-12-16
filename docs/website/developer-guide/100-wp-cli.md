@@ -277,3 +277,49 @@ Warning: Plugin has warnings - review before release.
 ```
 
 The `--fix` flag re-seeds missing levels and badges by running `Installer::install()`, and cleans up any orphaned option keys from previous plugin versions.
+
+## Importing from another plugin
+
+Since 1.6.2. `<source>` is `gamipress`, `mycred` or `badgeos`. A run works in the background; a repeat run skips what is already imported.
+
+```bash
+wp wb-gamification import mycred --dry-run   # Count what would be imported. Writes nothing.
+wp wb-gamification import mycred             # Queue the import.
+wp wb-gamification import mycred --sync      # Run it all in this process.
+wp wb-gamification import mycred --resume    # Continue a stalled run.
+wp wb-gamification import-status mycred
+wp wb-gamification import-undo mycred
+```
+
+## Re-checking badges
+
+```bash
+wp wb-gamification replay user jane@example.com --dry-run
+wp wb-gamification replay all --limit=500    # Default 100, 0 for every member.
+```
+
+Members who already hold a badge are skipped.
+
+## Public badge sharing
+
+```bash
+wp wb-gamification share grandfather --dry-run
+wp wb-gamification share grandfather         # Publishes every badge of every member.
+wp wb-gamification share reset               # Makes every badge private again.
+```
+
+Sharing is each member's own choice. Run `grandfather` only if you must keep links working that were public before 1.6.4.
+
+## Developer tools
+
+```bash
+wp wb-gamification email-test jane@example.com --event=level_up   # level_up, badge_earned, challenge_completed, redemption, weekly_recap, leaderboard_nudge
+wp wb-gamification openapi export            # Write the OpenAPI 3.0.3 spec (default audit/openapi.json).
+wp wb-gamification openapi export --check    # Fail if the committed spec is out of date.
+wp wb-gamification qa seed_pages             # Create test pages for blocks (qa remove_pages undoes it).
+wp wb-gamification scale seed --users=10000 --events-per-user=10
+wp wb-gamification scale benchmark           # Time the hot queries against their budgets.
+wp wb-gamification scale teardown            # Remove the seeded data.
+```
+
+`qa` and `scale` write test data. Never run them on a live site.

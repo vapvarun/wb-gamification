@@ -114,12 +114,8 @@ final class MemberPrefs {
 			return '';
 		}
 		if ( ! isset( self::$timezones[ $user_id ] ) ) {
-			global $wpdb;
-			self::$timezones[ $user_id ] = self::normalize_timezone(
-				(string) $wpdb->get_var(
-					$wpdb->prepare( "SELECT timezone FROM {$wpdb->prefix}wb_gam_member_prefs WHERE user_id = %d", $user_id )
-				)
-			);
+			// Through get(), which copes with a missing column (a host where ALTER is refused).
+			self::$timezones[ $user_id ] = self::get( $user_id )['timezone'];
 		}
 		return self::$timezones[ $user_id ];
 	}

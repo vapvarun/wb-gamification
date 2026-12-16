@@ -18,6 +18,7 @@ Endpoints for member profiles, the points ledger, point types, and currency conv
 | `GET` | `/members/{id}/intelligence` | Self or `wb_gam_view_analytics`/admin |
 | `GET` | `/members/me/toasts` | Must be logged in |
 | `POST` | `/members/me/toasts/ack` | Must be logged in |
+| `POST` | `/members/me/toasts/preview` | `manage_options`. Queues a sample points toast for your own account and awards nothing. |
 | `GET` | `/members/me/profile-visibility` | Must be logged in |
 | `POST` | `/members/me/profile-visibility` | Must be logged in |
 | `GET` | `/members/{id}/preferences` | Self or admin |

@@ -10288,7 +10288,7 @@
       "type": "action",
       "purpose": "",
       "fired_at": [
-        "src/Engine/LeaderboardEngine.php:270"
+        "src/Engine/LeaderboardEngine.php:245"
       ],
       "consumed_by": []
     },
@@ -10377,7 +10377,7 @@
       "type": "action",
       "purpose": "",
       "fired_at": [
-        "src/Engine/MemberPrefs.php:181"
+        "src/Engine/MemberPrefs.php:177"
       ],
       "consumed_by": []
     },
@@ -10442,7 +10442,7 @@
         "src/Engine/BadgeEngine.php:466 array( __CLASS__",
         "src/Engine/ChallengeEngine.php:76 array( __CLASS__",
         "src/Engine/CommunityChallengeEngine.php:54 array( __CLASS__",
-        "src/Engine/LeaderboardEngine.php:122 array( __CLASS__",
+        "src/Engine/LeaderboardEngine.php:108 array( __CLASS__",
         "src/Engine/NotificationBridge.php:217 \\WBGam\\Engine\\RecipientLocale::user( array( __CLASS__"
       ]
     },
@@ -10454,7 +10454,7 @@
         "src/Engine/PointsEngine.php:1191"
       ],
       "consumed_by": [
-        "src/Engine/LeaderboardEngine.php:123 array( __CLASS__"
+        "src/Engine/LeaderboardEngine.php:109 array( __CLASS__"
       ]
     },
     {
@@ -10486,8 +10486,7 @@
         "src/API/PointsController.php:411"
       ],
       "consumed_by": [
-        "src/Engine/LeaderboardEngine.php:125 array( __CLASS__",
-        "src/Engine/LeaderboardEngine.php:127 array( __CLASS__"
+        "src/Engine/LeaderboardEngine.php:111 array( __CLASS__"
       ]
     },
     {
@@ -10850,16 +10849,7 @@
       "type": "filter",
       "purpose": "Accept the API key from ?api_key= (off by default since 1.7.2; URLs leak into logs and referrers).",
       "fired_at": [
-        "src/API/ApiKeyAuth.php:463"
-      ],
-      "consumed_by": []
-    },
-    {
-      "name": "wb_gam_api_cors_origins",
-      "type": "filter",
-      "purpose": "Exact browser origins allowed to call the REST API with an API key. Default none.",
-      "fired_at": [
-        "src/API/ApiKeyAuth.php:123"
+        "src/API/ApiKeyAuth.php:427"
       ],
       "consumed_by": []
     },
@@ -11442,7 +11432,7 @@
       "purpose": "",
       "fired_at": [
         "src/CLI/DoctorCommand.php:1147",
-        "src/Engine/LeaderboardEngine.php:1891"
+        "src/Engine/LeaderboardEngine.php:1844"
       ],
       "consumed_by": []
     },
@@ -11451,7 +11441,7 @@
       "type": "filter",
       "purpose": "",
       "fired_at": [
-        "src/Engine/LeaderboardEngine.php:1335"
+        "src/Engine/LeaderboardEngine.php:1288"
       ],
       "consumed_by": []
     },
@@ -11460,7 +11450,7 @@
       "type": "filter",
       "purpose": "",
       "fired_at": [
-        "src/Engine/LeaderboardEngine.php:1451"
+        "src/Engine/LeaderboardEngine.php:1404"
       ],
       "consumed_by": []
     },
@@ -11469,7 +11459,7 @@
       "type": "filter",
       "purpose": "",
       "fired_at": [
-        "src/Engine/LeaderboardEngine.php:1499"
+        "src/Engine/LeaderboardEngine.php:1452"
       ],
       "consumed_by": [
         "src/CLI/DoctorCommand.php:838 $resolve_scope"
@@ -11771,7 +11761,7 @@
       "type": "filter",
       "purpose": "",
       "fired_at": [
-        "integrations/wpmediaverse.php:489"
+        "integrations/wpmediaverse.php:491"
       ],
       "consumed_by": []
     },
@@ -11780,7 +11770,7 @@
       "type": "filter",
       "purpose": "",
       "fired_at": [
-        "integrations/wpmediaverse.php:505"
+        "integrations/wpmediaverse.php:507"
       ],
       "consumed_by": []
     }

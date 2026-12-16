@@ -67,28 +67,8 @@ final class ApiKeyAuth {
 			}
 		);
 
-		// CORS for cross-origin API key requests: only origins the site owner lists, never a reflected
-		// Origin, and no credentials header (the key travels in X-WB-Gam-Key, not in a cookie).
-		add_action(
-			'rest_api_init',
-			static function () {
-				add_filter(
-					'rest_pre_serve_request',
-					static function ( $value ) {
-						if ( ! empty( $GLOBALS['wb_gam_remote_site_id'] ) ) {
-							$origin = (string) get_http_origin();
-							if ( self::origin_allowed( $origin ) ) {
-								header( 'Access-Control-Allow-Origin: ' . esc_url_raw( $origin ) );
-								header( 'Vary: Origin' );
-								header( 'Access-Control-Allow-Headers: X-WB-Gam-Key, Content-Type' );
-								header( 'Access-Control-Allow-Methods: GET, POST, PUT, PATCH, DELETE, OPTIONS' );
-							}
-						}
-						return $value;
-					}
-				);
-			}
-		);
+		// Core already answers cross-origin REST calls; a preflight only has to be told our header is fine.
+		add_filter( 'rest_allowed_cors_headers', array( __CLASS__, 'allow_key_header' ) );
 
 		// Surface a one-time admin notice if the upgrade purged legacy keys
 		// so admins know their paired sites need new keys.
@@ -98,32 +78,16 @@ final class ApiKeyAuth {
 	// ── Authentication ─────────────────────────────────────────────────────────
 
 	/**
-	 * Whether a browser origin may call the API with a key.
-	 *
-	 * Empty by default: a key is for servers and apps, which do not need CORS. A site that runs a
-	 * browser app on another origin lists it here.
+	 * Let a browser on another origin send the API key header.
 	 *
 	 * @since 1.7.2
 	 *
-	 * @param string $origin The request Origin header.
-	 * @return bool
+	 * @param string[] $headers Request headers core allows.
+	 * @return string[]
 	 */
-	public static function origin_allowed( string $origin ): bool {
-		if ( '' === $origin ) {
-			return false;
-		}
-
-		/**
-		 * Origins allowed to call this plugin's REST API with an API key from a browser.
-		 *
-		 * @since 1.7.2
-		 *
-		 * @param string[] $origins Exact origins, e.g. 'https://app.example.com'. Default none.
-		 */
-		$allowed = (array) apply_filters( 'wb_gam_api_cors_origins', array() );
-
-		// Core already knows this site's own origins (home, admin, and the `allowed_http_origins` filter).
-		return in_array( $origin, $allowed, true ) || (bool) is_allowed_http_origin( $origin );
+	public static function allow_key_header( $headers ) {
+		$headers[] = 'X-WB-Gam-Key';
+		return $headers;
 	}
 
 	/**

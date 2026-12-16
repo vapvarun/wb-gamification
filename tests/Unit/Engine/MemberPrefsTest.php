@@ -112,4 +112,25 @@ class MemberPrefsTest extends TestCase {
 		MemberPrefs::render_controls( 8 );
 		$this->assertSame( '', ob_get_clean() );
 	}
+
+	/**
+	 * A host that could not ALTER the table has no timezone column: asking must not error.
+	 */
+	public function test_the_zone_lookup_works_without_the_timezone_column(): void {
+		$GLOBALS['wpdb']         = \Mockery::mock();
+		$GLOBALS['wpdb']->prefix = 'wp_';
+		$GLOBALS['wpdb']->shouldReceive( 'prepare' )->andReturnArg( 0 );
+		$GLOBALS['wpdb']->shouldNotReceive( 'get_var' );
+		$GLOBALS['wpdb']->shouldReceive( 'get_row' )->once()->andReturn(
+			array(
+				'leaderboard_opt_out' => 0,
+				'show_rank'           => 1,
+				'notification_mode'   => 'smart',
+			)
+		);
+
+		$this->assertSame( '', MemberPrefs::timezone( 4711 ) );
+		$this->assertSame( '', MemberPrefs::timezone( 4711 ), 'Second call is served from the request cache.' );
+		unset( $GLOBALS['wpdb'] );
+	}
 }

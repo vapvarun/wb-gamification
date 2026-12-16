@@ -89,6 +89,9 @@ class BadgeShowcaseRenderTest extends TestCase {
 			public function get_results( $sql = '', $type = null ): array {
 				return array();
 			}
+			public function get_row( $sql = '', $type = null ) {
+				return null;
+			}
 			public function get_var( $sql = '' ) {
 				return null;
 			}

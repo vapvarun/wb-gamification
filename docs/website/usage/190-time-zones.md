@@ -4,7 +4,7 @@ Every moment this plugin stores is kept in UTC, so nothing shifts when you move 
 
 ## What members see
 
-Each member can pick **Show times in** in their Gamification preferences (the same panel as notification and privacy choices). Choose a city or a UTC offset. Leave it on **The site's time zone** to follow the site. Dates and times across the Hub, points history, kudos, badges and emails then read in that member's own zone. Leaderboard periods and daily limits still follow the site's calendar, so every member competes in the same day and week.
+Each member can pick **Show times in** in their Gamification preferences (the same panel as notification and privacy choices). Choose a city, or plain UTC. Leave it on **The site's time zone** to follow the site. Dates and times across the Hub, points history, kudos, badges and emails then read in that member's own zone. Leaderboard periods and daily limits still follow the site's calendar, so every member competes in the same day and week.
 
 Developers can change the zone for one person or site with the `wb_gam_display_timezone` filter. See [Filters Reference](../developer-guide/130-filters-reference.md).
 
