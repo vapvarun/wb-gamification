@@ -158,6 +158,7 @@ A member's balance can no longer be lowered by pruning, times follow where each 
 * Improve  - A member's balance is kept apart from the points history, so pruning old history never lowers it or refuses a redemption.
 * Improve  - History pruning is off by default, and when you turn it on it keeps records that still count toward a badge or a once-only reward.
 * Improve  - A retention setting saved as exactly 6 months by an older settings form is reset once to keep everything; any other value is kept.
+* Improve  - Admin lists turn into labelled cards on phones and tablets instead of being cut off, with even button and field sizes.
 * Improve  - Every background job now runs in one Action Scheduler group.
 * Improve  - Challenge windows, the privacy export and badge images use your site's calendar; everything else follows the viewer's time zone.
 * Fix      - Levels and the all-time board now count members whose older history had already been pruned.

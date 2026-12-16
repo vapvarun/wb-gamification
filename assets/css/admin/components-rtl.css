@@ -949,6 +949,110 @@
 	min-width: 640px;
 }
 
+/* A roster that does not fit its card: one labelled card per row (assets/js/admin-tables.js).
+   The header stays for screen readers. */
+.wbgam-wrap table.is-stacked,
+.wbgam-wrap table.is-stacked > tbody,
+.wbgam-wrap table.is-stacked > tbody > tr,
+.wbgam-wrap table.is-stacked > tbody > tr > * {
+	display: block;
+	box-sizing: border-box;
+	width: auto;
+	min-width: 0;
+}
+
+.wbgam-wrap table.is-stacked {
+	width: 100%;
+	border: 0;
+	box-shadow: none;
+	background: transparent;
+}
+
+.wbgam-wrap table.is-stacked > thead {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	overflow: hidden;
+	clip-path: inset(50%);
+}
+
+.wbgam-wrap table.is-stacked > tbody > tr {
+	margin-block-end: 12px;
+	padding: 8px 0;
+	border: 1px solid var(--wb-gam-border);
+	border-radius: var(--wbgam-radius, 8px);
+}
+
+.wbgam-wrap table.is-stacked > tbody > tr > * {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: flex-end;
+	gap: 8px;
+	padding: 6px 12px;
+	border: 0;
+	text-align: end;
+	white-space: normal;
+	overflow-wrap: anywhere;
+}
+
+.wbgam-wrap table.is-stacked > tbody > tr > [data-label]::before {
+	content: attr(data-label);
+	margin-inline-end: auto;
+	font-size: var(--wbgam-fs-xs);
+	font-weight: 600;
+	text-transform: uppercase;
+	letter-spacing: 0.04em;
+	text-align: start;
+	color: var(--wb-gam-text-muted);
+}
+
+/* One height for every control: 40px, and row actions 36px until the screen is touch-sized. */
+.wbgam-wrap .wbgam-btn {
+	box-sizing: border-box;
+	min-height: 40px;
+}
+
+.wbgam-wrap .wbgam-btn--sm,
+.wbgam-wrap .button.button-small {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	min-height: 36px;
+}
+
+@media (max-width: 1024px) {
+	.wbgam-wrap .wbgam-btn--sm,
+	.wbgam-wrap .button.button-small {
+		min-height: 40px;
+	}
+}
+
+/* Member picker: search box above its results, both the same width. */
+.wbgam-wrap [data-wb-gam-user-picker] {
+	display: flex;
+	flex-direction: column;
+	gap: 8px;
+	width: 100%;
+	max-width: 350px;
+}
+
+.wbgam-wrap [data-wb-gam-user-picker] > input,
+.wbgam-wrap [data-wb-gam-user-picker] > select {
+	box-sizing: border-box;
+	width: 100%;
+	max-width: 100%;
+	margin: 0;
+}
+
+.wbgam-wrap [data-wb-gam-user-picker] > .description {
+	margin: 0;
+}
+
+.wbgam-wrap [data-wb-gam-user-picker] > .description:empty {
+	position: absolute;
+}
+
 /* Table reset (used when wrapping a form-table inside a settings-card). */
 .wbgam-table-reset {
 	border: none !important;

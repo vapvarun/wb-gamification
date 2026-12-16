@@ -18,6 +18,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) 
 
 - A member's balance is kept apart from the points history, so pruning old history never lowers it or refuses a redemption.
 - History pruning is off by default; when on, it keeps records that still count toward a badge or a once-only reward. A retention saved as exactly 6 months by an older form is reset once to keep everything.
+- Admin lists turn into labelled cards on phones and tablets, and buttons, fields and the member picker share one size.
 - Every background job runs in one Action Scheduler group.
 - Challenge windows, the privacy export and badge images use the site's calendar; everything else follows the viewer's time zone.
 

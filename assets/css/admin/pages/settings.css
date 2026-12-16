@@ -237,7 +237,7 @@ details.wbgam-settings-nav-group .wbgam-settings-nav-item {
 }
 
 .wbgam-settings-card__head {
-	padding: 14px 20px 12px;
+	padding: 16px 20px;
 	border-bottom: 1px solid var(--wbgam-slate-200);
 	background: var(--wbgam-surface-soft);
 }

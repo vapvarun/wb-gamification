@@ -11894,6 +11894,7 @@
         "assets/js/admin-setup.js",
         "assets/js/admin-streaks.js",
         "assets/js/admin-submissions.js",
+        "assets/js/admin-tables.js",
         "assets/js/admin-test-event.js",
         "assets/js/admin-tools.js",
         "assets/js/admin-user-picker.js",
