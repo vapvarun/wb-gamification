@@ -82,11 +82,15 @@ final class BadgeSharePage {
 			return;
 		}
 
+		// WordPress still thinks this request is the blog home, so SEO plugins would give the page
+		// the blog's title and canonical.
+		global $wp_query;
+		$wp_query->is_home = false;
+
 		$badge_id = sanitize_key( get_query_var( 'wb_gam_share_badge_id' ) );
 		$user_id  = absint( get_query_var( 'wb_gam_share_user_id' ) );
 
 		if ( ! $badge_id || ! $user_id ) {
-			global $wp_query;
 			$wp_query->set_404();
 			status_header( 404 );
 			return;
@@ -97,7 +101,6 @@ final class BadgeSharePage {
 
 		// No such badge, or no such member: nothing to link to, and no member data involved.
 		if ( ! $badge || ! $user ) {
-			global $wp_query;
 			$wp_query->set_404();
 			status_header( 404 );
 			return;
@@ -202,6 +205,7 @@ final class BadgeSharePage {
 				echo "<meta property=\"og:description\" content=\"{$desc}\" />\n";
 				// phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- esc_attr'd above.
 				echo "<meta property=\"og:url\" content=\"{$url}\" />\n";
+				echo "<link rel=\"canonical\" href=\"{$url}\" />\n";
 				if ( $img ) {
 					// phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- esc_attr'd above.
 					echo "<meta property=\"og:image\" content=\"{$img}\" />\n";

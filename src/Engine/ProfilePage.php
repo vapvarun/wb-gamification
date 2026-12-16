@@ -83,6 +83,11 @@ final class ProfilePage {
 			return;
 		}
 
+		// WordPress still thinks this request is the blog home, so SEO plugins would give the page
+		// the blog's title and canonical.
+		global $wp_query;
+		$wp_query->is_home = false;
+
 		$user = get_user_by( 'login', sanitize_user( (string) $slug ) );
 		if ( 'profile' !== self::decide( $user ? $user : null ) ) {
 			// No such member and a private profile get the same response (status, headers, body),
