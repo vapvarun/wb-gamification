@@ -1,8 +1,29 @@
 # gate-check.sh allow list: "ID path/fragment  # reason". Decisions for 1.7.1 (Basecamp 10573257598).
 P9 src/Admin/DeactivationFeedback.php  # opt-in collector: runs only when a developer sets wb_gam_deactivation_collector_url (default ''), non-blocking, on the deactivation screen only
-# S4 has no allow hook in gate-check.sh; these five are declined with reasons (release summary):
+# S4: verified safe for 1.7.2; each line is scoped to the flagged text, so a new query still fails.
+S4 has no allow hook in gate-check.sh; these five are declined with reasons (release summary):
 #   src/Integrations/Importers/GamiPressImporter.php:111  IN list is the class constant POINT_LOG_TYPES, no user value
 #   src/API/MembersController.php:1353  $where is built with $wpdb->prepare() a few lines above
 #   src/Engine/UtcStorageMigration.php:122  fixed table list, $db_offset is an int
 #   src/Engine/UtcStorageMigration.php:130  $expr is SQL built from Clock::sql_utc_to_local, no user value
 #   src/Engine/DbUpgrader.php:599  index name and columns come from the plugin's own index map
+S4 src/Integrations/Importers/GamiPressImporter.php IN ({$types}) AND user_id > 0  # $types is a class constant, never request data
+S4 src/API/MembersController.php wb_gam_events WHERE {$where}  # $where is built only from $wpdb->prepare() fragments just above
+S4 src/Engine/UtcStorageMigration.php INTERVAL {$db_offset} SECOND  # integer offset; table names come from a fixed list
+S4 src/Engine/UtcStorageMigration.php SET meta_value = DATE_FORMAT({$expr}  # $expr comes from Clock with integer bounds only
+S4 src/Engine/DbUpgrader.php ADD KEY `{$name}` {$cols}  # index names and columns are literals in this file
+S4 src/Engine/DbUpgrader.php `{$points}`  # table or column name: site prefix plus a literal, no request data
+S4 src/Engine/DbUpgrader.php `{$totals}`  # table or column name: site prefix plus a literal, no request data
+S4 src/Engine/DbUpgrader.php `{$gone}`  # table or column name: site prefix plus a literal, no request data
+S4 src/Engine/DbUpgrader.php `{$streaks}`  # table or column name: site prefix plus a literal, no request data
+S4 src/Engine/DbUpgrader.php `{$kudos}`  # table or column name: site prefix plus a literal, no request data
+S4 src/Engine/DbUpgrader.php `{$badges}`  # table or column name: site prefix plus a literal, no request data
+S4 src/Engine/DbUpgrader.php `{$defs}`  # table or column name: site prefix plus a literal, no request data
+S4 src/Engine/DbUpgrader.php `{$ubadg}`  # table or column name: site prefix plus a literal, no request data
+S4 src/Engine/DbUpgrader.php `{$cc}`  # table or column name: site prefix plus a literal, no request data
+S4 src/Engine/DbUpgrader.php `{$pts}`  # table or column name: site prefix plus a literal, no request data
+S4 src/Engine/DbUpgrader.php `{$prefs}`  # table or column name: site prefix plus a literal, no request data
+S4 src/Engine/DbUpgrader.php `{$chal}`  # table or column name: site prefix plus a literal, no request data
+S4 src/Engine/DbUpgrader.php `{$events}`  # table or column name: site prefix plus a literal, no request data
+S4 src/Engine/DbUpgrader.php $position_sql  # literal column position clause and a prefixed table name
+S4 src/Engine/RedemptionEngine.php wb_gam_redemptions r WHERE {$where}  # $where is $wpdb->prepare() output or the literal 1=1

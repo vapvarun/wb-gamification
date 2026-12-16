@@ -1444,3 +1444,8 @@
 	flex-basis: 140px;
 	width: 140px;
 }
+
+/* A checkbox or radio beside long text keeps its shape. */
+.wbgam-wrap label > input:is([type="checkbox"], [type="radio"]) {
+	flex-shrink: 0;
+}

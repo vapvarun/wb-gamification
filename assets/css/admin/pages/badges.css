@@ -283,7 +283,12 @@
 	color: var(--wbgam-wp-text, #50575e);
 }
 
-/* A long translated option never pushes its dropdown past the condition box. */
+/* A long translated option never pushes the condition box, or its dropdown, past the card. */
+.wb-gam-conditions__rows {
+	grid-template-columns: minmax(0, 1fr);
+}
+
+.wb-gam-condition-row,
 .wb-gam-condition-row > *,
 .wb-gam-condition-row select {
 	box-sizing: border-box;
