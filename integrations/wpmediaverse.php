@@ -476,6 +476,8 @@ if ( $pro_active ) {
 			'category'          => 'engagement',
 			'icon'              => 'icon-trending-up',
 			'repeatable'        => true,
+			// What the default already did: milestones are queued.
+			'async'             => true,
 		),
 	);
 

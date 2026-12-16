@@ -11761,7 +11761,7 @@
       "type": "filter",
       "purpose": "",
       "fired_at": [
-        "integrations/wpmediaverse.php:491"
+        "integrations/wpmediaverse.php:493"
       ],
       "consumed_by": []
     },
@@ -11770,7 +11770,7 @@
       "type": "filter",
       "purpose": "",
       "fired_at": [
-        "integrations/wpmediaverse.php:507"
+        "integrations/wpmediaverse.php:509"
       ],
       "consumed_by": []
     }
