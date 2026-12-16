@@ -1035,7 +1035,7 @@ final class WB_Gamification {
 			array( 'wb-gam-admin-tokens', 'wb-gam-popups' ),
 			WB_GAM_VERSION
 		);
-		wp_enqueue_script( 'wb-gam-admin-tables', WB_GAM_URL . 'assets/js/admin-tables.js', array(), WB_GAM_VERSION, true );
+		wp_enqueue_script( 'wb-gam-admin-shell', WB_GAM_URL . 'assets/js/admin-shell.js', array(), WB_GAM_VERSION, true );
 		wp_enqueue_style(
 			'wb-gam-admin-utilities',
 			WB_GAM_URL . 'assets/css/admin/utilities.css',

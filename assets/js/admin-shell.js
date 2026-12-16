@@ -1,9 +1,40 @@
 /**
- * Admin tables: when a roster does not fit its card (phone, tablet), each row becomes a
- * labelled card. The labels come from the table's own header, so no page repeats them.
+ * Admin shell behaviour shared by every Gamification screen.
+ *
+ * On a phone the side menu closes behind a Menu button. Tables that do not fit their card
+ * (phone, tablet) show each row as a labelled card, with labels from the table's own header.
  */
 ( function () {
 	'use strict';
+
+	// The class is added here, so without this script the menu simply stays open.
+	var menu = document.querySelector( '.wbgam-settings-sidebar' );
+	var toggle = menu && menu.querySelector( '.wbgam-nav-toggle' );
+	if ( toggle ) {
+		var setOpen = function ( open ) {
+			menu.classList.toggle( 'is-open', open );
+			toggle.setAttribute( 'aria-expanded', open ? 'true' : 'false' );
+		};
+		menu.classList.add( 'has-toggle' );
+		toggle.hidden = false;
+		toggle.addEventListener( 'click', function () {
+			setOpen( ! menu.classList.contains( 'is-open' ) );
+		} );
+		// Settings sections switch without a page load, so picking one has to close the menu.
+		menu.addEventListener( 'click', function ( event ) {
+			var link = event.target.closest( 'a' );
+			if ( link ) {
+				setOpen( false );
+				toggle.querySelector( '.wbgam-nav-toggle__current' ).textContent = link.textContent.trim();
+			}
+		} );
+		menu.addEventListener( 'keydown', function ( event ) {
+			if ( 'Escape' === event.key && menu.classList.contains( 'is-open' ) ) {
+				setOpen( false );
+				toggle.focus();
+			}
+		} );
+	}
 
 	var wrap = document.querySelector( '.wbgam-wrap' );
 	if ( ! wrap ) {

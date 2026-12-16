@@ -298,8 +298,46 @@ details.wbgam-settings-nav-group .wbgam-settings-nav-item {
 	margin-block-start: 0 !important;
 }
 
+/* The phone Menu button (assets/js/admin-shell.js). */
+.wbgam-nav-toggle {
+	display: none;
+}
+
 /* Settings sidebar responsive */
 @media (max-width: 782px) {
+
+	.wbgam-nav-toggle:not([hidden]) {
+		display: flex;
+		align-items: center;
+		gap: 8px;
+		box-sizing: border-box;
+		width: calc(100% - 32px);
+		min-height: 44px;
+		margin-inline: 16px;
+		padding: 8px 12px;
+		border: 1px solid var(--wbgam-border-light);
+		border-radius: 8px;
+		background: var(--wbgam-surface-soft);
+		color: var(--wbgam-text);
+		font-size: var(--wbgam-fs-base);
+		font-weight: 600;
+		text-align: start;
+		cursor: pointer;
+	}
+
+	.wbgam-nav-toggle__current {
+		margin-inline-start: auto;
+		font-weight: 400;
+		color: var(--wbgam-wp-text-light);
+	}
+
+	.wbgam-settings-sidebar.has-toggle {
+		padding: 12px 0;
+	}
+
+	.wbgam-settings-sidebar.has-toggle:not(.is-open) .wbgam-settings-nav-group {
+		display: none;
+	}
 
 	.wbgam-settings-wrap {
 		flex-direction: column;

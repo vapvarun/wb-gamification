@@ -4,7 +4,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: WB Gamification 1.7.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/wb-gamification\n"
-"POT-Creation-Date: 2026-12-15T13:22:50+00:00\n"
+"POT-Creation-Date: 2026-12-16T12:00:02+00:00\n"
 "PO-Revision-Date: 2026-11-18T07:34:55+00:00\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: none\n"
@@ -1326,28 +1326,28 @@ msgid "Awarded when a member leaves a comment of 20+ characters."
 msgstr ""
 "Concedido quando um membro deixa um comentário com 20 ou mais caracteres."
 
-#: integrations/wpmediaverse.php:322
+#: integrations/wpmediaverse.php:328
 msgid "Win a photo battle"
 msgstr "Vença uma batalha de fotos"
 
-#: integrations/wpmediaverse.php:323
+#: integrations/wpmediaverse.php:329
 msgid "Awarded to the winner of a 1v1 photo battle."
 msgstr "Concedido ao vencedor de uma batalha de fotos 1 contra 1."
 
-#: integrations/wpmediaverse.php:343
+#: integrations/wpmediaverse.php:351
 msgid "Enter a photo challenge"
 msgstr "Participar de um desafio de fotos"
 
-#: integrations/wpmediaverse.php:344
+#: integrations/wpmediaverse.php:352
 msgid "Awarded when a member submits an entry to a photo challenge."
 msgstr ""
 "Concedido quando um membro envia uma inscrição para um desafio de fotos."
 
-#: integrations/wpmediaverse.php:380
+#: integrations/wpmediaverse.php:393
 msgid "Place in a photo challenge"
 msgstr "Colocação em um desafio de fotos"
 
-#: integrations/wpmediaverse.php:381
+#: integrations/wpmediaverse.php:394
 msgid ""
 "Awarded to the top-3 finishers of a photo challenge (200/100/50 points for "
 "1st/2nd/3rd)."
@@ -1355,27 +1355,27 @@ msgstr ""
 "Concedido aos 3 primeiros colocados de um desafio de fotos (200/100/50 "
 "pontos para 1º/2º/3º)."
 
-#: integrations/wpmediaverse.php:404
+#: integrations/wpmediaverse.php:417
 msgid "Win a tournament round"
 msgstr "Vencer uma rodada do torneio"
 
-#: integrations/wpmediaverse.php:405
+#: integrations/wpmediaverse.php:418
 msgid "Awarded for winning a round in a photo tournament."
 msgstr "Concedido por vencer uma rodada em um torneio de fotos."
 
-#: integrations/wpmediaverse.php:429
+#: integrations/wpmediaverse.php:442
 msgid "Win a tournament"
 msgstr "Vencer um torneio"
 
-#: integrations/wpmediaverse.php:430
+#: integrations/wpmediaverse.php:443
 msgid "Awarded to the grand champion of a photo tournament."
 msgstr "Concedido ao grande campeão de um torneio de fotos."
 
-#: integrations/wpmediaverse.php:460
+#: integrations/wpmediaverse.php:473
 msgid "Hit an upload streak milestone"
 msgstr "Alcançar um marco da sequência de envios"
 
-#: integrations/wpmediaverse.php:461
+#: integrations/wpmediaverse.php:474
 msgid "Awarded when a member hits 7, 30, 100, or 365 consecutive upload days."
 msgstr ""
 "Concedido quando um membro alcança 7, 30, 100 ou 365 dias consecutivos de "
@@ -1539,10 +1539,14 @@ msgstr "Chaves de API"
 msgid "Setup"
 msgstr "Configuração"
 
-#: src/Admin/AdminNav.php:518 src/Admin/SettingsPage.php:101
+#: src/Admin/AdminNav.php:520 src/Admin/SettingsPage.php:101
 #: src/API/AbilitiesRegistration.php:78 src/Engine/Installer.php:748
 msgid "Gamification"
 msgstr "Gamificação"
+
+#: src/Admin/AdminNav.php:523
+msgid "Menu"
+msgstr "Menu"
 
 #: src/Admin/AnalyticsDashboard.php:151
 msgid "Done."
@@ -1674,7 +1678,7 @@ msgstr "Maiores pontuadores - Últimos %d dias"
 #: src/Admin/AnalyticsDashboard.php:331 src/Admin/BadgeAdminPage.php:492
 #: src/Admin/ImportPage.php:147 src/Admin/SettingsPage.php:1235
 #: src/Admin/SetupWizard.php:813 src/BuddyPress/ProfileIntegration.php:74
-#: src/CLI/MemberCommand.php:67 src/Engine/DbUpgrader.php:1483
+#: src/CLI/MemberCommand.php:67 src/Engine/DbUpgrader.php:1516
 #: src/Engine/Installer.php:1191 src/Engine/Privacy.php:330
 #: src/Extensions/functions.php:514 src/Blocks/user-status-bar/edit.js:118
 msgid "Points"
@@ -4849,7 +4853,7 @@ msgid "Network error. Please try again."
 msgstr "Erro de rede. Tente novamente."
 
 #: src/Admin/SettingsPage.php:85 src/Admin/SettingsPage.php:999
-#: src/Engine/MemberPrefs.php:218
+#: src/Engine/MemberPrefs.php:214
 msgid "Saved."
 msgstr "Salvo."
 
@@ -7482,7 +7486,7 @@ msgstr ""
 "Gamification."
 
 #. translators: 1: HTTP method, 2: comma-separated list of allowed methods.
-#: src/API/AbilitiesRegistration.php:212
+#: src/API/AbilitiesRegistration.php:226
 #, php-format
 msgid "Method %1$s is not supported by this ability. Allowed: %2$s."
 msgstr "O método %1$s não é suportado por esta habilidade. Permitidos: %2$s."
@@ -7504,19 +7508,19 @@ msgstr "Tipo de pontos desconhecido."
 msgid "Action not found."
 msgstr "Ação não encontrada."
 
-#: src/API/ApiKeyAuth.php:154
+#: src/API/ApiKeyAuth.php:119
 msgid "This API key can only be used with the WB Gamification API."
 msgstr "Esta chave de API só pode ser usada com a API do WB Gamification."
 
-#: src/API/ApiKeyAuth.php:188
+#: src/API/ApiKeyAuth.php:153
 msgid "Invalid or inactive API key."
 msgstr "Chave de API inválida ou inativa."
 
-#: src/API/ApiKeyAuth.php:238
+#: src/API/ApiKeyAuth.php:203
 msgid "WB Gamification - API keys were rotated for security."
 msgstr "WB Gamification - As chaves de API foram substituídas por segurança."
 
-#: src/API/ApiKeyAuth.php:241
+#: src/API/ApiKeyAuth.php:206
 msgid ""
 "Your previously-issued API keys were stored in plaintext. They have been "
 "removed and you'll need to issue new keys for any paired remote sites. The "
@@ -7528,7 +7532,7 @@ msgstr ""
 "vinculados. O novo formato armazena o hash das chaves - nem os backups do "
 "banco de dados nem o acesso de administrador ao banco conseguem recuperá-las."
 
-#: src/API/ApiKeyAuth.php:245
+#: src/API/ApiKeyAuth.php:210
 msgid "Generate new keys"
 msgstr "Gerar novas chaves"
 
@@ -9088,6 +9092,7 @@ msgstr "Kudos recebidos"
 msgid "Peak Week"
 msgstr "Semana de pico"
 
+#. translators: %s: the date the week starts on, in the site's date format, e.g. "9 November 2026".
 #: src/Blocks/year-recap/render.php:233
 #, php-format
 msgid "Week of %s"
@@ -9644,14 +9649,14 @@ msgstr "Resultados de envios"
 msgid "A submission of yours was reviewed."
 msgstr "Um envio seu foi avaliado."
 
-#: src/Engine/DbUpgrader.php:1484 src/Engine/Installer.php:1192
+#: src/Engine/DbUpgrader.php:1517 src/Engine/Installer.php:1192
 #: src/Services/PointTypeService.php:123 src/Services/PointTypeService.php:141
 msgid "Point"
 msgid_plural "Points"
 msgstr[0] "Ponto"
 msgstr[1] "Pontos"
 
-#: src/Engine/DbUpgrader.php:1486 src/Engine/Installer.php:1193
+#: src/Engine/DbUpgrader.php:1519 src/Engine/Installer.php:1193
 msgid ""
 "Primary points currency. Renamable; the slug stays as `points` for back-"
 "compat."
@@ -10065,7 +10070,7 @@ msgstr "Kudos não encontrado."
 msgid "This kudos is already revoked."
 msgstr "Este kudos já foi revogado."
 
-#: src/Engine/LeaderboardEngine.php:1889
+#: src/Engine/LeaderboardEngine.php:1853
 msgid ""
 "The fragment must start with \" AND \" and have one value for each "
 "placeholder. It was ignored."
@@ -10097,31 +10102,31 @@ msgstr "Você está em %1$dº esta semana com %2$s."
 msgid "Your weekly community ranking at %s"
 msgstr "Seu ranking semanal da comunidade em %s"
 
-#: src/Engine/MemberPrefs.php:208
+#: src/Engine/MemberPrefs.php:204
 msgid "Show my level and points on my profile"
 msgstr "Mostrar meu nível e meus pontos no meu perfil"
 
-#: src/Engine/MemberPrefs.php:209
+#: src/Engine/MemberPrefs.php:205
 msgid "Show me on leaderboards"
 msgstr "Mostrar-me nos rankings"
 
-#: src/Engine/MemberPrefs.php:210
+#: src/Engine/MemberPrefs.php:206
 msgid "Email me about my rewards"
 msgstr "Receber e-mails sobre minhas recompensas"
 
-#: src/Engine/MemberPrefs.php:217 src/Engine/ProfilePage.php:544
+#: src/Engine/MemberPrefs.php:213 src/Engine/ProfilePage.php:544
 msgid "Could not save. Please try again."
 msgstr "Não foi possível salvar. Tente novamente."
 
-#: src/Engine/MemberPrefs.php:220
+#: src/Engine/MemberPrefs.php:216
 msgid "Your gamification choices"
 msgstr "Suas preferências de gamificação"
 
-#: src/Engine/MemberPrefs.php:232
+#: src/Engine/MemberPrefs.php:228
 msgid "Show times in"
 msgstr "Mostrar horários em"
 
-#: src/Engine/MemberPrefs.php:235 src/Engine/Privacy.php:443
+#: src/Engine/MemberPrefs.php:231 src/Engine/Privacy.php:443
 msgid "The site's time zone"
 msgstr "O fuso horário do site"
 

@@ -948,7 +948,7 @@
 	min-width: 640px;
 }
 
-/* A roster that does not fit its card: one labelled card per row (assets/js/admin-tables.js).
+/* A roster that does not fit its card: one labelled card per row (assets/js/admin-shell.js).
    The header stays for screen readers. */
 .wbgam-wrap table.is-stacked,
 .wbgam-wrap table.is-stacked > tbody,
