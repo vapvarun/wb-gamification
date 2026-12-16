@@ -1017,8 +1017,8 @@
 
 /* Room for translated placeholder hints. */
 .wbgam-wrap input:is([type="search"], [type="text"]).regular-text {
-	width: 34em;
-	max-width: 100%;
+	width: 100%;
+	max-width: 34em;
 }
 
 /* A settings form never pushes past its card. */

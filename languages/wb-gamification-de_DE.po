@@ -2367,7 +2367,7 @@ msgstr "Monat"
 
 #: src/Admin/BadgeAdminPage.php:215 src/Engine/NotificationBridge.php:1460
 msgid "points"
-msgstr "points"
+msgstr "Punkte"
 
 #: src/Admin/BadgeAdminPage.php:229
 msgid "times"
@@ -4041,7 +4041,7 @@ msgstr "Punkte zurücksetzen"
 
 #: src/Admin/MembersPage.php:107
 msgid "Award"
-msgstr "Award"
+msgstr "Vergeben"
 
 #: src/Admin/MembersPage.php:108
 msgid ""
