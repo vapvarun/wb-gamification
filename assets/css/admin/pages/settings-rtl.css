@@ -1227,8 +1227,8 @@ details.wbgam-settings-nav-group .wbgam-settings-nav-item {
 .wbgam-earn-row__desc { flex-basis: 100%; color: var(--wbgam-text-muted); font-size: var(--wbgam-fs-sm); line-height: var(--wbgam-lh-snug); }
 .wbgam-earn-row__points { display: flex; gap: var(--wbgam-gap-xs); align-items: center; }
 /* Number and point type side by side: one line, one height, lined up with the limit button. */
-.wbgam-earn-row__points input { flex: 0 0 72px; width: 72px; min-height: 40px; margin: 0; }
-.wbgam-earn-row__points select { flex: 1; min-width: 0; min-height: 40px; margin: 0; }
+.wbgam-earn-row .wbgam-earn-row__points input { flex: 0 0 72px; width: 72px; min-height: 40px; margin: 0; }
+.wbgam-earn-row .wbgam-earn-row__points select { flex: 1; min-width: 0; min-height: 40px; margin: 0; }
 .wbgam-earn-row__submit { display: flex; justify-content: center; }
 .wbgam-earn-head > :last-child { text-align: center; }
 .wbgam-earn-row__label { display: none; }
