@@ -78,7 +78,7 @@ final class AdminNav {
 				),
 			),
 			'earning'    => array(
-				'label' => __( 'Earning', 'wb-gamification' ),
+				'label' => _x( 'Earning', 'admin menu group: how members earn points', 'wb-gamification' ),
 				'icon'  => 'icon-star',
 				'items' => array(
 					array(

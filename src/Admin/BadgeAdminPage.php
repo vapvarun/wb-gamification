@@ -150,7 +150,7 @@ final class BadgeAdminPage {
 	public static function add_submenu(): void {
 		add_submenu_page(
 			'wb-gamification',
-			__( 'Badge Library', 'wb-gamification' ),
+			__( 'Badges', 'wb-gamification' ),
 			__( 'Badges', 'wb-gamification' ),
 			'wb_gam_manage_badges',
 			'wb-gamification-badges',

@@ -9,7 +9,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-16T12:29:56+00:00\n"
+"POT-Creation-Date: 2026-12-16T12:59:28+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: wb-gamification\n"
@@ -1158,9 +1158,7 @@ msgid "Analytics"
 msgstr ""
 
 #: src/Admin/AdminNav.php:81
-#: src/Admin/MembersPage.php:101
-#: src/Admin/SettingsPage.php:1754
-#: src/Admin/SetupWizard.php:903
+msgctxt "admin menu group: how members earn points"
 msgid "Earning"
 msgstr ""
 
@@ -1209,6 +1207,7 @@ msgid "Levels"
 msgstr ""
 
 #: src/Admin/AdminNav.php:124
+#: src/Admin/BadgeAdminPage.php:153
 #: src/Admin/BadgeAdminPage.php:154
 #: src/Admin/BadgeAdminPage.php:379
 #: src/Admin/MembersPage.php:98
@@ -2011,10 +2010,6 @@ msgstr ""
 #: src/Admin/ManualAwardPage.php:114
 #, php-format
 msgid "%d members found"
-msgstr ""
-
-#: src/Admin/BadgeAdminPage.php:153
-msgid "Badge Library"
 msgstr ""
 
 #: src/Admin/BadgeAdminPage.php:184
@@ -3496,6 +3491,12 @@ msgstr ""
 #: src/Admin/MembersPage.php:97
 #: src/Blocks/user-status-bar/edit.js:74
 msgid "Level"
+msgstr ""
+
+#: src/Admin/MembersPage.php:101
+#: src/Admin/SettingsPage.php:1754
+#: src/Admin/SetupWizard.php:903
+msgid "Earning"
 msgstr ""
 
 #: src/Admin/MembersPage.php:102

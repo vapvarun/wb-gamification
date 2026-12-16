@@ -68,8 +68,16 @@
 				return;
 			}
 			label( table );
-			table.classList.remove( 'is-stacked' );
-			table.classList.toggle( 'is-stacked', table.scrollWidth > table.parentElement.clientWidth + 2 );
+			var over = function () {
+				return table.scrollWidth > table.parentElement.clientWidth + 2;
+			};
+			table.classList.remove( 'is-compact', 'is-stacked' );
+			if ( over() ) {
+				table.classList.add( 'is-compact' );
+				if ( over() ) {
+					table.classList.replace( 'is-compact', 'is-stacked' );
+				}
+			}
 		} );
 	}
 

@@ -4,7 +4,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: WB Gamification 1.7.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/wb-gamification\n"
-"POT-Creation-Date: 2026-12-16T12:29:56+00:00\n"
+"POT-Creation-Date: 2026-12-16T12:59:28+00:00\n"
 "PO-Revision-Date: 2026-11-18T07:34:55+00:00\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: none\n"
@@ -1394,10 +1394,10 @@ msgstr "Painel"
 msgid "Analytics"
 msgstr "Análises"
 
-#: src/Admin/AdminNav.php:81 src/Admin/MembersPage.php:101
-#: src/Admin/SettingsPage.php:1754 src/Admin/SetupWizard.php:903
+#: src/Admin/AdminNav.php:81
+msgctxt "admin menu group: how members earn points"
 msgid "Earning"
-msgstr "Ganhando"
+msgstr "Ganhos"
 
 #: src/Admin/AdminNav.php:86
 msgid "Actions and points"
@@ -1434,9 +1434,10 @@ msgstr "Recompensas"
 msgid "Levels"
 msgstr "Níveis"
 
-#: src/Admin/AdminNav.php:124 src/Admin/BadgeAdminPage.php:154
-#: src/Admin/BadgeAdminPage.php:379 src/Admin/MembersPage.php:98
-#: src/Admin/SetupWizard.php:859 src/Blocks/year-recap/render.php:203
+#: src/Admin/AdminNav.php:124 src/Admin/BadgeAdminPage.php:153
+#: src/Admin/BadgeAdminPage.php:154 src/Admin/BadgeAdminPage.php:379
+#: src/Admin/MembersPage.php:98 src/Admin/SetupWizard.php:859
+#: src/Blocks/year-recap/render.php:203
 #: src/BuddyPress/ProfileIntegration.php:73
 #: src/Blocks/user-status-bar/edit.js:79
 msgid "Badges"
@@ -2250,10 +2251,6 @@ msgstr "- Selecionar um usuário -"
 #, php-format
 msgid "%d members found"
 msgstr "%d membros encontrados"
-
-#: src/Admin/BadgeAdminPage.php:153
-msgid "Badge Library"
-msgstr "Biblioteca de emblemas"
 
 #: src/Admin/BadgeAdminPage.php:184
 msgid "Admin awarded only (manual)"
@@ -3928,6 +3925,11 @@ msgstr "Pesquisar membros por nome, nome de usuário ou e-mail"
 #: src/Admin/MembersPage.php:97 src/Blocks/user-status-bar/edit.js:74
 msgid "Level"
 msgstr "Nível"
+
+#: src/Admin/MembersPage.php:101 src/Admin/SettingsPage.php:1754
+#: src/Admin/SetupWizard.php:903
+msgid "Earning"
+msgstr "Ganhando"
 
 #: src/Admin/MembersPage.php:102
 msgid "Excluded"
@@ -6356,7 +6358,9 @@ msgstr "E-mails transacionais"
 msgid ""
 "Toggle which gamification events trigger an email to the member. All emails "
 "respect each member's notification preference."
-msgstr "Escolha quais eventos de gamificação disparam um e-mail para o membro. Todos os e-mails respeitam a preferência de notificação de cada membro."
+msgstr ""
+"Escolha quais eventos de gamificação disparam um e-mail para o membro. Todos "
+"os e-mails respeitam a preferência de notificação de cada membro."
 
 #: src/Admin/SettingsPage.php:2755
 msgid "Email settings saved."
@@ -12609,6 +12613,9 @@ msgstr "balanço"
 msgctxt "block keyword"
 msgid "summary"
 msgstr "resumo"
+
+#~ msgid "Badge Library"
+#~ msgstr "Biblioteca de emblemas"
 
 #~ msgid "Gamification Analytics"
 #~ msgstr "Análises de gamificação"

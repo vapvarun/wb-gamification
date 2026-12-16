@@ -4,7 +4,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: WB Gamification 1.7.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/wb-gamification\n"
-"POT-Creation-Date: 2026-12-16T12:29:56+00:00\n"
+"POT-Creation-Date: 2026-12-16T12:59:28+00:00\n"
 "PO-Revision-Date: 2026-11-18T07:34:55+00:00\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: none\n"
@@ -1405,10 +1405,10 @@ msgstr "Escritorio"
 msgid "Analytics"
 msgstr "Analíticas"
 
-#: src/Admin/AdminNav.php:81 src/Admin/MembersPage.php:101
-#: src/Admin/SettingsPage.php:1754 src/Admin/SetupWizard.php:903
+#: src/Admin/AdminNav.php:81
+msgctxt "admin menu group: how members earn points"
 msgid "Earning"
-msgstr "Puede ganar"
+msgstr "Obtención de puntos"
 
 #: src/Admin/AdminNav.php:86
 msgid "Actions and points"
@@ -1445,9 +1445,10 @@ msgstr "Recompensas"
 msgid "Levels"
 msgstr "Niveles"
 
-#: src/Admin/AdminNav.php:124 src/Admin/BadgeAdminPage.php:154
-#: src/Admin/BadgeAdminPage.php:379 src/Admin/MembersPage.php:98
-#: src/Admin/SetupWizard.php:859 src/Blocks/year-recap/render.php:203
+#: src/Admin/AdminNav.php:124 src/Admin/BadgeAdminPage.php:153
+#: src/Admin/BadgeAdminPage.php:154 src/Admin/BadgeAdminPage.php:379
+#: src/Admin/MembersPage.php:98 src/Admin/SetupWizard.php:859
+#: src/Blocks/year-recap/render.php:203
 #: src/BuddyPress/ProfileIntegration.php:73
 #: src/Blocks/user-status-bar/edit.js:79
 msgid "Badges"
@@ -1542,11 +1543,11 @@ msgstr "Módulos"
 
 #: src/Admin/AdminNav.php:238 src/Admin/ImportPage.php:171
 msgid "Import from another plugin"
-msgstr "Importar desde otro plugin"
+msgstr "Importar de otro plugin"
 
 #: src/Admin/AdminNav.php:243
 msgid "Export and maintenance"
-msgstr "Exportación y mantenimiento"
+msgstr "Exportar y mantener"
 
 #: src/Admin/AdminNav.php:249 src/Admin/WebhooksAdminPage.php:100
 #: src/Admin/WebhooksAdminPage.php:101 src/Admin/WebhooksAdminPage.php:122
@@ -2262,10 +2263,6 @@ msgstr "- Selecciona un usuario -"
 msgid "%d members found"
 msgstr "%d miembros encontrados"
 
-#: src/Admin/BadgeAdminPage.php:153
-msgid "Badge Library"
-msgstr "Biblioteca de insignias"
-
 #: src/Admin/BadgeAdminPage.php:184
 msgid "Admin awarded only (manual)"
 msgstr "Solo la otorga el administrador (manual)"
@@ -2634,7 +2631,7 @@ msgstr "Usuario"
 #: src/Admin/BadgeAdminPage.php:737 src/Admin/KudosModerationPage.php:258
 #: src/Admin/KudosModerationPage.php:276 src/Admin/ManualAwardPage.php:238
 msgid "Search by name, username or email..."
-msgstr "Buscar por nombre, nombre de usuario o correo electrónico..."
+msgstr "Buscar por nombre, usuario o correo..."
 
 #: src/Admin/BadgeAdminPage.php:741 src/Admin/ManualAwardPage.php:242
 msgid "Matching members"
@@ -3864,9 +3861,7 @@ msgstr "Motivo / Nota"
 
 #: src/Admin/ManualAwardPage.php:337
 msgid "e.g. Contest winner, Support bonus, Policy violation"
-msgstr ""
-"p. ej. ganador del concurso, bonificación de soporte, infracción de la "
-"política"
+msgstr "p. ej. premio de concurso, soporte"
 
 #: src/Admin/ManualAwardPage.php:340
 msgid "Optional. Visible next to this award in the history below."
@@ -3942,11 +3937,16 @@ msgstr ""
 
 #: src/Admin/MembersPage.php:91
 msgid "Search members by name, username, or email"
-msgstr "Busca miembros por nombre, nombre de usuario o correo electrónico"
+msgstr "Buscar miembros por nombre o correo"
 
 #: src/Admin/MembersPage.php:97 src/Blocks/user-status-bar/edit.js:74
 msgid "Level"
 msgstr "Nivel"
+
+#: src/Admin/MembersPage.php:101 src/Admin/SettingsPage.php:1754
+#: src/Admin/SetupWizard.php:903
+msgid "Earning"
+msgstr "Puede ganar"
 
 #: src/Admin/MembersPage.php:102
 msgid "Excluded"
@@ -6397,7 +6397,9 @@ msgstr "Correos transaccionales"
 msgid ""
 "Toggle which gamification events trigger an email to the member. All emails "
 "respect each member's notification preference."
-msgstr "Elige qué eventos de gamificación envían un correo al miembro. Todos los correos respetan la preferencia de notificaciones de cada miembro."
+msgstr ""
+"Elige qué eventos de gamificación envían un correo al miembro. Todos los "
+"correos respetan la preferencia de notificaciones de cada miembro."
 
 #: src/Admin/SettingsPage.php:2755
 msgid "Email settings saved."
@@ -12676,6 +12678,9 @@ msgstr "retrospectiva"
 msgctxt "block keyword"
 msgid "summary"
 msgstr "resumen"
+
+#~ msgid "Badge Library"
+#~ msgstr "Biblioteca de insignias"
 
 #~ msgid "Gamification Analytics"
 #~ msgstr "Analíticas de gamificación"

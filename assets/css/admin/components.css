@@ -903,6 +903,31 @@
 	color: var(--wb-gam-text-muted);
 }
 
+/* Longer languages: tighten the table before turning rows into cards. */
+.wbgam-wrap table.wbgam-table.is-compact :is(th, td) {
+	padding-inline: 6px;
+	letter-spacing: 0;
+}
+
+/* Tight tables: slimmer row buttons keep the three of them on one line in longer languages. */
+.wbgam-wrap table.wbgam-table.is-compact td .button.button-small,
+.wbgam-wrap table.wbgam-table.is-compact td .wbgam-btn--sm {
+	padding-inline: 6px;
+	font-size: 11px;
+}
+
+.wbgam-wrap table.wbgam-table.is-compact td :is(.button, .wbgam-btn) + :is(.button, .wbgam-btn) {
+	margin-inline-start: 4px;
+}
+
+.wbgam-wrap table.wbgam-table.is-compact .wb-gam-streaks-table__actions {
+	gap: 4px;
+}
+
+.wbgam-wrap table.wbgam-table.is-compact .wb-gam-streaks-table__actions > .button {
+	margin-inline-start: 0;
+}
+
 /* One height for every control: 40px, and row actions 36px until the screen is touch-sized. */
 .wbgam-wrap .wbgam-btn {
 	box-sizing: border-box;
@@ -925,15 +950,15 @@
 }
 
 /* Row actions stay on one line, with a gap, while the table is in columns. */
-.wbgam-wrap table:not(.is-stacked) td:has(button, .button, .wbgam-btn) {
+.wbgam-wrap table.wbgam-table:not(.is-stacked) td:has(button, .button, .wbgam-btn) {
 	white-space: nowrap;
 }
 
-.wbgam-wrap td :is(button, .button, .wbgam-btn, form) + :is(button, .button, .wbgam-btn, form) {
+.wbgam-wrap .wbgam-table td :is(button, .button, .wbgam-btn, form) + :is(button, .button, .wbgam-btn, form) {
 	margin-inline-start: 8px;
 }
 
-.wbgam-wrap td form {
+.wbgam-wrap .wbgam-table td form {
 	display: inline-block;
 }
 
@@ -990,6 +1015,12 @@
 	opacity: 0.88;
 }
 
+/* Room for translated placeholder hints. */
+.wbgam-wrap input:is([type="search"], [type="text"]).regular-text {
+	width: 34em;
+	max-width: 100%;
+}
+
 /* A settings form never pushes past its card. */
 .wbgam-wrap .wbgam-card .form-table {
 	table-layout: fixed;
@@ -1013,7 +1044,7 @@
 	flex-direction: column;
 	gap: 8px;
 	width: 100%;
-	max-width: 350px;
+	max-width: 440px;
 }
 
 .wbgam-wrap [data-wb-gam-user-picker] > input,
@@ -1386,4 +1417,29 @@
 		flex-wrap: wrap;
 		gap: var(--wb-gam-space-sm, 8px);
 	}
+}
+
+/* A checkbox with a title and a description: the description takes its own line. */
+.wbgam-wrap .wbgam-checkbox-option:has(> .description) {
+	flex-wrap: wrap;
+}
+
+.wbgam-wrap .wbgam-checkbox-option > input + span:not(.description) {
+	flex: 1;
+	min-width: 0;
+}
+
+.wbgam-wrap .wbgam-checkbox-option > .description {
+	flex-basis: 100%;
+}
+
+/* Search and hint fields that carry long translated placeholders. */
+.wbgam-wrap .wb-gam-members__search {
+	width: 100%;
+	max-width: 440px;
+}
+
+.wbgam-wrap .wbgam-earn-limit__panel .wbgam-input--xs {
+	flex-basis: 140px;
+	width: 140px;
 }
