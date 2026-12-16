@@ -164,6 +164,7 @@ Stay on these surfaces. They are the ones meant for outside code.
 | Read a member's points, level, badges, streak | [Helper functions](40-helper-functions.md) | Calling `WBGam\Engine\*` classes or querying the tables |
 | Award for something your plugin does | [Manifest file](30-manifest-files.md) or `wb_gam_register_action()` | Writing to the points table |
 | React or change a value | [Actions](120-actions-reference.md) and [filters](130-filters-reference.md) | Editing plugin files |
+| Let an AI tool or automation act | [Abilities](220-abilities.md) | Screen scraping the admin |
 | Talk to another server or app | [REST API](140-rest-overview.md) with an API key, and [webhooks](190-webhooks-overview.md) | Cookie auth from outside WordPress |
 
 - **Dates.** REST and webhook payloads keep the old `Y-m-d H:i:s` UTC field and add an `_iso` sibling ending in `Z`. Read the `_iso` one.

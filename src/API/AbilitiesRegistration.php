@@ -105,17 +105,31 @@ final class AbilitiesRegistration {
 					'permission_callback' => self::make_permission_callback( $ability['auth'] ),
 					'input_schema'        => self::make_input_schema( $ability ),
 					'meta'                => array(
-						// A definition may state its own annotations where the method alone misleads (redeeming is a POST that spends points).
-						'annotations'  => ( $ability['annotations'] ?? array() ) + array(
-							'readonly'    => array( 'GET' ) === $ability['methods'],
-							'destructive' => in_array( 'DELETE', $ability['methods'], true ),
-							'idempotent'  => array( 'GET' ) === $ability['methods'],
-						),
+						'annotations'  => self::annotations( $ability ),
 						'show_in_rest' => true,
 					),
 				)
 			);
 		}
+	}
+
+	/**
+	 * Core's run endpoint accepts ONE verb per ability, chosen from these: GET when read-only, DELETE
+	 * when destructive and idempotent, POST otherwise. So a delete-only ability has to be both.
+	 *
+	 * @since 1.7.2
+	 *
+	 * @param array<string, mixed> $ability Definition. Its own `annotations` win where the method alone misleads
+	 *                                      (redeeming is a POST that spends points).
+	 * @return array<string, bool>
+	 */
+	private static function annotations( array $ability ): array {
+		$methods = $ability['methods'];
+		return ( $ability['annotations'] ?? array() ) + array(
+			'readonly'    => array( 'GET' ) === $methods,
+			'destructive' => in_array( 'DELETE', $methods, true ),
+			'idempotent'  => array( 'GET' ) === $methods || array( 'DELETE' ) === $methods,
+		);
 	}
 
 	/**
@@ -312,6 +326,86 @@ final class AbilitiesRegistration {
 	 */
 	public static function get_abilities(): array {
 		$base = rest_url( self::NAMESPACE );
+
+		$integer_or_null = array( 'integer', 'null' );
+		$badge_fields    = array(
+			'name'          => array( 'type' => 'string' ),
+			'description'   => array( 'type' => 'string' ),
+			'image_url'     => array( 'type' => 'string' ),
+			'category'      => array( 'type' => 'string' ),
+			'is_credential' => array( 'type' => 'boolean' ),
+			'validity_days' => array( 'type' => $integer_or_null ),
+			'closes_at'     => array( 'type' => 'string' ),
+			'max_earners'   => array( 'type' => $integer_or_null ),
+			'backfill'      => array(
+				'type'        => 'boolean',
+				'description' => 'Also award the badge to members who already qualify. Default false.',
+			),
+			'condition'     => array(
+				'type'        => 'object',
+				'description' => 'Auto-award rule: { match: "all"|"any", conditions: [ { type, ... } ] }.',
+			),
+		);
+		$badge_id        = array(
+			'id' => array(
+				'type'        => 'string',
+				'description' => 'Badge identifier.',
+				'required'    => true,
+			),
+		);
+		$key_id          = array(
+			'id' => array(
+				'type'        => 'integer',
+				'minimum'     => 1,
+				'description' => 'API key id, from list-api-keys.',
+				'required'    => true,
+			),
+		);
+		$visibility      = array(
+			'show_rank'           => array( 'type' => 'boolean' ),
+			'leaderboard_opt_out' => array( 'type' => 'boolean' ),
+			'notification_mode'   => array( 'type' => 'string' ),
+			'timezone'            => array(
+				'type'        => 'string',
+				'description' => 'Zone times are shown in, e.g. Asia/Kolkata. Empty follows the site.',
+			),
+		);
+		$action_id       = array(
+			'action_id' => array(
+				'type'     => 'string',
+				'required' => true,
+			),
+		);
+		$action_pay      = $action_id + array(
+			'enabled'    => array( 'type' => 'boolean' ),
+			'points'     => array(
+				'type'    => 'integer',
+				'minimum' => 0,
+			),
+			'point_type' => array( 'type' => 'string' ),
+			'cooldown'   => array(
+				'type'    => 'integer',
+				'minimum' => 0,
+			),
+			'daily_cap'  => array(
+				'type'    => 'integer',
+				'minimum' => 0,
+			),
+			'weekly_cap' => array(
+				'type'    => 'integer',
+				'minimum' => 0,
+			),
+		);
+		// One ability, one method: see annotations().
+		$one = static fn( string $label, string $description, string $path, string $method, array $parameters, string $auth, array $extra = array() ): array => array(
+			'label'       => $label,
+			'description' => $description,
+			'endpoint'    => $base . $path,
+			'methods'     => array( $method ),
+			'parameters'  => $parameters,
+			'auth'        => $auth,
+			'category'    => 'gamification',
+		) + $extra;
 
 		return array(
 			// === Read abilities ===
@@ -555,17 +649,26 @@ final class AbilitiesRegistration {
 				'auth'        => 'required',
 				'category'    => 'gamification',
 			),
+			'wb-gamification/read-my-visibility'   => $one( 'Read my visibility choices', 'Whether the member shows their level and points, stays off leaderboards, how they are notified and the zone times are shown in.', '/members/{id}/preferences', 'GET', array(), 'required', array( 'me_default' => true ) ),
+			'wb-gamification/set-my-visibility'    => $one(
+				'Change my visibility choices',
+				'Change any of the member\'s visibility, notification and time zone choices.',
+				'/members/{id}/preferences',
+				'POST',
+				$visibility,
+				'required',
+				array(
+					'me_default'  => true,
+					'annotations' => array( 'idempotent' => true ),
+				)
+			),
 			'wb-gamification/manage-my-visibility' => array(
 				'label'       => 'Read or change my visibility choices',
-				'description' => 'Read (GET) or change (POST) whether the member shows their level and points on their profile, stays off leaderboards, and how they are notified.',
+				'description' => 'Deprecated: use read-my-visibility and set-my-visibility. Read (input.method GET) or change (POST) the member\'s choices.',
 				'endpoint'    => $base . '/members/{id}/preferences',
 				'methods'     => array( 'GET', 'POST' ),
 				'me_default'  => true,
-				'parameters'  => array(
-					'show_rank'           => array( 'type' => 'boolean' ),
-					'leaderboard_opt_out' => array( 'type' => 'boolean' ),
-					'notification_mode'   => array( 'type' => 'string' ),
-				),
+				'parameters'  => $visibility,
 				'annotations' => array( 'idempotent' => true ),
 				'auth'        => 'required',
 				'category'    => 'gamification',
@@ -612,52 +715,64 @@ final class AbilitiesRegistration {
 			),
 
 			// === Admin abilities ===
+			'wb-gamification/create-badge'         => $one(
+				'Create a badge',
+				'Add a badge definition, with an optional auto-award rule.',
+				'/badges',
+				'POST',
+				array(
+					'id'   => $badge_id['id'],
+					'name' => array(
+						'type'     => 'string',
+						'required' => true,
+					),
+				) + $badge_fields,
+				'cap:wb_gam_manage_badges'
+			),
+			'wb-gamification/update-badge'         => $one( 'Update a badge', 'Change the given fields of a badge definition.', '/badges/{id}', 'PUT', $badge_id + $badge_fields, 'cap:wb_gam_manage_badges' ),
+			'wb-gamification/delete-badge'         => $one( 'Delete a badge', 'Remove a badge definition.', '/badges/{id}', 'DELETE', $badge_id, 'cap:wb_gam_manage_badges' ),
 			'wb-gamification/manage-badges'        => array(
 				'label'       => 'Manage badge definitions',
-				'description' => 'Create, update, and delete badge definitions and their auto-award conditions.',
+				'description' => 'Deprecated: use read-badges, create-badge, update-badge and delete-badge. List (input.method GET) or create (POST) badges.',
 				'endpoint'    => $base . '/badges',
 				'methods'     => array( 'GET', 'POST', 'PUT', 'DELETE' ),
 				'auth'        => 'cap:wb_gam_manage_badges',
 				'category'    => 'gamification',
 			),
+			'wb-gamification/list-api-keys'        => $one( 'List API keys', 'Every API key with its label, site and last use. Secrets are never returned.', '/api-keys', 'GET', array(), 'admin' ),
+			'wb-gamification/create-api-key'       => $one(
+				'Create an API key',
+				'Create a key that acts as the current user. The secret is returned once.',
+				'/api-keys',
+				'POST',
+				array(
+					'label'   => array(
+						'type'     => 'string',
+						'required' => true,
+					),
+					'site_id' => array( 'type' => 'string' ),
+				),
+				'admin'
+			),
+			'wb-gamification/revoke-api-key'       => $one( 'Revoke an API key', 'Stop a key from working and keep its record.', '/api-keys/{id}/revoke', 'POST', $key_id, 'admin', array( 'annotations' => array( 'destructive' => true ) ) ),
+			'wb-gamification/delete-api-key'       => $one( 'Delete an API key', 'Remove a key and its record.', '/api-keys/{id}', 'DELETE', $key_id, 'admin' ),
 			'wb-gamification/manage-api-keys'      => array(
 				'label'       => 'Manage API keys',
-				'description' => 'Create, list, revoke, and delete API keys for cross-site gamification access.',
+				'description' => 'Deprecated: use list-api-keys, create-api-key, revoke-api-key and delete-api-key. List (input.method GET) or create (POST) keys.',
 				'endpoint'    => $base . '/api-keys',
 				'methods'     => array( 'GET', 'POST', 'DELETE' ),
 				'auth'        => 'admin',
 				'category'    => 'gamification',
 			),
 			// === Owner outcomes (1.7.1) ===
+			'wb-gamification/change-action'        => $one( 'Change how an action pays', 'Switch an earning action on or off and set its points, point type and limits. The response carries the settings before the change under "previous".', '/actions/{action_id}/overrides', 'POST', $action_pay, 'cap:wb_gam_manage_rules', array( 'annotations' => array( 'idempotent' => true ) ) ),
+			'wb-gamification/reset-action'         => $one( 'Restore how an action pays', 'Restore an earning action\'s default settings.', '/actions/{action_id}/overrides', 'DELETE', $action_id, 'cap:wb_gam_manage_rules' ),
 			'wb-gamification/set-action'           => array(
-				'label'       => 'Change how an action pays',
-				'description' => 'Switch an earning action on or off and set its points, point type and limits, as on Settings > Earning (POST). DELETE restores its defaults. The response carries the settings before the change under "previous" so it can be undone.',
+				'label'       => 'Change or restore how an action pays',
+				'description' => 'Deprecated: use change-action and reset-action. Run with DELETE; input.method POST (the default) changes the settings, DELETE restores the defaults.',
 				'endpoint'    => $base . '/actions/{action_id}/overrides',
 				'methods'     => array( 'POST', 'DELETE' ),
-				'parameters'  => array(
-					'action_id'  => array(
-						'type'     => 'string',
-						'required' => true,
-					),
-					'enabled'    => array( 'type' => 'boolean' ),
-					'points'     => array(
-						'type'    => 'integer',
-						'minimum' => 0,
-					),
-					'point_type' => array( 'type' => 'string' ),
-					'cooldown'   => array(
-						'type'    => 'integer',
-						'minimum' => 0,
-					),
-					'daily_cap'  => array(
-						'type'    => 'integer',
-						'minimum' => 0,
-					),
-					'weekly_cap' => array(
-						'type'    => 'integer',
-						'minimum' => 0,
-					),
-				),
+				'parameters'  => $action_pay,
 				'annotations' => array( 'idempotent' => true ),
 				'auth'        => 'cap:wb_gam_manage_rules',
 				'category'    => 'gamification',

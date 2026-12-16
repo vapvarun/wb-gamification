@@ -151,6 +151,7 @@ Since 1.6.4 a badge is private until the member shares it, so links published be
 
 A member's balance can no longer be lowered by pruning, times follow where each member is, and background work is lighter.
 
+* New      - One ability per action for badges, API keys, visibility and action settings, so AI tools can run each of them.
 * New      - Each member can choose the time zone their times are shown in (Profile, Show times in); the default stays your site's time zone.
 * New      - Weekly jobs (recap email, nudge, leagues, expiry and retention checks) run at your site's local time, and `wb_gam_weekly_job_slot` moves any of them.
 * New      - REST and webhook dates also come as an ISO 8601 field ending in Z (for example `created_at_iso`).
@@ -161,6 +162,7 @@ A member's balance can no longer be lowered by pruning, times follow where each 
 * Improve  - Challenge windows, the privacy export and badge images use your site's calendar; everything else follows the viewer's time zone.
 * Fix      - Levels and the all-time board now count members whose older history had already been pruned.
 * Fix      - Two spends by the same member at the same moment can no longer deadlock or be refused wrongly.
+* Fix      - AI tools could not run several abilities, including deleting a challenge, which now uses DELETE.
 * Fix      - A browser app on another site can send the API key header.
 * Fix      - Deactivating the plugin no longer cancels queued points, webhooks or emails.
 * Fix      - Upgrading no longer starts weekly emails or leagues on sites that never had them, and never doubles or skips the week it lands in.

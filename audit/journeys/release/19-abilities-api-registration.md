@@ -49,8 +49,8 @@ from the parameter metadata.
   $mine = array_filter( array_keys( wp_get_abilities() ), fn( $k ) => str_starts_with( $k, "wb-gamification/" ) );
   echo "abilities=" . count( $mine ) . "\n";'
   ```
-- **Expect**: `category-ok` and `abilities=12`. A missing category or a
-  count below 12 means a definition fails `WP_Ability::prepare_properties()`
+- **Expect**: `category-ok` and `abilities=38`. A missing category or a
+  count below 38 means a definition fails `WP_Ability::prepare_properties()`
   and is emitting `_doing_it_wrong` on every page load.
 - **On fail**: `src/API/AbilitiesRegistration.php` — `register_category()`
   must run on `wp_abilities_api_categories_init`; every entry from
@@ -94,10 +94,15 @@ from the parameter metadata.
 - **On fail**: `make_permission_callback()` auth mapping drifted from the
   `auth` values in `get_abilities()`.
 
+### 4b. Every ability runs with exactly the verb its annotations name (1.7.2)
+- **Action**: as admin, call `/wp-abilities/v1/abilities/<id>/run` for every `wb-gamification/*` ability with GET, POST, PUT and DELETE and no input.
+- **Expect**: the verb from the annotations (GET if `readonly`, DELETE if `destructive` and `idempotent`, else POST) never returns 405; the other three always do. `end-challenge` deletes with DELETE and refuses POST.
+- **On fail**: `AbilitiesRegistration::annotations()`.
+
 ### 5. Fallback REST discovery contract unchanged
 - **Action**: `curl -sk "$SITE_URL/wp-json/wb-gamification/v1/abilities"`
 - **Expect**: HTTP 200 JSON with `plugin`, `version`, `abilities` keys and
-  12 ability entries each carrying `endpoint`, `methods`, `auth` — the
+  38 ability entries each carrying `endpoint`, `methods`, `auth` — the
   pre-existing public discovery shape consumed by older WP versions.
 - **On fail**: `get_abilities()` shape changed — that array is a public
   REST contract; map new Abilities-API args in `register_abilities()`

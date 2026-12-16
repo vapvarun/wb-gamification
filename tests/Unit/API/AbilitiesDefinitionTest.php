@@ -45,7 +45,7 @@ class AbilitiesDefinitionTest extends TestCase {
 
 	public function test_member_and_owner_outcomes_are_registered(): void {
 		$ids = array_keys( AbilitiesRegistration::get_abilities() );
-		foreach ( array( 'read-member-points', 'read-member-level', 'read-member-history', 'read-my-rank', 'read-my-kudos', 'manage-my-visibility', 'list-rewards', 'redeem-reward', 'read-my-redemptions', 'read-levels', 'set-action', 'deduct-points', 'award-badge', 'create-challenge', 'end-challenge' ) as $name ) {
+		foreach ( array( 'read-member-points', 'read-member-level', 'read-member-history', 'read-my-rank', 'read-my-kudos', 'manage-my-visibility', 'list-rewards', 'redeem-reward', 'read-my-redemptions', 'read-levels', 'set-action', 'create-badge', 'update-badge', 'delete-badge', 'list-api-keys', 'create-api-key', 'revoke-api-key', 'delete-api-key', 'read-my-visibility', 'set-my-visibility', 'change-action', 'reset-action', 'deduct-points', 'award-badge', 'create-challenge', 'end-challenge' ) as $name ) {
 			$this->assertContains( "wb-gamification/$name", $ids );
 		}
 	}
@@ -92,5 +92,64 @@ class AbilitiesDefinitionTest extends TestCase {
 		$all  = AbilitiesRegistration::get_abilities();
 		$this->assertSame( array(), $make->invoke( null, $all['wb-gamification/read-levels'] )['default'] ?? null );
 		$this->assertArrayNotHasKey( 'default', $make->invoke( null, $all['wb-gamification/deduct-points'] ) );
+	}
+
+	/**
+	 * The one HTTP verb core's run controller accepts, from an ability's annotations.
+	 *
+	 * @param array<string, mixed> $ability Definition.
+	 */
+	private function core_verb( array $ability ): string {
+		$notes = ( new \ReflectionMethod( AbilitiesRegistration::class, 'annotations' ) )->invoke( null, $ability );
+		if ( $notes['readonly'] ) {
+			return 'GET';
+		}
+		return $notes['destructive'] && $notes['idempotent'] ? 'DELETE' : 'POST';
+	}
+
+	/**
+	 * A client picks the verb from the annotations, so they must name the verb the effect needs
+	 * (card 10574883156: end-challenge advertised DELETE and core refused it).
+	 */
+	public function test_each_single_verb_ability_is_run_with_the_verb_of_its_effect(): void {
+		$aliases = array( 'manage-badges', 'manage-api-keys', 'manage-my-visibility', 'set-action' );
+		foreach ( AbilitiesRegistration::get_abilities() as $id => $ability ) {
+			if ( in_array( substr( $id, strlen( 'wb-gamification/' ) ), $aliases, true ) ) {
+				continue;
+			}
+			$this->assertCount( 1, $ability['methods'], "$id: one ability, one verb" );
+			$method   = $ability['methods'][0];
+			$expected = 'GET' === $method || 'DELETE' === $method ? $method : 'POST'; // PUT travels as POST.
+			$this->assertSame( $expected, $this->core_verb( $ability ), $id );
+		}
+	}
+
+	public function test_the_old_ids_keep_the_verb_that_works_today(): void {
+		$all    = AbilitiesRegistration::get_abilities();
+		$expect = array(
+			'manage-badges'        => 'POST',
+			'manage-api-keys'      => 'POST',
+			'manage-my-visibility' => 'POST',
+			'set-action'           => 'DELETE',
+		);
+		foreach ( $expect as $name => $verb ) {
+			$this->assertSame( $verb, $this->core_verb( $all[ "wb-gamification/$name" ] ), $name );
+			$this->assertStringContainsString( 'Deprecated', $all[ "wb-gamification/$name" ]['description'], $name );
+		}
+	}
+
+	public function test_changing_and_removing_point_at_one_record(): void {
+		$all    = AbilitiesRegistration::get_abilities();
+		$expect = array(
+			'update-badge'   => '/badges/{id}',
+			'delete-badge'   => '/badges/{id}',
+			'revoke-api-key' => '/api-keys/{id}/revoke',
+			'delete-api-key' => '/api-keys/{id}',
+		);
+		foreach ( $expect as $name => $path ) {
+			$ability = $all[ "wb-gamification/$name" ];
+			$this->assertStringEndsWith( $path, $ability['endpoint'], $name );
+			$this->assertTrue( $ability['parameters']['id']['required'], $name );
+		}
 	}
 }

@@ -8,6 +8,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) 
 
 ### Added
 
+- One ability per action (`create-badge`, `update-badge`, `delete-badge`, API key list, create, revoke and delete, `read-my-visibility`, `set-my-visibility`, `change-action`, `reset-action`). The old IDs stay as deprecated aliases.
 - Each member can choose the time zone their times are shown in (Profile, Show times in); the default stays the site's time zone.
 - Weekly jobs (recap email, nudge, leagues, expiry and retention checks) run at the site's local time, movable with `wb_gam_weekly_job_slot`.
 - REST and webhook dates also come as an ISO 8601 field ending in Z (for example `created_at_iso`).
@@ -24,6 +25,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) 
 
 - Levels and the all-time board count members whose older history had already been pruned.
 - Two spends by the same member at the same moment can no longer deadlock or be refused wrongly.
+- Abilities are run with the HTTP method WordPress expects; `end-challenge` uses DELETE and no longer deletes on POST.
 - A browser app on another origin can send the API key header.
 - Deactivating the plugin no longer cancels queued points, webhooks or emails.
 - Upgrading no longer starts weekly emails or leagues on sites that never had them, and never doubles or skips the week it lands in.

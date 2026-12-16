@@ -18,5 +18,6 @@ A balance can no longer be lowered by pruning old history, times follow where ea
 
 ## For developers
 
+- AI and automation abilities now work with one method each; `end-challenge` uses `DELETE`. See [Abilities](../developer-guide/220-abilities.md).
 - REST and webhook dates gain `_iso` fields.
 - New filters: `wb_gam_display_timezone`, `wb_gam_weekly_job_slot`, `wb_gam_allow_query_api_key`, `wb_gam_prune_protected_actions`. See [Filters Reference](../developer-guide/130-filters-reference.md).
