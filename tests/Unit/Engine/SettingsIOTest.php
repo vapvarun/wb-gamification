@@ -110,6 +110,7 @@ class SettingsIOTest extends TestCase {
 		'wb_gam_give_goal_reached_7',
 		'wb_gam_backfill_first_post',
 		'wb_gam_pending_setup_redirect',
+		'wb_gam_hub_page_id',
 	);
 
 	#[Test]

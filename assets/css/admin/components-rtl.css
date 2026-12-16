@@ -1449,3 +1449,8 @@
 .wbgam-wrap label > input:is([type="checkbox"], [type="radio"]) {
 	flex-shrink: 0;
 }
+
+/* A file picker is as wide as its column: its built-in label is long in some languages. */
+.wbgam-wrap input[type="file"] {
+	max-width: 100%;
+}

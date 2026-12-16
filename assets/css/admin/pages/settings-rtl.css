@@ -1337,3 +1337,9 @@ details.wbgam-settings-nav-group .wbgam-settings-nav-item {
 	color: var(--wbgam-text-secondary);
 }
 .wbgam-banner__body p { margin: 4px 0 0; }
+
+/* "Restore <plugin> defaults" is long in some languages: it wraps inside its card. */
+.wbgam-wrap .wbgam-earn-group__tools :is(.wbgam-btn, .button) {
+	max-width: 100%;
+	white-space: normal;
+}

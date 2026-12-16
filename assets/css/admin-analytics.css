@@ -147,3 +147,17 @@
 		grid-template-columns: repeat(2, minmax(0, 1fr));
 	}
 }
+
+/* A panel shrinks with the screen, so its table can turn into cards instead of widening the page. */
+.wb-gam-analytics,
+.wb-gam-analytics__two-col > *,
+.wb-gam-analytics__panel,
+.wb-gam-analytics__panel > * {
+	min-width: 0;
+}
+
+@media (max-width: 782px) {
+	.wb-gam-analytics__two-col {
+		grid-template-columns: minmax(0, 1fr);
+	}
+}

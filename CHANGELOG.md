@@ -28,6 +28,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) 
 - Levels and the all-time board count members whose older history had already been pruned.
 - Two spends by the same member at the same moment can no longer deadlock or be refused wrongly.
 - Abilities are run with the HTTP method WordPress expects; `end-challenge` uses DELETE and no longer deletes on POST.
+- Deleting the plugin removes its queued background jobs.
+- Importing settings keeps the site's own Hub page; a recap request without a year returns last year.
 - A browser app on another origin can send the API key header.
 - Deactivating the plugin no longer cancels queued points, webhooks or emails.
 - Upgrading no longer starts weekly emails or leagues on sites that never had them, and never doubles or skips the week it lands in.

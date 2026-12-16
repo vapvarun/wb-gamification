@@ -61,6 +61,8 @@ final class SettingsIO {
 		'/_goal_reached_/',
 		'/_backfill_/',
 		'/_pending_setup_redirect$/',
+		// A page id means a different page (or none) on another site.
+		'/_page_id$/',
 	);
 
 	/**

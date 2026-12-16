@@ -163,30 +163,16 @@ foreach ( $cron_hooks as $hook ) {
 // -------------------------------------------------------------------------
 // 5. Cancel Action Scheduler jobs.
 // -------------------------------------------------------------------------
-// The plugin does NOT use one AS group - it uses 7. `as_unschedule_all_actions()`
-// only clears the exact group it's given, so the previous single-group call
-// left the other 6 groups' pending/recurring actions running indefinitely
-// post-uninstall. Enumerated 2026-07-13 against every `as_schedule_recurring_action()`,
-// `as_schedule_single_action()`, and `as_enqueue_async_action()` call site in
-// `src/` and resolved each 4th-arg group literal/constant. Note
-// 'wb_gamification' (underscore, AsyncEvaluator) and 'wb-gamification'
-// (hyphen, everything else) are two DIFFERENT groups, not a typo of one
-// group - both must be cleared. Crosscheck this list on every commit that
-// adds a new `AS_GROUP` constant or a bare group-string literal.
-$as_groups = array(
-	'wb-gamification',        // BadgeEngine, CohortEngine, CommunityChallengeEngine, Engine, WebhookDispatcher - default group.
-	'wb_gamification',        // AsyncEvaluator - underscore variant, NOT the same group as above.
-	'wb_gam_leaderboard',     // LeaderboardEngine::AS_GROUP.
-	'wb_gam_email',           // WeeklyEmailEngine::AS_GROUP.
-	'wb-gamification-emails', // TransactionalEmailEngine::AS_GROUP.
-	'wb_gam_retention',       // StatusRetentionEngine.
-	'wb-gamification-nudge',  // LeaderboardNudge.
-);
-
-if ( function_exists( 'as_unschedule_all_actions' ) ) {
-	foreach ( $as_groups as $as_group ) {
-		as_unschedule_all_actions( '', array(), $as_group );
-	}
+// Action Scheduler is not loaded while a plugin is being deleted, so its functions cannot be called
+// here: remove our unfinished jobs from its table instead. Every job hook starts with wb_gam_.
+$actions_table = $wpdb->prefix . 'actionscheduler_actions';
+if ( $wpdb->get_var( $wpdb->prepare( 'SHOW TABLES LIKE %s', $wpdb->esc_like( $actions_table ) ) ) ) {
+	$wpdb->query( // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
+		$wpdb->prepare(
+			"DELETE FROM `{$actions_table}` WHERE hook LIKE %s AND status IN ('pending','in-progress','failed')", // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared
+			$wpdb->esc_like( 'wb_gam_' ) . '%'
+		)
+	);
 }
 
 // -------------------------------------------------------------------------
