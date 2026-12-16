@@ -354,10 +354,12 @@ if ( $pro_active ) {
 				);
 			},
 			'once_per_object'   => static fn( int $challenge_id, int $user_id, int $media_id ): int => $media_id,
-			// Keyed by the entry's photo: trashing or deleting it withdraws the entry.
+			// Keyed by the entry's photo: trashing or deleting it withdraws the entry, and so does
+			// the member withdrawing it (MediaVerse Pro 2.8.1), so points follow live entries.
 			'reverse_on'        => array(
-				'mvs_media_trashed' => static fn( $media_id ): int => (int) $media_id,
-				'mvs_media_deleted' => static fn( $media_id ): int => (int) $media_id,
+				'mvs_media_trashed'             => static fn( $media_id ): int => (int) $media_id,
+				'mvs_media_deleted'             => static fn( $media_id ): int => (int) $media_id,
+				'mvs_challenge_entry_withdrawn' => static fn( $challenge_id, $user_id = 0, $media_id = 0 ): int => (int) $media_id,
 			),
 			'restore_on'        => array(
 				'mvs_media_restored' => static fn( $media_id ): int => (int) $media_id,
