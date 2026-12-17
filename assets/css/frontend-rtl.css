@@ -610,3 +610,13 @@
 		max-width: 100%;
 	}
 }
+
+/* Hub page while the community is not live yet. */
+.wb-gam-not-live {
+	margin: var(--wb-gam-space-md, 16px) 0;
+	padding: var(--wb-gam-space-lg, 24px);
+	border: 1px dashed var(--wb-gam-color-border, #d1d5db);
+	border-radius: var(--wb-gam-radius-md, 8px);
+	color: var(--wb-gam-color-text-muted, #6b7280);
+	text-align: center;
+}

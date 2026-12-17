@@ -1,7 +1,7 @@
-# bin/check-css-orphans.sh baseline — PHP classes with no matching CSS rule.
+# bin/check-css-orphans.sh baseline - PHP classes with no matching CSS rule.
 # Each line is a class name. New orphans fail the gate; legitimate fixes
 # (matching CSS added) should DELETE the line from this file in the same commit.
-# Generated: 2026-11-17T09:31:12Z
+# Generated: 2026-12-17T05:12:04Z
 
 wb-gam-daily-bonus__head-text
 wb-gam-deferred-notice
@@ -28,7 +28,3 @@ wb-gam-streak__stat--longest
 wb-gam-submit-achievement__field--editor
 wb-gam-submit-achievement__hint
 wb-gam-submit-achievement__label
-wbgam-toggle-row
-wbgam-toggle-row__body
-wbgam-toggle-row__desc
-wbgam-toggle-row__title
