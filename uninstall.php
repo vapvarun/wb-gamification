@@ -197,6 +197,7 @@ $plugin_caps = array(
 	'wb_gam_manage_submissions',
 	'wb_gam_manage_email_settings',
 	'wb_gam_view_analytics',
+	'wb_gam_manage_members',
 );
 
 foreach ( wp_roles()->roles as $role_name => $_role_data ) {
