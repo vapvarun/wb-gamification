@@ -136,6 +136,9 @@ final class AccountIntegration {
 	 * @return array<string,string>
 	 */
 	public static function add_menu_item( array $items ): array {
+		if ( ! \WBGam\Engine\Launch::can_see() ) {
+			return $items;
+		}
 		$logout = array();
 		if ( isset( $items['customer-logout'] ) ) {
 			$logout = array( 'customer-logout' => $items['customer-logout'] );
@@ -153,7 +156,7 @@ final class AccountIntegration {
 	 */
 	public static function render(): void {
 		$user_id = get_current_user_id();
-		if ( ! $user_id ) {
+		if ( ! $user_id || ! \WBGam\Engine\Launch::can_see() ) {
 			return;
 		}
 

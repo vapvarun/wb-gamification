@@ -278,6 +278,9 @@ final class LeaderboardNudge {
 	 * @param int $user_id User to nudge.
 	 */
 	public static function send_nudge( int $user_id ): void {
+		if ( ! Launch::is_live() ) {
+			return;
+		}
 		// Re-entrancy guard. The cron hook (CRON_HOOK = wb_gam_weekly_nudge)
 		// and the post-send extension hook used to share a name, so every
 		// completed nudge re-ran the batch dispatcher and spawned a fresh

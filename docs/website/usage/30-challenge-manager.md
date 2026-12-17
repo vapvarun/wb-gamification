@@ -1,4 +1,4 @@
-# Challenges
+# Managing challenges
 
 Go to **Gamification > Rewards > Challenges** in your admin menu.
 

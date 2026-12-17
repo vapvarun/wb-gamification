@@ -10,8 +10,8 @@
     "extension_hook_fired": "wb_gam_free_loaded"
   },
   "counts": {
-    "rest_endpoints": 83,
-    "rest_endpoint_method_rows": 121,
+    "rest_endpoints": 84,
+    "rest_endpoint_method_rows": 122,
     "ajax_handlers": 0,
     "admin_pages": 16,
     "shortcodes": 18,
@@ -19,9 +19,9 @@
     "tables": 26,
     "capabilities_declared": 10,
     "services": 49,
-    "hooks_fired_actions": 97,
+    "hooks_fired_actions": 98,
     "hooks_fired_filters": 105,
-    "hooks_fired_total": 202,
+    "hooks_fired_total": 203,
     "cron_hooks_distinct": 16,
     "wp_cli_commands": 10,
     "admin_post_handlers": 0,

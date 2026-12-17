@@ -4290,6 +4290,38 @@
                 }
             }
         },
+        "/tools/launch": {
+            "post": {
+                "summary": "Create tools",
+                "responses": {
+                    "200": {
+                        "description": "Successful response"
+                    }
+                },
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "properties": {
+                                    "live": {
+                                        "type": "boolean",
+                                        "description": ""
+                                    },
+                                    "reset": {
+                                        "type": "boolean",
+                                        "description": "Clear test points and achievements first (the same as Reset member progress)."
+                                    }
+                                },
+                                "required": [
+                                    "live"
+                                ]
+                            }
+                        }
+                    }
+                }
+            }
+        },
         "/tools/retry-side-effect/{id}": {
             "post": {
                 "summary": "Create tools",

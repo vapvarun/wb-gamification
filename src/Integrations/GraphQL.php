@@ -49,7 +49,7 @@ final class GraphQL {
 	 * Called by WPGraphQL on its graphql_register_types action.
 	 */
 	public static function register_types(): void {
-		if ( ! function_exists( 'register_graphql_object_type' ) ) {
+		if ( ! function_exists( 'register_graphql_object_type' ) || ! \WBGam\Engine\Launch::can_see() ) {
 			return; // belt + suspenders - should be loaded by the hook firing.
 		}
 

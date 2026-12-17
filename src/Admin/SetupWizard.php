@@ -428,6 +428,8 @@ final class SetupWizard {
 			foreach ( $plan as $option => $value ) {
 				update_option( $option, $value, 'wb_gam_action_overrides' === $option ? false : null );
 			}
+			// Launching in the wizard is launching the community.
+			\WBGam\Engine\Launch::set_live( true );
 		}
 
 		update_option( self::COMPLETED_OPTION, true );

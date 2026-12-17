@@ -160,7 +160,8 @@ final class WeeklyEmailEngine {
 	 *               email and does not re-enter dispatch_batch.
 	 */
 	public static function dispatch_batch(): void {
-		if ( ! FeatureFlags::is_enabled( 'weekly_emails' ) ) {
+		// Not live yet: members get no mail about a community that is not open to them.
+		if ( ! FeatureFlags::is_enabled( 'weekly_emails' ) || ! Launch::is_live() ) {
 			return;
 		}
 
@@ -362,6 +363,9 @@ final class WeeklyEmailEngine {
 	 * @param int $user_id User ID to send the email to.
 	 */
 	public static function send_to_user( int $user_id ): void {
+		if ( ! Launch::is_live() ) {
+			return;
+		}
 		// The email is the member's: build it in their language, not the cron's or an admin's.
 		RecipientLocale::run_as_user( $user_id, static fn() => self::do_send_to_user( $user_id ) );
 	}

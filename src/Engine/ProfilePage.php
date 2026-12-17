@@ -132,7 +132,7 @@ final class ProfilePage {
 	 * @param \WP_User|null $user Profile owner, null when no member has that username.
 	 */
 	public static function decide( ?\WP_User $user ): string {
-		if ( ! $user ) {
+		if ( ! $user || ! Launch::can_see() ) {
 			return 'private';
 		}
 		// The guest view; the owner and admins; or a logged-in viewer the host community lets see the

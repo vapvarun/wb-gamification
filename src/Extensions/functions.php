@@ -129,6 +129,21 @@ function wb_gam_can_view_standing( int $user_id ): bool {
 }
 
 /**
+ * Is the community open to members?
+ *
+ * False while the owner has not launched it yet (new installs start that way): members earn nothing
+ * and see nothing, administrators test. Other plugins that show gamification data should check this
+ * instead of re-implementing the rule.
+ *
+ * @since 1.7.2
+ *
+ * @return bool
+ */
+function wb_gam_is_live(): bool {
+	return \WBGam\Engine\Launch::is_live();
+}
+
+/**
  * Get total points for a user.
  *
  * @since 1.0.0

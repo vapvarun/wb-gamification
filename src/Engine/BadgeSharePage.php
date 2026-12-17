@@ -123,7 +123,8 @@ final class BadgeSharePage {
 		// property. If an unearned badge 404'd while an unpublished one redirected, the difference
 		// between the two responses would answer exactly the question the enumeration was asking:
 		// "does this member hold this badge?" Both must look the same from outside.
-		$wb_gam_visible = BadgeEngine::has_badge( $user_id, $badge_id )
+		$wb_gam_visible = Launch::can_see()
+			&& BadgeEngine::has_badge( $user_id, $badge_id )
 			&& BadgeShare::can_view_public( $user_id, $badge_id );
 
 		if ( ! $wb_gam_visible ) {

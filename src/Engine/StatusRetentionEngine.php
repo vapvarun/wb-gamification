@@ -101,7 +101,7 @@ final class StatusRetentionEngine {
 	 * Run the weekly status retention check for all recently active users.
 	 */
 	public static function run( int $cursor = 0 ): void {
-		if ( ! FeatureFlags::is_enabled( 'status_retention' ) ) {
+		if ( ! FeatureFlags::is_enabled( 'status_retention' ) || ! Launch::is_live() ) {
 			return;
 		}
 

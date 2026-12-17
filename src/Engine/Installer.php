@@ -127,6 +127,8 @@ final class Installer {
 	 * @return true
 	 */
 	public static function install_tables_and_seeds(): bool {
+		// Before the schema version is recorded below, so only a first install counts as new.
+		Launch::start_not_live_on_first_install();
 		global $wpdb;
 
 		$charset = $wpdb->get_charset_collate();

@@ -30,6 +30,7 @@ class BadgeEngineTest extends TestCase {
 	protected function setUp(): void {
 		parent::setUp();
 		Monkey\setUp();
+		Functions\when( 'get_option' )->justReturn( '1' ); // Launch: live.
 	}
 
 	protected function tearDown(): void {

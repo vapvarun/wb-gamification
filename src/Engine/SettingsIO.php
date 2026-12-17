@@ -63,6 +63,8 @@ final class SettingsIO {
 		'/_pending_setup_redirect$/',
 		// A page id means a different page (or none) on another site.
 		'/_page_id$/',
+		// Whether this site is open to members is that site's own decision.
+		'/^wb_gam_live$/',
 	);
 
 	/**

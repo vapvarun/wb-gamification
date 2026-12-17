@@ -84,6 +84,30 @@ class ToolsController {
 			)
 		);
 
+		// POST /tools/launch - open the community to members, or close it again.
+		register_rest_route(
+			$this->namespace,
+			'/tools/launch',
+			array(
+				array(
+					'methods'             => WP_REST_Server::CREATABLE,
+					'callback'            => array( $this, 'launch' ),
+					'permission_callback' => array( $this, 'admin_permissions_check' ),
+					'args'                => array(
+						'live'  => array(
+							'required' => true,
+							'type'     => 'boolean',
+						),
+						'reset' => array(
+							'type'        => 'boolean',
+							'default'     => false,
+							'description' => 'Clear test points and achievements first (the same as Reset member progress).',
+						),
+					),
+				),
+			)
+		);
+
 		// POST /tools/retry-side-effect/{id} - re-fire one dead-lettered side effect.
 		register_rest_route(
 			$this->namespace,
@@ -138,6 +162,27 @@ class ToolsController {
 			);
 		}
 		return true;
+	}
+
+	/**
+	 * POST /tools/launch.
+	 *
+	 * @param WP_REST_Request $request Request.
+	 * @return WP_REST_Response
+	 */
+	public function launch( WP_REST_Request $request ): WP_REST_Response {
+		$live = (bool) $request['live'];
+		if ( $live && true === $request['reset'] ) {
+			\WBGam\Engine\ProgressReset::reset();
+		}
+		\WBGam\Engine\Launch::set_live( $live );
+		return new WP_REST_Response(
+			array(
+				'ok'   => true,
+				'live' => $live,
+			),
+			200
+		);
 	}
 
 	/**

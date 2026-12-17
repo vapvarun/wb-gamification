@@ -23,6 +23,7 @@ class GraphQLMemberTest extends TestCase {
 	protected function setUp(): void {
 		parent::setUp();
 		Monkey\setUp();
+		Functions\when( 'get_option' )->justReturn( '1' ); // Launch: live.
 		$types = &$this->types;
 		Functions\when( 'register_graphql_object_type' )->alias(
 			static function ( string $name, array $config ) use ( &$types ): void {

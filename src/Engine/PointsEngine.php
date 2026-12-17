@@ -108,6 +108,9 @@ final class PointsEngine {
 			// Covers excluded roles, explicitly-excluded accounts and the per-member flag: one
 			// source of truth for one rule.
 			$can = false;
+		} elseif ( ! Launch::can_earn( $user_id ) ) {
+			// Not live yet: only administrators and staff earn, to test.
+			$can = false;
 		}
 
 		/**

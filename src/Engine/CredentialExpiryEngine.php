@@ -105,6 +105,12 @@ final class CredentialExpiryEngine {
 		$last_run = (string) get_option( self::OPT_LAST, gmdate( 'Y-m-d H:i:s', strtotime( '-8 days' ) ) );
 		$now      = gmdate( 'Y-m-d H:i:s' );
 
+		// Not live yet: tell no member about an expiry, and skip the window so launch does not replay it.
+		if ( ! Launch::is_live() ) {
+			update_option( self::OPT_LAST, $now );
+			return;
+		}
+
 		self::run_page( 0, $last_run, $now );
 	}
 

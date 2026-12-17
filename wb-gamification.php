@@ -323,6 +323,9 @@ final class WB_Gamification {
 		// registers a wp_enqueue_scripts hook, so it has no boot-order deps.
 		\WBGam\Engine\Appearance::init();
 
+		// Live / Not live: holds our blocks and REST routes back from visitors until the owner launches.
+		\WBGam\Engine\Launch::init();
+
 		BootOrder::register( 'wc_refund_handler', BootOrder::SLOT_INTEGRATIONS, array( 'engine' ) );
 		add_action( 'plugins_loaded', array( WCRefundHandler::class, 'init' ), BootOrder::SLOT_INTEGRATIONS );
 

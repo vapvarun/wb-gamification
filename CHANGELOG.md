@@ -8,6 +8,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) 
 
 ### Added
 
+- A Live / Not live switch (`wb_gam_live`, `wb_gam_is_live()`): new installs are closed to members until launch; sites updating stay Live. Not live holds back earning, blocks, shortcodes, profile and badge pages, REST, emails, webhooks and feed posts for members.
 - One ability per action (`create-badge`, `update-badge`, `delete-badge`, API key list, create, revoke and delete, `read-my-visibility`, `set-my-visibility`, `change-action`, `reset-action`). The old IDs stay as deprecated aliases.
 - Each member can choose the time zone their times are shown in (Profile, Show times in); the default stays the site's time zone.
 - Weekly jobs (recap email, nudge, leagues, expiry and retention checks) run at the site's local time, movable with `wb_gam_weekly_job_slot`.

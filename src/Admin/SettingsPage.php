@@ -1605,6 +1605,36 @@ final class SettingsPage {
 
 		$challenges_on = \WBGam\Engine\ModuleToggles::enabled( 'challenges' );
 
+		// Not live yet: members earn and see nothing. One button opens the community.
+		if ( ! \WBGam\Engine\Launch::is_live() ) :
+			?>
+			<div class="wbgam-settings-card wbgam-stack-block wbgam-card--accent">
+				<div class="wbgam-card-header">
+					<h3 class="wbgam-card-title">
+						<span class="icon-rocket" aria-hidden="true"></span>
+						<?php esc_html_e( 'Not live yet', 'wb-gamification' ); ?>
+					</h3>
+				</div>
+				<div class="wbgam-card-body">
+					<p><?php esc_html_e( 'Members cannot earn points or see anything from WB Gamification yet. You and your staff can, so you can set it up and test it. Launch when you are ready.', 'wb-gamification' ); ?></p>
+					<p class="wbgam-actions-row">
+						<button type="button" class="wbgam-btn wbgam-btn--primary"
+							data-wb-gam-rest-action="wbGamSettings" data-wb-gam-rest-method="POST" data-wb-gam-rest-path="/tools/launch"
+							data-wb-gam-rest-body='{"live":true}'
+							data-wb-gam-rest-success-toast="<?php esc_attr_e( 'Launched. Members can now earn and see rewards.', 'wb-gamification' ); ?>"
+							data-wb-gam-rest-after="reload"><?php esc_html_e( 'Launch', 'wb-gamification' ); ?></button>
+						<button type="button" class="wbgam-btn wbgam-btn--secondary"
+							data-wb-gam-rest-action="wbGamSettings" data-wb-gam-rest-method="POST" data-wb-gam-rest-path="/tools/launch"
+							data-wb-gam-rest-body='{"live":true,"reset":true}'
+							data-wb-gam-rest-confirm="<?php esc_attr_e( 'Delete all test points and achievements, then launch? This cannot be undone. Your settings, badges, levels and rules are kept.', 'wb-gamification' ); ?>"
+							data-wb-gam-rest-success-toast="<?php esc_attr_e( 'Launched with a clean start.', 'wb-gamification' ); ?>"
+							data-wb-gam-rest-after="reload"><?php esc_html_e( 'Clear test data and launch', 'wb-gamification' ); ?></button>
+					</p>
+				</div>
+			</div>
+			<?php
+		endif;
+
 		// One click to the two things an owner does most from here.
 		?>
 		<p class="wbgam-actions-row wbgam-overview-actions">

@@ -147,7 +147,7 @@ final class ActivityCard {
 	 * @return int New activity id, 0 on failure.
 	 */
 	public static function add( array $args ): int {
-		if ( ! function_exists( 'bp_activity_add' ) ) {
+		if ( ! function_exists( 'bp_activity_add' ) || ! \WBGam\Engine\Launch::is_live() ) {
 			return 0;
 		}
 		$args['component'] = self::COMPONENT;

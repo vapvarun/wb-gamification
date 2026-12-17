@@ -259,6 +259,10 @@ final class WebhookDispatcher {
 		int $points = 0,
 		array $extra_data = array()
 	): void {
+		// Not live yet: nothing leaves the site, so an administrator's test awards reach no outside system.
+		if ( ! Launch::is_live() ) {
+			return;
+		}
 		$webhooks = self::active_webhooks();
 
 		if ( empty( $webhooks ) ) {

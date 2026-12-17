@@ -30,6 +30,7 @@ class RecipientLocaleTest extends TestCase {
 	protected function setUp(): void {
 		parent::setUp();
 		Monkey\setUp();
+		Functions\when( 'get_option' )->alias( static fn( $k, $d = false ) => 'wb_gam_live' === $k ? '1' : 0 );
 	}
 
 	/**
@@ -288,7 +289,6 @@ class RecipientLocaleTest extends TestCase {
 		Functions\when( 'get_user_meta' )->alias( static fn( $u, $key ) => 'wb_gam_pr_best_week' === $key ? 10 : ( 'wb_gam_pr_run_week' === $key ? array( 'key' => 'old', 'total' => 0 ) : '' ) );
 		Functions\when( 'current_time' )->justReturn( '2026-11-27 10:00:00' );
 		Functions\when( 'wp_timezone' )->justReturn( new \DateTimeZone( 'UTC' ) );
-		Functions\when( 'get_option' )->justReturn( 0 );
 		Functions\when( 'wp_date' )->justReturn( '2026-W48' );
 		Functions\when( 'update_user_meta' )->justReturn( true );
 		Functions\when( 'apply_filters' )->returnArg( 2 );
