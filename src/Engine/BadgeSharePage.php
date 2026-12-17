@@ -82,15 +82,11 @@ final class BadgeSharePage {
 			return;
 		}
 
-		// WordPress still thinks this request is the blog home, so SEO plugins would give the page
-		// the blog's title and canonical.
-		global $wp_query;
-		$wp_query->is_home = false;
-
 		$badge_id = sanitize_key( get_query_var( 'wb_gam_share_badge_id' ) );
 		$user_id  = absint( get_query_var( 'wb_gam_share_user_id' ) );
 
 		if ( ! $badge_id || ! $user_id ) {
+			global $wp_query;
 			$wp_query->set_404();
 			status_header( 404 );
 			return;
@@ -101,6 +97,7 @@ final class BadgeSharePage {
 
 		// No such badge, or no such member: nothing to link to, and no member data involved.
 		if ( ! $badge || ! $user ) {
+			global $wp_query;
 			$wp_query->set_404();
 			status_header( 404 );
 			return;
@@ -146,7 +143,8 @@ final class BadgeSharePage {
 		}
 
 		// earned_at is UTC; the LinkedIn issue year/month is the site-calendar one.
-		$share_url   = self::get_share_url( $badge_id, $user_id );
+		$share_url = self::get_share_url( $badge_id, $user_id );
+		VirtualPage::adopt( sprintf( /* translators: 1: badge name, 2: display name */ __( '%1$s - earned by %2$s', 'wb-gamification' ), $badge['name'], $user->display_name ) . ' - ' . get_bloginfo( 'name' ), $share_url );
 		$cred_url    = rest_url( 'wb-gamification/v1/badges/' . $badge_id . '/credential/' . $user_id );
 		$earned_at   = BadgeEngine::get_badge_row( $user_id, $badge_id )['earned_at'] ?? '';
 		$issued_dt   = $earned_at ? ( new \DateTime( $earned_at, new \DateTimeZone( 'UTC' ) ) )->setTimezone( wp_timezone() ) : null;
@@ -205,9 +203,12 @@ final class BadgeSharePage {
 				// phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- esc_attr'd above.
 				echo "<meta property=\"og:description\" content=\"{$desc}\" />\n";
 				// phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- esc_attr'd above.
-				echo "<meta property=\"og:url\" content=\"{$url}\" />\n";
-				// phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- esc_attr'd above.
-				echo "<link rel=\"canonical\" href=\"{$url}\" />\n";
+				if ( ! VirtualPage::seo_prints_address() ) {
+					// phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- esc_attr'd above.
+					echo "<meta property=\"og:url\" content=\"{$url}\" />\n";
+					// phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- esc_attr'd above.
+					echo "<link rel=\"canonical\" href=\"{$url}\" />\n";
+				}
 				if ( $img ) {
 					// phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- esc_attr'd above.
 					echo "<meta property=\"og:image\" content=\"{$img}\" />\n";

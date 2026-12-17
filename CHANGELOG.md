@@ -29,7 +29,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) 
 - Levels and the all-time board count members whose older history had already been pruned.
 - Two spends by the same member at the same moment can no longer deadlock or be refused wrongly.
 - Abilities are run with the HTTP method WordPress expects; `end-challenge` uses DELETE and no longer deletes on POST.
-- With an SEO plugin active, member profile and badge share pages show their own title and canonical address.
+- Member profile and badge share pages identify as the Hub page (a real post) to page builders, themes and SEO plugins, and keep their own title and canonical address.
 - Deleting the plugin removes its queued background jobs.
 - Importing settings keeps the site's own Hub page; a recap request without a year returns last year.
 - A browser app on another origin can send the API key header.

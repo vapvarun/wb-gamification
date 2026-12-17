@@ -166,7 +166,7 @@ A member's balance can no longer be lowered by pruning, times follow where each 
 * Fix      - Levels and the all-time board now count members whose older history had already been pruned.
 * Fix      - Two spends by the same member at the same moment can no longer deadlock or be refused wrongly.
 * Fix      - AI tools could not run several abilities, including deleting a challenge, which now uses DELETE.
-* Fix      - With an SEO plugin active, member profile and badge share pages show their own title and address, not the blog's.
+* Fix      - Member profile and badge share pages now identify as your Hub page to page builders, themes and SEO plugins, and keep their own title and address.
 * Fix      - Deleting the plugin removes its queued background jobs.
 * Fix      - Importing settings keeps your own Hub page, and a yearly recap asked for without a year answers for last year.
 * Fix      - A browser app on another site can send the API key header.

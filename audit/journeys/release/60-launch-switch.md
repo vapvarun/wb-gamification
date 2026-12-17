@@ -30,3 +30,7 @@ estimated_runtime_minutes: 6
 ### 5. Export does not carry the switch
 - **Action**: export settings.
 - **Expect**: no `wb_gam_live` in the file.
+
+### 6. Profile and share pages identify as the Hub page (card 10584751872)
+- **Action**: with Yoast on, then off, open `/u/<member>/` and a shared badge URL; read title, canonical, og:url and the body class.
+- **Expect**: own title, exactly one canonical and one og:url (the page's own), body class `page-id-<hub>`, layout unchanged. A page builder or theme template set on the Hub page applies (needs Elementor Pro, Divi or Bricks to check).
