@@ -213,7 +213,7 @@ final class StreaksPage {
 											</td>
 											<td class="wb-gam-streaks-table__current" data-col="current"><?php echo esc_html( (string) $row['current_streak'] ); ?></td>
 											<td class="wb-gam-streaks-table__longest" data-col="longest"><?php echo esc_html( (string) $row['longest_streak'] ); ?></td>
-											<td class="wb-gam-streaks-table__last" data-col="last"><?php echo esc_html( $row['last_active'] ? $row['last_active'] : '-' ); ?></td>
+											<td class="wb-gam-streaks-table__last" data-col="last"><?php echo esc_html( $row['last_active'] ? \WBGam\Engine\Clock::site_label( ( new \DateTimeImmutable( $row['last_active'], wp_timezone() ) )->getTimestamp(), '-', get_option( 'date_format' ) ) : '-' ); ?></td>
 											<td class="wb-gam-streaks-table__grace" data-col="grace">
 												<?php if ( $row['grace_used'] ) : ?>
 													<span class="wbgam-badge wbgam-badge--warning"><?php esc_html_e( 'Used', 'wb-gamification' ); ?></span>

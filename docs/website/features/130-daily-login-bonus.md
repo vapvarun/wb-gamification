@@ -16,7 +16,7 @@ When a member visits the site for the first time on a given calendar day, they a
 
 Between milestones, the previous tier's value applies. So Day 8 earns 50 (the Day 7 tier), Day 25 earns 100 (the Day 14 tier), and so on. Day 30+ permanently earns 250.
 
-The bonus fires **once per calendar day** in the member's own timezone. A second visit on the same day does not earn an extra bonus.
+The bonus fires **once per calendar day** on your site's clock (Settings > General). A second visit on the same day does not earn an extra bonus.
 
 ## What Counts as a Login
 
@@ -43,7 +43,7 @@ Place the block on the Hub page, on member dashboards, or anywhere members land 
 | Enabled | On |
 | Tier ladder | `[1=>10, 3=>20, 7=>50, 14=>100, 30=>250]` |
 | Reset on missed day | Yes |
-| Award timezone | Member's WP profile timezone, falls back to site default |
+| Award timezone | The site's timezone (Settings > General) |
 
 The tier ladder is editable as a JSON array. Add custom milestones or change the values to match your reward economy.
 
@@ -55,7 +55,7 @@ If you want a single unified streak, disable the login bonus and rely on the sta
 
 ## Privacy
 
-The login bonus does not store IP addresses or session identifiers. It tracks only the date of the most recent bonus award, stored in user meta as `wb_gam_last_login_bonus_date`. This is included in GDPR export and erasure.
+The login bonus does not store IP addresses or session identifiers. It tracks only the date of the most recent bonus award, stored in user meta as `wb_gam_login_last_award`. This is included in GDPR export and erasure.
 
 ## See Also
 

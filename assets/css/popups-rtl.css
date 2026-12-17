@@ -105,8 +105,9 @@
 .wb-gam-disc--info { background: var(--wb-gam-pop-info); color: var(--wb-gam-pop-inv-fg); } /* info lightens in dark mode: white on it fell to 2.55:1 */
 .wb-gam-disc--sm { width: 24px; height: 24px; font-size: 13px; }
 
-/* The one close control: a Lucide x with a 40px hit area. */
-.wb-gam-close {
+/* The one close control: a Lucide x with a 40px hit area. The :not(#id) outranks theme
+ * button rules that chain many :not() classes (BuddyX chains eight). */
+.wb-gam-close:not(#wb-gam-x) {
 	display: inline-grid;
 	place-items: center;
 	flex: none;
@@ -125,7 +126,7 @@
 	transition: opacity var(--wb-gam-dur-fast) var(--wb-gam-ease), background-color var(--wb-gam-dur-fast) var(--wb-gam-ease);
 }
 @media (hover: hover) {
-	.wb-gam-close:hover { opacity: 1; background: color-mix(in srgb, currentColor 12%, transparent); }
+	.wb-gam-close:not(#wb-gam-x):hover { opacity: 1; background: color-mix(in srgb, currentColor 12%, transparent); }
 }
 
 /* ── Toast ─────────────────────────────────────────────────────────────────── */
@@ -406,6 +407,17 @@ dialog.wb-gam-dialog[open] {
 	justify-content: space-between;
 	gap: 12px;
 	padding: 20px 24px 4px 12px;
+}
+/* No title: the close sits in the corner instead of on an empty row. */
+.wb-gam-dialog__header:not(:has(.wb-gam-dialog__title)) {
+	position: absolute;
+	inset-block-start: 8px;
+	inset-inline-end: 8px;
+	padding: 0;
+}
+.wb-gam-dialog__header:not(:has(.wb-gam-dialog__title)) + .wb-gam-dialog__body {
+	padding-block-start: 24px;
+	padding-inline-end: 56px;
 }
 .wb-gam-dialog__title {
 	margin: 4px 0 0;

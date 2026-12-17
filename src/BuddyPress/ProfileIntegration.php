@@ -52,6 +52,9 @@ final class ProfileIntegration {
 	 * profile-only templates to keep in sync.
 	 */
 	public static function setup_nav(): void {
+		if ( ! \WBGam\Engine\Launch::can_see() ) {
+			return;
+		}
 		$base       = function_exists( 'bp_displayed_user_url' )
 			? bp_displayed_user_url()
 			: bp_displayed_user_domain();
@@ -147,7 +150,7 @@ final class ProfileIntegration {
 	 */
 	public static function render_rank(): void {
 		$user_id = (int) bp_displayed_user_id();
-		if ( ! $user_id || ! get_option( 'wb_gam_bp_profile_rank', 1 ) ) {
+		if ( ! $user_id || ! get_option( 'wb_gam_bp_profile_rank', 1 ) || ! \WBGam\Engine\Launch::can_see() ) {
 			return;
 		}
 		if ( ! Privacy::can_view_standing( $user_id ) ) {

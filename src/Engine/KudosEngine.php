@@ -208,6 +208,7 @@ final class KudosEngine {
 				"SELECT COUNT(*) FROM {$wpdb->prefix}wb_gam_kudos k
 				  WHERE k.giver_id = %d
 				    AND k.created_at >= %s
+				    AND k.revoked_at IS NULL
 				    AND EXISTS (
 				        SELECT 1 FROM {$wpdb->prefix}wb_gam_points p
 				         WHERE p.action_id IN ( 'receive_kudos', 'give_kudos' )
@@ -412,6 +413,7 @@ final class KudosEngine {
 				"SELECT COUNT(*) FROM {$wpdb->prefix}wb_gam_kudos
 				  WHERE giver_id = %d
 				    AND receiver_id = %d
+				    AND revoked_at IS NULL
 				    AND created_at >= %s",
 				$giver_id,
 				$receiver_id,

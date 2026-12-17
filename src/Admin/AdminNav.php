@@ -78,7 +78,7 @@ final class AdminNav {
 				),
 			),
 			'earning'    => array(
-				'label' => __( 'Earning', 'wb-gamification' ),
+				'label' => _x( 'Earning', 'admin menu group: how members earn points', 'wb-gamification' ),
 				'icon'  => 'icon-star',
 				'items' => array(
 					array(
@@ -514,9 +514,16 @@ final class AdminNav {
 	public static function render_sidebar( string $page, string $section = '' ): void {
 		$at          = self::locate( $page, $section );
 		$on_settings = self::PARENT === $page;
+		$groups      = self::visible_for_current_user();
+		$here        = null === $at ? '' : (string) ( array_column( $groups[ $at['group'] ]['items'] ?? array(), 'label', 'key' )[ $at['item'] ] ?? '' );
 		?>
 		<nav class="wbgam-settings-sidebar" aria-label="<?php esc_attr_e( 'Gamification', 'wb-gamification' ); ?>">
-			<?php foreach ( self::visible_for_current_user() as $group_key => $group ) : ?>
+			<button type="button" class="wbgam-nav-toggle" aria-expanded="false" hidden>
+				<span class="icon-menu" aria-hidden="true"></span>
+				<?php esc_html_e( 'Menu', 'wb-gamification' ); ?>
+				<span class="wbgam-nav-toggle__current"><?php echo esc_html( $here ); ?></span>
+			</button>
+			<?php foreach ( $groups as $group_key => $group ) : ?>
 				<details class="wbgam-settings-nav-group" <?php echo ( null === $at || $at['group'] === $group_key ) ? 'open' : ''; ?>>
 					<summary class="wbgam-settings-nav-group__label">
 						<span class="<?php echo esc_attr( $group['icon'] ); ?>" aria-hidden="true"></span>

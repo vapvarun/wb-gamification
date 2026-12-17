@@ -82,6 +82,8 @@ final class BadgeSharePage {
 			return;
 		}
 
+		VirtualPage::not_the_blog_home();
+
 		$badge_id = sanitize_key( get_query_var( 'wb_gam_share_badge_id' ) );
 		$user_id  = absint( get_query_var( 'wb_gam_share_user_id' ) );
 
@@ -120,7 +122,8 @@ final class BadgeSharePage {
 		// property. If an unearned badge 404'd while an unpublished one redirected, the difference
 		// between the two responses would answer exactly the question the enumeration was asking:
 		// "does this member hold this badge?" Both must look the same from outside.
-		$wb_gam_visible = BadgeEngine::has_badge( $user_id, $badge_id )
+		$wb_gam_visible = Launch::can_see()
+			&& BadgeEngine::has_badge( $user_id, $badge_id )
 			&& BadgeShare::can_view_public( $user_id, $badge_id );
 
 		if ( ! $wb_gam_visible ) {
@@ -142,7 +145,8 @@ final class BadgeSharePage {
 		}
 
 		// earned_at is UTC; the LinkedIn issue year/month is the site-calendar one.
-		$share_url   = self::get_share_url( $badge_id, $user_id );
+		$share_url = self::get_share_url( $badge_id, $user_id );
+		VirtualPage::adopt( sprintf( /* translators: 1: badge name, 2: display name */ __( '%1$s - earned by %2$s', 'wb-gamification' ), $badge['name'], $user->display_name ) . ' - ' . get_bloginfo( 'name' ), $share_url );
 		$cred_url    = rest_url( 'wb-gamification/v1/badges/' . $badge_id . '/credential/' . $user_id );
 		$earned_at   = BadgeEngine::get_badge_row( $user_id, $badge_id )['earned_at'] ?? '';
 		$issued_dt   = $earned_at ? ( new \DateTime( $earned_at, new \DateTimeZone( 'UTC' ) ) )->setTimezone( wp_timezone() ) : null;
@@ -201,7 +205,12 @@ final class BadgeSharePage {
 				// phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- esc_attr'd above.
 				echo "<meta property=\"og:description\" content=\"{$desc}\" />\n";
 				// phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- esc_attr'd above.
+				// phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- esc_attr'd above.
 				echo "<meta property=\"og:url\" content=\"{$url}\" />\n";
+				if ( ! VirtualPage::seo_prints_address() ) {
+					// phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- esc_attr'd above.
+					echo "<link rel=\"canonical\" href=\"{$url}\" />\n";
+				}
 				if ( $img ) {
 					// phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- esc_attr'd above.
 					echo "<meta property=\"og:image\" content=\"{$img}\" />\n";
@@ -243,7 +252,7 @@ final class BadgeSharePage {
 	 */
 	private static function render_share_body( array $badge, \WP_User $user, string $linkedin_url, string $cred_url, ?\DateTime $issued_dt, string $share_url ): void {
 		$issued_label = $issued_dt
-			? wp_date( get_option( 'date_format' ), $issued_dt->getTimestamp() )
+			? \WBGam\Engine\Clock::date_label( $issued_dt->getTimestamp(), '', (string) get_option( 'date_format' ) )
 			: '';
 
 		$site_name   = get_bloginfo( 'name' );

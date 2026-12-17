@@ -98,12 +98,13 @@
    status tab and nothing else that job is "read every page", which stops being
    possible on the second screenful. */
 .wb-gam-kudos-search {
-	display: flex;
-	flex-wrap: wrap;
-	align-items: flex-end;
-	gap: var( --wbgam-space-md, 12px );
+	display: grid;
+	/* Never more than two columns, so members and dates each pair up; one when narrow. */
+	grid-template-columns: repeat( auto-fit, minmax( max( 220px, 40% ), 1fr ) );
+	align-items: start;
+	gap: 16px;
 	margin: var( --wbgam-space-md, 12px ) 0;
-	padding: var( --wbgam-space-md, 12px );
+	padding: 16px;
 	background: var( --wbgam-surface-muted, #f6f7f7 );
 	border: 1px solid var( --wbgam-border, #dcdcde );
 	border-radius: var( --wbgam-radius, 6px );
@@ -112,8 +113,21 @@
 .wb-gam-kudos-search__field {
 	display: flex;
 	flex-direction: column;
-	gap: 4px;
+	gap: 8px;
+	min-width: 0;
 	font-size: 12px;
+}
+
+.wb-gam-kudos-search__field input,
+.wb-gam-kudos-search__field select {
+	box-sizing: border-box;
+	width: 100%;
+	max-width: 100%;
+	margin: 0;
+}
+
+.wbgam-wrap .wb-gam-kudos-search [data-wb-gam-user-picker] {
+	max-width: none;
 }
 
 /* Only the caption is bold: the label wraps the search, select and date inputs,
@@ -124,25 +138,7 @@
 
 .wb-gam-kudos-search__actions {
 	display: flex;
+	grid-column: 1 / -1;
 	align-items: center;
 	gap: var( --wbgam-space-sm, 8px );
-}
-
-/* The filter bar stacks rather than scrolling sideways on a narrow admin view. */
-@media ( max-width: 782px ) {
-	.wb-gam-kudos-search {
-		flex-direction: column;
-		align-items: stretch;
-	}
-
-	/* The fields carry regular-text (25em): on a phone they must shrink to the bar, or the card
-	   clips the dropdown arrow and the date picker (Basecamp 10565407925). */
-	.wb-gam-kudos-search__field,
-	.wb-gam-kudos-search__field input,
-	.wb-gam-kudos-search__field select {
-		box-sizing: border-box;
-		width: 100%;
-		min-width: 0;
-		max-width: 100%;
-	}
 }

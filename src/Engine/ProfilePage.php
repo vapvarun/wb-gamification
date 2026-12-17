@@ -83,6 +83,8 @@ final class ProfilePage {
 			return;
 		}
 
+		VirtualPage::not_the_blog_home();
+
 		$user = get_user_by( 'login', sanitize_user( (string) $slug ) );
 		if ( 'profile' !== self::decide( $user ? $user : null ) ) {
 			// No such member and a private profile get the same response (status, headers, body),
@@ -113,6 +115,7 @@ final class ProfilePage {
 		nocache_headers();
 
 		self::$title = (string) $user->display_name;
+		VirtualPage::adopt( (string) $user->display_name . ' - ' . get_bloginfo( 'name' ), self::profile_url( (string) $user->user_login ) );
 		self::render_profile( $user );
 		exit;
 	}
@@ -127,7 +130,7 @@ final class ProfilePage {
 	 * @param \WP_User|null $user Profile owner, null when no member has that username.
 	 */
 	public static function decide( ?\WP_User $user ): string {
-		if ( ! $user ) {
+		if ( ! $user || ! Launch::can_see() ) {
 			return 'private';
 		}
 		// The guest view; the owner and admins; or a logged-in viewer the host community lets see the
@@ -247,11 +250,13 @@ final class ProfilePage {
 		// fire here because we exit before the theme template loads - but
 		// a defensive remove_action skips any duplicate from rel-canonical
 		// plugins that hooked at the same priority.
-		remove_action( 'wp_head', 'rel_canonical' );
-		printf(
-			'<link rel="canonical" href="%s" />' . "\n",
-			esc_url( $page_url )
-		);
+		if ( ! VirtualPage::seo_prints_address() ) {
+			remove_action( 'wp_head', 'rel_canonical' );
+			printf(
+				'<link rel="canonical" href="%s" />' . "\n",
+				esc_url( $page_url )
+			);
+		}
 
 		// OG tags.
 		printf(

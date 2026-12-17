@@ -76,11 +76,7 @@ final class StatusRetentionEngine {
 	 * Schedule the weekly retention cron event on plugin activation.
 	 */
 	public static function activate(): void {
-		if ( ! wp_next_scheduled( self::CRON_HOOK ) ) {
-			// Next Wednesday at 18:00 UTC (spread away from Monday cron cluster).
-			$next = strtotime( 'next wednesday 18:00:00 UTC' );
-			wp_schedule_event( $next, 'weekly', self::CRON_HOOK );
-		}
+		WeeklySchedule::ensure( self::CRON_HOOK ); // Wednesday 18:00 on the site clock (away from the Monday cluster).
 	}
 
 	/**
@@ -95,7 +91,7 @@ final class StatusRetentionEngine {
 		// this plugin is switched off: no listener, no work, just a job that runs forever because
 		// nobody told it the party was over.
 		if ( function_exists( 'as_unschedule_all_actions' ) ) {
-			as_unschedule_all_actions( self::AS_PAGE_HOOK, array(), 'wb_gam_retention' );
+			as_unschedule_all_actions( self::AS_PAGE_HOOK ); // Any group: older versions queued these elsewhere.
 		}
 	}
 
@@ -105,7 +101,7 @@ final class StatusRetentionEngine {
 	 * Run the weekly status retention check for all recently active users.
 	 */
 	public static function run( int $cursor = 0 ): void {
-		if ( ! FeatureFlags::is_enabled( 'status_retention' ) ) {
+		if ( ! FeatureFlags::is_enabled( 'status_retention' ) || ! Launch::is_live() ) {
 			return;
 		}
 
@@ -243,14 +239,14 @@ final class StatusRetentionEngine {
 		if ( function_exists( 'as_schedule_single_action' ) ) {
 			$page_args = array( 'cursor' => $last );
 			$queued    = function_exists( 'as_has_scheduled_action' )
-				&& as_has_scheduled_action( self::AS_PAGE_HOOK, $page_args, 'wb_gam_retention' );
+				&& as_has_scheduled_action( self::AS_PAGE_HOOK, $page_args );
 
 			if ( ! $queued ) {
 				as_schedule_single_action(
 					time() + 60,
 					self::AS_PAGE_HOOK,
 					$page_args,
-					'wb_gam_retention'
+					SchedulingContext::GROUP
 				);
 			}
 			return;

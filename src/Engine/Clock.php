@@ -40,16 +40,30 @@ final class Clock {
 	public static function display_timezone( int $user_id = 0 ): \DateTimeZone {
 		/**
 		 * The timezone times are shown in to a person (Time Standard
-		 * display_timezone()). Default the site's (Settings > General); a site
-		 * whose members live around the world can return each member's own.
-		 * Storage stays UTC and calendar windows stay in the site calendar.
+		 * display_timezone()). Default the member's own choice (Profile > "Show
+		 * times in"), else the site's (Settings > General); a site can still
+		 * return any zone here. Storage stays UTC and calendar windows ("today",
+		 * "this week") stay in the site calendar so boards are the same for all.
 		 *
 		 * @since 1.7.1
 		 *
 		 * @param \DateTimeZone $timezone Site timezone.
 		 * @param int           $user_id  Who the time is shown to (current user when 0 was passed).
 		 */
-		$tz = apply_filters( 'wb_gam_display_timezone', wp_timezone(), $user_id > 0 ? $user_id : get_current_user_id() );
+		$viewer = $user_id > 0 ? $user_id : get_current_user_id();
+		$zone   = wp_timezone();
+
+		// The member's own choice (Profile > "Show times in"), when they made one.
+		$own = MemberPrefs::timezone( $viewer );
+		if ( '' !== $own ) {
+			try {
+				$zone = new \DateTimeZone( $own );
+			} catch ( \Exception $e ) {
+				$zone = wp_timezone();
+			}
+		}
+
+		$tz = apply_filters( 'wb_gam_display_timezone', $zone, $viewer );
 		return $tz instanceof \DateTimeZone ? $tz : wp_timezone();
 	}
 
@@ -74,6 +88,103 @@ final class Clock {
 		}
 		$format = $format ?? trim( get_option( 'date_format' ) . ' ' . get_option( 'time_format' ) );
 		return (string) wp_date( $format, $ts, self::display_timezone( $user_id ) );
+	}
+
+	/**
+	 * A stored moment in the SITE's zone, whoever is looking.
+	 *
+	 * For things that belong to the site calendar rather than to a viewer: challenge windows (they open and
+	 * close at site midnight), exports an admin hands to someone else, images cached for everyone.
+	 *
+	 * @since 1.7.2
+	 *
+	 * @param string|int|null $utc      Stored UTC datetime or Unix timestamp.
+	 * @param string          $fallback Returned for empty or unparseable values.
+	 * @param string|null     $format   PHP date format; null for the site's date and time formats.
+	 * @return string
+	 */
+	public static function site_label( $utc, string $fallback = '', ?string $format = null ): string {
+		$ts = is_int( $utc ) ? $utc : strtotime( (string) $utc . ' UTC' );
+		if ( false === $ts || $ts <= 0 || ( ! is_int( $utc ) && 0 === strpos( (string) $utc, '0000-00-00' ) ) ) {
+			return $fallback;
+		}
+		$format = $format ?? trim( get_option( 'date_format' ) . ' ' . get_option( 'time_format' ) );
+		return (string) wp_date( $format, $ts, wp_timezone() );
+	}
+
+	/**
+	 * The current instant, as a Unix timestamp. One door so tests can pin it.
+	 *
+	 * @since 1.7.2
+	 *
+	 * @return int
+	 */
+	public static function now(): int {
+		return (int) current_time( 'timestamp', true ); // phpcs:ignore WordPress.DateTime.CurrentTimeTimestamp.RequestedUTC -- gmt epoch, stubbable in tests.
+	}
+
+	/**
+	 * The UTC instant of the next time the site clock reads `$weekday` at `$time`.
+	 *
+	 * "Monday 08:00" means the site's Monday 08:00, whatever the UTC offset, and it stays 08:00 across a
+	 * clock change. Always strictly in the future: today counts only while its time is still ahead.
+	 *
+	 * @since 1.7.2
+	 *
+	 * @param string $weekday English weekday name, e.g. 'monday'.
+	 * @param string $time    Site-local 24-hour time, 'H:i'.
+	 * @return int Unix timestamp (UTC).
+	 */
+	public static function next_site_weekday( string $weekday, string $time = '00:00' ): int {
+		$now       = self::site_now();
+		[ $h, $m ] = array_map( 'intval', explode( ':', $time . ':0' ) );
+		$target    = strtolower( $weekday );
+
+		// At most eight days: today (if still ahead) through the same weekday next week.
+		for ( $i = 0; $i <= 7; $i++ ) {
+			$day = $now->modify( "+{$i} days" )->setTime( $h, $m );
+			if ( strtolower( $day->format( 'l' ) ) === $target && $day->getTimestamp() > $now->getTimestamp() ) {
+				return $day->getTimestamp();
+			}
+		}
+
+		return $now->modify( "next {$target}" )->setTime( $h, $m )->getTimestamp(); // Unknown weekday name: PHP's own reading.
+	}
+
+	/**
+	 * The site-calendar week key (Y-W) an instant falls in.
+	 *
+	 * For a job scheduled ahead: the week it is FOR is decided when it is scheduled and passed to it,
+	 * so a delayed run still works on the right week.
+	 *
+	 * @since 1.7.2
+	 *
+	 * @param int $timestamp Unix timestamp (UTC).
+	 * @return string
+	 */
+	public static function site_week_of( int $timestamp ): string {
+		return ( new \DateTimeImmutable( '@' . $timestamp ) )->setTimezone( wp_timezone() )->format( 'Y-W' );
+	}
+
+	/**
+	 * A stored UTC moment as ISO-8601 with an explicit `Z`, for REST and webhook output.
+	 *
+	 * Without a zone marker a client reads "2026-07-14 12:00:00" as ITS local time. Clients show it
+	 * in the member's zone; the server never guesses.
+	 *
+	 * @since 1.7.2
+	 *
+	 * @param string|int|null $utc Stored UTC datetime (a naive string is read as UTC), an ISO string, or a Unix timestamp.
+	 * @return string|null `Y-m-d\TH:i:s\Z`, or null for empty, zero-date or unparseable values.
+	 */
+	public static function iso( $utc ): ?string {
+		if ( is_int( $utc ) ) {
+			$ts = $utc;
+		} else {
+			$utc = (string) $utc;
+			$ts  = ( '' === $utc || 0 === strpos( $utc, '0000-00-00' ) ) ? false : strtotime( $utc . ( preg_match( '/[zZ]|[+-]\d{2}:?\d{2}$/', $utc ) ? '' : ' UTC' ) );
+		}
+		return ( false === $ts || $ts <= 0 ) ? null : gmdate( 'Y-m-d\TH:i:s\Z', $ts );
 	}
 
 	/**

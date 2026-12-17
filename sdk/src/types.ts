@@ -82,6 +82,10 @@ export interface Challenge {
   completed: boolean;
   starts_at: string;
   ends_at: string;
+  /** Same moment in ISO 8601 ending in Z (1.7.2+). */
+  starts_at_iso?: string | null;
+  /** Same moment in ISO 8601 ending in Z (1.7.2+). */
+  ends_at_iso?: string | null;
 }
 
 export interface CommunityChallenge {
@@ -111,6 +115,8 @@ export interface PointsHistoryEntry {
   points: number;
   object_id: number | null;
   created_at: string;
+  /** Same moment in ISO 8601 ending in Z (1.7.2+). */
+  created_at_iso?: string | null;
 }
 
 export interface Action {
@@ -181,6 +187,8 @@ export interface Webhook {
   events: string[];
   is_active: boolean;
   created_at: string;
+  /** Same moment in ISO 8601 ending in Z (1.7.2+). */
+  created_at_iso?: string | null;
 }
 
 export interface ApiKey {
@@ -189,7 +197,12 @@ export interface ApiKey {
   key_prefix: string;
   is_active: boolean;
   created_at: string;
-  last_used_at: string | null;
+  /** UTC `Y-m-d H:i:s`, empty when never used. */
+  last_used: string;
+  /** Same moment in ISO 8601 ending in Z (1.7.2+). */
+  created_at_iso?: string | null;
+  /** Same moment in ISO 8601 ending in Z (1.7.2+). */
+  last_used_iso?: string | null;
 }
 
 export interface Toast {
@@ -204,6 +217,8 @@ export interface Rule {
   badge_id: string;
   condition_type: string;
   condition_data: Record<string, unknown>;
+  /** Same moment in ISO 8601 ending in Z (1.7.2+). */
+  created_at_iso?: string | null;
 }
 
 export interface Recap {

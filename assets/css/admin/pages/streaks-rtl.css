@@ -48,7 +48,7 @@
 /* Adjust, Reset and History wrap in a narrow admin column instead of widening the table. */
 .wb-gam-streaks-table__actions {
 	display: flex;
-	flex-wrap: wrap;
+	flex-wrap: nowrap;
 	gap: var(--wb-gam-space-xs, 4px);
 }
 
@@ -112,3 +112,16 @@
 	color: var(--wb-gam-color-warning-strong, #b45309);
 }
 
+
+/* Eight columns: keep them side by side at 1440. The row of buttons spaces itself. */
+.wbgam-wrap .wb-gam-streaks-table :is(th, td) {
+	padding-inline: 8px;
+}
+
+.wbgam-wrap .wb-gam-streaks-table .wb-gam-streaks-table__actions {
+	gap: 8px;
+}
+
+.wbgam-wrap .wb-gam-streaks-table .wb-gam-streaks-table__actions > .button {
+	margin-inline-start: 0;
+}

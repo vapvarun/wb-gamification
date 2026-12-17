@@ -6,7 +6,7 @@ Streaks reward members for consistent, ongoing participation. The longer a membe
 
 A streak counts how many consecutive days a member has been active. "Active" means earning at least one point from any action. Streaks are not tied to logins - the member needs to actually do something.
 
-Streaks are **timezone-aware**. Midnight is calculated using the member's own timezone setting. If they have not set a timezone, the site timezone is used. This means a member in Tokyo and a member in New York each get a fair day boundary.
+A streak day ends at midnight on your site's clock (Settings > General). If another tool stores a `timezone_string` for a member, their streak uses that zone instead. The **Show times in** choice changes only how times are displayed, not when a day ends.
 
 ## The Grace Period
 

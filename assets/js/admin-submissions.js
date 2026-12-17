@@ -54,7 +54,7 @@
 
 		if ( deleteBtn ) {
 			deleteBtn.addEventListener( 'click', async function () {
-				const ok = rest.confirmAction ? await rest.confirmAction( i18n.confirmDelete || 'Delete?' ) : false;
+				const ok = rest.confirmAction ? await rest.confirmAction( { message: i18n.confirmDelete || 'Delete?', confirmText: deleteBtn.textContent.trim(), tone: 'danger' } ) : false;
 				if ( ! ok ) {
 					return;
 				}

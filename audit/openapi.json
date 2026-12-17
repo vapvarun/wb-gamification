@@ -3,7 +3,7 @@
     "info": {
         "title": "WB Gamification API",
         "description": "Gamification engine REST API for points, badges, levels, leaderboards, challenges, kudos, and more.",
-        "version": "1.6.8",
+        "version": "1.7.2",
         "contact": {
             "name": "Wbcom Designs",
             "url": "https://wbcomdesigns.com"
@@ -11,7 +11,7 @@
     },
     "servers": [
         {
-            "url": "http://localhost:10013/wp-json/wb-gamification/v1"
+            "url": "http://wb-gamification.local/wp-json/wb-gamification/v1"
         }
     ],
     "paths": {
@@ -221,6 +221,44 @@
                 }
             }
         },
+        "/members/me/toasts/preview": {
+            "post": {
+                "summary": "Create members",
+                "responses": {
+                    "200": {
+                        "description": "Successful response"
+                    }
+                }
+            }
+        },
+        "/members/me/toasts/ack": {
+            "post": {
+                "summary": "Create members",
+                "responses": {
+                    "200": {
+                        "description": "Successful response"
+                    }
+                },
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "properties": {
+                                    "id": {
+                                        "type": "integer",
+                                        "description": ""
+                                    }
+                                },
+                                "required": [
+                                    "id"
+                                ]
+                            }
+                        }
+                    }
+                }
+            }
+        },
         "/members/{id}/preferences": {
             "get": {
                 "summary": "Get members",
@@ -264,6 +302,10 @@
                                     "notification_mode": {
                                         "type": "string",
                                         "description": ""
+                                    },
+                                    "timezone": {
+                                        "type": "string",
+                                        "description": "Zone the member sees times in (e.g. Asia/Kolkata, +05:30); empty follows the site."
                                     }
                                 }
                             }
@@ -1593,6 +1635,14 @@
                                         "type": "boolean",
                                         "description": ""
                                     },
+                                    "points": {
+                                        "type": "integer",
+                                        "description": ""
+                                    },
+                                    "point_type": {
+                                        "type": "string",
+                                        "description": "Point type slug this action pays in. Empty clears the choice (the manifest or the default type applies)."
+                                    },
                                     "submittable": {
                                         "type": "boolean",
                                         "description": "Whether members may claim this action through Submit Achievement. Off until the owner turns it on (or the manifest says so)."
@@ -1648,6 +1698,14 @@
                                     "enabled": {
                                         "type": "boolean",
                                         "description": ""
+                                    },
+                                    "points": {
+                                        "type": "integer",
+                                        "description": ""
+                                    },
+                                    "point_type": {
+                                        "type": "string",
+                                        "description": "Point type slug this action pays in. Empty clears the choice (the manifest or the default type applies)."
                                     },
                                     "submittable": {
                                         "type": "boolean",
@@ -4232,6 +4290,38 @@
                 }
             }
         },
+        "/tools/launch": {
+            "post": {
+                "summary": "Create tools",
+                "responses": {
+                    "200": {
+                        "description": "Successful response"
+                    }
+                },
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "properties": {
+                                    "live": {
+                                        "type": "boolean",
+                                        "description": ""
+                                    },
+                                    "reset": {
+                                        "type": "boolean",
+                                        "description": "Clear test points and achievements first (the same as Reset member progress)."
+                                    }
+                                },
+                                "required": [
+                                    "live"
+                                ]
+                            }
+                        }
+                    }
+                }
+            }
+        },
         "/tools/retry-side-effect/{id}": {
             "post": {
                 "summary": "Create tools",
@@ -4311,6 +4401,26 @@
                         "description": "Successful response"
                     }
                 }
+            }
+        },
+        "/submissions/{id}": {
+            "delete": {
+                "summary": "Delete submissions",
+                "responses": {
+                    "200": {
+                        "description": "Successful response"
+                    }
+                },
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ]
             }
         },
         "/submissions/{id}/approve": {

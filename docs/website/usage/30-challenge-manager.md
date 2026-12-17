@@ -1,4 +1,4 @@
-# Challenge Manager
+# Managing challenges
 
 Go to **Gamification > Rewards > Challenges** in your admin menu.
 
@@ -6,7 +6,7 @@ Challenges give members a time-limited goal: perform a specific action a set num
 
 ## Individual vs Community Challenges
 
-*Unified in 1.4.0.* The Challenge Manager page now has two tabs:
+*Unified in 1.4.0.* The Challenges screen now has two tabs:
 
 - **Individual Challenges** - each member works toward their own copy of the goal. Points and bonuses are awarded per member.
 - **Community Challenges** - the whole community works toward one shared goal. Every member's contribution counts toward the collective target.
@@ -15,7 +15,7 @@ The two tabs share the same admin page (the standalone *Community Challenges* su
 
 ## Time Zones
 
-*Fixed in 1.4.0.* All challenge **Start Date** and **End Date** values are stored in UTC. When you open the edit form, the displayed time is automatically converted to your browser's local timezone - so a challenge created at "9:00 AM your time" is shown as 9:00 AM on every edit, regardless of how your server is configured. The activation check is also in UTC, so a challenge configured to start at 9:00 AM local time becomes active at 9:00 AM local time without drift.
+**Start Date** and **End Date** are entered and shown in your time zone: your own **Show times in** choice, or the site's time zone if you have not made one. They are stored in UTC, so a challenge starts and ends at the same moment for everyone.
 
 ## Creating a Challenge
 

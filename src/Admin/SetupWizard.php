@@ -428,6 +428,8 @@ final class SetupWizard {
 			foreach ( $plan as $option => $value ) {
 				update_option( $option, $value, 'wb_gam_action_overrides' === $option ? false : null );
 			}
+			// Launching in the wizard is launching the community.
+			\WBGam\Engine\Launch::set_live( true );
 		}
 
 		update_option( self::COMPLETED_OPTION, true );
@@ -665,7 +667,7 @@ final class SetupWizard {
 			4 => __( 'Review and launch', 'wb-gamification' ),
 		);
 		?>
-		<div class="wrap wbgam-setup" data-wbgam-setup>
+		<div class="wrap wbgam-wrap wbgam-setup" data-wbgam-setup>
 			<form method="post" data-wbgam-setup-form>
 				<?php wp_nonce_field( self::NONCE_ACTION ); ?>
 
@@ -698,7 +700,15 @@ final class SetupWizard {
 					</button>
 				</header>
 				<?php if ( ! $is_re_run ) : ?>
-					<p class="wbgam-setup__skip-note"><?php esc_html_e( 'Skipping keeps the defaults: members already earn with each plugin\'s own values. Change them any time under Earning.', 'wb-gamification' ); ?></p>
+					<p class="wbgam-setup__skip-note">
+						<?php
+						echo esc_html(
+							\WBGam\Engine\Launch::is_live()
+								? __( 'Skipping keeps the defaults: members already earn with each plugin\'s own values. Change them any time under Earning.', 'wb-gamification' )
+								: __( 'Skipping keeps the defaults. Members earn and see nothing until you launch from Overview. Change the amounts any time under Earning.', 'wb-gamification' )
+						);
+						?>
+					</p>
 				<?php endif; ?>
 
 				<!-- 1. Your community -->

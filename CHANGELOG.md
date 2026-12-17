@@ -4,6 +4,44 @@ All notable changes to **WB Gamification** are documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.7.2] - 2026-12-16
+
+### Added
+
+- A Live / Not live switch (`wb_gam_live`, `wb_gam_is_live()`): new installs are closed to members until launch; sites updating stay Live. Not live holds back earning, blocks, shortcodes, profile and badge pages, REST, emails, webhooks and feed posts for members.
+- One ability per action (`create-badge`, `update-badge`, `delete-badge`, API key list, create, revoke and delete, `read-my-visibility`, `set-my-visibility`, `change-action`, `reset-action`). The old IDs stay as deprecated aliases.
+- Each member can choose the time zone their times are shown in (Profile, Show times in); the default stays the site's time zone.
+- Weekly jobs (recap email, nudge, leagues, expiry and retention checks) run at the site's local time, movable with `wb_gam_weekly_job_slot`.
+- REST and webhook dates also come as an ISO 8601 field ending in Z (for example `created_at_iso`).
+- Filters `wb_gam_display_timezone`, `wb_gam_weekly_job_slot` and `wb_gam_allow_query_api_key`.
+
+### Changed
+
+- A member's balance is kept apart from the points history, so pruning old history never lowers it or refuses a redemption.
+- History pruning is off by default; when on, it keeps records that still count toward a badge or a once-only reward. A retention saved as exactly 6 months by an older form is reset once to keep everything.
+- Admin lists turn into labelled cards on phones and tablets, buttons, fields and the member picker share one size, and on phones the side menu closes behind a Menu button.
+- Admin screens share one header, one button style, one accent colour, one table style, one place for Save and the same names as the menu.
+- Every background job runs in one Action Scheduler group.
+- Challenge windows, the privacy export and badge images use the site's calendar; everything else follows the viewer's time zone.
+
+### Fixed
+
+- Levels and the all-time board count members whose older history had already been pruned.
+- Two spends by the same member at the same moment can no longer deadlock or be refused wrongly.
+- Abilities are run with the HTTP method WordPress expects; `end-challenge` uses DELETE and no longer deletes on POST.
+- Member profile and badge share pages identify as the Hub page (a real post) to page builders, themes and SEO plugins, and keep their own title and canonical address.
+- Deleting the plugin removes its queued background jobs.
+- Importing settings keeps the site's own Hub page; a recap request without a year returns last year.
+- A browser app on another origin can send the API key header.
+- Deactivating the plugin no longer cancels queued points, webhooks or emails.
+- Upgrading no longer starts weekly emails or leagues on sites that never had them, and never doubles or skips the week it lands in.
+
+### Security
+
+- API keys can only call this plugin's routes, and are read from the `X-WB-Gam-Key` header only.
+- The settings export no longer includes the licence key, and an import never overwrites it or other site-only records.
+- Importing events needs the "award points manually" capability, and event metadata sent over REST can no longer set its own point value.
+
 ## [1.7.1] - 2026-12-03
 
 ### Added

@@ -130,109 +130,6 @@
 }
 
 /* ==========================================================================
-   3. Settings Topbar (Settings page brand header)
-   ========================================================================== */
-
-.wbgam-settings-topbar {
-	display: flex;
-	align-items: center;
-	justify-content: space-between;
-	gap: 1.5rem;
-	flex-wrap: wrap;
-	background: var(--wbgam-card-bg);
-	border: 1px solid var(--wb-gam-border, var(--wbgam-border));
-	border-radius: var(--wb-gam-radius, 8px);
-	padding: 1.25rem 1.5rem;
-	margin: 1.25rem 1.5rem 1.5rem 0;
-}
-
-.wbgam-settings-topbar__brand {
-	display: flex;
-	align-items: center;
-	gap: var(--wbgam-gap-sm);
-	flex: 1 1 auto;
-	min-width: 0;
-}
-
-.wbgam-settings-topbar__logo {
-	flex-shrink: 0;
-	width: 3rem;
-	height: 3rem;
-	font-size: var(--wbgam-fs-3xl);
-	display: inline-flex;
-	align-items: center;
-	justify-content: center;
-	background: linear-gradient(135deg, var(--wbgam-primary, var(--wbgam-primary)), var(--wbgam-indigo));
-	color: var(--wbgam-card-bg);
-	border-radius: 0.625rem;
-}
-
-.wbgam-settings-topbar__text {
-	flex: 1 1 auto;
-	min-width: 0;
-}
-
-.wbgam-settings-topbar__title {
-	margin: 0;
-	font-size: var(--wbgam-fs-2xl);
-	font-weight: 600;
-	line-height: 1.2;
-	color: var(--wb-gam-text, var(--wbgam-text));
-	display: flex;
-	align-items: center;
-	gap: 0.625rem;
-	flex-wrap: wrap;
-}
-
-.wbgam-settings-topbar__version {
-	font-size: var(--wbgam-fs-xs);
-	font-weight: 600;
-	color: var(--wb-gam-text-muted, var(--wbgam-text-secondary));
-	background: var(--wbgam-surface-muted);
-	padding: 0.125rem 0.5rem;
-	border-radius: var(--wbgam-radius-pill);
-	letter-spacing: 0.02em;
-}
-
-.wbgam-settings-topbar__desc {
-	margin: 0.375rem 0 0;
-	color: var(--wb-gam-text-muted, var(--wbgam-text-secondary));
-	font-size: var(--wbgam-fs-base);
-	line-height: 1.5;
-}
-
-.wbgam-settings-topbar__actions {
-	display: flex;
-	gap: var(--wbgam-gap-xs);
-	flex-wrap: wrap;
-	flex-shrink: 0;
-}
-
-@media (max-width: 782px) {
-
-	.wbgam-settings-topbar {
-		margin-inline-end: 0;
-	}
-}
-
-@media (max-width: 640px) {
-
-	.wbgam-settings-topbar {
-		padding: 1rem;
-	}
-
-	.wbgam-settings-topbar__logo {
-		width: 2.5rem;
-		height: 2.5rem;
-		font-size: var(--wbgam-fs-2xl);
-	}
-
-	.wbgam-settings-topbar__title {
-		font-size: var(--wbgam-fs-xl);
-	}
-}
-
-/* ==========================================================================
    4. Card Component (premium variant - admin-pages.css wins)
    ========================================================================== */
 
@@ -298,7 +195,7 @@
 	border-block-start: 1px solid var(--wbgam-border);
 	display: flex;
 	align-items: center;
-	justify-content: flex-end;
+	justify-content: flex-start;
 	gap: var(--wbgam-gap-xs);
 }
 
@@ -948,6 +845,224 @@
 	min-width: 640px;
 }
 
+/* A roster that does not fit its card: one labelled card per row (assets/js/admin-shell.js).
+   The header stays for screen readers. */
+.wbgam-wrap table.is-stacked,
+.wbgam-wrap table.is-stacked > tbody,
+.wbgam-wrap table.is-stacked > tbody > tr,
+.wbgam-wrap table.is-stacked > tbody > tr > * {
+	display: block;
+	box-sizing: border-box;
+	width: auto;
+	min-width: 0;
+}
+
+.wbgam-wrap table.is-stacked {
+	width: 100%;
+	border: 0;
+	box-shadow: none;
+	background: transparent;
+}
+
+.wbgam-wrap table.is-stacked > thead {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	overflow: hidden;
+	clip-path: inset(50%);
+}
+
+.wbgam-wrap table.is-stacked > tbody > tr {
+	margin-block-end: 12px;
+	padding: 8px 0;
+	border: 1px solid var(--wb-gam-border);
+	border-radius: var(--wbgam-radius, 8px);
+}
+
+.wbgam-wrap table.is-stacked > tbody > tr > * {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: flex-end;
+	gap: 8px;
+	padding: 6px 12px;
+	border: 0;
+	text-align: end;
+	white-space: normal;
+	overflow-wrap: anywhere;
+}
+
+.wbgam-wrap table.is-stacked > tbody > tr > [data-label]::before {
+	content: attr(data-label);
+	margin-inline-end: auto;
+	font-size: var(--wbgam-fs-xs);
+	font-weight: 600;
+	text-transform: uppercase;
+	letter-spacing: 0.04em;
+	text-align: start;
+	color: var(--wb-gam-text-muted);
+}
+
+/* Longer languages: tighten the table before turning rows into cards. */
+.wbgam-wrap table.wbgam-table.is-compact :is(th, td) {
+	padding-inline: 6px;
+	letter-spacing: 0;
+}
+
+/* Tight tables: slimmer row buttons keep the three of them on one line in longer languages. */
+.wbgam-wrap table.wbgam-table.is-compact td .button.button-small,
+.wbgam-wrap table.wbgam-table.is-compact td .wbgam-btn--sm {
+	padding-inline: 6px;
+	font-size: 11px;
+}
+
+.wbgam-wrap table.wbgam-table.is-compact td :is(.button, .wbgam-btn) + :is(.button, .wbgam-btn) {
+	margin-inline-start: 4px;
+}
+
+.wbgam-wrap table.wbgam-table.is-compact .wb-gam-streaks-table__actions {
+	gap: 4px;
+}
+
+.wbgam-wrap table.wbgam-table.is-compact .wb-gam-streaks-table__actions > .button {
+	margin-inline-start: 0;
+}
+
+/* One height for every control: 40px, and row actions 36px until the screen is touch-sized. */
+.wbgam-wrap .wbgam-btn {
+	box-sizing: border-box;
+	min-height: 40px;
+}
+
+.wbgam-wrap .wbgam-btn--sm,
+.wbgam-wrap .button.button-small {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	min-height: 36px;
+}
+
+@media (max-width: 1024px) {
+	.wbgam-wrap .wbgam-btn--sm,
+	.wbgam-wrap .button.button-small {
+		min-height: 40px;
+	}
+}
+
+/* Row actions stay on one line, with a gap, while the table is in columns. */
+.wbgam-wrap table.wbgam-table:not(.is-stacked) td:has(button, .button, .wbgam-btn) {
+	white-space: nowrap;
+}
+
+.wbgam-wrap .wbgam-table td :is(button, .button, .wbgam-btn, form) + :is(button, .button, .wbgam-btn, form) {
+	margin-inline-start: 8px;
+}
+
+.wbgam-wrap .wbgam-table td form {
+	display: inline-block;
+}
+
+.wbgam-wrap .is-stacked .wb-gam-streaks-table__actions {
+	flex-wrap: wrap;
+	justify-content: flex-end;
+}
+
+/* One button: core's .button classes (PHP pages and their scripts) look like .wbgam-btn. */
+.wbgam-wrap .button:not(.button-link) {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	gap: 0.375rem;
+	padding: 0.5rem 1.125rem;
+	border: 1px solid var(--wb-gam-primary);
+	border-radius: var(--wb-gam-radius);
+	background: transparent;
+	color: var(--wb-gam-primary);
+	font-size: var(--wbgam-fs-sm);
+	font-weight: 600;
+	line-height: 1.5;
+}
+
+.wbgam-wrap .button.button-small {
+	padding: 0.25rem 0.625rem;
+	font-size: var(--wbgam-fs-xs);
+}
+
+.wbgam-wrap .button:not(.button-link):hover,
+.wbgam-wrap .button:not(.button-link):focus {
+	background: var(--wb-gam-primary-light);
+	border-color: var(--wb-gam-primary);
+	color: var(--wb-gam-primary);
+}
+
+.wbgam-wrap .button.button-primary,
+.wbgam-wrap .button.button-primary:hover,
+.wbgam-wrap .button.button-primary:focus {
+	background: var(--wb-gam-primary);
+	color: var(--wbgam-card-bg);
+}
+
+.wbgam-wrap .button.button-link-delete,
+.wbgam-wrap .button.button-link-delete:hover,
+.wbgam-wrap .button.button-link-delete:focus {
+	background: var(--wbgam-danger);
+	border-color: var(--wbgam-danger);
+	color: var(--wbgam-card-bg);
+}
+
+.wbgam-wrap .button.button-primary:hover,
+.wbgam-wrap .button.button-link-delete:hover {
+	opacity: 0.88;
+}
+
+/* Room for translated placeholder hints. */
+.wbgam-wrap input:is([type="search"], [type="text"]).regular-text {
+	width: 100%;
+	max-width: 34em;
+}
+
+/* A settings form never pushes past its card. */
+.wbgam-wrap .wbgam-card .form-table {
+	table-layout: fixed;
+	width: 100%;
+}
+
+.wbgam-wrap .wbgam-card .form-table td :is(input:not([type="checkbox"]):not([type="radio"]), select, textarea) {
+	box-sizing: border-box;
+	max-width: 100%;
+}
+
+/* A footer directly in a card lines up with the card body. */
+.wbgam-wrap .wbgam-card > .wbgam-card-footer {
+	margin: 0;
+	padding: 16px 20px;
+}
+
+/* Member picker: search box above its results, both the same width. */
+.wbgam-wrap [data-wb-gam-user-picker] {
+	display: flex;
+	flex-direction: column;
+	gap: 8px;
+	width: 100%;
+	max-width: 440px;
+}
+
+.wbgam-wrap [data-wb-gam-user-picker] > input,
+.wbgam-wrap [data-wb-gam-user-picker] > select {
+	box-sizing: border-box;
+	width: 100%;
+	max-width: 100%;
+	margin: 0;
+}
+
+.wbgam-wrap [data-wb-gam-user-picker] > .description {
+	margin: 0;
+}
+
+.wbgam-wrap [data-wb-gam-user-picker] > .description:empty {
+	position: absolute;
+}
+
 /* Table reset (used when wrapping a form-table inside a settings-card). */
 .wbgam-table-reset {
 	border: none !important;
@@ -1064,13 +1179,6 @@
 	border: 1px solid var(--wbgam-border);
 	border-radius: 3px;
 	font-size: var(--wbgam-fs-xs);
-}
-
-/* Generic .wbgam-help inline helper text. */
-.wbgam-help {
-	font-size: var(--wbgam-fs-sm);
-	color: var(--wbgam-text-muted);
-	margin-block-start: 4px;
 }
 
 @media (max-width: 640px) {
@@ -1256,7 +1364,7 @@
 }
 
 .wb-gam-mode-badge--standalone {
-	background: var(--wbgam-wp-blue-dark);
+	background: var(--wbgam-primary-dark);
 }
 
 /* ==========================================================================
@@ -1309,4 +1417,39 @@
 		flex-wrap: wrap;
 		gap: var(--wb-gam-space-sm, 8px);
 	}
+}
+
+/* A checkbox with a title and a description: the description takes its own line. */
+.wbgam-wrap .wbgam-checkbox-option:has(> .description) {
+	flex-wrap: wrap;
+}
+
+.wbgam-wrap .wbgam-checkbox-option > input + span:not(.description) {
+	flex: 1;
+	min-width: 0;
+}
+
+.wbgam-wrap .wbgam-checkbox-option > .description {
+	flex-basis: 100%;
+}
+
+/* Search and hint fields that carry long translated placeholders. */
+.wbgam-wrap .wb-gam-members__search {
+	width: 100%;
+	max-width: 440px;
+}
+
+.wbgam-wrap .wbgam-earn-limit__panel .wbgam-input--xs {
+	flex-basis: 140px;
+	width: 140px;
+}
+
+/* A checkbox or radio beside long text keeps its shape. */
+.wbgam-wrap label > input:is([type="checkbox"], [type="radio"]) {
+	flex-shrink: 0;
+}
+
+/* A file picker is as wide as its column: its built-in label is long in some languages. */
+.wbgam-wrap input[type="file"] {
+	max-width: 100%;
 }

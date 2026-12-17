@@ -69,7 +69,7 @@ final class TransactionalEmailEngine {
 	 * runs in an AS worker. Mirrors the WeeklyEmailEngine pattern.
 	 */
 	private const AS_HOOK  = 'wb_gam_send_transactional_email';
-	private const AS_GROUP = 'wb-gamification-emails';
+	private const AS_GROUP = SchedulingContext::GROUP;
 
 	/**
 	 * Boot - bind one listener per event hook. Each listener is gated on

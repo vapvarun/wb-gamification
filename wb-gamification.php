@@ -3,7 +3,7 @@
  * Plugin Name: WB Gamification
  * Plugin URI:  https://wbcomdesigns.com/
  * Description: Complete gamification plugin for BuddyPress and WordPress. Part of the Reign Stack. Points, badges, levels, leaderboards, challenges, and streaks - zero config, works out of the box.
- * Version:     1.7.1
+ * Version:     1.7.2
  * Author:      Wbcom Designs
  * Author URI:  https://wbcomdesigns.com/
  * License:     GPL-2.0+
@@ -33,7 +33,7 @@ if ( defined( 'WB_GAM_VERSION' ) ) {
 // Plugin Check's internal phpcs invocation.
 // phpcs:disable WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
 
-define( 'WB_GAM_VERSION', '1.7.1' );
+define( 'WB_GAM_VERSION', '1.7.2' );
 define( 'WB_GAM_FILE', __FILE__ );
 define( 'WB_GAM_PATH', plugin_dir_path( __FILE__ ) );
 define( 'WB_GAM_URL', plugin_dir_url( __FILE__ ) );
@@ -322,6 +322,9 @@ final class WB_Gamification {
 		// Member-facing accent color override (Settings > Appearance). Only
 		// registers a wp_enqueue_scripts hook, so it has no boot-order deps.
 		\WBGam\Engine\Appearance::init();
+
+		// Live / Not live: holds our blocks and REST routes back from visitors until the owner launches.
+		\WBGam\Engine\Launch::init();
 
 		BootOrder::register( 'wc_refund_handler', BootOrder::SLOT_INTEGRATIONS, array( 'engine' ) );
 		add_action( 'plugins_loaded', array( WCRefundHandler::class, 'init' ), BootOrder::SLOT_INTEGRATIONS );
@@ -767,7 +770,7 @@ final class WB_Gamification {
 		// A page that holds toasts (sign-up, onboarding, checkout: wb_gam_hold_toasts) starts
 		// none of the readers, so nothing is delivered there and the toasts wait for the next
 		// page. Blocks that need live data (a leaderboard) still enqueue the broker themselves.
-		$wb_gam_toast_readers = is_user_logged_in() && ! \WBGam\Engine\NotificationBridge::toasts_held();
+		$wb_gam_toast_readers = is_user_logged_in() && ! \WBGam\Engine\NotificationBridge::toasts_held() && \WBGam\Engine\Launch::can_see();
 		if ( $wb_gam_toast_readers ) {
 			wp_enqueue_script( 'wb-gamification-realtime' );
 
@@ -1035,6 +1038,7 @@ final class WB_Gamification {
 			array( 'wb-gam-admin-tokens', 'wb-gam-popups' ),
 			WB_GAM_VERSION
 		);
+		wp_enqueue_script( 'wb-gam-admin-shell', WB_GAM_URL . 'assets/js/admin-shell.js', array(), WB_GAM_VERSION, true );
 		wp_enqueue_style(
 			'wb-gam-admin-utilities',
 			WB_GAM_URL . 'assets/css/admin/utilities.css',
@@ -1128,6 +1132,8 @@ register_deactivation_hook(
 		wp_clear_scheduled_hook( \WBGam\Engine\NotificationBridge::PRUNE_CRON );
 
 		// The 1.6.8 activity-card backfill runs through Action Scheduler, falling back to WP-Cron.
+		// Only recurring and chained jobs are cancelled (each engine's own deactivate() above). Queued awards,
+		// webhooks and emails are NOT: the member was already told yes, and they run after reactivation.
 		if ( function_exists( 'as_unschedule_all_actions' ) ) {
 			as_unschedule_all_actions( \WBGam\BuddyPress\Stream\Backfiller::HOOK );
 		}

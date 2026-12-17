@@ -213,7 +213,7 @@ fallback), so a delegated community manager can run imports without full admin.
 |---|---|
 | REST `GET /import/sources` | `wb_gam_manage_members` (`ImportController::permissions`) |
 | REST `POST /import/{source}` (run / dry-run) | `wb_gam_manage_members` |
-| REST `POST /events/import` (bulk ingestion) | `wb_gam_manage_members` (`EventsController::manage_members_permissions_check`) |
+| REST `POST /events/import` (bulk ingestion) | `wb_gam_award_manual` (`EventsController::import_permissions_check`) |
 | Admin **WB Gamification → Import** page | `wb_gam_manage_members` (submenu cap + `render_page` re-check) |
 | `wp wb-gamification import <source>` | Shell access (WP-CLI) |
 

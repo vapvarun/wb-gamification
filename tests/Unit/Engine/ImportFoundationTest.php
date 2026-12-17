@@ -36,7 +36,7 @@ class ImportFoundationTest extends TestCase {
 		Functions\when( 'get_option' )->returnArg( 2 );
 		Functions\when( 'do_action' )->justReturn( null );
 
-		$this->db = new class() {
+		$this->db        = new class() {
 			/** @var string */
 			public $prefix = 'wp_';
 			/** @var string[] */
@@ -83,8 +83,8 @@ class ImportFoundationTest extends TestCase {
 		$this->assertStringContainsString( 'source_key IS NULL', $events[0], 'Imported events (keyed) must survive the prune.' );
 		$this->assertStringContainsString( 'created_at <', $events[0], 'Organic events are still pruned by age.' );
 
-		$this->assertCount( 1, $points );
-		$this->assertStringNotContainsString( 'source_key', $points[0], 'The points ledger prune is unchanged (totals are lifetime).' );
+		// 1.7.2: the ledger default is keep-everything, so no ledger DELETE runs unless the owner chose a retention.
+		$this->assertCount( 0, $points, 'With no retention chosen the points ledger is never pruned.' );
 	}
 
 	/**

@@ -22,6 +22,7 @@ class AdminNavTest extends TestCase {
 		parent::setUp();
 		Monkey\setUp();
 		Functions\when( '__' )->returnArg();
+		Functions\when( '_x' )->returnArg();
 	}
 
 	protected function tearDown(): void {

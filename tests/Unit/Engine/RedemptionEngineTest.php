@@ -73,7 +73,7 @@ class RedemptionEngineTest extends TestCase {
 		$wpdb         = \Mockery::mock( 'wpdb' );
 		$wpdb->prefix = 'wp_';
 
-		$item = [
+		$item = array(
 			'id'            => 1,
 			'title'         => 'Test Reward',
 			'is_active'     => '1',
@@ -82,7 +82,7 @@ class RedemptionEngineTest extends TestCase {
 			'point_type'    => '',
 			'reward_type'   => 'custom',
 			'reward_config' => '{}',
-		];
+		);
 
 		$wpdb->shouldReceive( 'get_row' )->andReturn( $item );
 		$wpdb->shouldReceive( 'prepare' )->andReturnUsing( static fn ( $sql ) => $sql );
@@ -129,7 +129,7 @@ class RedemptionEngineTest extends TestCase {
 		$wpdb         = \Mockery::mock( 'wpdb' );
 		$wpdb->prefix = 'wp_';
 
-		$item = [
+		$item = array(
 			'id'            => 1,
 			'title'         => 'Expensive Reward',
 			'is_active'     => '1',
@@ -137,7 +137,7 @@ class RedemptionEngineTest extends TestCase {
 			'stock'         => null,
 			'reward_type'   => 'custom',
 			'reward_config' => '{}',
-		];
+		);
 
 		$wpdb->expects( 'get_row' )->andReturn( $item );
 		$wpdb->shouldReceive( 'prepare' )->andReturnUsing( static fn ( $sql ) => $sql );
@@ -147,6 +147,7 @@ class RedemptionEngineTest extends TestCase {
 		// Mock the transaction wrapper + the locked-balance read so the
 		// "insufficient points" branch can be exercised end-to-end.
 		$wpdb->shouldReceive( 'query' )->with( 'START TRANSACTION' )->andReturn( true );
+		$wpdb->shouldReceive( 'query' )->with( \Mockery::pattern( '/^INSERT IGNORE INTO wp_wb_gam_user_totals/' ) )->andReturn( 0 ); // Balance row to lock.
 		$wpdb->shouldReceive( 'get_var' )->andReturn( 50 ); // 50 < cost 10,000 → insufficient.
 		$wpdb->shouldReceive( 'query' )->with( 'ROLLBACK' )->andReturn( true );
 

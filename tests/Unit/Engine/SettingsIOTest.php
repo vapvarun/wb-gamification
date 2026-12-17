@@ -91,4 +91,54 @@ class SettingsIOTest extends TestCase {
 		$this->assertNotContains( 'wb_gam_feature_point_types_v', $this->written );
 		$this->assertNotContains( 'some_other_plugin_option', $this->written );
 	}
+
+	/**
+	 * Secrets, consent and per-site bookkeeping must never travel in a settings file.
+	 */
+	private const NOT_PORTABLE = array(
+		'wb_gam_license_key',
+		'wb_gam_license_key_allow_tracking',
+		'wb_gam_some_addon_secret',
+		'wb_gam_some_addon_api_key',
+		'wb_gam_some_addon_token',
+		'wb_gam_weekly_slots',
+		'wb_gam_credential_expiry_last_run',
+		'wb_gam_object_awards_since',
+		'wb_gam_tenure_seeded',
+		'wb_gam_caps_version',
+		'wb_gam_migrated_stock_null_unlimited',
+		'wb_gam_give_goal_reached_7',
+		'wb_gam_backfill_first_post',
+		'wb_gam_pending_setup_redirect',
+		'wb_gam_hub_page_id',
+	);
+
+	#[Test]
+	public function export_leaves_out_secrets_and_site_bookkeeping(): void {
+		$rows = array_map(
+			static fn( $name ) => array( 'option_name' => $name, 'option_value' => 'x' ),
+			array_merge( self::NOT_PORTABLE, array( 'wb_gam_toast_position' ) )
+		);
+
+		$GLOBALS['wpdb'] = \Mockery::mock();
+		$GLOBALS['wpdb']->options = 'wp_options';
+		$GLOBALS['wpdb']->shouldReceive( 'get_results' )->andReturn( $rows );
+		Functions\when( 'maybe_unserialize' )->returnArg();
+
+		$this->assertSame( array( 'wb_gam_toast_position' ), array_keys( SettingsIO::export()['options'] ) );
+		unset( $GLOBALS['wpdb'] );
+	}
+
+	#[Test]
+	public function import_never_writes_secrets_or_site_bookkeeping(): void {
+		$res = SettingsIO::import(
+			array(
+				'plugin'  => 'wb-gamification',
+				'options' => array_fill_keys( self::NOT_PORTABLE, 'from-another-site' ),
+			)
+		);
+
+		$this->assertSame( 0, $res['applied'] );
+		$this->assertEmpty( $this->written );
+	}
 }

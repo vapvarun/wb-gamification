@@ -108,6 +108,9 @@ final class PointsEngine {
 			// Covers excluded roles, explicitly-excluded accounts and the per-member flag: one
 			// source of truth for one rule.
 			$can = false;
+		} elseif ( ! Launch::can_earn( $user_id ) ) {
+			// Not live yet: only administrators and staff earn, to test.
+			$can = false;
 		}
 
 		/**
@@ -569,6 +572,53 @@ final class PointsEngine {
 	}
 
 	/**
+	 * Make sure the member has a balance row for a currency, so there is always a row to lock.
+	 *
+	 * Two first-time debits for the same member must serialise on something; with no row there is
+	 * nothing to lock and both read zero. A no-op once the row exists.
+	 *
+	 * @param int    $user_id User.
+	 * @param string $type    Resolved point type slug.
+	 */
+	public static function ensure_total_row( int $user_id, string $type ): void {
+		global $wpdb;
+		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- Primary-key insert-if-absent on the plugin's own table. ON DUPLICATE KEY (not INSERT IGNORE) takes the exclusive row lock at once; INSERT IGNORE takes a shared lock, and two concurrent debits then deadlock on the FOR UPDATE that follows.
+		$wpdb->query(
+			$wpdb->prepare(
+				"INSERT IGNORE INTO {$wpdb->prefix}wb_gam_user_totals (user_id, point_type, total, earned) VALUES (%d, %s, 0, 0) ON DUPLICATE KEY UPDATE total = total", // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared
+				$user_id,
+				$type
+			)
+		);
+	}
+
+	/**
+	 * The member's spendable balance, read under a row lock. Call inside a transaction.
+	 *
+	 * `wb_gam_user_totals` is the balance: insert_point_row() bumps it inside the same transaction as
+	 * every ledger row. The ledger is history, and history may be pruned (LogPruner), so summing it
+	 * answered "how much history is left", not "how much does this member hold". A member who held
+	 * 500 points was refused a 400-point spend once their older rows were gone.
+	 *
+	 * @param int    $user_id User.
+	 * @param string $type    Resolved point type slug.
+	 * @return int Current balance.
+	 */
+	public static function lock_balance( int $user_id, string $type ): int {
+		global $wpdb;
+		self::ensure_total_row( $user_id, $type );
+
+		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- Row lock; must read current data, never a cache.
+		return (int) $wpdb->get_var(
+			$wpdb->prepare(
+				"SELECT total FROM {$wpdb->prefix}wb_gam_user_totals WHERE user_id = %d AND point_type = %s FOR UPDATE", // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared
+				$user_id,
+				$type
+			)
+		);
+	}
+
+	/**
 	 * Debit points from a user's balance - atomic + audited.
 	 *
 	 * Goes through the same unified write path as {@see award()}: every
@@ -648,13 +698,7 @@ final class PointsEngine {
 				// Atomic balance check with row lock - prevents the TOCTOU
 				// race where two concurrent debits both read balance=N,
 				// both subtract, and the balance lands at N - 2*amount.
-				$balance = (int) $wpdb->get_var(
-					$wpdb->prepare(
-						"SELECT COALESCE(SUM(points), 0) FROM {$wpdb->prefix}wb_gam_points WHERE user_id = %d AND point_type = %s FOR UPDATE",
-						$user_id,
-						$resolved_type
-					)
-				);
+				$balance = self::lock_balance( $user_id, $resolved_type );
 
 				if ( $balance < $amount ) {
 					// A member spending more than they hold is ordinary: the caller answers it (400
@@ -1773,10 +1817,12 @@ final class PointsEngine {
 			// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
 			$rows = $wpdb->get_results(
 				$wpdb->prepare(
-					"SELECT action_id, points, point_type, created_at
-					   FROM {$wpdb->prefix}wb_gam_points
-					  WHERE user_id = %d AND point_type = %s
-					  ORDER BY created_at DESC
+					// phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared -- HISTORY_NOTE_COLUMN is a fixed class constant, never user input.
+					'SELECT p.action_id, p.points, p.point_type, p.created_at, ' . self::HISTORY_NOTE_COLUMN . "
+					   FROM {$wpdb->prefix}wb_gam_points p
+					   LEFT JOIN {$wpdb->prefix}wb_gam_events e ON e.id = p.event_id
+					  WHERE p.user_id = %d AND p.point_type = %s
+					  ORDER BY p.created_at DESC
 					  LIMIT %d",
 					$user_id,
 					$resolved,
@@ -1788,10 +1834,12 @@ final class PointsEngine {
 			// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
 			$rows = $wpdb->get_results(
 				$wpdb->prepare(
-					"SELECT action_id, points, point_type, created_at
-					   FROM {$wpdb->prefix}wb_gam_points
-					  WHERE user_id = %d
-					  ORDER BY created_at DESC
+					// phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared -- HISTORY_NOTE_COLUMN is a fixed class constant, never user input.
+					'SELECT p.action_id, p.points, p.point_type, p.created_at, ' . self::HISTORY_NOTE_COLUMN . "
+					   FROM {$wpdb->prefix}wb_gam_points p
+					   LEFT JOIN {$wpdb->prefix}wb_gam_events e ON e.id = p.event_id
+					  WHERE p.user_id = %d
+					  ORDER BY p.created_at DESC
 					  LIMIT %d",
 					$user_id,
 					$limit
@@ -1800,7 +1848,46 @@ final class PointsEngine {
 			);
 		}
 
-		return $rows ?: array();
+		return array_map( array( __CLASS__, 'with_history_message' ), $rows ?: array() );
+	}
+
+	/**
+	 * The event column a history query selects so a hand award's note can be shown.
+	 *
+	 * Only hand awards and deductions carry a staff note; for every other row the metadata is not
+	 * selected at all, so nothing else an event stores can reach a member's history.
+	 */
+	public const HISTORY_NOTE_COLUMN = "CASE WHEN p.action_id IN ( 'manual_award', 'manual_admin_deduct' ) THEN e.metadata END AS note_metadata";
+
+	/**
+	 * Longest note a history row carries.
+	 */
+	private const HISTORY_NOTE_MAX = 500;
+
+	/**
+	 * Turn the selected event metadata into the row's `message` and drop the raw column.
+	 *
+	 * The note is kept as text; the surface that prints it escapes it. Used by every surface that lists
+	 * history (the block, the shortcode, the REST endpoint) so they read one rule.
+	 *
+	 * @param array<string, mixed> $row A history row selected with HISTORY_NOTE_COLUMN.
+	 * @return array<string, mixed> The row with `message` and without `note_metadata`.
+	 */
+	public static function with_history_message( array $row ): array {
+		$meta = $row['note_metadata'] ?? null;
+		unset( $row['note_metadata'] );
+
+		$row['message'] = '';
+		$data           = is_string( $meta ) && '' !== $meta ? json_decode( $meta, true ) : null;
+		if ( is_array( $data ) ) {
+			$text = trim( (string) ( $data['note'] ?? '' ) );
+			if ( '' === $text ) {
+				$text = trim( (string) ( $data['reason'] ?? '' ) );
+			}
+			$row['message'] = mb_substr( $text, 0, self::HISTORY_NOTE_MAX );
+		}
+
+		return $row;
 	}
 
 	// ── Private rate-limit helpers ────────────────────────────────────────────

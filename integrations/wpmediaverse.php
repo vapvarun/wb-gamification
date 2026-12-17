@@ -305,6 +305,12 @@ $free_triggers = array(
  */
 $free_triggers = apply_filters( 'wb_gam_wpmediaverse_free_triggers', $free_triggers );
 
+// Whether a photo still has a competition entry (MediaVerse deletes the row on withdraw).
+$photo_has_entry = static function ( $media_id ): bool {
+	global $wpdb;
+	return (bool) $wpdb->get_var( $wpdb->prepare( "SELECT id FROM {$wpdb->prefix}mvs_competition_entries WHERE media_id = %d LIMIT 1", (int) $media_id ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
+};
+
 $pro_triggers = array();
 
 if ( $pro_active ) {
@@ -336,6 +342,8 @@ if ( $pro_active ) {
 			'category'          => 'competition',
 			'icon'              => 'icon-award',
 			'repeatable'        => true,
+			// What the default already did: queued.
+			'async'             => true,
 		),
 
 		array(
@@ -354,13 +362,18 @@ if ( $pro_active ) {
 				);
 			},
 			'once_per_object'   => static fn( int $challenge_id, int $user_id, int $media_id ): int => $media_id,
-			// Keyed by the entry's photo: trashing or deleting it withdraws the entry.
+			// Keyed by the entry's photo: trashing or deleting it withdraws the entry, and so does
+			// the member withdrawing it (MediaVerse Pro 2.8.1), so points follow live entries.
 			'reverse_on'        => array(
-				'mvs_media_trashed' => static fn( $media_id ): int => (int) $media_id,
-				'mvs_media_deleted' => static fn( $media_id ): int => (int) $media_id,
+				'mvs_media_trashed'             => static fn( $media_id ): int => (int) $media_id,
+				'mvs_media_deleted'             => static fn( $media_id ): int => (int) $media_id,
+				// Once per photo, so the points stay while the photo is still entered elsewhere.
+				'mvs_challenge_entry_withdrawn' => static fn( $challenge_id, $user_id = 0, $media_id = 0 ): int => $photo_has_entry( $media_id ) ? 0 : (int) $media_id,
 			),
+			// Restored photo: pay back only while it still has an entry. A withdrawn entry is gone, so
+			// trashing and restoring the photo must not pay for it again.
 			'restore_on'        => array(
-				'mvs_media_restored' => static fn( $media_id ): int => (int) $media_id,
+				'mvs_media_restored' => static fn( $media_id ): int => $photo_has_entry( $media_id ) ? (int) $media_id : 0,
 			),
 			'async'             => false,
 			'default_points'    => 10,
@@ -474,6 +487,8 @@ if ( $pro_active ) {
 			'category'          => 'engagement',
 			'icon'              => 'icon-trending-up',
 			'repeatable'        => true,
+			// What the default already did: milestones are queued.
+			'async'             => true,
 		),
 	);
 

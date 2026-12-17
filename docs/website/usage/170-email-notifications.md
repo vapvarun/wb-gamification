@@ -14,7 +14,7 @@ For how toasts and BuddyPress notifications work, see [Notifications](../feature
 | Badge earned | You earned the *badge name* badge! | A member earns a badge. | Off | **Emails** |
 | Challenge completed | Challenge completed: *title* | A member finishes a challenge. | Off | **Emails** |
 | Redemption confirmation | Your redemption: *reward* | A member redeems a reward. | Off | **Emails** |
-| Weekly recap | Your week in *site name* | Every Monday at 08:30 UTC. | On | **Habits & Profiles** |
+| Weekly recap | Your week in *site name* | Every Monday at 08:30, site time. | On | **Habits & Profiles** |
 | Leaderboard nudge | Your weekly community ranking at *site name* | Once a week, when a member is close to overtaking someone. | Off | **Habits & Profiles** |
 
 A level drop (for example after points expire) never sends an email. Only a climb does.

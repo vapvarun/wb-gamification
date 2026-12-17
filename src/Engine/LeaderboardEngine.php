@@ -58,7 +58,7 @@ final class LeaderboardEngine {
 	 *
 	 * @var string
 	 */
-	public const AS_GROUP = 'wb_gam_leaderboard';
+	public const AS_GROUP = SchedulingContext::GROUP;
 
 	/**
 	 * Extra candidate rows fetched inside the derived table, so orphans cannot shorten a board.
@@ -140,6 +140,11 @@ final class LeaderboardEngine {
 
 		if ( ! function_exists( 'as_schedule_recurring_action' ) || ! function_exists( 'as_has_scheduled_action' ) ) {
 			return;
+		}
+
+		// Before 1.7.2 the recurring snapshot lived in its own group; move it, or two would run.
+		if ( function_exists( 'as_unschedule_all_actions' ) && as_has_scheduled_action( 'wb_gam_leaderboard_snapshot', array(), 'wb_gam_leaderboard' ) ) {
+			as_unschedule_all_actions( 'wb_gam_leaderboard_snapshot', array(), 'wb_gam_leaderboard' );
 		}
 
 		// Guarded with as_has_scheduled_action() per the AS-schedule guard
@@ -840,6 +845,13 @@ final class LeaderboardEngine {
 		string $point_type = ''
 	): array {
 		global $wpdb;
+
+		// An excluded member is on no board, so they hold no rank: the Hub card, the drawer and
+		// /leaderboard/me all read this one answer (Basecamp 10574883850). The check is an option plus
+		// two cached lookups, so it comes before any query or cache key.
+		if ( PointsEngine::is_excluded_user( $user_id ) ) {
+			return self::unranked();
+		}
 
 		// Resolve the currency once so cache key + queries match.
 		$resolved_type = ( new \WBGam\Services\PointTypeService() )->resolve( $point_type ?: null );

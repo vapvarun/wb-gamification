@@ -28,13 +28,23 @@ final class MemberPrefs {
 	/**
 	 * Values for a member who has never saved a choice (the table defaults).
 	 *
-	 * @var array{leaderboard_opt_out: bool, show_rank: bool, notification_mode: string}
+	 * `timezone` is the zone the member sees times in: empty follows the site's.
+	 *
+	 * @var array{leaderboard_opt_out: bool, show_rank: bool, notification_mode: string, timezone: string}
 	 */
 	public const DEFAULTS = array(
 		'leaderboard_opt_out' => false,
 		'show_rank'           => true,
 		'notification_mode'   => 'smart',
+		'timezone'            => '',
 	);
+
+	/**
+	 * Zones read this request, by member id (a page shows many times to one viewer).
+	 *
+	 * @var array<int, string>
+	 */
+	private static array $timezones = array();
 
 	/**
 	 * Allowed `notification_mode` values: 'smart' sends reward emails, 'none' sends none.
@@ -47,7 +57,7 @@ final class MemberPrefs {
 	 * A member's preferences, defaults filled in.
 	 *
 	 * @param int $user_id Member.
-	 * @return array{leaderboard_opt_out: bool, show_rank: bool, notification_mode: string}
+	 * @return array{leaderboard_opt_out: bool, show_rank: bool, notification_mode: string, timezone: string}
 	 */
 	public static function get( int $user_id ): array {
 		global $wpdb;
@@ -55,7 +65,7 @@ final class MemberPrefs {
 		// No row for id 0 (a guest), so the lookup itself returns the defaults.
 		$row = $wpdb->get_row(
 			$wpdb->prepare(
-				"SELECT leaderboard_opt_out, show_rank, notification_mode FROM {$wpdb->prefix}wb_gam_member_prefs WHERE user_id = %d",
+				"SELECT * FROM {$wpdb->prefix}wb_gam_member_prefs WHERE user_id = %d",
 				$user_id
 			),
 			ARRAY_A
@@ -69,15 +79,53 @@ final class MemberPrefs {
 			'leaderboard_opt_out' => (bool) $row['leaderboard_opt_out'],
 			'show_rank'           => (bool) $row['show_rank'],
 			'notification_mode'   => in_array( $row['notification_mode'], self::NOTIFICATION_MODES, true ) ? $row['notification_mode'] : 'smart',
+			'timezone'            => self::normalize_timezone( (string) ( $row['timezone'] ?? '' ) ),
 		);
+	}
+
+	/**
+	 * A zone the member may store: a real IANA zone, a fixed offset, or empty (follow the site).
+	 *
+	 * Anything else becomes empty, so a stale or hand-typed value can never break a date.
+	 *
+	 * @param string $zone Candidate, e.g. 'Asia/Kolkata', 'UTC', '+05:30', ''.
+	 * @return string The zone, or '' to follow the site.
+	 */
+	public static function normalize_timezone( string $zone ): string {
+		if ( '' === $zone || strlen( $zone ) > 64 ) {
+			return '';
+		}
+		if ( 1 === preg_match( '/^[+-](?:0\d|1[0-4]):[0-5]\d$/', $zone ) ) {
+			return $zone;
+		}
+		return in_array( $zone, \DateTimeZone::listIdentifiers(), true ) ? $zone : '';
+	}
+
+	/**
+	 * The zone a member chose to see times in, or '' when they follow the site.
+	 *
+	 * One indexed primary-key read per member per request.
+	 *
+	 * @param int $user_id Member.
+	 * @return string
+	 */
+	public static function timezone( int $user_id ): string {
+		if ( $user_id <= 0 ) {
+			return '';
+		}
+		if ( ! isset( self::$timezones[ $user_id ] ) ) {
+			// Through get(), which copes with a missing column (a host where ALTER is refused).
+			self::$timezones[ $user_id ] = self::get( $user_id )['timezone'];
+		}
+		return self::$timezones[ $user_id ];
 	}
 
 	/**
 	 * Save some or all of a member's preferences. Keys not given keep their value.
 	 *
 	 * @param int                  $user_id Member.
-	 * @param array<string, mixed> $changes Any of leaderboard_opt_out (bool), show_rank (bool), notification_mode ('smart'|'none').
-	 * @return array{leaderboard_opt_out: bool, show_rank: bool, notification_mode: string} The saved preferences.
+	 * @param array<string, mixed> $changes Any of leaderboard_opt_out (bool), show_rank (bool), notification_mode ('smart'|'none'), timezone (zone name, offset, or '' to follow the site).
+	 * @return array{leaderboard_opt_out: bool, show_rank: bool, notification_mode: string, timezone: string} The saved preferences.
 	 */
 	public static function set( int $user_id, array $changes ): array {
 		global $wpdb;
@@ -91,9 +139,13 @@ final class MemberPrefs {
 		if ( isset( $changes['notification_mode'] ) && in_array( $changes['notification_mode'], self::NOTIFICATION_MODES, true ) ) {
 			$columns['notification_mode'] = $changes['notification_mode'];
 		}
+		if ( array_key_exists( 'timezone', $changes ) ) {
+			$columns['timezone'] = self::normalize_timezone( (string) $changes['timezone'] );
+		}
 		if ( $user_id <= 0 || ! $columns ) {
 			return self::get( $user_id );
 		}
+		unset( self::$timezones[ $user_id ] );
 
 		// Only the given columns, in one statement: two choices saved at once must not
 		// overwrite each other, which a read-then-replace of the whole row does.
@@ -170,6 +222,16 @@ final class MemberPrefs {
 				esc_html( $choice[1] )
 			);
 		}
-		echo '</fieldset><p class="wb-gam-profile-privacy__status" role="status" aria-live="polite"></p></section>';
+		echo '</fieldset>';
+		printf(
+			'<p class="wb-gam-member-prefs__zone"><label for="wb-gam-member-timezone">%s</label> <select id="wb-gam-member-timezone" name="timezone" data-saved-value="%s">%s</select></p>',
+			esc_html__( 'Show times in', 'wb-gamification' ),
+			esc_attr( $prefs['timezone'] ),
+			// First option follows the site; the rest is core's own zone list. Core treats an empty selection as the site default.
+			'<option value=""' . selected( '', $prefs['timezone'], false ) . '>' . esc_html__( 'The site\'s time zone', 'wb-gamification' ) . '</option>'
+				// Core prepends its own empty "Select a city" option (and selects it when nothing is saved); ours replaces it.
+				. preg_replace( array( '#<option[^>]*value=""[^>]*>[^<]*</option>#', '#<optgroup(?:(?!</optgroup>).)*?value="UTC[+-].*?</optgroup>#s' ), '', wp_timezone_choice( $prefs['timezone'] ), 1 ) // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- core builds escaped option markup.
+		);
+		echo '<p class="wb-gam-profile-privacy__status" role="status" aria-live="polite"></p></section>';
 	}
 }

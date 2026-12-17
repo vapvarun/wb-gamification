@@ -51,8 +51,8 @@ final class KudosModerationPage {
 		}
 		add_submenu_page(
 			'wb-gamification',
-			__( 'Kudos Moderation', 'wb-gamification' ),
-			__( 'Kudos Moderation', 'wb-gamification' ),
+			__( 'Kudos moderation', 'wb-gamification' ),
+			__( 'Kudos moderation', 'wb-gamification' ),
 			'wb_gam_manage_members',
 			self::PAGE_SLUG,
 			array( __CLASS__, 'render_page' )
@@ -213,7 +213,7 @@ final class KudosModerationPage {
 			<hr class="wp-header-end" />
 			<header class="wbgam-page-header">
 				<div class="wbgam-page-header__main">
-					<h1 class="wbgam-page-header__title"><?php esc_html_e( 'Kudos Moderation', 'wb-gamification' ); ?></h1>
+					<h1 class="wbgam-page-header__title"><?php esc_html_e( 'Kudos moderation', 'wb-gamification' ); ?></h1>
 					<p class="wbgam-page-header__desc"><?php esc_html_e( 'Browse kudos and revoke abusive or mistaken ones. Revoking reverses the points both members received and hides the kudos from the feed - the row is kept and the change is audited. Kudos limits and point values are set under Members > Kudos settings.', 'wb-gamification' ); ?></p>
 				</div>
 			</header>
@@ -359,7 +359,7 @@ final class KudosModerationPage {
 											<td><?php echo esc_html( $row['giver_name'] ? $row['giver_name'] : sprintf( /* translators: %d: user ID */ __( 'User #%d', 'wb-gamification' ), $row['giver_id'] ) ); ?></td>
 											<td><?php echo esc_html( $row['receiver_name'] ? $row['receiver_name'] : sprintf( /* translators: %d: user ID */ __( 'User #%d', 'wb-gamification' ), $row['receiver_id'] ) ); ?></td>
 											<td class="wb-gam-kudos-table__message"><?php echo esc_html( $row['message'] ? $row['message'] : '-' ); ?></td>
-											<td class="wb-gam-kudos-table__date"><?php echo esc_html( get_date_from_gmt( (string) $row['created_at'], get_option( 'date_format' ) . ' ' . get_option( 'time_format' ) ) ); ?></td>
+											<td class="wb-gam-kudos-table__date"><?php echo esc_html( \WBGam\Engine\Clock::date_label( (string) $row['created_at'], '-' ) ); ?></td>
 											<td class="wb-gam-kudos-table__status">
 												<?php if ( $row['revoked'] ) : ?>
 													<span class="wbgam-badge wbgam-badge--danger"><?php esc_html_e( 'Revoked', 'wb-gamification' ); ?></span>

@@ -114,6 +114,9 @@ final class DbUpgrader {
 		self::ensure_leaderboard_cache_prev_rank_column();
 		self::ensure_user_totals_table();
 		self::ensure_earned_points();
+		self::ensure_earned_floor();
+		self::ensure_ledger_keep_default();
+		self::ensure_member_timezone_column();
 		self::ensure_point_type_singular();
 		self::ensure_leaderboard_cache_unique_key();
 		self::ensure_submissions_table();
@@ -132,6 +135,111 @@ final class DbUpgrader {
 		self::ensure_badge_rule_groups();
 		self::ensure_engine_badges_become_rules();
 		UtcStorageMigration::boot();
+	}
+
+	/**
+	 * Return an accidental "keep 6 months" retention to the keep-everything default (1.7.2).
+	 *
+	 * Until 1.7.2 the Points settings form re-saved the value it displayed (6) every time an owner saved
+	 * the tab, so a stored 6 is almost never a choice the owner made. Left alone it keeps deleting the
+	 * member-facing history (list, recap, heatmap) the owner never asked to lose. Exactly 6 is reset;
+	 * every other number is a deliberate choice and stays. Runs once, so an owner who later picks 6 on
+	 * purpose keeps it. The worst case of resetting is more storage, never lost data.
+	 *
+	 * @since 1.7.2
+	 */
+	private static function ensure_ledger_keep_default(): void {
+		$flag_key = 'wb_gam_feature_ledger_keep_v1';
+		if ( get_option( $flag_key ) ) {
+			return;
+		}
+
+		if ( 6 === (int) get_option( 'wb_gam_log_retention_months', 0 ) ) {
+			delete_option( 'wb_gam_log_retention_months' );
+		}
+
+		update_option( $flag_key, gmdate( 'Y-m-d H:i:s' ), false );
+	}
+
+	/**
+	 * Add `wb_gam_member_prefs.timezone`: the zone a member chose to see times in (1.7.2).
+	 *
+	 * Empty follows the site. One column on the table that already holds the member's other
+	 * choices, so there is no new table and no extra read on a profile page.
+	 *
+	 * @since 1.7.2
+	 */
+	private static function ensure_member_timezone_column(): void {
+		global $wpdb;
+		$flag_key = 'wb_gam_feature_member_timezone_v1';
+		if ( get_option( $flag_key ) ) {
+			return;
+		}
+		$table = $wpdb->prefix . 'wb_gam_member_prefs';
+		$cols  = (array) $wpdb->get_col( "SHOW COLUMNS FROM `{$table}`", 0 );
+		if ( ! $cols ) {
+			return; // Table missing: Installer creates it with the column.
+		}
+		if ( ! in_array( 'timezone', $cols, true ) ) {
+			$wpdb->query( "ALTER TABLE `{$table}` ADD COLUMN `timezone` VARCHAR(64) NOT NULL DEFAULT '' AFTER `notification_mode`" );
+			$cols = (array) $wpdb->get_col( "SHOW COLUMNS FROM `{$table}`", 0 );
+		}
+		// Remembered only once the column is really there, so a failed ALTER is retried, not forgotten.
+		if ( in_array( 'timezone', $cols, true ) ) {
+			update_option( $flag_key, gmdate( 'Y-m-d H:i:s' ), false );
+		}
+	}
+
+	/**
+	 * Lift `earned` to `total` where the 1.6.5 backfill left it lower (1.7.2).
+	 *
+	 * `ensure_earned_points()` built `earned` from the ledger, but the points pruner had already deleted
+	 * the older rows on sites that kept the 6-month default, so those members held a balance and an
+	 * `earned` of zero. Levels and the all-time board read `earned`, so they sat at the lowest level and
+	 * off the board. `total = earned - spent`, so `earned >= total` always: lifting `earned` to `total`
+	 * is a lower bound. It can never credit more than the member earned, and it never lowers anything.
+	 *
+	 * Bounded: it walks the primary key in ranges of at most 5000 rows, so each statement reads only its own
+	 * slice and the whole pass is linear in the table. A lock option keeps concurrent requests from each
+	 * running it, and the done flag makes it run once.
+	 *
+	 * @since 1.7.2
+	 */
+	private static function ensure_earned_floor(): void {
+		$flag_key = 'wb_gam_feature_earned_floor_v1';
+		if ( get_option( $flag_key ) ) {
+			return;
+		}
+
+		// One request does the work. add_option() is atomic; a lock older than 10 minutes belonged to a
+		// request that died, so it is taken over.
+		$lock_key = 'wb_gam_earned_floor_lock';
+		if ( ! add_option( $lock_key, time(), '', false ) ) {
+			if ( ( time() - (int) get_option( $lock_key ) ) < 10 * MINUTE_IN_SECONDS ) {
+				return;
+			}
+			update_option( $lock_key, time(), false );
+		}
+
+		global $wpdb;
+		$totals = $wpdb->prefix . 'wb_gam_user_totals';
+
+		// Walk the primary key in ranges of at most 5000 rows. An unbounded `WHERE earned < total ... LIMIT`
+		// has no index to use, so every chunk rescanned the table from the start (quadratic on a big site).
+		$cursor = 0;
+		do {
+			// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.InterpolatedNotPrepared
+			$upper = (int) $wpdb->get_var( $wpdb->prepare( "SELECT MAX(user_id) FROM ( SELECT user_id FROM `{$totals}` WHERE user_id > %d ORDER BY user_id LIMIT %d ) r", $cursor, 5000 ) );
+			if ( $upper <= $cursor ) {
+				break;
+			}
+			// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.InterpolatedNotPrepared
+			$wpdb->query( $wpdb->prepare( "UPDATE `{$totals}` SET earned = total WHERE user_id > %d AND user_id <= %d AND earned < total", $cursor, $upper ) );
+			$cursor = $upper;
+		} while ( true );
+
+		update_option( $flag_key, gmdate( 'Y-m-d H:i:s' ), false );
+		delete_option( $lock_key );
 	}
 
 	/**
@@ -387,14 +495,18 @@ final class DbUpgrader {
 		// calling a method that does not exist would fatal HERE, inside a migration, on activation,
 		// on every site. That is the same class of bug as the setup wizard's Log::warning() call
 		// that resolved to a non-existent WBGam\Admin\Log: the guard crashes at the moment it fires.
-		Log::debug(
-			'badge-rule-migration: complete',
-			array(
-				'migrated' => $migrated,
-				'skipped'  => $skipped,
-				'total'    => count( (array) $rows ),
-			)
-		);
+		// Only when it did something: a fresh install migrates nothing, and a line saying so on every
+		// site's debug log is noise.
+		if ( $migrated > 0 || $skipped > 0 ) {
+			Log::debug(
+				'badge-rule-migration: complete',
+				array(
+					'migrated' => $migrated,
+					'skipped'  => $skipped,
+					'total'    => count( (array) $rows ),
+				)
+			);
+		}
 
 		update_option( 'wb_gam_feature_badge_rule_groups_v1', 1, false );
 	}

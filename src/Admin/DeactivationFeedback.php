@@ -75,10 +75,12 @@ final class DeactivationFeedback {
 			return;
 		}
 
+		// The admin accent, so this dialog's button matches the plugin's own screens.
+		wp_register_style( 'wb-gam-deactivation-tokens', plugins_url( 'assets/css/admin/tokens.css', WB_GAM_FILE ), array( 'wb-gam-tokens' ), WB_GAM_VERSION );
 		wp_enqueue_style(
 			'wb-gam-deactivation-feedback',
 			plugins_url( 'assets/css/admin/deactivation-feedback.css', WB_GAM_FILE ),
-			array( 'wb-gam-popups' ),
+			array( 'wb-gam-popups', 'wb-gam-deactivation-tokens' ),
 			WB_GAM_VERSION
 		);
 		// Depends on the shared dialog utility -- focus return, ESC, backdrop, all of it in one place.

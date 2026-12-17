@@ -106,7 +106,7 @@ final class Capabilities {
 		return array(
 			'wb_gam_award_manual'          => array(
 				'label' => __( 'Award & revoke points', 'wb-gamification' ),
-				'desc'  => __( 'Manually give or remove members\' points.', 'wb-gamification' ),
+				'desc'  => __( 'Manually give or remove members\' points, and import points history.', 'wb-gamification' ),
 			),
 			'wb_gam_manage_members'        => array(
 				'label' => __( 'Manage members', 'wb-gamification' ),

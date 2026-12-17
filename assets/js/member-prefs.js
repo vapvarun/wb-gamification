@@ -1,7 +1,7 @@
 /**
  * Member preferences - the member's own choices on their profile.
  *
- * Each checkbox saves on change to `wb-gamification/v1/members/{id}/preferences`.
+ * Each checkbox, and the time-zone select, saves on change to `wb-gamification/v1/members/{id}/preferences`.
  * Two checkboxes are worded positively, so they send the inverse of the stored
  * flag: "Show me on leaderboards" stores leaderboard_opt_out, and
  * "Email me about my rewards" stores notification_mode smart/none.
@@ -13,7 +13,9 @@
 
 	function payload( input ) {
 		const body = {};
-		if ( 'leaderboard_opt_out' === input.name ) {
+		if ( 'timezone' === input.name ) {
+			body.timezone = input.value;
+		} else if ( 'leaderboard_opt_out' === input.name ) {
 			body.leaderboard_opt_out = ! input.checked;
 		} else if ( 'notification_mode' === input.name ) {
 			body.notification_mode = input.checked ? 'smart' : 'none';
@@ -28,8 +30,17 @@
 
 		root.addEventListener( 'change', function ( e ) {
 			const input = e.target;
-			if ( ! input || 'checkbox' !== input.type ) {
+			const isZone = input && 'timezone' === input.name;
+			if ( ! input || ( 'checkbox' !== input.type && ! isZone ) ) {
 				return;
+			}
+			const previous = isZone ? input.getAttribute( 'data-saved-value' ) || '' : '';
+			function revert() {
+				if ( isZone ) {
+					input.value = previous;
+				} else {
+					input.checked = ! input.checked;
+				}
 			}
 			input.disabled = true;
 			window.wbGam
@@ -40,14 +51,16 @@
 				} )
 				.then( function ( result ) {
 					if ( ! result.ok ) {
-						input.checked = ! input.checked;
+						revert();
+					} else if ( isZone ) {
+						input.setAttribute( 'data-saved-value', input.value );
 					}
 					status.textContent = root.getAttribute(
 						result.ok ? 'data-saved' : 'data-error'
 					);
 				} )
 				.catch( function () {
-					input.checked = ! input.checked;
+					revert();
 					status.textContent = root.getAttribute( 'data-error' );
 				} )
 				.finally( function () {

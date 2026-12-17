@@ -268,7 +268,7 @@ final class WebhooksAdminPage {
 				</div>
 				<div class="wbgam-card-body">
 					<?php if ( empty( $webhooks ) ) : ?>
-						<p class="wbgam-text-muted"><?php esc_html_e( 'No webhooks configured yet. Add one above.', 'wb-gamification' ); ?></p>
+						<div class="wbgam-empty"><p><?php esc_html_e( 'No webhooks configured yet. Add one above.', 'wb-gamification' ); ?></p></div>
 					<?php else : ?>
 						<div class="wbgam-table-scroll">
 							<table class="wbgam-table">
@@ -300,7 +300,7 @@ final class WebhooksAdminPage {
 													<span class="wbgam-pill wbgam-pill--inactive"><?php esc_html_e( 'Paused', 'wb-gamification' ); ?></span>
 												<?php endif; ?>
 											</td>
-											<td><?php echo esc_html( get_date_from_gmt( (string) $hook['created_at'], get_option( 'date_format' ) . ' ' . get_option( 'time_format' ) ) ); ?></td>
+											<td><?php echo esc_html( \WBGam\Engine\Clock::date_label( (string) $hook['created_at'], '-' ) ); ?></td>
 											<td>
 												<button
 													type="button"

@@ -340,6 +340,80 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/members/me/toasts/preview": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Create members */
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description Successful response */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/members/me/toasts/ack": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Create members */
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: {
+                content: {
+                    "application/json": {
+                        id: number;
+                    };
+                };
+            };
+            responses: {
+                /** @description Successful response */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/members/{id}/preferences": {
         parameters: {
             query?: never;
@@ -385,6 +459,8 @@ export interface paths {
                         show_rank?: boolean;
                         leaderboard_opt_out?: boolean;
                         notification_mode?: string;
+                        /** @description Zone the member sees times in (e.g. Asia/Kolkata, +05:30); empty follows the site. */
+                        timezone?: string;
                     };
                 };
             };
@@ -1652,6 +1728,9 @@ export interface paths {
                         daily_cap?: number;
                         weekly_cap?: number;
                         enabled?: boolean;
+                        points?: number;
+                        /** @description Point type slug this action pays in. Empty clears the choice (the manifest or the default type applies). */
+                        point_type?: string;
                         /** @description Whether members may claim this action through Submit Achievement. Off until the owner turns it on (or the manifest says so). */
                         submittable?: boolean;
                     };
@@ -1685,6 +1764,9 @@ export interface paths {
                         daily_cap?: number;
                         weekly_cap?: number;
                         enabled?: boolean;
+                        points?: number;
+                        /** @description Point type slug this action pays in. Empty clears the choice (the manifest or the default type applies). */
+                        point_type?: string;
                         /** @description Whether members may claim this action through Submit Achievement. Off until the owner turns it on (or the manifest says so). */
                         submittable?: boolean;
                     };
@@ -4504,6 +4586,48 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/tools/launch": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Create tools */
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: {
+                content: {
+                    "application/json": {
+                        live: boolean;
+                        /** @description Clear test points and achievements first (the same as Reset member progress). */
+                        reset?: boolean;
+                    };
+                };
+            };
+            responses: {
+                /** @description Successful response */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/tools/retry-side-effect/{id}": {
         parameters: {
             query?: never;
@@ -4634,6 +4758,42 @@ export interface paths {
             };
         };
         delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/submissions/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        /** Delete submissions */
+        delete: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    id: string;
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description Successful response */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
+                };
+            };
+        };
         options?: never;
         head?: never;
         patch?: never;

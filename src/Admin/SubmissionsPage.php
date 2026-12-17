@@ -89,7 +89,7 @@ final class SubmissionsPage {
 			<hr class="wp-header-end" />
 			<header class="wbgam-page-header">
 				<div class="wbgam-page-header__main">
-					<h1 class="wbgam-page-header__title"><?php esc_html_e( 'Submission Queue', 'wb-gamification' ); ?></h1>
+					<h1 class="wbgam-page-header__title"><?php esc_html_e( 'Submissions', 'wb-gamification' ); ?></h1>
 					<p class="wbgam-page-header__desc">
 						<?php
 						printf(
@@ -244,7 +244,7 @@ final class SubmissionsPage {
 												</a>
 											<?php endif; ?>
 										</td>
-										<td><?php echo esc_html( wp_date( get_option( 'date_format' ), strtotime( (string) $row['created_at'] . ' UTC' ) ) ); ?></td>
+										<td><?php echo esc_html( \WBGam\Engine\Clock::date_label( (string) $row['created_at'], '-', (string) get_option( 'date_format' ) ) ); ?></td>
 										<td>
 											<button type="button" class="wbgam-btn wbgam-btn--sm" data-wb-gam-submission-approve>
 												<?php esc_html_e( 'Approve', 'wb-gamification' ); ?>

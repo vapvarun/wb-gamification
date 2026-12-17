@@ -232,6 +232,7 @@ BlockHooks::before( 'streak', $wb_gam_attrs );
 				$wb_gam_pts   = (int) ( $wb_gam_heatmap[ $wb_gam_date ] ?? 0 );
 				$wb_gam_level = $wb_gam_pts > 0 ? (int) ceil( ( $wb_gam_pts / $wb_gam_max_pts ) * 4 ) : 0;
 
+				// @clock-ok: a site-calendar day bucket, not a stored UTC moment.
 				// time-ok: a site-calendar day of the heatmap, not a moment; it stays in the site zone.
 				$wb_gam_formatted_date = wp_date( _x( 'M j', 'short date format: month and day', 'wb-gamification' ), $wb_gam_day->getTimestamp() );
 				$wb_gam_title          = $wb_gam_pts > 0

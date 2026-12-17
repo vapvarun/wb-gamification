@@ -228,6 +228,7 @@ BlockHooks::before( 'year-recap', $wb_gam_attrs );
 				<?php
 				$wb_gam_week_start = (string) ( $wb_gam_recap['peak_week']['week_start'] ?? '' );
 				if ( '' !== $wb_gam_week_start ) {
+					// @clock-ok: week_start is a site-calendar date key, not a UTC moment.
 					/* translators: %s: the date the week starts on, in the site's date format, e.g. "9 November 2026". */
 					printf( esc_html__( 'Week of %s', 'wb-gamification' ), esc_html( wp_date( (string) get_option( 'date_format' ), ( new \DateTimeImmutable( $wb_gam_week_start, wp_timezone() ) )->getTimestamp() ) ) );
 				} else {
@@ -277,7 +278,7 @@ BlockHooks::before( 'year-recap', $wb_gam_attrs );
 			</h3>
 			<div class="wb-gam-recap__badges-list">
 				<?php foreach ( $wb_gam_recap['badges_earned']['badges'] as $wb_gam_badge ) : ?>
-					<span class="wb-gam-recap__badge-pill" title="<?php echo esc_attr( empty( $wb_gam_badge['earned_at'] ) ? '' : get_date_from_gmt( (string) $wb_gam_badge['earned_at'], get_option( 'date_format' ) ) ); ?>">
+					<span class="wb-gam-recap__badge-pill" title="<?php echo esc_attr( empty( $wb_gam_badge['earned_at'] ) ? '' : \WBGam\Engine\Clock::date_label( (string) $wb_gam_badge['earned_at'], '', (string) get_option( 'date_format' ) ) ); ?>">
 						<?php echo esc_html( (string) ( $wb_gam_badge['name'] ?? '' ) ); ?>
 					</span>
 				<?php endforeach; ?>

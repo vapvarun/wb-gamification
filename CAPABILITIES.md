@@ -1,13 +1,13 @@
 # WB Gamification — Capabilities
 
 What this plugin actually does for a site owner, in their language. The manifest
-(`audit/manifest.json`) lists 76 REST endpoints, 26 tables and 142 hooks; it never says what
+(`audit/manifest.json`) lists 83 REST endpoints, 26 tables and 202 hooks; it never says what
 they add up to. This file does.
 
 **Trust order:** `audit/manifest.summary.json` (code-verified state) > this file > code.
 Anything else (dated snapshots, plan docs) is history — verify before trusting.
 
-**Last verified against code: 2026-07-12 (branch `1.6.4`).**
+**Last verified against code: 2026-12-16 (branch `1.7.2`).** Rows added for 1.7.1 and 1.7.2 are under "Since 1.7".
 Status: `YES` shipped & code-verified · `PARTIAL` works with a named limit · `PLANNED` unbuilt · `NO` absent.
 
 ---
@@ -84,7 +84,7 @@ Status: `YES` shipped & code-verified · `PARTIAL` works with a named limit · `
 |---|---|---|
 | Reward activity from other plugins? | YES, with an honest caveat | **22 integration manifests / 127 triggers** — but the reachable number depends on the owner's stack, and quoting 127 flat is misleading:<br>• **8** on a vanilla WordPress site<br>• **50** with WooCommerce + LearnDash + BuddyPress<br>• **127** on the full Wbcom suite (**77 of the 127 require another Wbcom plugin**)<br>Third-party: BuddyPress, bbPress, WooCommerce, LearnDash, LifterLMS, MemberPress, GiveWP, The Events Calendar. Wbcom: BuddyNext, Jetonomy, Learnomy, Listora, Eventonomy, WPMediaVerse, WP Career Board, WP Sell Services. (ActivityPub and GraphQL are adapters and award no points — they are not integrations in this sense.) |
 | Push events out to another system? | YES | Outbound webhooks with retry/backoff (`wb_gam_webhooks`, `wb_gam_webhook_retry`) |
-| Be driven from an external app? | YES | 76 REST endpoints + API keys (`wb_gam_api_keys`) + `openapi.json` export |
+| Be driven from an external app? | YES | 83 REST endpoints + API keys (`wb_gam_api_keys`) + `openapi.json` export |
 | Tell an API caller *why* an award didn't land? | YES | **1.6.4.** `POST /events` returns `{skipped: {reason, message, context}}` alongside `processed: false` |
 | Import from BadgeOS? | YES | Import admin page + `BadgeOSImporter` |
 
@@ -97,3 +97,20 @@ Status: `YES` shipped & code-verified · `PARTIAL` works with a named limit · `
 | Skip/cap feedback is API-only | Deliberate. There is no setting to show members "you hit your daily limit" — the mechanism was removed in 1.6.4, not defaulted off. Owners who want to count skips can hook `wb_gam_award_skipped`. |
 | SSE is not the default transport | SSE pins a PHP worker per connection; the default is WP Heartbeat. Owners opt in via `wb_gam_realtime_transport`. |
 | Not release-ready by the strict QA gate | `wppqa` reports a11y (18) and admin-eval (28) failures. All 5 HIGH *security* findings are in bundled third-party libs, not our code. See `audit/wppqa-baseline-2026-07-12/SUMMARY.md`. |
+
+---
+
+## Since 1.7
+
+| Can it… | Status | How |
+|---|---|---|
+| Let AI tools and automation run its actions? | YES (1.7.2) | 38 abilities on the WordPress Abilities API (WP 6.9+), one HTTP method each; `docs/website/developer-guide/220-abilities.md` |
+| Keep a balance when old history is pruned? | YES (1.7.2) | `wb_gam_user_totals` holds the balance; pruning is off by default and keeps rows that still count |
+| Show times in each member's own zone? | YES (1.7.2) | Profile choice "Show times in"; `wb_gam_display_timezone`. Leaderboard periods and daily limits follow the site |
+| Run weekly jobs on the site's clock? | YES (1.7.2) | `WeeklySchedule`; `wb_gam_weekly_job_slot` |
+| Limit what an API key can reach? | YES (1.7.2) | Only `wb-gamification/v1`, header `X-WB-Gam-Key`; importing needs `wb_gam_award_manual` |
+| Export settings without leaking the licence key? | YES (1.7.2) | `SettingsIO` leaves out secrets and per-site records |
+| Keep an excluded member off every ranking? | YES (1.7.1) | Leaderboard, rank, cohort leagues and awards |
+| Take back MediaVerse challenge points when an entry is withdrawn? | YES (1.7.2) | Follows the photo's live entries, including restore from Trash |
+| Manage it from a phone or tablet? | YES (1.7.2) | Admin lists stack into cards when they do not fit; the side menu closes behind a Menu button |
+

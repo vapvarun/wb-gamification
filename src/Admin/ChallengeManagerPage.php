@@ -159,7 +159,7 @@ final class ChallengeManagerPage {
 			<hr class="wp-header-end" />
 			<header class="wbgam-page-header">
 				<div class="wbgam-page-header__main">
-					<h1 class="wbgam-page-header__title"><?php esc_html_e( 'Challenge Manager', 'wb-gamification' ); ?></h1>
+					<h1 class="wbgam-page-header__title"><?php esc_html_e( 'Challenges', 'wb-gamification' ); ?></h1>
 					<p class="wbgam-page-header__desc"><?php esc_html_e( 'Create challenges to engage your community. Set an action, target, and bonus points.', 'wb-gamification' ); ?></p>
 				</div>
 			</header>
@@ -314,8 +314,8 @@ final class ChallengeManagerPage {
 									<td>
 										<?php
 										// Stored in UTC; show the owner's site date.
-										$start = ! empty( $c['starts_at'] ) ? get_date_from_gmt( $c['starts_at'], 'Y-m-d' ) : '-';
-										$end   = ! empty( $c['ends_at'] ) ? get_date_from_gmt( $c['ends_at'], 'Y-m-d' ) : '-';
+										$start = \WBGam\Engine\Clock::site_label( (string) ( $c['starts_at'] ?? '' ), '-', 'Y-m-d' );
+										$end   = \WBGam\Engine\Clock::site_label( (string) ( $c['ends_at'] ?? '' ), '-', 'Y-m-d' );
 										echo esc_html( $start . ' → ' . $end );
 										?>
 									</td>

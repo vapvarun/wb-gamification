@@ -76,7 +76,7 @@ class RecapController extends WP_REST_Controller {
 						),
 						'year' => array(
 							'type'              => 'integer',
-							'default'           => 0,
+							// No default: WordPress validates it, and 0 is under the minimum.
 							'minimum'           => 2020,
 							'maximum'           => 2099,
 							'sanitize_callback' => 'absint',

@@ -103,7 +103,17 @@ test( 'the welcome toast still names the badges earned with the first points', (
 	const o = p.drawn[ 0 ].o;
 	assert.strictEqual( p.drawn.length, 1 );
 	assert.strictEqual( o.title, '+10 Points and 2 new badges', 'the badges are not dropped on a welcome (card 10572469088)' );
-	assert.strictEqual( o.body, 'Welcome aboard! Your first points.' );
+	assert.strictEqual( o.body, 'Welcome aboard! Your first points. Newcomer, First Login', 'the welcome body names the badges, as readme.txt says (card 10575002071)' );
+} );
+
+test( 'the welcome toast without badges keeps the plain welcome line', () => {
+	const p = page();
+	p.send( [
+		pts( 10, 'Join the site' ),
+		{ _id: ++id, type: 'welcome', message: 'Welcome aboard!', detail: 'Your first points.', url: '/gamification/', url_label: 'See progress' },
+	] );
+	p.tick( 1500 );
+	assert.strictEqual( p.drawn[ 0 ].o.body, 'Welcome aboard! Your first points.' );
 } );
 
 test( 'a level-up is not a toast, and approvals are not merged', () => {

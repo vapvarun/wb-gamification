@@ -62,6 +62,9 @@ class BadgeShowcaseRenderTest extends TestCase {
 				'rest_url'            => static fn ( $p = '' ) => 'https://example.test/wp-json/' . ltrim( (string) $p, '/' ),
 				'number_format_i18n'  => static fn ( $v ) => number_format( (float) $v ),
 				'wp_date'             => static fn () => 'Jan 1, 2026',
+				'wp_timezone'         => static fn () => new \DateTimeZone( 'UTC' ),
+				'get_option'          => static fn ( $k, $d = false ) => $d,
+				'get_current_user_id' => static fn () => 0,
 				'human_time_diff'     => static fn () => '1 day',
 				'wp_enqueue_style'    => static fn () => null,
 				'wp_cache_get'        => static fn () => false,
@@ -85,6 +88,9 @@ class BadgeShowcaseRenderTest extends TestCase {
 			public string $prefix = 'wp_';
 			public function get_results( $sql = '', $type = null ): array {
 				return array();
+			}
+			public function get_row( $sql = '', $type = null ) {
+				return null;
 			}
 			public function get_var( $sql = '' ) {
 				return null;

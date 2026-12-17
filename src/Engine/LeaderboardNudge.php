@@ -50,7 +50,6 @@ final class LeaderboardNudge {
 	const CRON_HOOK      = 'wb_gam_weekly_nudge';
 	const AS_SINGLE_HOOK = 'wb_gam_nudge_single_user';
 	const AS_PAGE_HOOK   = 'wb_gam_nudge_page';
-	const CRON_RECUR     = 'weekly';
 
 	/**
 	 * Members queued per page of the weekly run.
@@ -82,20 +81,14 @@ final class LeaderboardNudge {
 	 * to call on every init.
 	 */
 	public static function maybe_schedule(): void {
-		if ( ! wp_next_scheduled( self::CRON_HOOK ) ) {
-			// Schedule for next Monday at 08:00 UTC.
-			$next_monday = strtotime( 'next monday 08:00 UTC' );
-			wp_schedule_event( $next_monday, self::CRON_RECUR, self::CRON_HOOK );
-		}
+		WeeklySchedule::ensure( self::CRON_HOOK ); // Monday 08:00 on the site clock.
 	}
 
 	/**
 	 * Schedule the weekly nudge cron on plugin activation.
 	 */
 	public static function activate(): void {
-		if ( ! wp_next_scheduled( self::CRON_HOOK ) ) {
-			wp_schedule_event( strtotime( 'next monday 08:00 UTC' ), self::CRON_RECUR, self::CRON_HOOK );
-		}
+		WeeklySchedule::ensure( self::CRON_HOOK );
 	}
 
 	/**
@@ -223,7 +216,7 @@ final class LeaderboardNudge {
 			// observed at 48k+ jobs/day on long-lived sites.
 			if (
 				function_exists( 'as_has_scheduled_action' )
-				&& as_has_scheduled_action( self::AS_SINGLE_HOOK, array( $uid ), 'wb-gamification-nudge' )
+				&& as_has_scheduled_action( self::AS_SINGLE_HOOK, array( $uid ) )
 			) {
 				continue;
 			}
@@ -231,7 +224,7 @@ final class LeaderboardNudge {
 			as_enqueue_async_action(
 				self::AS_SINGLE_HOOK,
 				array( $uid ),
-				'wb-gamification-nudge'
+				SchedulingContext::GROUP
 			);
 		}
 
@@ -254,7 +247,7 @@ final class LeaderboardNudge {
 				'cursor'     => $last,
 				'week_start' => $week_start,
 			),
-			'wb-gamification-nudge'
+			SchedulingContext::GROUP
 		);
 
 		// Keep the dispatch window open for as long as the chain is running.
@@ -285,6 +278,9 @@ final class LeaderboardNudge {
 	 * @param int $user_id User to nudge.
 	 */
 	public static function send_nudge( int $user_id ): void {
+		if ( ! Launch::is_live() ) {
+			return;
+		}
 		// Re-entrancy guard. The cron hook (CRON_HOOK = wb_gam_weekly_nudge)
 		// and the post-send extension hook used to share a name, so every
 		// completed nudge re-ran the batch dispatcher and spawned a fresh

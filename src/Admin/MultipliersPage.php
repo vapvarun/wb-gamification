@@ -57,8 +57,8 @@ final class MultipliersPage {
 	public static function register_page(): void {
 		add_submenu_page(
 			'wb-gamification',
-			__( 'Point Multipliers', 'wb-gamification' ),
-			__( 'Point Multipliers', 'wb-gamification' ),
+			__( 'Multipliers', 'wb-gamification' ),
+			__( 'Multipliers', 'wb-gamification' ),
 			'wb_gam_manage_rules',
 			self::SLUG,
 			array( __CLASS__, 'render_page' )
@@ -145,7 +145,7 @@ final class MultipliersPage {
 			<hr class="wp-header-end" />
 			<header class="wbgam-page-header">
 				<div class="wbgam-page-header__main">
-					<h1 class="wbgam-page-header__title"><?php esc_html_e( 'Point Multipliers', 'wb-gamification' ); ?></h1>
+					<h1 class="wbgam-page-header__title"><?php esc_html_e( 'Multipliers', 'wb-gamification' ); ?></h1>
 					<p class="wbgam-page-header__desc"><?php esc_html_e( 'Multiply the points earned for an action. A multiplier applies to every member and takes effect immediately, so a 2x rule doubles what everyone earns.', 'wb-gamification' ); ?></p>
 				</div>
 			</header>

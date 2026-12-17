@@ -103,8 +103,8 @@ final class ApiKeysPage {
 	public static function register_page(): void {
 		add_submenu_page(
 			'wb-gamification',
-			__( 'API Keys', 'wb-gamification' ),
-			__( 'API Keys', 'wb-gamification' ),
+			__( 'API keys', 'wb-gamification' ),
+			__( 'API keys', 'wb-gamification' ),
 			'manage_options',
 			'wb-gam-api-keys',
 			array( __CLASS__, 'render_page' )
@@ -123,7 +123,7 @@ final class ApiKeysPage {
 			<hr class="wp-header-end" />
 			<header class="wbgam-page-header">
 				<div class="wbgam-page-header__main">
-					<h1 class="wbgam-page-header__title"><?php esc_html_e( 'API Keys', 'wb-gamification' ); ?></h1>
+					<h1 class="wbgam-page-header__title"><?php esc_html_e( 'API keys', 'wb-gamification' ); ?></h1>
 					<p class="wbgam-page-header__desc"><?php esc_html_e( 'Generate API keys for remote sites to connect to this gamification center. Keys authenticate via the X-WB-Gam-Key header.', 'wb-gamification' ); ?></p>
 				</div>
 			</header>
@@ -235,8 +235,8 @@ final class ApiKeysPage {
 										<td><strong><?php echo esc_html( $row['label'] ); ?></strong></td>
 										<td><code><?php echo esc_html( '' !== $row['site_id'] ? $row['site_id'] : '-' ); ?></code></td>
 										<td><code><?php echo esc_html( $preview ); ?></code></td>
-										<td><?php echo esc_html( get_date_from_gmt( (string) $row['created_at'], get_option( 'date_format' ) . ' ' . get_option( 'time_format' ) ) ); ?></td>
-										<td><?php echo esc_html( $row['last_used'] ? get_date_from_gmt( (string) $row['last_used'], get_option( 'date_format' ) . ' ' . get_option( 'time_format' ) ) : '-' ); ?></td>
+										<td><?php echo esc_html( \WBGam\Engine\Clock::date_label( (string) $row['created_at'], '-' ) ); ?></td>
+										<td><?php echo esc_html( \WBGam\Engine\Clock::date_label( (string) ( $row['last_used'] ?? '' ), '-' ) ); ?></td>
 										<td>
 											<?php if ( 1 === (int) $row['is_active'] ) : ?>
 												<span class="wbgam-pill wbgam-pill--active"><?php esc_html_e( 'Active', 'wb-gamification' ); ?></span>

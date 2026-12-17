@@ -58,6 +58,7 @@ final class FeatureFlags {
 		'ChallengeEngine',
 		'KudosEngine',
 		'LogPruner',
+		'WeeklySchedule',
 		'PointsExpiry',
 		'ActionSchedulerCleaner',
 		'RankAutomation',

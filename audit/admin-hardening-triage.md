@@ -63,7 +63,7 @@ Every other admin screen writes through REST (`admin-rest-form.js`, `X-WP-Nonce`
 | `/wb-gamification/v1/challenges/(?P<id>[\d]+)` | POST,PUT,PATCH | `ChallengesController::admin_check` | refused | refused |
 | `/wb-gamification/v1/challenges/(?P<id>[\d]+)` | DELETE | `ChallengesController::admin_check` | refused | refused |
 | `/wb-gamification/v1/events` | POST | `EventsController::manage_members_permissions_check` | refused | refused |
-| `/wb-gamification/v1/events/import` | POST | `EventsController::manage_members_permissions_check` | refused | refused |
+| `/wb-gamification/v1/events/import` | POST | `EventsController::import_permissions_check` | refused | refused |
 | `/wb-gamification/v1/import/(?P<source>[a-z]+)` | POST | `ImportController::permissions` | refused | refused |
 | `/wb-gamification/v1/webhooks` | POST | `WebhooksController::admin_check` | refused | refused |
 | `/wb-gamification/v1/webhooks/(?P<id>[\d]+)` | POST,PUT,PATCH | `WebhooksController::admin_check` | refused | refused |

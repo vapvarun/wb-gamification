@@ -413,7 +413,8 @@ final class RecapEngine {
 	public static function forget_kudos( int $kudos_id, int $giver_id, int $receiver_id ): void {
 		global $wpdb;
 		$created = (string) $wpdb->get_var( $wpdb->prepare( "SELECT created_at FROM {$wpdb->prefix}wb_gam_kudos WHERE id = %d", $kudos_id ) );
-		$year    = '' !== $created ? (int) get_date_from_gmt( $created, 'Y' ) : (int) wp_date( 'Y' );
+		// @clock-ok: the site-calendar year a member joined, converted from the stored UTC moment.
+		$year = '' !== $created ? (int) get_date_from_gmt( $created, 'Y' ) : (int) wp_date( 'Y' );
 		foreach ( array( $giver_id, $receiver_id ) as $user_id ) {
 			wp_cache_delete( "wb_gam_recap_{$user_id}_{$year}", self::CACHE_GROUP );
 		}

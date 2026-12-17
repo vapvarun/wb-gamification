@@ -30,6 +30,7 @@ class HoldToastsTest extends TestCase {
 		parent::setUp();
 		Monkey\setUp();
 		Functions\when( 'get_current_user_id' )->justReturn( 5 );
+		Functions\when( 'get_option' )->justReturn( '1' ); // Launch: live.
 	}
 
 	protected function tearDown(): void {

@@ -4,7 +4,7 @@ Tags: gamification, points, badges, leaderboard, buddypress
 Requires at least: 6.5
 Tested up to: 7.1
 Requires PHP: 8.1
-Stable tag: 1.7.1
+Stable tag: 1.7.2
 License: GPL-2.0+
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -21,7 +21,7 @@ The engine awards points automatically when members perform actions on your site
 * **Zero config** - Setup finds every plugin on your site with gamification actions. Pick the ones to reward, choose a pace, and launch.
 * **Universal** - Works with plain WordPress, BuddyPress, WooCommerce, LearnDash, bbPress and 18 more plugins. Auto-detects what you have installed.
 * **Scalable** - Async award pipeline, snapshot-cached leaderboards, object caching everywhere. Built for 100K+ members.
-* **API-first** - 83 REST endpoints, outbound webhooks, WP Abilities API. Mobile apps, headless frontends, and AI agents are first-class consumers. Admin UI is REST-driven internally - what the admin saves is what the API exposes (no parallel form-post surface).
+* **API-first** - 84 REST endpoints, outbound webhooks, WP Abilities API. Mobile apps, headless frontends, and AI agents are first-class consumers. Admin UI is REST-driven internally - what the admin saves is what the API exposes (no parallel form-post surface).
 * **No add-on model** - Every integration, every advanced engagement mechanic, every admin surface ships free. No paid extensions for BuddyPress support, cohort leagues, redemption store, or webhooks.
 
 = Core Features (Free) =
@@ -35,12 +35,12 @@ The engine awards points automatically when members perform actions on your site
 * **Peer Kudos** - Members recognize each other with kudos. Configurable daily limits and point awards for both sender and receiver.
 * **19 Gutenberg Blocks** - Leaderboard, member points, badge showcase, level progress, challenges, streak, top members, kudos feed, year recap, points history, earning guide, hub, redemption store, community challenges, cohort rank, daily bonus, give kudos, submit achievement, user status bar. Every block follows the Wbcom Block Quality Standard (apiVersion 3, per-side spacing × 3 breakpoints, hover/focus states, design tokens, per-instance scoped CSS).
 * **18 Shortcodes** - Every customer-facing block is also available as a shortcode for classic editor and page builders (Elementor, Beaver Builder, Bricks).
-* **REST API** - 83 endpoints across 28 controllers. Full CRUD for all resources. API key authentication for cross-site setups. Admin UI consumes the same REST API as 3rd-party integrations.
+* **REST API** - 84 endpoints across 28 controllers. Full CRUD for all resources. API key authentication for cross-site setups. Admin UI consumes the same REST API as 3rd-party integrations.
 * **BuddyPress Integration** - Profile rank display, activity feed events, member directory badges, notification bridge.
 * **Toast Notifications** - Real-time popups (bottom-center by default, placement set in Settings > Realtime) when members earn points, badges, or level up. 6 notification types with auto-dismiss. Promise-based confirm modals replace native browser dialogs (a11y-friendly).
 * **Analytics Dashboard** - 6 KPI cards, top actions, top earners, daily points sparkline. Period selector (7/30/90 days).
 * **WP-CLI Commands** - `points award`, `member status`, `actions list`, `logs prune`, `export user`, `qa seed_pages`, `doctor` readiness check, plus a release-zip builder.
-* **Developer Hooks** - 96 action hooks and 96 filter hooks for extending every write path. Every REST endpoint fires `before_*` filters (return WP_Error to abort) and `after_*` actions.
+* **Developer Hooks** - 98 action hooks and 105 filter hooks for extending every write path. Every REST endpoint fires `before_*` filters (return WP_Error to abort) and `after_*` actions.
 * **Cohort Leagues** - Duolingo-style weekly competitions with promotion/demotion percentages and per-cohort leaderboards.
 * **Community Challenges** - Team goals with global progress (Pokemon GO model). Members contribute to a shared counter; everyone earns when the target is hit.
 * **Redemption Store** - Members spend points on rewards. Built-in support for custom rewards (your hook), WooCommerce coupons, and Wbcom Credits SDK.
@@ -146,6 +146,36 @@ Daily caps, weekly caps and per-action cooldowns are enforced silently. A member
 Since 1.6.4 a badge is private until the member shares it, so links published before the upgrade stop resolving until the member presses Share on their badge board. That is what stops strangers enumerating badge pages by guessing IDs. If you deliberately run an open community and want the old links working again, `wp wb-gamification share grandfather` publishes every existing badge in one pass, and `wp wb-gamification share reset` makes them private again.
 
 == Changelog ==
+
+= 1.7.2 - December 2026 =
+
+A member's balance can no longer be lowered by pruning, times follow where each member is, and background work is lighter.
+
+* New      - A Live / Not live switch: new installs stay closed to members until you launch, while administrators test everything. Existing sites stay Live.
+* New      - One ability per action for badges, API keys, visibility and action settings, so AI tools can run each of them.
+* New      - Each member can choose the time zone their times are shown in (Profile, Show times in); the default stays your site's time zone.
+* New      - Weekly jobs (recap email, nudge, leagues, expiry and retention checks) run at your site's local time, and `wb_gam_weekly_job_slot` moves any of them.
+* New      - REST and webhook dates also come as an ISO 8601 field ending in Z (for example `created_at_iso`).
+* Improve  - A member's balance is kept apart from the points history, so pruning old history never lowers it or refuses a redemption.
+* Improve  - History pruning is off by default, and when you turn it on it keeps records that still count toward a badge or a once-only reward.
+* Improve  - A retention setting saved as exactly 6 months by an older settings form is reset once to keep everything; any other value is kept.
+* Improve  - Admin lists turn into labelled cards on phones and tablets instead of being cut off, with even button and field sizes, and the side menu closes behind a Menu button.
+* Improve  - Admin screens share one header, one button style, one accent colour, one table style and one place for Save.
+* Improve  - Every background job now runs in one Action Scheduler group.
+* Improve  - Challenge windows, the privacy export and badge images use your site's calendar; everything else follows the viewer's time zone.
+* Fix      - Levels and the all-time board now count members whose older history had already been pruned.
+* Fix      - Two spends by the same member at the same moment can no longer deadlock or be refused wrongly.
+* Fix      - AI tools could not run several abilities, including deleting a challenge, which now uses DELETE.
+* Fix      - Member profile and badge share pages now identify as your Hub page to page builders, themes and SEO plugins, and keep their own title and address.
+* Fix      - Deleting the plugin removes its queued background jobs.
+* Fix      - Importing settings keeps your own Hub page, and a yearly recap asked for without a year answers for last year.
+* Fix      - A browser app on another site can send the API key header.
+* Fix      - Deactivating the plugin no longer cancels queued points, webhooks or emails.
+* Fix      - Upgrading no longer starts weekly emails or leagues on sites that never had them, and never doubles or skips the week it lands in.
+* Security - API keys can only call this plugin's routes, are read from the `X-WB-Gam-Key` header only.
+* Security - The settings export no longer includes your licence key, and an import never overwrites it or other site-only records.
+* Security - Importing events needs the "award points manually" capability, and event metadata sent over REST can no longer set its own point value.
+* Dev      - New filters `wb_gam_display_timezone`, `wb_gam_weekly_job_slot` and `wb_gam_allow_query_api_key` (returns true to accept the old `?api_key=` URL form).
 
 = 1.7.1 - December 2026 =
 

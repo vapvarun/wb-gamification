@@ -48,3 +48,14 @@
 		gap: 0;
 	}
 }
+
+/* Both tab names stay readable on a phone, in every language. */
+@media (max-width: 782px) {
+	.wbgam-tabs.nav-tab-wrapper {
+		flex-wrap: wrap;
+	}
+
+	.wbgam-tabs .nav-tab {
+		white-space: normal;
+	}
+}

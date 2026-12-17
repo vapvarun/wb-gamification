@@ -331,21 +331,11 @@ final class PointTypeConversionService {
 			) {
 				global $wpdb;
 
-				// Lock the from-balance ledger rows.
-				$balance = (int) $wpdb->get_var(
-					$wpdb->prepare(
-						"SELECT COALESCE(SUM(points), 0) FROM {$wpdb->prefix}wb_gam_points
-						WHERE user_id = %d AND point_type = %s FOR UPDATE",
-						$user_id,
-						$from
-					)
-				);
-
-				// Lock the materialised user_totals rows for BOTH currencies.
-				// Without these locks, two concurrent conversions for the same
-				// user can both pass the balance check and both run UPSERT on
-				// user_totals, losing one update (read-modify-write race). Touch
-				// both currencies up-front so lock order is consistent.
+				// Both currencies need a balance row to lock, and the lock order must be the same for every
+				// conversion. Without a lock, two concurrent conversions for the same user can both pass the
+				// balance check and both run UPSERT on user_totals, losing one update (read-modify-write race).
+				PointsEngine::ensure_total_row( $user_id, $from );
+				PointsEngine::ensure_total_row( $user_id, $to );
 				$wpdb->get_var(
 					$wpdb->prepare(
 						"SELECT total FROM {$wpdb->prefix}wb_gam_user_totals
@@ -355,6 +345,9 @@ final class PointTypeConversionService {
 						$to
 					)
 				);
+
+				// The balance is user_totals, not the ledger: the ledger may be pruned.
+				$balance = PointsEngine::lock_balance( $user_id, $from );
 
 				if ( $balance < $debit_amount ) {
 					$fail         = 'insufficient';

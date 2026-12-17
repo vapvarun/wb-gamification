@@ -150,7 +150,7 @@ final class BadgeAdminPage {
 	public static function add_submenu(): void {
 		add_submenu_page(
 			'wb-gamification',
-			__( 'Badge Library', 'wb-gamification' ),
+			__( 'Badges', 'wb-gamification' ),
 			__( 'Badges', 'wb-gamification' ),
 			'wb_gam_manage_badges',
 			'wb-gamification-badges',
@@ -376,7 +376,7 @@ final class BadgeAdminPage {
 			<hr class="wp-header-end" />
 			<header class="wbgam-page-header">
 				<div class="wbgam-page-header__main">
-					<h1 class="wbgam-page-header__title"><?php esc_html_e( 'Badge Library', 'wb-gamification' ); ?></h1>
+					<h1 class="wbgam-page-header__title"><?php esc_html_e( 'Badges', 'wb-gamification' ); ?></h1>
 					<p class="wbgam-page-header__desc"><?php esc_html_e( 'Create and manage badges to reward your community members for milestones and achievements.', 'wb-gamification' ); ?></p>
 				</div>
 			</header>
@@ -764,7 +764,7 @@ final class BadgeAdminPage {
 			<?php endif; ?>
 
 			<!-- Badge Grid -->
-			<?php if ( ! empty( $badges ) ) : ?>
+			<?php if ( ! $show_form && ! empty( $badges ) ) : ?>
 			<div class="wbgam-grid-4">
 				<?php $wb_gam_unearnable = \WBGam\Engine\BadgeEngine::unearnable_badge_ids(); ?>
 				<?php foreach ( $badges as $b ) : ?>

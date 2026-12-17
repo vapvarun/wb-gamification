@@ -21,7 +21,7 @@ Two authentication methods are supported. Public read endpoints (catalogs, leade
 | Method | How | When to use |
 |--------|-----|-------------|
 | Cookie + nonce | Standard `X-WP-Nonce` header | Same-site JavaScript requests |
-| API key | `X-WB-Gam-Key` header or `?api_key=` query param | Remote sites, mobile apps, Zapier/Make |
+| API key | `X-WB-Gam-Key` header (plugin routes only) | Remote sites, mobile apps, Zapier/Make |
 
 See [Cross-Site API](90-cross-site-api.md) for API key creation and remote site setup.
 
@@ -40,11 +40,7 @@ curl https://example.com/wp-json/wb-gamification/v1/leaderboard \
   -H "X-WB-Gam-Key: YOUR_API_KEY"
 ```
 
-Or as a query parameter:
-
-```bash
-curl "https://example.com/wp-json/wb-gamification/v1/leaderboard?api_key=YOUR_API_KEY"
-```
+A key reaches `/wb-gamification/v1` only, and only through the header. See [Cross-Site API](90-cross-site-api.md) for the opt-back-in filter.
 
 ## List Envelope Shape
 

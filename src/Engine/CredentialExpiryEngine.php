@@ -81,11 +81,7 @@ final class CredentialExpiryEngine {
 	 * Schedule the weekly credential expiry check on plugin activation.
 	 */
 	public static function activate(): void {
-		if ( ! wp_next_scheduled( self::CRON_HOOK ) ) {
-			// Every Friday at 06:00 UTC (spread away from Monday cron cluster).
-			$next = strtotime( 'next friday 06:00:00 UTC' );
-			wp_schedule_event( $next, 'weekly', self::CRON_HOOK );
-		}
+		WeeklySchedule::ensure( self::CRON_HOOK ); // Friday 06:00 on the site clock (away from the Monday cluster).
 	}
 
 	/**
@@ -108,6 +104,12 @@ final class CredentialExpiryEngine {
 		// Default: look back 8 days so the first-ever run is not a no-op.
 		$last_run = (string) get_option( self::OPT_LAST, gmdate( 'Y-m-d H:i:s', strtotime( '-8 days' ) ) );
 		$now      = gmdate( 'Y-m-d H:i:s' );
+
+		// Not live yet: tell no member about an expiry, and skip the window so launch does not replay it.
+		if ( ! Launch::is_live() ) {
+			update_option( self::OPT_LAST, $now );
+			return;
+		}
 
 		self::run_page( 0, $last_run, $now );
 	}
@@ -200,10 +202,10 @@ final class CredentialExpiryEngine {
 			// tick) would queue the same page twice and double-notify every
 			// member on it.
 			$queued = function_exists( 'as_has_scheduled_action' )
-				&& as_has_scheduled_action( self::AS_PAGE_HOOK, $page_args, 'wb_gam_credential_expiry' );
+				&& as_has_scheduled_action( self::AS_PAGE_HOOK, $page_args );
 
 			if ( ! $queued ) {
-				as_schedule_single_action( time() + 60, self::AS_PAGE_HOOK, $page_args, 'wb_gam_credential_expiry' );
+				as_schedule_single_action( time() + 60, self::AS_PAGE_HOOK, $page_args, SchedulingContext::GROUP );
 			}
 			return;
 		}

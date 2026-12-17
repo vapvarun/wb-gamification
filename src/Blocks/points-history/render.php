@@ -115,7 +115,7 @@ $wb_gam_rows = (array) apply_filters( 'wb_gam_block_points_history_data', $wb_ga
 
 // Group rows by local-day so we can render "Today / Yesterday / Date"
 // headers + a daily total. Keys are YYYY-MM-DD in the site's timezone.
-$wb_gam_tz       = wp_timezone();
+$wb_gam_tz       = \WBGam\Engine\Clock::display_timezone();
 $wb_gam_today    = ( new DateTimeImmutable( 'now', $wb_gam_tz ) )->format( 'Y-m-d' );
 $wb_gam_yest     = ( new DateTimeImmutable( '-1 day', $wb_gam_tz ) )->format( 'Y-m-d' );
 $wb_gam_grouped  = array();

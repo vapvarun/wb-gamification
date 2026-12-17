@@ -20,5 +20,3 @@ integrations/learndash.php:54 ld_lesson_completed
 integrations/learndash.php:71 ld_topic_completed
 integrations/learndash.php:88 ld_quiz_passed
 integrations/woocommerce.php:217 wc_add_to_cart
-integrations/wpmediaverse.php:321 mvs_battle_win
-integrations/wpmediaverse.php:459 mvs_streak_milestone

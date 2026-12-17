@@ -101,6 +101,30 @@ These optional-engine hooks fire only when their feature flag is enabled in `wb_
 | `wb_gam_cohort_outcome` | When a cohort league season ends with promotion or demotion results. `$outcome` is `promoted`, `demoted`, or `stayed`. | `int $user_id`, `int $old_tier`, `int $new_tier`, `string $outcome`, `int $points` |
 | `wb_gam_retention_nudge` | When a status-retention nudge is dispatched to a member at risk of disengaging. | `int $user_id`, `array $level`, `array $next`, `int $pts_needed`, `string $message` |
 | `wb_gam_rank_automation_action` | When a custom rank automation action type is executed. | `int $user_id`, `array $action`, `string $type` |
+| `wb_gam_activity_post` | When a badge, level, kudos or challenge event is about to be posted to an activity stream. A community with its own feed listens here. Added in 1.6.8. | `string $type` (`badge`, `level`, `kudos`, `challenge`), `int $user_id`, `array $payload` |
+
+### Bridge hooks for supported plugins
+
+Some plugins fire several hooks for one member action, or none at a useful moment. WB Gamification funnels each into one hook of its own, which the earning action listens to. Listen here to react to the same moment, or fire one yourself to feed the same action from a fork or add-on. A hook fires only when its plugin is active, and whether points are paid is still decided by the action's own rules.
+
+| Hook | Member action | Parameters |
+|------|---------------|------------|
+| `wb_gam_comment_approved` | A comment is published (on posting or from moderation). | `int $comment_id` |
+| `wb_gam_bp_poll_created` | A BuddyPress poll is created. | `int $user_id`, `int|string $object_id` |
+| `wb_gam_wc_order_paid` | A WooCommerce order with a total above zero is paid or completed. | `int $order_id` |
+| `wb_gam_tutor_enrolled` | A Tutor LMS enrolment is created or changes status. | `int $enrol_id` |
+| `wb_gam_tutor_quiz_result` | A Tutor LMS quiz attempt ends or is graded. | `int $attempt_id` |
+| `wb_gam_tutor_review_published` | A Tutor LMS course review is published. | `int $comment_id` |
+| `wb_gam_learnomy_review_published` | A Learnomy course review is published. | `int $review_id`, `int $user_id`, `int $course_id` |
+| `wb_gam_listora_review_published` | A WB Listora listing review is published. | `int $review_id`, `int $user_id`, `int $listing_id` |
+| `wb_gam_wpss_review_published` | A WP Sell Services review is published. | `int $review_id`, `int $order_id` (0 when approved later) |
+| `wb_gam_evnm_rsvp_going` | An Eventonomy place is reserved, directly or from the waitlist. | `$full`, `$context` as Eventonomy passes them |
+| `wb_gam_evnm_event_submitted` | An Eventonomy event is submitted (not saved as a draft). | `$full`, `$context` as Eventonomy passes them |
+| `wb_gam_tec_rsvp` | A member RSVPs as going (The Events Calendar). | `int $user_id`, `int $event_id` |
+| `wb_gam_tec_ticket_purchased` | A ticket order is completed. | `int $user_id`, `int $event_id` |
+| `wb_gam_tec_order_refunded` | A ticket or RSVP order is refunded. | `int $user_id`, `int $event_id`, `string $type` (`ticket`, `tc-rsvp`) |
+| `wb_gam_tec_checked_in` | An attendee is checked in. | `int $attendee_id` |
+| `wb_gam_give_campaign_goal_reached` | A GiveWP campaign reaches its goal (once per campaign). | `int $payment_id` |
 
 ## Community notification contract
 

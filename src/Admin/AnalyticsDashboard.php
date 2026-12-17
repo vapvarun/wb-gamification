@@ -188,7 +188,7 @@ final class AnalyticsDashboard {
 			<hr class="wp-header-end" />
 			<header class="wbgam-page-header">
 				<div class="wbgam-page-header__main">
-					<h1 class="wbgam-page-header__title"><?php esc_html_e( 'Gamification Analytics', 'wb-gamification' ); ?></h1>
+					<h1 class="wbgam-page-header__title"><?php esc_html_e( 'Analytics', 'wb-gamification' ); ?></h1>
 					<p class="wbgam-page-header__desc"><?php esc_html_e( 'Engagement at a glance - points awarded, badges earned, streaks, kudos and challenge completion across your community.', 'wb-gamification' ); ?></p>
 				</div>
 			</header>
@@ -283,7 +283,7 @@ final class AnalyticsDashboard {
 					<?php if ( empty( $stats['top_actions'] ) ) : ?>
 						<?php self::render_no_data(); ?>
 					<?php else : ?>
-						<table class="widefat striped">
+						<table class="wbgam-table">
 							<thead>
 								<tr>
 									<th><?php esc_html_e( 'Action', 'wb-gamification' ); ?></th>
@@ -330,7 +330,7 @@ final class AnalyticsDashboard {
 						$pt_record_analytics = $pt_service->get( $pt_service->default_slug() );
 						$points_label_admin  = (string) ( $pt_record_analytics['label'] ?? __( 'Points', 'wb-gamification' ) );
 						?>
-						<table class="widefat striped">
+						<table class="wbgam-table">
 							<thead>
 								<tr>
 									<th><?php esc_html_e( 'Member', 'wb-gamification' ); ?></th>
@@ -693,7 +693,7 @@ final class AnalyticsDashboard {
 				<?php if ( empty( $at_risk ) ) : ?>
 					<p class="description"><?php esc_html_e( 'No members above the high-risk threshold (0.7). Either your community is exceptionally engaged or the projection cron hasn\'t finished its first pass - check back tomorrow.', 'wb-gamification' ); ?></p>
 				<?php else : ?>
-					<table class="widefat striped">
+					<table class="wbgam-table">
 						<thead>
 							<tr>
 								<th><?php esc_html_e( 'Member', 'wb-gamification' ); ?></th>
@@ -740,7 +740,7 @@ final class AnalyticsDashboard {
 				<?php if ( empty( $anomalies ) ) : ?>
 					<p class="description"><?php esc_html_e( 'No members flagged. Anomaly detection requires >500 events in 30 days AND <3 distinct actions; communities below those volumes simply won\'t trip the heuristic.', 'wb-gamification' ); ?></p>
 				<?php else : ?>
-					<table class="widefat striped">
+					<table class="wbgam-table">
 						<thead>
 							<tr>
 								<th><?php esc_html_e( 'Member', 'wb-gamification' ); ?></th>
@@ -768,7 +768,7 @@ final class AnalyticsDashboard {
 				printf(
 					/* translators: %s: timestamp */
 					esc_html__( 'Intelligence signals last computed: %s. Cron runs daily; force a refresh per-user via the REST endpoint or `wp eval` if you need fresher data.', 'wb-gamification' ),
-					'<code>' . esc_html( get_date_from_gmt( $last_computed ) ) . '</code>'
+					'<code>' . esc_html( \WBGam\Engine\Clock::date_label( (string) $last_computed ) ) . '</code>'
 				);
 				?>
 			</p>
@@ -803,7 +803,7 @@ final class AnalyticsDashboard {
 			<p class="description">
 				<?php esc_html_e( 'These events were rejected because the action_id was not registered with the engine. Usually means a typo in custom code, a deactivated integration plugin, or a manifest that did not load. Each row aggregates all firings of that ID.', 'wb-gamification' ); ?>
 			</p>
-			<table class="widefat striped">
+			<table class="wbgam-table">
 				<thead>
 					<tr>
 						<th><?php esc_html_e( 'Action ID', 'wb-gamification' ); ?></th>
@@ -896,7 +896,7 @@ final class AnalyticsDashboard {
 				);
 				?>
 			</p>
-			<table class="widefat striped">
+			<table class="wbgam-table">
 				<thead>
 					<tr>
 						<th><?php esc_html_e( 'Side effect', 'wb-gamification' ); ?></th>
@@ -998,6 +998,8 @@ final class AnalyticsDashboard {
 		$max   = max( $filled ) ?: 1;
 		$total = array_sum( $filled );
 		$days  = array_keys( $filled );
+		// The keys are site-calendar days: show each in the site's date format.
+		$label = static fn( string $day ): string => Clock::site_label( ( new \DateTimeImmutable( $day, wp_timezone() ) )->getTimestamp(), $day, get_option( 'date_format' ) );
 		$first = (string) reset( $days );
 		$last  = (string) end( $days );
 
@@ -1012,8 +1014,8 @@ final class AnalyticsDashboard {
 			__( 'Daily points. Busiest day: %1$s points. Total: %2$s points, %3$s to %4$s.', 'wb-gamification' ),
 			number_format_i18n( $max ),
 			number_format_i18n( $total ),
-			$first,
-			$last
+			$label( $first ),
+			$label( $last )
 		);
 
 		echo '<div class="wb-gam-analytics__chart">';
@@ -1033,7 +1035,7 @@ final class AnalyticsDashboard {
 				sprintf(
 					/* translators: 1: date, 2: points earned that day (a number). */
 					__( '%1$s: %2$s pts', 'wb-gamification' ),
-					$day,
+					$label( $day ),
 					number_format_i18n( $pts )
 				)
 			);
@@ -1048,7 +1050,7 @@ final class AnalyticsDashboard {
 		// million and the chart looks identical.
 		echo '<div class="wb-gam-analytics__chart-axis">';
 		echo '<span class="wb-gam-analytics__chart-max">' . esc_html( sprintf( /* translators: %s: highest daily points total. */ __( 'peak %s', 'wb-gamification' ), number_format_i18n( $max ) ) ) . '</span>';
-		echo '<span class="wb-gam-analytics__chart-dates"><span>' . esc_html( $first ) . '</span><span>' . esc_html( $last ) . '</span></span>';
+		echo '<span class="wb-gam-analytics__chart-dates"><span>' . esc_html( $label( $first ) ) . '</span><span>' . esc_html( $label( $last ) ) . '</span></span>';
 		echo '</div>';
 
 		echo '</div>';

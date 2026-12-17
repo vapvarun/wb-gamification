@@ -347,7 +347,7 @@ final class SettingsPage {
 		// phpcs:disable WordPress.Security.NonceVerification.Missing -- Nonce verified by check_admin_referer() in handle_save().
 		// Also save log retention.
 		if ( isset( $_POST['wb_gam_log_retention_months'] ) ) {
-			$months = max( 1, min( 24, absint( wp_unslash( $_POST['wb_gam_log_retention_months'] ) ) ) );
+			$months = max( 0, min( 24, absint( wp_unslash( $_POST['wb_gam_log_retention_months'] ) ) ) ); // 0 = keep everything.
 			update_option( 'wb_gam_log_retention_months', $months );
 		}
 		if ( isset( $_POST['wb_gam_events_retention_months'] ) ) {
@@ -553,10 +553,9 @@ final class SettingsPage {
 			<div class="wbgam-card wbgam-stack-block">
 				<div class="wbgam-card-header">
 					<h2 class="wbgam-card-title">
-						<span class="icon-gift" aria-hidden="true"></span>
-						<?php esc_html_e( 'Daily Login Bonus', 'wb-gamification' ); ?>
+						<span class="icon-trophy" aria-hidden="true"></span>
+						<?php esc_html_e( 'Leaderboard', 'wb-gamification' ); ?>
 					</h2>
-					<p class="wbgam-card-desc"><?php esc_html_e( 'Reward members for logging in on consecutive days. The tier ladder lists day thresholds and the points awarded when a member reaches each one.', 'wb-gamification' ); ?></p>
 				</div>
 				<div class="wbgam-card-body">
 					<label class="wbgam-checkbox-option wbgam-stack-block">
@@ -564,6 +563,18 @@ final class SettingsPage {
 						<span><?php esc_html_e( 'Show logged-out visitors a top-3 leaderboard on the hub', 'wb-gamification' ); ?></span>
 						<span class="description"><?php esc_html_e( 'Social proof that invites visitors to join. Members who opt out of the leaderboard never appear. Turn off for a private community.', 'wb-gamification' ); ?></span>
 					</label>
+				</div>
+			</div>
+
+			<div class="wbgam-card wbgam-stack-block">
+				<div class="wbgam-card-header">
+					<h2 class="wbgam-card-title">
+						<span class="icon-gift" aria-hidden="true"></span>
+						<?php esc_html_e( 'Daily Login Bonus', 'wb-gamification' ); ?>
+					</h2>
+					<p class="wbgam-card-desc"><?php esc_html_e( 'Reward members for logging in on consecutive days. The tier ladder lists day thresholds and the points awarded when a member reaches each one.', 'wb-gamification' ); ?></p>
+				</div>
+				<div class="wbgam-card-body">
 					<label class="wbgam-checkbox-option wbgam-stack-block">
 						<input type="checkbox" name="wb_gam_login_bonus_enabled" value="1" <?php checked( $login_enabled ); ?> />
 						<span><?php esc_html_e( 'Award a daily login bonus', 'wb-gamification' ); ?></span>
@@ -1048,6 +1059,37 @@ final class SettingsPage {
 	// ── Render ────────────────────────────────────────────────────────────────
 
 	/**
+	 * The titled header every screen has: the section's menu name, and on the dashboard the
+	 * version and the setup wizard link.
+	 *
+	 * @param string $section Settings section key.
+	 */
+	private static function render_section_header( string $section ): void {
+		$titles = array();
+		foreach ( AdminNav::groups() as $group ) {
+			$titles += array_column( $group['items'], 'label', 'section' );
+		}
+		?>
+		<header class="wbgam-page-header">
+			<div class="wbgam-page-header__main">
+				<h1 class="wbgam-page-header__title"><?php echo esc_html( $titles[ $section ] ?? __( 'WB Gamification', 'wb-gamification' ) ); ?></h1>
+				<?php if ( 'dashboard' === $section ) : ?>
+					<p class="wbgam-page-header__desc"><?php echo esc_html( 'WB Gamification ' . WB_GAM_VERSION ); ?></p>
+				<?php endif; ?>
+			</div>
+			<?php if ( 'dashboard' === $section && ! get_option( SetupWizard::COMPLETED_OPTION ) ) : ?>
+				<div class="wbgam-page-header__actions">
+					<a class="wbgam-btn wbgam-btn--secondary" href="<?php echo esc_url( admin_url( 'admin.php?page=wb-gamification-setup' ) ); ?>">
+						<span class="icon-settings" aria-hidden="true"></span>
+						<?php esc_html_e( 'Run Setup Wizard', 'wb-gamification' ); ?>
+					</a>
+				</div>
+			<?php endif; ?>
+		</header>
+		<?php
+	}
+
+	/**
 	 * Render the settings page HTML with sidebar + card layout.
 	 */
 	public static function render(): void {
@@ -1070,37 +1112,7 @@ final class SettingsPage {
 		?>
 		<div class="wrap wbgam-wrap" id="wb-gam-settings">
 			<hr class="wp-header-end" />
-			<header class="wbgam-page-header wbgam-settings-topbar">
-				<div class="wbgam-settings-topbar__brand">
-					<span class="wbgam-settings-topbar__logo icon-award" aria-hidden="true"></span>
-					<div class="wbgam-settings-topbar__text">
-						<h1 class="wbgam-settings-topbar__title">
-							<?php esc_html_e( 'WB Gamification', 'wb-gamification' ); ?>
-							<span class="wbgam-settings-topbar__version">v<?php echo esc_html( WB_GAM_VERSION ); ?></span>
-						</h1>
-						<p class="wbgam-settings-topbar__desc">
-							<?php esc_html_e( 'Points, badges, levels, leaderboards, challenges and streaks - configure your community gamification engine.', 'wb-gamification' ); ?>
-						</p>
-					</div>
-				</div>
-				<div class="wbgam-settings-topbar__actions">
-					<?php
-					// Hide the wizard-launch CTA once setup is completed - site owners
-					// who finished onboarding don't need the redundant "Run Setup
-					// Wizard" prompt every time they open Settings (Basecamp
-					// #9925205802 issue 3). They can still re-run the wizard by
-					// visiting the URL directly; we just don't surface it here.
-					$wb_gam_wizard_complete = (bool) get_option( SetupWizard::COMPLETED_OPTION );
-					if ( ! $wb_gam_wizard_complete ) :
-						?>
-						<a class="wbgam-btn wbgam-btn--secondary" href="<?php echo esc_url( admin_url( 'admin.php?page=wb-gamification-setup' ) ); ?>">
-							<span class="icon-settings" aria-hidden="true"></span>
-							<?php esc_html_e( 'Run Setup Wizard', 'wb-gamification' ); ?>
-						</a>
-					<?php endif; ?>
-				</div>
-			</header>
-		<div class="wbgam-settings-wrap">
+		<div class="wbgam-settings-wrap wbgam-shell">
 
 			<?php AdminNav::render_sidebar( 'wb-gamification' ); ?>
 
@@ -1133,66 +1145,79 @@ final class SettingsPage {
 
 				<!-- Dashboard section -->
 				<div class="wbgam-settings-section" id="section-dashboard">
+					<?php self::render_section_header( 'dashboard' ); ?>
 					<?php self::render_dashboard_tab(); ?>
 				</div>
 
 				<!-- Points section -->
 				<div class="wbgam-settings-section" id="section-points">
+					<?php self::render_section_header( 'points' ); ?>
 					<?php self::render_points_tab(); ?>
 				</div>
 
 				<!-- Kudos section -->
 				<div class="wbgam-settings-section" id="section-kudos">
+					<?php self::render_section_header( 'kudos' ); ?>
 					<?php self::render_kudos_section(); ?>
 				</div>
 
 				<!-- Cohort Leagues section -->
 				<div class="wbgam-settings-section" id="section-cohort">
+					<?php self::render_section_header( 'cohort' ); ?>
 					<?php CohortSettingsPage::render_inline(); ?>
 				</div>
 
 				<!-- Rules (Automation) section -->
 				<div class="wbgam-settings-section" id="section-rules">
+					<?php self::render_section_header( 'rules' ); ?>
 					<?php self::render_automation_tab(); ?>
 				</div>
 
 				<!-- Emails section -->
 				<div class="wbgam-settings-section" id="section-emails">
+					<?php self::render_section_header( 'emails' ); ?>
 					<?php self::render_emails_section(); ?>
 				</div>
 
 				<!-- Access section -->
 				<div class="wbgam-settings-section" id="section-access">
+					<?php self::render_section_header( 'access' ); ?>
 					<?php self::render_access_section(); ?>
 				</div>
 
 				<!-- Realtime section -->
 				<div class="wbgam-settings-section" id="section-realtime">
+					<?php self::render_section_header( 'realtime' ); ?>
 					<?php self::render_realtime_section(); ?>
 				</div>
 
 				<!-- Integrations section -->
 				<div class="wbgam-settings-section" id="section-integrations">
+					<?php self::render_section_header( 'integrations' ); ?>
 					<?php self::render_integrations_section( $bp_active ); ?>
 				</div>
 
 				<!-- Modules section -->
 				<div class="wbgam-settings-section" id="section-modules">
+					<?php self::render_section_header( 'modules' ); ?>
 					<?php self::render_modules_section(); ?>
 				</div>
 
 				<!-- Engagement section -->
 				<div class="wbgam-settings-section" id="section-engagement">
+					<?php self::render_section_header( 'engagement' ); ?>
 					<?php self::render_engagement_section(); ?>
 				</div>
 
 				<!-- Appearance section -->
 				<div class="wbgam-settings-section" id="section-appearance">
+					<?php self::render_section_header( 'appearance' ); ?>
 					<?php self::render_appearance_section(); ?>
 				</div>
 
 				<!-- Tools section -->
 				<div class="wbgam-settings-section" id="section-tools">
+					<?php self::render_section_header( 'tools' ); ?>
 					<?php self::render_tools_section(); ?>
 				</div>
 			</div>
@@ -1453,14 +1478,14 @@ final class SettingsPage {
 										type="number"
 										name="wb_gam_log_retention_months"
 										id="wb-gam-log-retention-months"
-										value="<?php echo esc_attr( (string) (int) get_option( 'wb_gam_log_retention_months', 6 ) ); ?>"
-										min="1"
+										value="<?php echo esc_attr( (string) (int) get_option( 'wb_gam_log_retention_months', 0 ) ); ?>"
+										min="0"
 										max="24"
 										class="wb-gam-input-narrow"
 									>
-									<?php esc_html_e( 'months', 'wb-gamification' ); ?>
+									<?php esc_html_e( 'months (0 keeps everything)', 'wb-gamification' ); ?>
 									<p class="description">
-										<?php esc_html_e( 'Older points-history rows are pruned daily by WP-Cron.', 'wb-gamification' ); ?>
+										<?php esc_html_e( 'Default: keep everything. Balances never change when history is pruned. If you set a number of months, older history rows are deleted daily, so the points-history list, the year recap and the 365-day heatmap show only that window. Rewards that can be earned once, and actions that a badge counts, are always kept so members are never paid twice and never lose badge progress.', 'wb-gamification' ); ?>
 									</p>
 								</td>
 							</tr>
@@ -1579,6 +1604,36 @@ final class SettingsPage {
 		endif;
 
 		$challenges_on = \WBGam\Engine\ModuleToggles::enabled( 'challenges' );
+
+		// Not live yet: members earn and see nothing. One button opens the community.
+		if ( ! \WBGam\Engine\Launch::is_live() ) :
+			?>
+			<div class="wbgam-settings-card wbgam-stack-block wbgam-card--accent">
+				<div class="wbgam-card-header">
+					<h3 class="wbgam-card-title">
+						<span class="icon-rocket" aria-hidden="true"></span>
+						<?php esc_html_e( 'Not live yet', 'wb-gamification' ); ?>
+					</h3>
+				</div>
+				<div class="wbgam-card-body">
+					<p><?php esc_html_e( 'Members cannot earn points or see anything from WB Gamification yet. You and your staff can, so you can set it up and test it. Launch when you are ready.', 'wb-gamification' ); ?></p>
+					<p class="wbgam-actions-row">
+						<button type="button" class="wbgam-btn wbgam-btn--primary"
+							data-wb-gam-rest-action="wbGamSettings" data-wb-gam-rest-method="POST" data-wb-gam-rest-path="/tools/launch"
+							data-wb-gam-rest-body='{"live":true}'
+							data-wb-gam-rest-success-toast="<?php esc_attr_e( 'Launched. Members can now earn and see rewards.', 'wb-gamification' ); ?>"
+							data-wb-gam-rest-after="reload"><?php esc_html_e( 'Launch', 'wb-gamification' ); ?></button>
+						<button type="button" class="wbgam-btn wbgam-btn--secondary"
+							data-wb-gam-rest-action="wbGamSettings" data-wb-gam-rest-method="POST" data-wb-gam-rest-path="/tools/launch"
+							data-wb-gam-rest-body='{"live":true,"reset":true}'
+							data-wb-gam-rest-confirm="<?php esc_attr_e( 'Delete all test points and achievements, then launch? This cannot be undone. Your settings, badges, levels and rules are kept.', 'wb-gamification' ); ?>"
+							data-wb-gam-rest-success-toast="<?php esc_attr_e( 'Launched with a clean start.', 'wb-gamification' ); ?>"
+							data-wb-gam-rest-after="reload"><?php esc_html_e( 'Clear test data and launch', 'wb-gamification' ); ?></button>
+					</p>
+				</div>
+			</div>
+			<?php
+		endif;
 
 		// One click to the two things an owner does most from here.
 		?>
@@ -1833,7 +1888,7 @@ final class SettingsPage {
 			</div>
 			<div class="wbgam-settings-card__body">
 				<?php if ( $rules ) : ?>
-					<table class="widefat striped wb-gam-automation-table wbgam-table-reset">
+					<table class="wbgam-table wb-gam-automation-table wbgam-table-reset">
 						<thead>
 							<tr>
 								<th><?php esc_html_e( 'When member reaches', 'wb-gamification' ); ?></th>
@@ -2210,7 +2265,7 @@ final class SettingsPage {
 			<div class="wbgam-card-body">
 				<input type="hidden" name="wb_gam_caps_form" value="1" />
 				<div class="wb-gam-caps-matrix__scroll">
-					<table class="wp-list-table widefat fixed striped wb-gam-caps-matrix">
+					<table class="wbgam-table wb-gam-caps-matrix">
 						<thead>
 							<tr>
 								<th scope="col"><?php esc_html_e( 'Capability', 'wb-gamification' ); ?></th>
@@ -2721,7 +2776,7 @@ final class SettingsPage {
 		<div class="wbgam-card">
 			<div class="wbgam-card-header">
 				<h2 class="wbgam-card-title"><?php esc_html_e( 'Transactional emails', 'wb-gamification' ); ?></h2>
-				<p class="wbgam-card-desc"><?php esc_html_e( 'Toggle which gamification events trigger an email to the member. All emails respect each member\'s notification preference and use the theme template at YOUR-THEME/wb-gamification/emails/{slug}.php when present.', 'wb-gamification' ); ?></p>
+				<p class="wbgam-card-desc"><?php esc_html_e( 'Toggle which gamification events trigger an email to the member. All emails respect each member\'s notification preference.', 'wb-gamification' ); ?></p>
 			</div>
 			<div class="wbgam-card-body">
 				<form method="post" data-wb-gam-rest-form="wbGamSettings"
@@ -2753,15 +2808,6 @@ final class SettingsPage {
 						<button type="submit" class="wbgam-btn"><?php esc_html_e( 'Save email settings', 'wb-gamification' ); ?></button>
 					</div>
 				</form>
-				<p class="wbgam-help">
-					<?php
-					printf(
-						/* translators: %s: WP-CLI command */
-						esc_html__( 'Test any template before enabling: %s', 'wb-gamification' ),
-						'<code>wp wb-gamification email-test --user=1 --event=level_up</code>'
-					);
-					?>
-				</p>
 			</div>
 		</div>
 		<?php
@@ -2811,7 +2857,7 @@ final class SettingsPage {
 				<p class="wbgam-settings-card__desc"><?php esc_html_e( 'Integrations are auto-detected. Install and activate a plugin to enable its triggers.', 'wb-gamification' ); ?></p>
 			</div>
 			<div class="wbgam-settings-card__body">
-				<table class="widefat striped wbgam-table-reset">
+				<table class="wbgam-table wbgam-table-reset">
 					<thead>
 						<tr>
 							<th><?php esc_html_e( 'Plugin', 'wb-gamification' ); ?></th>

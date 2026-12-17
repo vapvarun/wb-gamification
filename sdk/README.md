@@ -5,7 +5,11 @@ TypeScript SDK for the WB Gamification REST API.
 ## Install
 
 ```bash
-npm install @wbcom/wb-gamification
+# From the plugin's sdk/ folder (the package is not on the npm registry)
+npm install && npm run build
+
+# Then, in your project
+npm install /path/to/wb-gamification/sdk
 ```
 
 ## Quick Start
@@ -37,6 +41,8 @@ await client.giveKudos(42, 'Thanks for the help!');
 ## Authentication
 
 ### API Key (cross-site)
+The key travels in the `X-WB-Gam-Key` header, acts as the user who created it and reaches only this plugin's routes. Never put a key with award rights in public browser code.
+
 ```typescript
 const client = new WBGamification({
   baseUrl: 'https://your-site.com',
@@ -54,7 +60,9 @@ const client = new WBGamification({
 
 ## API Reference
 
-64 typed methods cover all 56 REST routes. Grouped by domain:
+Typed methods grouped by domain. The full route list is in `audit/openapi.json`, and `openapi.d.ts` types every route.
+
+Date fields keep their UTC `Y-m-d H:i:s` value and add an `_iso` sibling ending in `Z`. Read the `_iso` one.
 
 ### Members
 - `getMember(userId)` — profile bundle (points, level, badges, streak)

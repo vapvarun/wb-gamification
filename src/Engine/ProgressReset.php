@@ -173,6 +173,20 @@ final class ProgressReset {
 			LeaderboardEngine::invalidate_cache();
 		}
 
+		// The Hub's "you earned a badge" nudge is cached for five minutes per member: a reset must not
+		// leave one standing next to a count of zero. Transients may live in the options table or an
+		// object cache, so both are cleared.
+		$wpdb->query( // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
+			$wpdb->prepare(
+				"DELETE FROM {$wpdb->options} WHERE option_name LIKE %s OR option_name LIKE %s", // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared
+				$wpdb->esc_like( '_transient_wb_gam_nudge_' ) . '%',
+				$wpdb->esc_like( '_transient_timeout_wb_gam_nudge_' ) . '%'
+			)
+		);
+		if ( wp_cache_supports( 'flush_group' ) ) {
+			wp_cache_flush_group( 'transient' );
+		}
+
 		/**
 		 * Fires after all member progress has been reset. Adapters can clear
 		 * their own derived state (e.g. transients) here.

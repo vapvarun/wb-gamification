@@ -83,8 +83,8 @@ final class PointTypesPage {
 	public static function register_page(): void {
 		add_submenu_page(
 			'wb-gamification',
-			__( 'Point Types', 'wb-gamification' ),
-			__( 'Point Types', 'wb-gamification' ),
+			__( 'Point types', 'wb-gamification' ),
+			__( 'Point types', 'wb-gamification' ),
 			'manage_options',
 			'wb-gam-point-types',
 			array( __CLASS__, 'render_page' )
@@ -102,7 +102,7 @@ final class PointTypesPage {
 			<hr class="wp-header-end" />
 			<header class="wbgam-page-header">
 				<div class="wbgam-page-header__main">
-					<h1 class="wbgam-page-header__title"><?php esc_html_e( 'Point Types', 'wb-gamification' ); ?></h1>
+					<h1 class="wbgam-page-header__title"><?php esc_html_e( 'Point types', 'wb-gamification' ); ?></h1>
 					<p class="wbgam-page-header__desc"><?php esc_html_e( 'Define the point currencies your site supports - e.g. Points for general activity, XP for learning, Coins for the redemption store. Each currency has its own ledger; balances stay isolated. The default currency is used when an action does not specify a type.', 'wb-gamification' ); ?></p>
 				</div>
 			</header>
@@ -153,7 +153,7 @@ final class PointTypesPage {
 												</span>
 											<?php endif; ?>
 										</td>
-										<td><?php echo esc_html( (string) ( $type['description'] ?? '' ) ); ?></td>
+										<td><?php echo esc_html( str_replace( '`', '', (string) ( $type['description'] ?? '' ) ) ); ?></td>
 										<td>
 											<?php if ( $is_default ) : ?>
 												<span class="wbgam-badge wbgam-badge--success"><?php esc_html_e( 'Default', 'wb-gamification' ); ?></span>
@@ -192,7 +192,7 @@ final class PointTypesPage {
 													<label for="wb-gam-pt-singular-<?php echo esc_attr( $slug ); ?>"><?php esc_html_e( 'Label for one', 'wb-gamification' ); ?></label>
 													<input type="text" id="wb-gam-pt-singular-<?php echo esc_attr( $slug ); ?>" name="label_singular" class="wbgam-input" maxlength="100" value="<?php echo esc_attr( (string) ( $type['label_singular'] ?? '' ) ); ?>">
 													<label for="wb-gam-pt-desc-<?php echo esc_attr( $slug ); ?>"><?php esc_html_e( 'Description', 'wb-gamification' ); ?></label>
-													<input type="text" id="wb-gam-pt-desc-<?php echo esc_attr( $slug ); ?>" name="description" class="wbgam-input" maxlength="255" value="<?php echo esc_attr( (string) ( $type['description'] ?? '' ) ); ?>">
+													<input type="text" id="wb-gam-pt-desc-<?php echo esc_attr( $slug ); ?>" name="description" class="wbgam-input" maxlength="255" value="<?php echo esc_attr( str_replace( '`', '', (string) ( $type['description'] ?? '' ) ) ); ?>">
 													<label for="wb-gam-pt-icon-<?php echo esc_attr( $slug ); ?>"><?php esc_html_e( 'Icon (Lucide name)', 'wb-gamification' ); ?></label>
 													<input type="text" id="wb-gam-pt-icon-<?php echo esc_attr( $slug ); ?>" name="icon" class="wbgam-input" maxlength="60" placeholder="star" value="<?php echo esc_attr( (string) ( $type['icon'] ?? '' ) ); ?>">
 													<button type="submit" class="button button-primary button-small"><?php esc_html_e( 'Save', 'wb-gamification' ); ?></button>

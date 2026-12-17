@@ -56,7 +56,7 @@ final class WeeklyEmailEngine {
 
 	private const CRON_HOOK   = 'wb_gam_weekly_email';
 	private const AS_HOOK     = 'wb_gam_weekly_email_user';
-	private const AS_GROUP    = 'wb_gam_email';
+	private const AS_GROUP    = SchedulingContext::GROUP;
 	private const OPT_ENABLED = 'wb_gam_weekly_email_enabled';
 
 	/**
@@ -120,11 +120,7 @@ final class WeeklyEmailEngine {
 	 * Schedule the weekly email cron event on plugin activation.
 	 */
 	public static function activate(): void {
-		if ( ! wp_next_scheduled( self::CRON_HOOK ) ) {
-			// Next Monday at 08:30 UTC.
-			$next = strtotime( 'next Monday 08:30:00 UTC' );
-			wp_schedule_event( $next, 'weekly', self::CRON_HOOK );
-		}
+		WeeklySchedule::ensure( self::CRON_HOOK ); // Monday 08:30 on the site clock.
 	}
 
 	/**
@@ -164,7 +160,8 @@ final class WeeklyEmailEngine {
 	 *               email and does not re-enter dispatch_batch.
 	 */
 	public static function dispatch_batch(): void {
-		if ( ! FeatureFlags::is_enabled( 'weekly_emails' ) ) {
+		// Not live yet: members get no mail about a community that is not open to them.
+		if ( ! FeatureFlags::is_enabled( 'weekly_emails' ) || ! Launch::is_live() ) {
 			return;
 		}
 
@@ -322,7 +319,7 @@ final class WeeklyEmailEngine {
 			// Don't stack a second send on a member who already has one pending.
 			if (
 				function_exists( 'as_has_scheduled_action' )
-				&& as_has_scheduled_action( self::AS_HOOK, array( 'user_id' => $uid ), self::AS_GROUP )
+				&& as_has_scheduled_action( self::AS_HOOK, array( 'user_id' => $uid ) )
 			) {
 				continue;
 			}
@@ -366,6 +363,9 @@ final class WeeklyEmailEngine {
 	 * @param int $user_id User ID to send the email to.
 	 */
 	public static function send_to_user( int $user_id ): void {
+		if ( ! Launch::is_live() ) {
+			return;
+		}
 		// The email is the member's: build it in their language, not the cron's or an admin's.
 		RecipientLocale::run_as_user( $user_id, static fn() => self::do_send_to_user( $user_id ) );
 	}

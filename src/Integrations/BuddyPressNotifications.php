@@ -74,7 +74,7 @@ final class BuddyPressNotifications {
 		 * @since 1.7.1
 		 * @param bool $on Default: BuddyPress Notifications active and BuddyNext not active.
 		 */
-		return (bool) apply_filters( 'wb_gam_bp_notifications_enabled', $on );
+		return (bool) apply_filters( 'wb_gam_bp_notifications_enabled', $on && \WBGam\Engine\Launch::is_live() );
 	}
 
 	/**

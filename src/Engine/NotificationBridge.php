@@ -858,7 +858,7 @@ final class NotificationBridge {
 	 */
 	public static function render(): void {
 		$user_id = get_current_user_id();
-		if ( ! $user_id ) {
+		if ( ! $user_id || ! Launch::can_see() ) {
 			return;
 		}
 
