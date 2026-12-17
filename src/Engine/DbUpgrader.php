@@ -495,14 +495,18 @@ final class DbUpgrader {
 		// calling a method that does not exist would fatal HERE, inside a migration, on activation,
 		// on every site. That is the same class of bug as the setup wizard's Log::warning() call
 		// that resolved to a non-existent WBGam\Admin\Log: the guard crashes at the moment it fires.
-		Log::debug(
-			'badge-rule-migration: complete',
-			array(
-				'migrated' => $migrated,
-				'skipped'  => $skipped,
-				'total'    => count( (array) $rows ),
-			)
-		);
+		// Only when it did something: a fresh install migrates nothing, and a line saying so on every
+		// site's debug log is noise.
+		if ( $migrated > 0 || $skipped > 0 ) {
+			Log::debug(
+				'badge-rule-migration: complete',
+				array(
+					'migrated' => $migrated,
+					'skipped'  => $skipped,
+					'total'    => count( (array) $rows ),
+				)
+			);
+		}
 
 		update_option( 'wb_gam_feature_badge_rule_groups_v1', 1, false );
 	}
