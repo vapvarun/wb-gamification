@@ -267,12 +267,10 @@ final class ProfilePage {
 			'<meta property="og:description" content="%s" />' . "\n",
 			esc_attr( $desc )
 		);
-		if ( ! VirtualPage::seo_prints_address() ) {
-			printf(
-				'<meta property="og:url" content="%s" />' . "\n",
-				esc_url( $page_url )
-			);
-		}
+		printf(
+			'<meta property="og:url" content="%s" />' . "\n",
+			esc_url( $page_url )
+		);
 		printf(
 			'<meta property="og:image" content="%s" />' . "\n",
 			esc_url( $avatar )

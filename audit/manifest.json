@@ -10520,7 +10520,7 @@
       "type": "action",
       "purpose": "",
       "fired_at": [
-        "src/Engine/ProfilePage.php:422"
+        "src/Engine/ProfilePage.php:420"
       ],
       "consumed_by": []
     },
@@ -11602,7 +11602,7 @@
       "purpose": "",
       "fired_at": [
         "src/Engine/ProfilePage.php:144",
-        "src/Engine/ProfilePage.php:372"
+        "src/Engine/ProfilePage.php:370"
       ],
       "consumed_by": []
     },

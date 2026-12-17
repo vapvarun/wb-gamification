@@ -67,20 +67,32 @@ final class VirtualPage {
 		// Yoast and Rank Math would print the Hub page's title and address: give them ours.
 		$value = static fn() => $title;
 		$url   = static fn() => $canonical;
-		foreach ( array( 'wpseo_title', 'wpseo_opengraph_title', 'wpseo_twitter_title', 'rank_math/frontend/title', 'rank_math/opengraph/facebook/og_title' ) as $hook ) {
+		foreach ( array( 'wpseo_title', 'rank_math/frontend/title' ) as $hook ) {
 			add_filter( $hook, $value, PHP_INT_MAX );
 		}
-		foreach ( array( 'wpseo_canonical', 'wpseo_opengraph_url' ) as $hook ) {
-			add_filter( $hook, $url, PHP_INT_MAX );
-		}
-		// Rank Math prints nothing for these pages and would print the Hub page's if it did: the page prints its own.
+		add_filter( 'wpseo_canonical', $url, PHP_INT_MAX );
+		// The page prints its own Open Graph and Twitter tags (the member's avatar, the badge card):
+		// Yoast's, built from the Hub page, would be a second set of the same tags.
+		add_filter(
+			'wpseo_frontend_presenters',
+			static fn( $presenters ) => array_values(
+				array_filter(
+					(array) $presenters,
+					static fn( $presenter ) => ! is_object( $presenter ) || ( false === strpos( get_class( $presenter ), '\\Open_Graph\\' ) && false === strpos( get_class( $presenter ), '\\Twitter\\' ) )
+				)
+			),
+			PHP_INT_MAX
+		);
+		// Rank Math prints no canonical for these pages and would print the Hub page's Open Graph address if
+		// it did: the page prints its own.
 		foreach ( array( 'rank_math/frontend/canonical', 'rank_math/opengraph/facebook/og_url' ) as $hook ) {
 			add_filter( $hook, '__return_false', PHP_INT_MAX );
 		}
 	}
 
 	/**
-	 * Does Yoast print this page's canonical and og:url (from the filters above)? Rank Math does not.
+	 * Does Yoast print this page's canonical (from the filter above)? Rank Math does not. The Open Graph
+	 * address is always the page's own.
 	 *
 	 * @return bool
 	 */

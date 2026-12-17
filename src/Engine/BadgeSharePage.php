@@ -205,9 +205,9 @@ final class BadgeSharePage {
 				// phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- esc_attr'd above.
 				echo "<meta property=\"og:description\" content=\"{$desc}\" />\n";
 				// phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- esc_attr'd above.
+				// phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- esc_attr'd above.
+				echo "<meta property=\"og:url\" content=\"{$url}\" />\n";
 				if ( ! VirtualPage::seo_prints_address() ) {
-					// phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- esc_attr'd above.
-					echo "<meta property=\"og:url\" content=\"{$url}\" />\n";
 					// phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- esc_attr'd above.
 					echo "<link rel=\"canonical\" href=\"{$url}\" />\n";
 				}
