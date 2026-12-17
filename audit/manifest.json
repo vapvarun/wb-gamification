@@ -10520,7 +10520,7 @@
       "type": "action",
       "purpose": "",
       "fired_at": [
-        "src/Engine/ProfilePage.php:420"
+        "src/Engine/ProfilePage.php:422"
       ],
       "consumed_by": []
     },
@@ -10904,7 +10904,7 @@
       "type": "filter",
       "purpose": "",
       "fired_at": [
-        "src/Engine/BadgeSharePage.php:140"
+        "src/Engine/BadgeSharePage.php:142"
       ],
       "consumed_by": []
     },
@@ -11601,8 +11601,8 @@
       "type": "filter",
       "purpose": "",
       "fired_at": [
-        "src/Engine/ProfilePage.php:142",
-        "src/Engine/ProfilePage.php:370"
+        "src/Engine/ProfilePage.php:144",
+        "src/Engine/ProfilePage.php:372"
       ],
       "consumed_by": []
     },
@@ -11612,7 +11612,7 @@
       "purpose": "",
       "fired_at": [
         "src/Engine/NotificationBridge.php:1513",
-        "src/Engine/ProfilePage.php:106"
+        "src/Engine/ProfilePage.php:108"
       ],
       "consumed_by": []
     },

@@ -23,6 +23,17 @@ defined( 'ABSPATH' ) || exit;
 final class VirtualPage {
 
 	/**
+	 * WordPress still thinks a plugin-rendered request is the blog home, so SEO plugins would print
+	 * the blog's title and address. Set first thing, for every outcome (profile, private, redirect).
+	 *
+	 * @return void
+	 */
+	public static function not_the_blog_home(): void {
+		global $wp_query;
+		$wp_query->is_home = false;
+	}
+
+	/**
 	 * Identify the current request as the Hub page, if there is one, and set its title and address.
 	 *
 	 * @param string $title     Title of this page.
@@ -32,7 +43,7 @@ final class VirtualPage {
 	public static function adopt( string $title, string $canonical ): void {
 		global $wp_query, $post;
 
-		$wp_query->is_home = false;
+		self::not_the_blog_home();
 
 		$hub = (int) get_option( 'wb_gam_hub_page_id', 0 );
 		$hub = $hub > 0 ? get_post( $hub ) : null;
@@ -59,17 +70,21 @@ final class VirtualPage {
 		foreach ( array( 'wpseo_title', 'wpseo_opengraph_title', 'wpseo_twitter_title', 'rank_math/frontend/title', 'rank_math/opengraph/facebook/og_title' ) as $hook ) {
 			add_filter( $hook, $value, PHP_INT_MAX );
 		}
-		foreach ( array( 'wpseo_canonical', 'wpseo_opengraph_url', 'rank_math/frontend/canonical', 'rank_math/opengraph/facebook/og_url' ) as $hook ) {
+		foreach ( array( 'wpseo_canonical', 'wpseo_opengraph_url' ) as $hook ) {
 			add_filter( $hook, $url, PHP_INT_MAX );
+		}
+		// Rank Math prints nothing for these pages and would print the Hub page's if it did: the page prints its own.
+		foreach ( array( 'rank_math/frontend/canonical', 'rank_math/opengraph/facebook/og_url' ) as $hook ) {
+			add_filter( $hook, '__return_false', PHP_INT_MAX );
 		}
 	}
 
 	/**
-	 * Does an SEO plugin print this page's canonical and og:url (from the filters above)?
+	 * Does Yoast print this page's canonical and og:url (from the filters above)? Rank Math does not.
 	 *
 	 * @return bool
 	 */
 	public static function seo_prints_address(): bool {
-		return defined( 'WPSEO_VERSION' ) || class_exists( 'RankMath', false );
+		return defined( 'WPSEO_VERSION' );
 	}
 }

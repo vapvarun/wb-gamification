@@ -83,6 +83,8 @@ final class ProfilePage {
 			return;
 		}
 
+		VirtualPage::not_the_blog_home();
+
 		$user = get_user_by( 'login', sanitize_user( (string) $slug ) );
 		if ( 'profile' !== self::decide( $user ? $user : null ) ) {
 			// No such member and a private profile get the same response (status, headers, body),

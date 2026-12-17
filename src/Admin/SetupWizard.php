@@ -700,7 +700,15 @@ final class SetupWizard {
 					</button>
 				</header>
 				<?php if ( ! $is_re_run ) : ?>
-					<p class="wbgam-setup__skip-note"><?php esc_html_e( 'Skipping keeps the defaults: members already earn with each plugin\'s own values. Change them any time under Earning.', 'wb-gamification' ); ?></p>
+					<p class="wbgam-setup__skip-note">
+						<?php
+						echo esc_html(
+							\WBGam\Engine\Launch::is_live()
+								? __( 'Skipping keeps the defaults: members already earn with each plugin\'s own values. Change them any time under Earning.', 'wb-gamification' )
+								: __( 'Skipping keeps the defaults. Members earn and see nothing until you launch from Overview. Change the amounts any time under Earning.', 'wb-gamification' )
+						);
+						?>
+					</p>
 				<?php endif; ?>
 
 				<!-- 1. Your community -->

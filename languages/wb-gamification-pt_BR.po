@@ -4,7 +4,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: WB Gamification 1.7.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/wb-gamification\n"
-"POT-Creation-Date: 2026-12-17T04:55:25+00:00\n"
+"POT-Creation-Date: 2026-12-17T05:36:42+00:00\n"
 "PO-Revision-Date: 2026-11-18T07:34:55+00:00\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: none\n"
@@ -1424,19 +1424,19 @@ msgstr "Multiplicadores"
 msgid "Rules"
 msgstr "Regras"
 
-#: src/Admin/AdminNav.php:114 src/Admin/SetupWizard.php:906
+#: src/Admin/AdminNav.php:114 src/Admin/SetupWizard.php:914
 msgid "Rewards"
 msgstr "Recompensas"
 
 #: src/Admin/AdminNav.php:119 src/Admin/LevelsPage.php:44
 #: src/Admin/LevelsPage.php:45 src/Admin/LevelsPage.php:121
-#: src/Admin/LevelsPage.php:142 src/Admin/SetupWizard.php:848
+#: src/Admin/LevelsPage.php:142 src/Admin/SetupWizard.php:856
 msgid "Levels"
 msgstr "Níveis"
 
 #: src/Admin/AdminNav.php:124 src/Admin/BadgeAdminPage.php:153
 #: src/Admin/BadgeAdminPage.php:154 src/Admin/BadgeAdminPage.php:379
-#: src/Admin/MembersPage.php:98 src/Admin/SetupWizard.php:861
+#: src/Admin/MembersPage.php:98 src/Admin/SetupWizard.php:869
 #: src/Blocks/year-recap/render.php:203
 #: src/BuddyPress/ProfileIntegration.php:76
 #: src/Blocks/user-status-bar/edit.js:79
@@ -1506,7 +1506,7 @@ msgstr "Experiência"
 msgid "Notifications"
 msgstr "Notificações"
 
-#: src/Admin/AdminNav.php:202 src/Admin/SetupWizard.php:923
+#: src/Admin/AdminNav.php:202 src/Admin/SetupWizard.php:931
 msgid "Emails"
 msgstr "E-mails"
 
@@ -1662,7 +1662,7 @@ msgstr "Principais ações por pontos"
 #: src/Admin/CommunityChallengesPage.php:262
 #: src/Admin/CommunityChallengesPage.php:334 src/Admin/ImportPage.php:146
 #: src/Admin/SettingsPage.php:1376 src/Admin/SettingsPage.php:1895
-#: src/Admin/SetupWizard.php:815 src/Admin/SubmissionsPage.php:157
+#: src/Admin/SetupWizard.php:823 src/Admin/SubmissionsPage.php:157
 #: src/Engine/Privacy.php:326 src/Engine/Privacy.php:540
 #: src/Engine/Privacy.php:609
 msgid "Action"
@@ -1686,7 +1686,7 @@ msgstr "Maiores pontuadores - Últimos %d dias"
 
 #: src/Admin/AnalyticsDashboard.php:331 src/Admin/BadgeAdminPage.php:492
 #: src/Admin/ImportPage.php:147 src/Admin/SettingsPage.php:1260
-#: src/Admin/SetupWizard.php:815 src/BuddyPress/ProfileIntegration.php:77
+#: src/Admin/SetupWizard.php:823 src/BuddyPress/ProfileIntegration.php:77
 #: src/CLI/MemberCommand.php:67 src/Engine/DbUpgrader.php:1516
 #: src/Engine/Installer.php:1193 src/Engine/Privacy.php:330
 #: src/Extensions/functions.php:529 src/Blocks/user-status-bar/edit.js:118
@@ -3927,7 +3927,7 @@ msgid "Level"
 msgstr "Nível"
 
 #: src/Admin/MembersPage.php:101 src/Admin/SettingsPage.php:1784
-#: src/Admin/SetupWizard.php:905
+#: src/Admin/SetupWizard.php:913
 msgid "Earning"
 msgstr "Ganhando"
 
@@ -4865,7 +4865,7 @@ msgstr ""
 "Conceda a si mesmo 10 pontos e depois abra o site para ver o que os membros "
 "veem."
 
-#: src/Admin/SettingsPage.php:235 src/Admin/SetupWizard.php:938
+#: src/Admin/SettingsPage.php:235 src/Admin/SetupWizard.php:946
 msgid "Send me a test toast"
 msgstr "Envie-me uma notificação de teste"
 
@@ -4958,7 +4958,7 @@ msgstr "Kudos enviados"
 msgid "Level changed"
 msgstr "Nível alterado"
 
-#: src/Admin/SettingsPage.php:557 src/Admin/SetupWizard.php:871
+#: src/Admin/SettingsPage.php:557 src/Admin/SetupWizard.php:879
 #: src/Blocks/hub/render.php:266 src/Blocks/leaderboard/render.php:141
 #: src/Integrations/Jetonomy/DisplayDefer.php:127
 msgid "Leaderboard"
@@ -5383,16 +5383,16 @@ msgid "Show"
 msgstr "Mostrar"
 
 #: src/Admin/SettingsPage.php:1328 src/Admin/SettingsPage.php:1375
-#: src/Admin/SetupWizard.php:815
+#: src/Admin/SetupWizard.php:823
 msgid "On"
 msgstr "Ativo"
 
-#: src/Admin/SettingsPage.php:1329 src/Admin/SetupWizard.php:916
+#: src/Admin/SettingsPage.php:1329 src/Admin/SetupWizard.php:924
 msgid "Off"
 msgstr "Desativado"
 
 #: src/Admin/SettingsPage.php:1330 src/Admin/SettingsPage.php:1407
-#: src/Admin/SetupWizard.php:823
+#: src/Admin/SetupWizard.php:831
 msgid "Takes points"
 msgstr "Retirar pontos"
 
@@ -5410,7 +5410,7 @@ msgstr "Todos os plugins"
 
 #. translators: %d: number of actions
 #: src/Admin/SettingsPage.php:1347 src/Admin/SettingsPage.php:1363
-#: src/Admin/SetupWizard.php:755
+#: src/Admin/SetupWizard.php:763
 #, php-format
 msgid "%d action"
 msgid_plural "%d actions"
@@ -5433,7 +5433,7 @@ msgstr "Desativar tudo"
 
 #. translators: %s: action label
 #: src/Admin/SettingsPage.php:1378 src/Admin/SettingsPage.php:1431
-#: src/Admin/SetupWizard.php:815 src/Blocks/kudos-feed/edit.js:35
+#: src/Admin/SetupWizard.php:823 src/Blocks/kudos-feed/edit.js:35
 #: src/Blocks/leaderboard/edit.js:48 src/Blocks/points-history/edit.js:36
 #: src/Blocks/top-members/edit.js:59
 msgid "Limit"
@@ -5456,7 +5456,7 @@ msgid "Most per week"
 msgstr "Máximo por semana"
 
 #. translators: %s: action label
-#: src/Admin/SettingsPage.php:1401 src/Admin/SetupWizard.php:819
+#: src/Admin/SettingsPage.php:1401 src/Admin/SetupWizard.php:827
 #, php-format
 msgid "Pay for %s"
 msgstr "Cobrar por %s"
@@ -5633,8 +5633,10 @@ msgstr "Ainda não está no ar"
 msgid ""
 "Members cannot earn points or see anything from WB Gamification yet. You and "
 "your staff can, so you can set it up and test it. Launch when you are ready."
-msgstr "Os membros ainda não podem ganhar pontos nem ver nada do WB Gamification. Você e sua equipe podem, para configurar e testar. Lance quando estiver pronto."
-
+msgstr ""
+"Os membros ainda não podem ganhar pontos nem ver nada do WB Gamification. "
+"Você e sua equipe podem, para configurar e testar. Lance quando estiver "
+"pronto."
 
 #: src/Admin/SettingsPage.php:1624
 msgid "Launched. Members can now earn and see rewards."
@@ -5648,8 +5650,10 @@ msgstr "Lançar"
 msgid ""
 "Delete all test points and achievements, then launch? This cannot be undone. "
 "Your settings, badges, levels and rules are kept."
-msgstr "Excluir todos os pontos e conquistas de teste e depois lançar? Não é possível desfazer. Suas configurações, emblemas, níveis e regras são mantidos."
-
+msgstr ""
+"Excluir todos os pontos e conquistas de teste e depois lançar? Não é "
+"possível desfazer. Suas configurações, emblemas, níveis e regras são "
+"mantidos."
 
 #: src/Admin/SettingsPage.php:1630
 msgid "Launched with a clean start."
@@ -6563,7 +6567,7 @@ msgstr "Sair sem alterações"
 msgid "Skip setup, I'll configure it myself"
 msgstr "Pular a configuração, eu mesmo faço"
 
-#: src/Admin/SetupWizard.php:703
+#: src/Admin/SetupWizard.php:707
 msgid ""
 "Skipping keeps the defaults: members already earn with each plugin's own "
 "values. Change them any time under Earning."
@@ -6571,19 +6575,26 @@ msgstr ""
 "Pular mantém os padrões: os membros já ganham pontos com os valores de cada "
 "plugin. Você pode alterá-los a qualquer momento em Ganhos."
 
+#: src/Admin/SetupWizard.php:708
+msgid ""
+"Skipping keeps the defaults. Members earn and see nothing until you launch "
+"from Overview. Change the amounts any time under Earning."
+msgstr "Pular mantém os padrões. Os membros não ganham nem veem nada até você lançar na Visão geral. Altere os valores quando quiser em Ganhos."
+
+
 #. translators: %d: number of plugins found.
-#: src/Admin/SetupWizard.php:713
+#: src/Admin/SetupWizard.php:721
 #, php-format
 msgid "We found %d plugin to reward"
 msgid_plural "We found %d plugins to reward"
 msgstr[0] "Encontramos %d plugin para recompensar"
 msgstr[1] "Encontramos %d plugins para recompensar"
 
-#: src/Admin/SetupWizard.php:714
+#: src/Admin/SetupWizard.php:722
 msgid "Members earn for the WordPress basics"
 msgstr "Os membros ganham pelo básico do WordPress"
 
-#: src/Admin/SetupWizard.php:722
+#: src/Admin/SetupWizard.php:730
 msgid ""
 "Members earn points for what they already do in them. Switch off any plugin "
 "you don't want to reward. Every amount and limit stays yours to change later "
@@ -6593,7 +6604,7 @@ msgstr ""
 "que você não queira recompensar. Todos os valores e limites continuam sendo "
 "seus para alterar depois, em Ganhos."
 
-#: src/Admin/SetupWizard.php:723
+#: src/Admin/SetupWizard.php:731
 msgid ""
 "Joining, logging in, completing a profile, publishing and commenting. Every "
 "amount and limit stays yours to change later under Earning."
@@ -6601,46 +6612,46 @@ msgstr ""
 "Cadastrar-se, fazer login, completar o perfil, publicar e comentar. Todos os "
 "valores e limites continuam sendo seus para alterar depois, em Ganhos."
 
-#: src/Admin/SetupWizard.php:747
+#: src/Admin/SetupWizard.php:755
 msgid "WordPress basics are always included"
 msgstr "O básico do WordPress está sempre incluído"
 
-#: src/Admin/SetupWizard.php:749
+#: src/Admin/SetupWizard.php:757
 msgid "+ Pro"
 msgstr "+ Pro"
 
 #. translators: %d: number of actions that take points back.
-#: src/Admin/SetupWizard.php:758
+#: src/Admin/SetupWizard.php:766
 #, php-format
 msgid "%d takes points back"
 msgid_plural "%d take points back"
 msgstr[0] "%d tira pontos"
 msgstr[1] "%d tiram pontos"
 
-#: src/Admin/SetupWizard.php:773
+#: src/Admin/SetupWizard.php:781
 msgid "Also works with"
 msgstr "Também funciona com"
 
 #. translators: %s: comma-separated plugin names.
-#: src/Admin/SetupWizard.php:776
+#: src/Admin/SetupWizard.php:784
 #, php-format
 msgid "%s. Install one later and its actions appear under Earning."
 msgstr "%s. Instale depois e suas ações aparecerão em Ganhos."
 
-#: src/Admin/SetupWizard.php:780
+#: src/Admin/SetupWizard.php:788
 msgid "Nothing is saved until you launch in step 4."
 msgstr "Nada é salvo até você ativar na etapa 4."
 
-#: src/Admin/SetupWizard.php:780 src/Admin/SetupWizard.php:840
-#: src/Admin/SetupWizard.php:896
+#: src/Admin/SetupWizard.php:788 src/Admin/SetupWizard.php:848
+#: src/Admin/SetupWizard.php:904
 msgid "Continue"
 msgstr "Continuar"
 
-#: src/Admin/SetupWizard.php:785
+#: src/Admin/SetupWizard.php:793
 msgid "How generous should it be?"
 msgstr "Quão generoso deve ser?"
 
-#: src/Admin/SetupWizard.php:786
+#: src/Admin/SetupWizard.php:794
 msgid ""
 "One choice sets the daily and weekly limits for the actions you kept. "
 "Amounts follow each plugin's own values; open a plugin to change them."
@@ -6648,15 +6659,15 @@ msgstr ""
 "Uma escolha define os limites diários e semanais das ações que você manteve. "
 "Os valores seguem os de cada plugin; abra um plugin para alterá-los."
 
-#: src/Admin/SetupWizard.php:787
+#: src/Admin/SetupWizard.php:795
 msgid "Pace"
 msgstr "Ritmo"
 
-#: src/Admin/SetupWizard.php:790
+#: src/Admin/SetupWizard.php:798
 msgid "Relaxed"
 msgstr "Tranquilo"
 
-#: src/Admin/SetupWizard.php:790
+#: src/Admin/SetupWizard.php:798
 msgid ""
 "Half the plugins' daily and weekly limits. For a quiet community or one just "
 "starting."
@@ -6664,11 +6675,11 @@ msgstr ""
 "Metade dos limites diários e semanais dos plugins. Para uma comunidade "
 "tranquila ou que está começando."
 
-#: src/Admin/SetupWizard.php:791
+#: src/Admin/SetupWizard.php:799
 msgid "Balanced"
 msgstr "Equilibrado"
 
-#: src/Admin/SetupWizard.php:791
+#: src/Admin/SetupWizard.php:799
 msgid ""
 "Each plugin's own limits. Steady rewards; the limits stop anyone farming "
 "points with throwaway posts."
@@ -6676,46 +6687,46 @@ msgstr ""
 "Os limites de cada plugin. Recompensas constantes; os limites impedem que "
 "alguém acumule pontos com publicações descartáveis."
 
-#: src/Admin/SetupWizard.php:792
+#: src/Admin/SetupWizard.php:800
 msgid "Competitive"
 msgstr "Competitivo"
 
-#: src/Admin/SetupWizard.php:792
+#: src/Admin/SetupWizard.php:800
 msgid "Double the limits. For active, game-minded communities."
 msgstr "O dobro dos limites. Para comunidades ativas e com espírito de jogo."
 
-#: src/Admin/SetupWizard.php:795
+#: src/Admin/SetupWizard.php:803
 msgid "Keep my limits"
 msgstr "Manter meus limites"
 
-#: src/Admin/SetupWizard.php:795
+#: src/Admin/SetupWizard.php:803
 msgid "Leave the limits you set under Earning as they are."
 msgstr "Mantenha os limites que você definiu em Ganhos."
 
-#: src/Admin/SetupWizard.php:802
+#: src/Admin/SetupWizard.php:810
 msgid "recommended"
 msgstr "recomendado"
 
-#: src/Admin/SetupWizard.php:811
+#: src/Admin/SetupWizard.php:819
 msgid "WordPress basics"
 msgstr "Básico do WordPress"
 
 #. translators: %s: action label
-#: src/Admin/SetupWizard.php:828
+#: src/Admin/SetupWizard.php:836
 #, php-format
 msgid "Points for %s"
 msgstr "Pontos para %s"
 
-#: src/Admin/SetupWizard.php:840 src/Admin/SetupWizard.php:896
-#: src/Admin/SetupWizard.php:942
+#: src/Admin/SetupWizard.php:848 src/Admin/SetupWizard.php:904
+#: src/Admin/SetupWizard.php:950
 msgid "Back"
 msgstr "Voltar"
 
-#: src/Admin/SetupWizard.php:845
+#: src/Admin/SetupWizard.php:853
 msgid "What members get for their points"
 msgstr "O que os membros recebem por seus pontos"
 
-#: src/Admin/SetupWizard.php:846
+#: src/Admin/SetupWizard.php:854
 msgid ""
 "Levels to climb, badges to collect and a leaderboard. Rename or change any "
 "of them later under Rewards."
@@ -6723,16 +6734,16 @@ msgstr ""
 "Níveis para subir, emblemas para colecionar e um ranking. Renomeie ou altere "
 "qualquer um deles depois, em Recompensas."
 
-#: src/Admin/SetupWizard.php:856
+#: src/Admin/SetupWizard.php:864
 msgid "No levels yet."
 msgstr "Nenhum nível ainda."
 
-#: src/Admin/SetupWizard.php:858
+#: src/Admin/SetupWizard.php:866
 msgid "Edit level names and points"
 msgstr "Editar nomes e pontos dos níveis"
 
 #. translators: %d: number of badges.
-#: src/Admin/SetupWizard.php:865
+#: src/Admin/SetupWizard.php:873
 #, php-format
 msgid "%d badge in your library. Members earn them as they reach milestones."
 msgid_plural ""
@@ -6742,47 +6753,47 @@ msgstr[0] ""
 msgstr[1] ""
 "%d emblemas na sua biblioteca. Os membros ganham emblemas ao atingir marcos."
 
-#: src/Admin/SetupWizard.php:868
+#: src/Admin/SetupWizard.php:876
 msgid "Open the badge library"
 msgstr "Abra a biblioteca de emblemas"
 
-#: src/Admin/SetupWizard.php:873
+#: src/Admin/SetupWizard.php:881
 msgid "Gamification leaderboard"
 msgstr "Ranking de gamificação"
 
-#: src/Admin/SetupWizard.php:873 src/Admin/SetupWizard.php:876
+#: src/Admin/SetupWizard.php:881 src/Admin/SetupWizard.php:884
 msgid "One board for the whole community, all plugins counted."
 msgstr "Um único ranking para toda a comunidade, contando todos os plugins."
 
-#: src/Admin/SetupWizard.php:874
+#: src/Admin/SetupWizard.php:882
 msgid "Let Jetonomy run it"
 msgstr "Deixe o Jetonomy gerenciá-lo"
 
-#: src/Admin/SetupWizard.php:874
+#: src/Admin/SetupWizard.php:882
 msgid "Your forums already rank members. Ours is hidden so there is one board."
 msgstr ""
 "Seus fóruns já classificam os membros. O nosso fica oculto para que haja um "
 "único ranking."
 
-#: src/Admin/SetupWizard.php:880
+#: src/Admin/SetupWizard.php:888
 msgid "Where members see it"
 msgstr "Onde os membros o veem"
 
-#: src/Admin/SetupWizard.php:882
+#: src/Admin/SetupWizard.php:890
 msgid "A short toast when they earn something."
 msgstr "Uma breve notificação quando ganharem algo."
 
 #. translators: %s: path of the Gamification page.
-#: src/Admin/SetupWizard.php:887
+#: src/Admin/SetupWizard.php:895
 #, php-format
 msgid "The Gamification page at %s."
 msgstr "A página de Gamificação em %s."
 
-#: src/Admin/SetupWizard.php:893
+#: src/Admin/SetupWizard.php:901
 msgid "Public profile pages"
 msgstr "Páginas de perfil público"
 
-#: src/Admin/SetupWizard.php:893
+#: src/Admin/SetupWizard.php:901
 msgid ""
 "Show members' points, badges and level to others. Each member can still hide "
 "their own."
@@ -6790,11 +6801,11 @@ msgstr ""
 "Mostrar os pontos, emblemas e nível dos membros para os demais. Cada membro "
 "ainda pode ocultar os seus."
 
-#: src/Admin/SetupWizard.php:901
+#: src/Admin/SetupWizard.php:909
 msgid "Ready to launch"
 msgstr "Pronto para lançar"
 
-#: src/Admin/SetupWizard.php:902
+#: src/Admin/SetupWizard.php:910
 msgid ""
 "This is everything that will be saved. Members start earning from their next "
 "action; nothing is awarded for past activity."
@@ -6802,21 +6813,21 @@ msgstr ""
 "Esta é a lista de tudo que será salvo. Os membros começam a ganhar pontos a "
 "partir da próxima ação; nada é concedido por atividades passadas."
 
-#: src/Admin/SetupWizard.php:904
+#: src/Admin/SetupWizard.php:912
 msgid "Plugins rewarded"
 msgstr "Plugins com recompensa"
 
-#: src/Admin/SetupWizard.php:904 src/Admin/SetupWizard.php:905
-#: src/Admin/SetupWizard.php:906
+#: src/Admin/SetupWizard.php:912 src/Admin/SetupWizard.php:913
+#: src/Admin/SetupWizard.php:914
 msgid "Change"
 msgstr "Alterar"
 
-#: src/Admin/SetupWizard.php:910 src/Engine/Registry.php:836
+#: src/Admin/SetupWizard.php:918 src/Engine/Registry.php:836
 msgid "Daily login bonus"
 msgstr "Bônus de login diário"
 
 #. translators: 1: smallest daily bonus, 2: largest daily bonus.
-#: src/Admin/SetupWizard.php:915
+#: src/Admin/SetupWizard.php:923
 #, php-format
 msgid ""
 "On: %1$d to %2$d points for the first login each day, growing with the login "
@@ -6825,35 +6836,35 @@ msgstr ""
 "Ativado: de %1$d a %2$d pontos pelo primeiro login do dia, aumentando "
 "conforme a sequência de logins."
 
-#: src/Admin/SetupWizard.php:918
+#: src/Admin/SetupWizard.php:926
 msgid "Change it after launch in Experience > Profiles and habits."
 msgstr "Altere depois do lançamento em Experiência > Perfis e hábitos."
 
-#: src/Admin/SetupWizard.php:926
+#: src/Admin/SetupWizard.php:934
 msgid "Level-up email"
 msgstr "E-mail de subida de nível"
 
-#: src/Admin/SetupWizard.php:926 src/Admin/SetupWizard.php:927
+#: src/Admin/SetupWizard.php:934 src/Admin/SetupWizard.php:935
 msgid "Members already see a toast."
 msgstr "Os membros já veem uma notificação."
 
-#: src/Admin/SetupWizard.php:927
+#: src/Admin/SetupWizard.php:935
 msgid "Badge email"
 msgstr "E-mail de emblema"
 
-#: src/Admin/SetupWizard.php:928
+#: src/Admin/SetupWizard.php:936
 msgid "Weekly recap"
 msgstr "Resumo semanal"
 
-#: src/Admin/SetupWizard.php:928
+#: src/Admin/SetupWizard.php:936
 msgid "One email a week with their points and rank."
 msgstr "Um e-mail por semana com seus pontos e sua posição."
 
-#: src/Admin/SetupWizard.php:936
+#: src/Admin/SetupWizard.php:944
 msgid "See it as a member would"
 msgstr "Veja como um membro veria"
 
-#: src/Admin/SetupWizard.php:937
+#: src/Admin/SetupWizard.php:945
 msgid ""
 "Shows you the points toast on the front of the site. Nothing is added to "
 "your points."
@@ -6861,12 +6872,12 @@ msgstr ""
 "Mostra a notificação de pontos na frente do site. Nenhum ponto é adicionado "
 "à sua conta."
 
-#: src/Admin/SetupWizard.php:943
+#: src/Admin/SetupWizard.php:951
 msgid "Next you land on Overview, with a short checklist."
 msgstr ""
 "Em seguida, você vai para a Visão geral, com uma breve lista de verificação."
 
-#: src/Admin/SetupWizard.php:944
+#: src/Admin/SetupWizard.php:952
 msgid "Launch gamification"
 msgstr "Lançar gamificação"
 
@@ -8169,7 +8180,7 @@ msgstr "O transporte Server-Sent Events não está ativado nesta instalação."
 msgid "You do not have permission to manage settings."
 msgstr "Você não tem permissão para gerenciar as configurações."
 
-#: src/API/ToolsController.php:213
+#: src/API/ToolsController.php:219
 msgid ""
 "Could not re-run this side effect. Check that the cause is fixed and try "
 "again."
@@ -8177,16 +8188,16 @@ msgstr ""
 "Não foi possível executar este efeito colateral de novo. Verifique se a "
 "causa foi corrigida e tente novamente."
 
-#: src/API/ToolsController.php:232
+#: src/API/ToolsController.php:238
 msgid "Resetting member progress must be explicitly confirmed."
 msgstr ""
 "A redefinição do progresso do membro precisa ser confirmada explicitamente."
 
-#: src/API/ToolsController.php:258
+#: src/API/ToolsController.php:264
 msgid "Import file is not a valid settings export."
 msgstr "O arquivo de importação não é uma exportação de configurações válida."
 
-#: src/API/ToolsController.php:263
+#: src/API/ToolsController.php:269
 msgid "Import file is not a valid WB Gamification settings export."
 msgstr ""
 "O arquivo de importação não é uma exportação de configurações válida do WB "
@@ -8295,7 +8306,7 @@ msgstr "Copiado"
 msgid "Copy failed - open the link instead"
 msgstr "Falha ao copiar - abra o link"
 
-#: src/Blocks/badge-showcase/render.php:376 src/Engine/BadgeSharePage.php:320
+#: src/Blocks/badge-showcase/render.php:376 src/Engine/BadgeSharePage.php:323
 msgid "Copy link"
 msgstr "Copiar link"
 
@@ -8527,8 +8538,8 @@ msgstr "Principais membros"
 
 #: src/Blocks/hub/render.php:246 src/Blocks/user-status-bar/render.php:134
 #: src/BuddyPress/ProfileIntegration.php:169 src/CLI/EmailCommand.php:83
-#: src/Engine/Installer.php:1143 src/Engine/ProfilePage.php:238
-#: src/Engine/ProfilePage.php:481
+#: src/Engine/Installer.php:1143 src/Engine/ProfilePage.php:236
+#: src/Engine/ProfilePage.php:483
 msgid "Newcomer"
 msgstr "Novato"
 
@@ -8733,8 +8744,8 @@ msgstr "Ainda não há membros no ranking."
 
 #. translators: %d: number of badges earned.
 #: src/Blocks/leaderboard/render.php:226
-#: src/BuddyPress/DirectoryIntegration.php:197 src/Engine/ProfilePage.php:225
-#: src/Engine/ProfilePage.php:461 src/Engine/ProfilePage.php:478
+#: src/BuddyPress/DirectoryIntegration.php:197 src/Engine/ProfilePage.php:223
+#: src/Engine/ProfilePage.php:463 src/Engine/ProfilePage.php:480
 #, php-format
 msgid "%d badge"
 msgid_plural "%d badges"
@@ -9320,59 +9331,60 @@ msgid "Earned by %s"
 msgstr "Conquistado por %s"
 
 #. translators: 1: badge name, 2: display name
-#: src/Engine/BadgeSharePage.php:172 src/Engine/BadgeSharePage.php:194
+#: src/Engine/BadgeSharePage.php:149 src/Engine/BadgeSharePage.php:172
+#: src/Engine/BadgeSharePage.php:194
 #, php-format
 msgid "%1$s - earned by %2$s"
 msgstr "%1$s - conquistado por %2$s"
 
 #. translators: 1: badge name, 2: site name
-#: src/Engine/BadgeSharePage.php:261
+#: src/Engine/BadgeSharePage.php:264
 #, php-format
 msgid "I earned the %1$s badge on %2$s!"
 msgstr "Conquistei o emblema %1$s em %2$s!"
 
 #. translators: 1: display name, 2: date
-#: src/Engine/BadgeSharePage.php:305
+#: src/Engine/BadgeSharePage.php:308
 #, php-format
 msgid "Earned by %1$s%2$s"
 msgstr "Conquistado por %1$s%2$s"
 
-#: src/Engine/BadgeSharePage.php:317
+#: src/Engine/BadgeSharePage.php:320
 msgid "Copied!"
 msgstr "Copiado!"
 
-#: src/Engine/BadgeSharePage.php:318
+#: src/Engine/BadgeSharePage.php:321
 msgid "Press Ctrl/Cmd+C to copy"
 msgstr "Pressione Ctrl/Cmd+C para copiar"
 
-#: src/Engine/BadgeSharePage.php:324
+#: src/Engine/BadgeSharePage.php:327
 msgid "Share on X"
 msgstr "Compartilhar no X"
 
-#: src/Engine/BadgeSharePage.php:329
+#: src/Engine/BadgeSharePage.php:332
 msgid "Share on Facebook"
 msgstr "Compartilhar no Facebook"
 
-#: src/Engine/BadgeSharePage.php:334
+#: src/Engine/BadgeSharePage.php:337
 msgid "Share on LinkedIn"
 msgstr "Compartilhar no LinkedIn"
 
-#: src/Engine/BadgeSharePage.php:345
+#: src/Engine/BadgeSharePage.php:348
 msgid "Add to LinkedIn profile"
 msgstr "Adicionar ao perfil do LinkedIn"
 
-#: src/Engine/BadgeSharePage.php:351
+#: src/Engine/BadgeSharePage.php:354
 msgid "View verifiable credential"
 msgstr "Ver credencial verificável"
 
 #. translators: %s: member display name.
-#: src/Engine/BadgeSharePage.php:363
+#: src/Engine/BadgeSharePage.php:366
 #, php-format
 msgid "View %s's achievements"
 msgstr "Ver as conquistas de %s"
 
 #. translators: %s: site name.
-#: src/Engine/BadgeSharePage.php:373
+#: src/Engine/BadgeSharePage.php:376
 #, php-format
 msgid "Explore %s"
 msgstr "Explorar %s"
@@ -10108,7 +10120,7 @@ msgstr "Mostrar-me nos rankings"
 msgid "Email me about my rewards"
 msgstr "Receber e-mails sobre minhas recompensas"
 
-#: src/Engine/MemberPrefs.php:213 src/Engine/ProfilePage.php:549
+#: src/Engine/MemberPrefs.php:213 src/Engine/ProfilePage.php:551
 msgid "Could not save. Please try again."
 msgstr "Não foi possível salvar. Tente novamente."
 
@@ -10659,67 +10671,67 @@ msgstr "Gamificação - %s"
 msgid "Gamification data removed (%d rows)."
 msgstr "Dados de gamificação removidos (%d linhas)."
 
-#: src/Engine/ProfilePage.php:185
+#: src/Engine/ProfilePage.php:183
 msgid "Private profile"
 msgstr "Perfil privado"
 
-#: src/Engine/ProfilePage.php:189
+#: src/Engine/ProfilePage.php:187
 msgid "This profile is private"
 msgstr "Este perfil é privado"
 
-#: src/Engine/ProfilePage.php:190
+#: src/Engine/ProfilePage.php:188
 msgid "The member has chosen not to share their achievements."
 msgstr "O membro escolheu não compartilhar as próprias conquistas."
 
 #. translators: 1: display name, 2: site name
-#: src/Engine/ProfilePage.php:219
+#: src/Engine/ProfilePage.php:217
 #, php-format
 msgid "%1$s - %2$s"
 msgstr "%1$s - %2$s"
 
 #. translators: 1: display name, 2: amount, 3: currency label, 4: badge count with label, 5: level name
-#: src/Engine/ProfilePage.php:233
+#: src/Engine/ProfilePage.php:231
 #, php-format
 msgid "%1$s has earned %2$d %3$s, %4$s, and reached %5$s."
 msgstr "%1$s ganhou %2$d %3$s, %4$s e alcançou %5$s."
 
 #. translators: 1: display name, 2: badge count with label, e.g. "3 badges"
-#: src/Engine/ProfilePage.php:242
+#: src/Engine/ProfilePage.php:240
 #, php-format
 msgid "%1$s has earned %2$s."
 msgstr "%1$s conquistou %2$s."
 
 #. translators: 1: amount, 2: currency, 3: badge count with label, 4: level
-#: src/Engine/ProfilePage.php:473
+#: src/Engine/ProfilePage.php:475
 #, php-format
 msgid "%1$d %2$s · %3$s · %4$s"
 msgstr "%1$d %2$s · %3$s · %4$s"
 
-#: src/Engine/ProfilePage.php:540
+#: src/Engine/ProfilePage.php:542
 msgid "This profile is visible to anyone with the link."
 msgstr "Este perfil fica visível para qualquer pessoa com o link."
 
-#: src/Engine/ProfilePage.php:541
+#: src/Engine/ProfilePage.php:543
 msgid "Only you and site admins can see this profile."
 msgstr "Só você e os administradores do site podem ver este perfil."
 
-#: src/Engine/ProfilePage.php:542
+#: src/Engine/ProfilePage.php:544
 msgid "Make profile public"
 msgstr "Tornar perfil público"
 
-#: src/Engine/ProfilePage.php:543
+#: src/Engine/ProfilePage.php:545
 msgid "Make profile private"
 msgstr "Tornar perfil privado"
 
-#: src/Engine/ProfilePage.php:555
+#: src/Engine/ProfilePage.php:557
 msgid "Profile visibility"
 msgstr "Visibilidade do perfil"
 
-#: src/Engine/ProfilePage.php:570
+#: src/Engine/ProfilePage.php:572
 msgid "Saving…"
 msgstr "Salvando…"
 
-#: src/Engine/ProfilePage.php:578
+#: src/Engine/ProfilePage.php:580
 msgid ""
 "Note: public profiles are currently turned off site-wide by the "
 "administrator, so your profile is hidden regardless of this setting."

@@ -770,7 +770,7 @@ final class WB_Gamification {
 		// A page that holds toasts (sign-up, onboarding, checkout: wb_gam_hold_toasts) starts
 		// none of the readers, so nothing is delivered there and the toasts wait for the next
 		// page. Blocks that need live data (a leaderboard) still enqueue the broker themselves.
-		$wb_gam_toast_readers = is_user_logged_in() && ! \WBGam\Engine\NotificationBridge::toasts_held();
+		$wb_gam_toast_readers = is_user_logged_in() && ! \WBGam\Engine\NotificationBridge::toasts_held() && \WBGam\Engine\Launch::can_see();
 		if ( $wb_gam_toast_readers ) {
 			wp_enqueue_script( 'wb-gamification-realtime' );
 

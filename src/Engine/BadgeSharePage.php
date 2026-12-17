@@ -82,6 +82,8 @@ final class BadgeSharePage {
 			return;
 		}
 
+		VirtualPage::not_the_blog_home();
+
 		$badge_id = sanitize_key( get_query_var( 'wb_gam_share_badge_id' ) );
 		$user_id  = absint( get_query_var( 'wb_gam_share_user_id' ) );
 

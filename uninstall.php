@@ -154,6 +154,7 @@ $cron_hooks = array(
 	'wb_gam_reconcile_side_effects',      // SideEffectDispatcher::RECONCILE_CRON.
 	'wb_gam_compute_intelligence',        // IntelligenceProjector::COMPUTE_CRON.
 	'wb_gam_notifications_queue_prune',   // NotificationBridge::PRUNE_CRON.
+	'edd_sl_sdk_weekly_license_check_wb-gamification', // The bundled licence SDK's weekly check.
 );
 
 foreach ( $cron_hooks as $hook ) {
