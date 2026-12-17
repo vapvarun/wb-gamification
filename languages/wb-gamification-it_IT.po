@@ -4,7 +4,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: WB Gamification 1.7.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/wb-gamification\n"
-"POT-Creation-Date: 2026-12-17T05:36:42+00:00\n"
+"POT-Creation-Date: 2026-12-17T07:34:12+00:00\n"
 "PO-Revision-Date: 2026-11-18T07:34:55+00:00\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: none\n"
@@ -1888,7 +1888,7 @@ msgstr ""
 msgid "Side effect"
 msgstr "Effetto collaterale"
 
-#: src/Admin/AnalyticsDashboard.php:904 src/Admin/IntegrationsTab.php:41
+#: src/Admin/AnalyticsDashboard.php:904 src/Admin/IntegrationsTab.php:59
 msgid "Error"
 msgstr "Errore"
 
@@ -3533,15 +3533,23 @@ msgstr ""
 "senza problemi: retrodata la cronologia e, al termine, ogni membro viene "
 "verificato rispetto ai totali del plugin di origine."
 
-#: src/Admin/IntegrationsTab.php:42
+#: src/Admin/IntegrationsTab.php:41
+msgid ""
+"The Integrations list is unavailable because the plugin package is "
+"incomplete. Reinstall WB Gamification from a complete package to restore it. "
+"Every other feature works normally."
+msgstr "L’elenco delle integrazioni non è disponibile perché il pacchetto del plugin è incompleto. Reinstalla WB Gamification da un pacchetto completo per ripristinarlo. Tutte le altre funzioni vanno normalmente."
+
+
+#: src/Admin/IntegrationsTab.php:60
 msgid "Installing..."
 msgstr "Installazione in corso..."
 
-#: src/Admin/IntegrationsTab.php:43
+#: src/Admin/IntegrationsTab.php:61
 msgid "Activated"
 msgstr "Attivato"
 
-#: src/Admin/IntegrationsTab.php:44 src/Admin/RedemptionStorePage.php:553
+#: src/Admin/IntegrationsTab.php:62 src/Admin/RedemptionStorePage.php:553
 #: src/Engine/ShortcodeHandler.php:657
 msgid "Failed"
 msgstr "Fallito"
@@ -6644,8 +6652,10 @@ msgstr ""
 msgid ""
 "Skipping keeps the defaults. Members earn and see nothing until you launch "
 "from Overview. Change the amounts any time under Earning."
-msgstr "Saltare mantiene i valori predefiniti. I membri non guadagnano né vedono nulla finché non avvii da Panoramica. Modifica gli importi quando vuoi in Guadagno punti."
-
+msgstr ""
+"Saltare mantiene i valori predefiniti. I membri non guadagnano né vedono "
+"nulla finché non avvii da Panoramica. Modifica gli importi quando vuoi in "
+"Guadagno punti."
 
 #. translators: %d: number of plugins found.
 #: src/Admin/SetupWizard.php:721

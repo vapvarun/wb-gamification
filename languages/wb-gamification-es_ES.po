@@ -4,7 +4,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: WB Gamification 1.7.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/wb-gamification\n"
-"POT-Creation-Date: 2026-12-17T05:36:42+00:00\n"
+"POT-Creation-Date: 2026-12-17T07:34:12+00:00\n"
 "PO-Revision-Date: 2026-11-18T07:34:55+00:00\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: none\n"
@@ -1873,7 +1873,7 @@ msgstr ""
 msgid "Side effect"
 msgstr "Efecto secundario"
 
-#: src/Admin/AnalyticsDashboard.php:904 src/Admin/IntegrationsTab.php:41
+#: src/Admin/AnalyticsDashboard.php:904 src/Admin/IntegrationsTab.php:59
 msgid "Error"
 msgstr "Error"
 
@@ -3514,15 +3514,23 @@ msgstr ""
 "fechas originales y, al terminar, se contrastan los datos de cada miembro "
 "con los totales del propio plugin de origen."
 
-#: src/Admin/IntegrationsTab.php:42
+#: src/Admin/IntegrationsTab.php:41
+msgid ""
+"The Integrations list is unavailable because the plugin package is "
+"incomplete. Reinstall WB Gamification from a complete package to restore it. "
+"Every other feature works normally."
+msgstr "La lista de integraciones no está disponible porque el paquete del plugin está incompleto. Reinstala WB Gamification desde un paquete completo para restaurarla. Todo lo demás funciona con normalidad."
+
+
+#: src/Admin/IntegrationsTab.php:60
 msgid "Installing..."
 msgstr "Instalando..."
 
-#: src/Admin/IntegrationsTab.php:43
+#: src/Admin/IntegrationsTab.php:61
 msgid "Activated"
 msgstr "Activado"
 
-#: src/Admin/IntegrationsTab.php:44 src/Admin/RedemptionStorePage.php:553
+#: src/Admin/IntegrationsTab.php:62 src/Admin/RedemptionStorePage.php:553
 #: src/Engine/ShortcodeHandler.php:657
 msgid "Failed"
 msgstr "Fallido"
@@ -6618,8 +6626,10 @@ msgstr ""
 msgid ""
 "Skipping keeps the defaults. Members earn and see nothing until you launch "
 "from Overview. Change the amounts any time under Earning."
-msgstr "Omitir mantiene los valores por defecto. Los miembros no ganan ni ven nada hasta que lances desde Resumen. Cambia los importes cuando quieras en Obtención de puntos."
-
+msgstr ""
+"Omitir mantiene los valores por defecto. Los miembros no ganan ni ven nada "
+"hasta que lances desde Resumen. Cambia los importes cuando quieras en "
+"Obtención de puntos."
 
 #. translators: %d: number of plugins found.
 #: src/Admin/SetupWizard.php:721

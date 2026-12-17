@@ -11,8 +11,21 @@ use Wbcom\Family\Kit;
  */
 class IntegrationsTab {
 
+	/**
+	 * Is the bundled Family Kit present and booted?
+	 *
+	 * @var bool
+	 */
+	private static bool $ready = false;
+
 	public static function init(): void {
+		// A package missing this folder (a partial upload, a cleaner that removed it) must cost the
+		// Integrations tab, never the whole admin.
+		if ( ! file_exists( WB_GAM_PATH . 'libs/wbcom-family/bootstrap.php' ) ) {
+			return;
+		}
 		require_once WB_GAM_PATH . 'libs/wbcom-family/bootstrap.php';
+		self::$ready = true;
 		Kit::boot(
 			array(
 				'host'           => 'wb-gamification',
@@ -23,6 +36,11 @@ class IntegrationsTab {
 	}
 
 	public static function render(): string {
+		if ( ! self::$ready ) {
+			return '<div class="notice notice-warning inline"><p>'
+				. esc_html__( 'The Integrations list is unavailable because the plugin package is incomplete. Reinstall WB Gamification from a complete package to restore it. Every other feature works normally.', 'wb-gamification' )
+				. '</p></div>';
+		}
 		return Kit::render();
 	}
 

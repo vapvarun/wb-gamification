@@ -4,7 +4,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: WB Gamification 1.7.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/wb-gamification\n"
-"POT-Creation-Date: 2026-12-17T05:36:42+00:00\n"
+"POT-Creation-Date: 2026-12-17T07:34:12+00:00\n"
 "PO-Revision-Date: 2026-11-18T07:34:55+00:00\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: none\n"
@@ -1884,7 +1884,7 @@ msgstr ""
 msgid "Side effect"
 msgstr "Effet secondaire"
 
-#: src/Admin/AnalyticsDashboard.php:904 src/Admin/IntegrationsTab.php:41
+#: src/Admin/AnalyticsDashboard.php:904 src/Admin/IntegrationsTab.php:59
 msgid "Error"
 msgstr "Erreur"
 
@@ -3533,15 +3533,23 @@ msgstr ""
 "l’historique est rétrodaté, puis chaque membre est vérifié par rapport aux "
 "totaux de l’extension d’origine."
 
-#: src/Admin/IntegrationsTab.php:42
+#: src/Admin/IntegrationsTab.php:41
+msgid ""
+"The Integrations list is unavailable because the plugin package is "
+"incomplete. Reinstall WB Gamification from a complete package to restore it. "
+"Every other feature works normally."
+msgstr "La liste des intégrations est indisponible car le paquet de l’extension est incomplet. Réinstallez WB Gamification à partir d’un paquet complet pour la rétablir. Toutes les autres fonctions marchent normalement."
+
+
+#: src/Admin/IntegrationsTab.php:60
 msgid "Installing..."
 msgstr "Installation..."
 
-#: src/Admin/IntegrationsTab.php:43
+#: src/Admin/IntegrationsTab.php:61
 msgid "Activated"
 msgstr "Activé"
 
-#: src/Admin/IntegrationsTab.php:44 src/Admin/RedemptionStorePage.php:553
+#: src/Admin/IntegrationsTab.php:62 src/Admin/RedemptionStorePage.php:553
 #: src/Engine/ShortcodeHandler.php:657
 msgid "Failed"
 msgstr "Échouée"
@@ -6668,8 +6676,10 @@ msgstr ""
 msgid ""
 "Skipping keeps the defaults. Members earn and see nothing until you launch "
 "from Overview. Change the amounts any time under Earning."
-msgstr "Passer garde les valeurs par défaut. Les membres ne gagnent ni ne voient rien tant que vous n’avez pas lancé depuis Vue d’ensemble. Modifiez les montants à tout moment sous Gains."
-
+msgstr ""
+"Passer garde les valeurs par défaut. Les membres ne gagnent ni ne voient "
+"rien tant que vous n’avez pas lancé depuis Vue d’ensemble. Modifiez les "
+"montants à tout moment sous Gains."
 
 #. translators: %d: number of plugins found.
 #: src/Admin/SetupWizard.php:721
