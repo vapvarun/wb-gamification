@@ -28,6 +28,7 @@ class UnregisteredEventExclusionTest extends TestCase {
 		Functions\when( 'get_option' )->justReturn( array() );
 		Functions\when( 'get_user_meta' )->justReturn( '' );
 		Functions\when( 'get_users' )->justReturn( array() );
+		Functions\when( 'get_userdata' )->alias( static fn( $id ) => 42 === $id ? (object) array( 'roles' => array() ) : false );
 		Functions\when( 'apply_filters' )->alias(
 			static fn( $tag, $value ) => 'wb_gam_user_can_earn' === $tag ? false : $value
 		);
@@ -72,5 +73,34 @@ class UnregisteredEventExclusionTest extends TestCase {
 
 		$this->assertFalse( $result );
 		$this->assertSame( array( 42, $action_id, 'excluded' ), $skipped );
+	}
+
+	/**
+	 * Card 10624874818: a clean-up that ran after the member was deleted put their points rows back.
+	 */
+	#[Test]
+	public function a_deleted_member_gets_no_points_row_back(): void {
+		$wpdb         = \Mockery::mock();
+		$wpdb->prefix = 'wp_';
+		$wpdb->shouldNotReceive( 'insert' );
+		$wpdb->shouldNotReceive( 'query' );
+		$before          = $GLOBALS['wpdb'] ?? null;
+		$GLOBALS['wpdb'] = $wpdb;
+
+		try {
+			$result = Engine::process(
+				new Event(
+					array(
+						'action_id' => 'manual',
+						'user_id'   => 43,
+						'metadata'  => array( 'points' => 5 ),
+					)
+				)
+			);
+		} finally {
+			$GLOBALS['wpdb'] = $before;
+		}
+
+		$this->assertFalse( $result );
 	}
 }

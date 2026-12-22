@@ -55,6 +55,14 @@
       "guard": "unit:ManifestDescriptionsTest::no_description_names_code",
       "added": "2026-12-22",
       "proof": "fails on 0e0be58b (bn_reaction_received, wp_publish_post, wp_first_post, evnm order), passes on 1.7.3"
+    },
+    {
+      "card": "10624874818",
+      "title": "Points rows came back for a member who had just been deleted",
+      "class": 5,
+      "guard": "unit:UnregisteredEventExclusionTest::a_deleted_member_gets_no_points_row_back",
+      "added": "2026-12-22",
+      "proof": "fails on 2e274aea (the engine goes on to write), passes on 1.7.3"
     }
   ]
 }

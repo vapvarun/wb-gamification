@@ -151,6 +151,7 @@ Since 1.6.4 a badge is private until the member shares it, so links published be
 
 * Fix      - Joining a course or a group no longer earns the "Activate a membership" points. Only plans and subscriptions do.
 * Fix      - Four descriptions on How to earn no longer carry notes meant for developers.
+* Fix      - Points are no longer recorded again for a member who has just been deleted.
 
 = 1.7.2 - December 2026 =
 
