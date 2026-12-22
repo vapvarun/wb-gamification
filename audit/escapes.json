@@ -43,7 +43,7 @@
     {
       "card": "10627292224",
       "title": "Activate a membership paid 25 points for every free course enrolment Jetonomy announced",
-      "class": 4,
+      "class": 1,
       "guard": "unit:TriggerDecisionsTest::a_course_seat_is_not_a_membership",
       "added": "2026-12-22",
       "proof": "fails on 1.7.2 (a LearnDash course seat earns), passes on 1.7.3"
