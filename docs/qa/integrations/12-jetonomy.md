@@ -56,7 +56,7 @@ Developer result: Run on a test site through the plugin's REST route. Paid the r
 
 ### Activate a membership (`jetonomy_membership_activated`)
 
-Awarded once per plan when a paid membership becomes active for the member (RCP / PMPro / MemberPress / WooCommerce Subscriptions / Sensei / LearnDash / MasterStudy / Tutor / LifterLMS).
+Awarded once per plan when a paid membership or subscription becomes active for the member. Joining a course or a group does not count.
 
 Default: **25 points**. No limit by default.
 

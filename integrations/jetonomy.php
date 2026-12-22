@@ -22,12 +22,22 @@ if ( ! defined( 'JETONOMY_VERSION' ) && ! class_exists( '\\Jetonomy\\Plugin' ) )
 	return array();
 }
 
-// Jetonomy Pro's Learnomy adapter reports every course, cohort and space seat as a membership, so a
-// free enrolment paid "Activate a membership" on top of Learnomy's own enrolment award. Only a paid
-// Learnomy plan (lrn_membership_) is a membership here (owner decision, 18 Nov 2026).
+// Jetonomy announces every level an adapter grants, so a free course enrolment paid "Activate a
+// membership". Jetonomy (2.0.7+) knows which levels are bought: plans and subscriptions, not courses,
+// cohorts or groups. Older versions cannot say, so there only Learnomy's own seats are left out
+// (owner decision, 18 Nov 2026).
 add_filter(
 	'wb_gam_membership_level_earns',
-	static fn( $earns, $level_id, $source ): bool => (bool) $earns && ! ( 'learnomy' === $source && preg_match( '/^lrn_(course|cohort|space)_/', (string) $level_id ) ),
+	static function ( $earns, $level_id, $source ): bool {
+		$level_id = is_scalar( $level_id ) ? (string) $level_id : '';
+		if ( ! $earns ) {
+			return false;
+		}
+		if ( is_callable( array( '\\Jetonomy\\Adapters\\Adapter_Registry', 'membership_level_is_purchase' ) ) ) {
+			return \Jetonomy\Adapters\Adapter_Registry::membership_level_is_purchase( $level_id );
+		}
+		return ! ( 'learnomy' === $source && preg_match( '/^lrn_(course|cohort|space)_/', $level_id ) );
+	},
 	10,
 	3
 );
@@ -307,7 +317,7 @@ return array(
 			array(
 				'id'                => 'jetonomy_membership_activated',
 				'label'             => static fn(): string => __( 'Activate a membership', 'wb-gamification' ),
-				'description'       => static fn(): string => __( 'Awarded once per plan when a paid membership becomes active for the member (RCP / PMPro / MemberPress / WooCommerce Subscriptions / Sensei / LearnDash / MasterStudy / Tutor / LifterLMS).', 'wb-gamification' ),
+				'description'       => static fn(): string => __( 'Awarded once per plan when a paid membership or subscription becomes active for the member. Joining a course or a group does not count.', 'wb-gamification' ),
 				// Free + Pro adapters fire: do_action( 'jetonomy_membership_activated', int $user_id, mixed $level_id, string $source ).
 				'hook'              => 'jetonomy_membership_activated',
 				'user_callback'     => function ( int $user_id, $level_id, string $source ): int {

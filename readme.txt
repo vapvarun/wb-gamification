@@ -147,6 +147,10 @@ Since 1.6.4 a badge is private until the member shares it, so links published be
 
 == Changelog ==
 
+= 1.7.3 - Unreleased =
+
+* Fix      - Joining a course or a group no longer earns the "Activate a membership" points. Only plans and subscriptions do.
+
 = 1.7.2 - December 2026 =
 
 A member's balance can no longer be lowered by pruning, times follow where each member is, and background work is lighter.

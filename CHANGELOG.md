@@ -4,6 +4,12 @@ All notable changes to **WB Gamification** are documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.7.3] - Unreleased
+
+### Fixed
+
+- Course, cohort and group enrolments reported by Jetonomy no longer earn `jetonomy_membership_activated`. The answer comes from Jetonomy's `Adapter_Registry::membership_level_is_purchase()` (2.0.7+).
+
 ## [1.7.2] - 2026-12-16
 
 ### Added

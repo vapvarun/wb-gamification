@@ -39,6 +39,14 @@
       "guard": "presentation:leaderboard-owner-colours",
       "added": "2026-11-19",
       "proof": "fails on ae69914 (Reign dark: title 1.13:1, rank 1.68:1), passes on 1.6.8 on Reign, BuddyX, BuddyX Pro and Twenty Twenty-Five, light and dark, 1440/1024/390"
+    },
+    {
+      "card": "10627292224",
+      "title": "Activate a membership paid 25 points for every free course enrolment Jetonomy announced",
+      "class": 4,
+      "guard": "unit:TriggerDecisionsTest::a_course_seat_is_not_a_membership",
+      "added": "2026-12-22",
+      "proof": "fails on 1.7.2 (a LearnDash course seat earns), passes on 1.7.3"
     }
   ]
 }
