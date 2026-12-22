@@ -47,6 +47,14 @@
       "guard": "unit:TriggerDecisionsTest::a_course_seat_is_not_a_membership",
       "added": "2026-12-22",
       "proof": "fails on 1.7.2 (a LearnDash course seat earns), passes on 1.7.3"
+    },
+    {
+      "card": "10628685464",
+      "title": "How to earn showed members a developer note naming a class",
+      "class": 5,
+      "guard": "unit:ManifestDescriptionsTest::no_description_names_code",
+      "added": "2026-12-22",
+      "proof": "fails on 0e0be58b (bn_reaction_received, wp_publish_post, wp_first_post, evnm order), passes on 1.7.3"
     }
   ]
 }

@@ -150,6 +150,7 @@ Since 1.6.4 a badge is private until the member shares it, so links published be
 = 1.7.3 - Unreleased =
 
 * Fix      - Joining a course or a group no longer earns the "Activate a membership" points. Only plans and subscriptions do.
+* Fix      - Four descriptions on How to earn no longer carry notes meant for developers.
 
 = 1.7.2 - December 2026 =
 

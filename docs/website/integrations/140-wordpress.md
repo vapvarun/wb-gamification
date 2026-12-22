@@ -18,7 +18,7 @@ The WordPress Core integration rewards everyday site activity such as registerin
 ### Notes
 
 - `wp_user_register`, `wp_first_login`, `wp_profile_complete`, and `wp_first_post` are awarded once and do not repeat.
-- `wp_publish_post` and `wp_first_post` fire on the transition into the published state, so editing an already-published post does not re-award points.
+- `wp_publish_post` and `wp_first_post` count when a post is published. Editing a published post earns nothing.
 - `wp_post_receives_comment` rewards the post author and is capped at 10 awards per day to stop comment-spam grinding. `wp_leave_comment` rewards the commenter and has a 60-second cooldown.
 - Comment actions skip product reviews so they never overlap with the WooCommerce integration.
 - A comment held for moderation pays once, when you approve it. Approving, unapproving and approving it again never pays twice.

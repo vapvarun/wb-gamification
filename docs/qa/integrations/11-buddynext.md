@@ -57,7 +57,7 @@ Developer result: Run on a test site through the plugin's REST route. Paid the r
 
 ### Receive a reaction on your content (`bn_reaction_received`)
 
-Awarded to the content owner when another member reacts to their post. BuddyNext only fires this for cross-user reactions (self-reactions are excluded upstream in ReactionService).
+Awarded to the content owner when another member reacts to their post. Reacting to your own post earns nothing.
 
 Default: **2 points**. Limit: 20 a day.
 

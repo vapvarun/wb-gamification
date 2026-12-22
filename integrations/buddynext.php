@@ -152,7 +152,8 @@ return array(
 		array(
 			'id'                => 'bn_reaction_received',
 			'label'             => static fn(): string => __( 'Receive a reaction on your content', 'wb-gamification' ),
-			'description'       => static fn(): string => __( 'Awarded to the content owner when another member reacts to their post. BuddyNext only fires this for cross-user reactions (self-reactions are excluded upstream in ReactionService).', 'wb-gamification' ),
+			// BuddyNext's ReactionService does not fire the hook for a member's own post, so there is no check here.
+			'description'       => static fn(): string => __( 'Awarded to the content owner when another member reacts to their post. Reacting to your own post earns nothing.', 'wb-gamification' ),
 			// Fires: do_action( 'buddynext_post_reaction_received', int $object_id, int $author_id, int $reactor_id, string $emoji ).
 			'hook'              => 'buddynext_post_reaction_received',
 			'user_callback'     => function ( int $object_id, int $author_id, int $reactor_id, string $emoji ): int {
