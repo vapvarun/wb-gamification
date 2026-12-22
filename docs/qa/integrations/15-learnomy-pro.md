@@ -33,7 +33,7 @@ Developer result: Learnomy Pro 2.3.0 fires the completion hook with or without a
 
 ### Enrol in a learning path (`learnomy_pro_path_enrolled`)
 
-Awarded when a member enrols in a learning path. Daily cap prevents farming.
+Awarded when a member enrols in a learning path.
 
 Default: **5 points**. Limit: 5 a day.
 

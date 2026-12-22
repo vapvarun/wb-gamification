@@ -309,7 +309,7 @@ return [
 		[
 			'id'                  => 'bp_message_sent',
 			'label'               => static fn(): string => __( 'Send a private message', 'wb-gamification' ),
-			'description'         => static fn(): string => __( 'Awarded for sending a 1:1 message. Cooldown applies to limit spam.', 'wb-gamification' ),
+			'description'         => static fn(): string => __( 'Awarded for sending a 1:1 message.', 'wb-gamification' ),
 			// BP fires: do_action_ref_array( 'messages_message_sent', array( &$message, $r ) ).
 			'hook'                => 'messages_message_sent',
 			'user_callback'       => function ( $message ): int {

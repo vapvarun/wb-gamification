@@ -37,7 +37,7 @@ return array(
 		array(
 			'id'                => 'learnomy_lesson_completed',
 			'label'             => static fn(): string => __( 'Complete a lesson', 'wb-gamification' ),
-			'description'       => static fn(): string => __( 'Awarded each time a member completes a lesson. Cooldown prevents rapid-fire farming.', 'wb-gamification' ),
+			'description'       => static fn(): string => __( 'Awarded each time a member completes a lesson.', 'wb-gamification' ),
 			// Free fires: do_action( 'learnomy_lesson_completed', int $user_id, int $lesson_id, int $course_id ).
 			'hook'              => 'learnomy_lesson_completed',
 			'user_callback'     => function ( int $user_id, int $lesson_id, int $course_id ): int {
@@ -109,7 +109,7 @@ return array(
 		array(
 			'id'                => 'learnomy_student_enrolled',
 			'label'             => static fn(): string => __( 'Enrol in a course', 'wb-gamification' ),
-			'description'       => static fn(): string => __( 'Awarded when a member enrols in a course. Daily cap prevents bulk-enrol farming.', 'wb-gamification' ),
+			'description'       => static fn(): string => __( 'Awarded when a member enrols in a course.', 'wb-gamification' ),
 			// Free fires: do_action( 'learnomy_student_enrolled', int $enrollment_id, int $user_id, int $course_id, string $source ).
 			'hook'              => 'learnomy_student_enrolled',
 			'user_callback'     => function ( int $enrollment_id, int $user_id, int $course_id, string $source = '' ): int {
@@ -168,7 +168,7 @@ return array(
 		array(
 			'id'                => 'learnomy_review_submitted',
 			'label'             => static fn(): string => __( 'Review a course', 'wb-gamification' ),
-			'description'       => static fn(): string => __( 'Awarded when a member\'s course review is published (approved). Cooldown limits review farming.', 'wb-gamification' ),
+			'description'       => static fn(): string => __( 'Awarded when a member\'s course review is published (approved).', 'wb-gamification' ),
 			// Fires: the bridge above, ( int $review_id, int $user_id, int $course_id ), once the review is approved.
 			'hook'              => 'wb_gam_learnomy_review_published',
 			'user_callback'     => function ( int $review_id, int $user_id, int $course_id ): int {

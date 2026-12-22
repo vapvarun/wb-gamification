@@ -122,7 +122,7 @@ $free_triggers = array(
 	array(
 		'id'              => 'mvs_create_album',
 		'label'           => static fn(): string => __( 'Add items to an album', 'wb-gamification' ),
-		'description'     => static fn(): string => __( 'Awarded when a member adds media to an album (rewards the actor, not just the album owner).', 'wb-gamification' ),
+		'description'     => static fn(): string => __( 'Awarded when a member adds media to an album.', 'wb-gamification' ),
 		'hook'            => 'mvs_album_items_added',
 		// Signature (MVS 1.2.3+): ($album_id, $actor_id, $media_ids, $added).
 		'user_callback'   => function ( int $album_id, int $actor_id, array $media_ids, int $added ): int {

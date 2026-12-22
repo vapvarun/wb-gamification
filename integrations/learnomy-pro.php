@@ -44,7 +44,7 @@ return array(
 		array(
 			'id'                => 'learnomy_pro_path_enrolled',
 			'label'             => static fn(): string => __( 'Enrol in a learning path', 'wb-gamification' ),
-			'description'       => static fn(): string => __( 'Awarded when a member enrols in a learning path. Daily cap prevents farming.', 'wb-gamification' ),
+			'description'       => static fn(): string => __( 'Awarded when a member enrols in a learning path.', 'wb-gamification' ),
 			// Pro fires: do_action( 'learnomy_pro_learning_path_enrolled', int $enrollment_id, int $user_id, int $path_id, string $source ).
 			'hook'              => 'learnomy_pro_learning_path_enrolled',
 			'user_callback'     => function ( int $enrollment_id, int $user_id, int $path_id, string $source = '' ): int {

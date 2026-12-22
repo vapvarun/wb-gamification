@@ -20,7 +20,7 @@ For every action: do it for real, then confirm the points appear in the member's
 
 ### Complete a lesson (`learnomy_lesson_completed`)
 
-Awarded each time a member completes a lesson. Cooldown prevents rapid-fire farming.
+Awarded each time a member completes a lesson.
 
 Default: **10 points**. Limit: 30s wait.
 
@@ -55,7 +55,7 @@ Developer result: Run on a test site through the plugin's REST route. Paid the r
 
 ### Enrol in a course (`learnomy_student_enrolled`)
 
-Awarded when a member enrols in a course. Daily cap prevents bulk-enrol farming.
+Awarded when a member enrols in a course.
 
 Default: **5 points**. Limit: 5 a day.
 
@@ -78,7 +78,7 @@ Developer result: Run on a test site through the plugin's REST route. Paid the r
 
 ### Review a course (`learnomy_review_submitted`)
 
-Awarded when a member writes a course review. Cooldown limits review farming.
+Awarded when a member writes a course review.
 
 Default: **8 points**. Limit: 300s wait.
 

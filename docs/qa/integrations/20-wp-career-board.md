@@ -43,7 +43,7 @@ Developer result: Run on a test site through the plugin's REST route. Paid the r
 
 ### Apply to a job (`wcb_application_submitted`)
 
-Awarded to the candidate when they submit a job application. Daily cap prevents spam applications.
+Awarded to the candidate when they submit a job application.
 
 Default: **8 points**. Limit: 10 a day.
 

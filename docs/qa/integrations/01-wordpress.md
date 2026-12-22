@@ -44,7 +44,7 @@ Developer result: Not run yet. The hook exists in the plugin source, which does 
 
 ### Complete WordPress profile (`wp_profile_complete`)
 
-Awarded once when the user saves their WP profile with a bio.
+Awarded once when a member adds a bio to their WordPress profile.
 
 Default: **10 points**. Limit: once ever.
 

@@ -152,7 +152,7 @@ $jt_forum_events = array(
 	'post_removed'    => array(
 		true,
 		static fn(): string => __( 'Post removed by a moderator', 'wb-gamification' ),
-		static fn(): string => __( 'Takes points from the author when a moderator removes their topic or reply as spam or by trashing it. Given back if the moderator restores it. Never takes a balance below zero.', 'wb-gamification' ),
+		static fn(): string => __( 'Takes points from the author when a moderator removes their topic or reply. Given back if the moderator restores it. Never takes a balance below zero.', 'wb-gamification' ),
 		'icon-user',
 		'',
 	),
@@ -235,7 +235,7 @@ return array(
 			array(
 				'id'                => 'jetonomy_space_joined',
 				'label'             => static fn(): string => __( 'Join a space', 'wb-gamification' ),
-				'description'       => static fn(): string => __( 'Awarded once when a member joins a Jetonomy community space. Daily cap prevents bulk-join farming.', 'wb-gamification' ),
+				'description'       => static fn(): string => __( 'Awarded once when a member joins a Jetonomy community space.', 'wb-gamification' ),
 				// Free fires: do_action( 'jetonomy_user_joined_space', int $space_id, int $user_id, string $role ).
 				'hook'              => 'jetonomy_user_joined_space',
 				'user_callback'     => function ( int $space_id, int $user_id, string $role ): int {
@@ -292,7 +292,7 @@ return array(
 				'id'                => 'jetonomy_trust_level_up',
 				'async'             => false,
 				'label'             => static fn(): string => __( 'Get promoted to a higher trust level', 'wb-gamification' ),
-				'description'       => static fn(): string => __( 'Awarded when a member is promoted to a higher Jetonomy trust level (TL0 -> TL5). Demotions never award.', 'wb-gamification' ),
+				'description'       => static fn(): string => __( 'Awarded when a member is promoted to a higher Jetonomy trust level.', 'wb-gamification' ),
 				// Free fires: do_action( 'jetonomy_trust_level_changed', int $user_id, int $old_level, int $new_level ).
 				'hook'              => 'jetonomy_trust_level_changed',
 				'user_callback'     => function ( int $user_id, int $old_level, int $new_level ): int {

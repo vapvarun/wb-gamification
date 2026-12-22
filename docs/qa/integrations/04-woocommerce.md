@@ -82,7 +82,7 @@ Developer result: Confirmed against YITH WooCommerce Wishlist 4.19.1, which is f
 
 ### Add a product to cart (`wc_add_to_cart`)
 
-Awarded when a logged-in member adds a product to their cart. Cooldown limits farming.
+Awarded when a logged-in member adds a product to their cart.
 
 Default: **1 points**. Limit: 300s wait.
 

@@ -91,7 +91,7 @@ return [
 		[
 			'id'              => 'wp_profile_complete',
 			'label'           => static fn(): string => __( 'Complete WordPress profile', 'wb-gamification' ),
-			'description'     => static fn(): string => __( 'Awarded once when the user saves their WP profile with a bio.', 'wb-gamification' ),
+			'description'     => static fn(): string => __( 'Awarded once when a member adds a bio to their WordPress profile.', 'wb-gamification' ),
 			// personal_options_update fires before the bio is saved; this fires after.
 			'hook'            => 'profile_update',
 			'user_callback'   => function ( int $user_id ): int {
