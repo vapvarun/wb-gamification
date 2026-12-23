@@ -32,7 +32,7 @@ class BlockOutputTest extends TestCase {
 		$ours  = BlockOutput::mark( '<p>a [b]</p><script>x=["a"]</script>', array( 'blockName' => 'wb-gamification/hub' ) );
 		$other = BlockOutput::mark( '<p>[c]</p>', array( 'blockName' => 'core/paragraph' ) );
 
-		$this->assertSame( '<p>a &#91;b]</p><script>x=["a"]</script><p>[c]</p>', BlockOutput::clean( $ours . $other ) );
+		$this->assertSame( '<p>a &#x5B;b]</p><script>x=["a"]</script><p>[c]</p>', BlockOutput::clean( $ours . $other ) );
 	}
 
 	public function test_only_our_shortcodes_are_cleaned_and_scripts_stay(): void {
