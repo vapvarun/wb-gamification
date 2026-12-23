@@ -7,7 +7,7 @@
  * GET  /wb-gamification/v1/kudos/me           Current user's kudos sent/received counts
  *
  * @public-member-data No public route reads user_id: it is the giver on POST only, checked against
- * wb_gam_manage_members. The public feed takes no member.
+ * wb_gam_award_manual. The public feed takes no member.
  *
  * @package WB_Gamification
  * @since   0.1.0
@@ -104,7 +104,7 @@ class KudosController extends WP_REST_Controller {
 							'type'              => 'integer',
 							'minimum'           => 1,
 							'sanitize_callback' => 'absint',
-							'description'       => 'Member who gives it. You when left out; for someone else you need the permission to manage members.',
+							'description'       => 'Member who gives it. You when left out; for someone else you need the permission to award points.',
 						),
 					),
 				),
@@ -204,7 +204,8 @@ class KudosController extends WP_REST_Controller {
 			);
 		}
 		$giver = (int) $request->get_param( 'user_id' );
-		if ( $giver && get_current_user_id() !== $giver && ! \WBGam\Engine\Capabilities::user_can( 'wb_gam_manage_members' ) ) {
+		// Kudos pay points to both sides, so speaking for somebody else needs the capability that awards points.
+		if ( $giver && get_current_user_id() !== $giver && ! \WBGam\Engine\Capabilities::user_can( 'wb_gam_award_manual' ) ) {
 			return new WP_Error( 'rest_forbidden', __( 'You can only give kudos as yourself.', 'wb-gamification' ), array( 'status' => 403 ) );
 		}
 		return true;

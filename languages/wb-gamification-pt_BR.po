@@ -4,7 +4,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: WB Gamification 1.7.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/wb-gamification\n"
-"POT-Creation-Date: 2026-12-23T14:36:53+00:00\n"
+"POT-Creation-Date: 2026-12-23T14:45:12+00:00\n"
 "PO-Revision-Date: 2026-11-18T07:34:55+00:00\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: none\n"
@@ -103,7 +103,9 @@ msgstr "Receber uma reação no seu conteúdo"
 msgid ""
 "Awarded to the content owner when another member reacts to their post. "
 "Reacting to your own post earns nothing."
-msgstr "Concedido a quem publicou o conteúdo quando outro membro reage à publicação. Reagir à própria publicação não rende nada."
+msgstr ""
+"Concedido a quem publicou o conteúdo quando outro membro reage à publicação. "
+"Reagir à própria publicação não rende nada."
 
 #: integrations/buddynext.php:188 integrations/jetonomy-pro.php:79
 msgid "Vote on a poll"
@@ -477,7 +479,9 @@ msgstr "Concluir um pedido de ingresso"
 msgid ""
 "Awarded when a member completes a ticket order, free or paid right away. "
 "Orders paid later earn under their own rule."
-msgstr "Concedido quando um membro conclui um pedido de ingressos, gratuito ou pago na hora. Pedidos pagos depois seguem uma regra própria."
+msgstr ""
+"Concedido quando um membro conclui um pedido de ingressos, gratuito ou pago "
+"na hora. Pedidos pagos depois seguem uma regra própria."
 
 #: integrations/eventonomy.php:173
 msgid "Pay for a ticket order after checkout"
@@ -651,11 +655,15 @@ msgstr "Publicação removida por um moderador"
 msgid ""
 "Takes points from the author when a moderator removes their topic or reply. "
 "Given back if the moderator restores it. Never takes a balance below zero."
-msgstr "Retira pontos do autor quando um moderador remove o tópico ou a resposta dele. Devolvidos se o moderador restaurá-lo. Nunca deixa o saldo abaixo de zero."
+msgstr ""
+"Retira pontos do autor quando um moderador remove o tópico ou a resposta "
+"dele. Devolvidos se o moderador restaurá-lo. Nunca deixa o saldo abaixo de "
+"zero."
 
 #: integrations/jetonomy.php:238
 msgid "Awarded once when a member joins a Jetonomy community space."
-msgstr "Concedido uma vez quando um membro entra em um espaço da comunidade Jetonomy."
+msgstr ""
+"Concedido uma vez quando um membro entra em um espaço da comunidade Jetonomy."
 
 #: integrations/jetonomy.php:266
 msgid "Get approved into a gated space"
@@ -673,7 +681,9 @@ msgstr "Ser promovido a um nível de confiança mais alto"
 
 #: integrations/jetonomy.php:295
 msgid "Awarded when a member is promoted to a higher Jetonomy trust level."
-msgstr "Concedido quando um membro é promovido a um nível de confiança mais alto do Jetonomy."
+msgstr ""
+"Concedido quando um membro é promovido a um nível de confiança mais alto do "
+"Jetonomy."
 
 #: integrations/jetonomy.php:319
 msgid "Activate a membership"
@@ -683,7 +693,9 @@ msgstr "Ativar uma associação"
 msgid ""
 "Awarded once per plan when a paid membership or subscription becomes active "
 "for the member. Joining a course or a group does not count."
-msgstr "Concedido uma vez por plano quando uma assinatura ou associação paga fica ativa para o membro. Entrar em um curso ou grupo não conta."
+msgstr ""
+"Concedido uma vez por plano quando uma assinatura ou associação paga fica "
+"ativa para o membro. Entrar em um curso ou grupo não conta."
 
 #: integrations/learndash.php:38
 msgid "Complete a LearnDash course"
@@ -844,7 +856,8 @@ msgstr "Avaliar um curso"
 
 #: integrations/learnomy.php:171
 msgid "Awarded when a member's course review is published (approved)."
-msgstr "Concedido quando a avaliação de curso de um membro é publicada (aprovada)."
+msgstr ""
+"Concedido quando a avaliação de curso de um membro é publicada (aprovada)."
 
 #: integrations/tutor-lms.php:58
 msgid "Complete a Tutor LMS course"
@@ -955,7 +968,8 @@ msgstr "Escrever uma avaliação"
 #: integrations/wb-listora.php:124
 msgid ""
 "Awarded to the reviewer when their listing review is published (approved)."
-msgstr "Concedido a quem avalia quando a avaliação do anúncio é publicada (aprovada)."
+msgstr ""
+"Concedido a quem avalia quando a avaliação do anúncio é publicada (aprovada)."
 
 #: integrations/wb-listora.php:153
 msgid "Claim a listing"
@@ -1045,7 +1059,9 @@ msgstr "Completar o perfil do WordPress"
 
 #: integrations/wordpress.php:94
 msgid "Awarded once when a member adds a bio to their WordPress profile."
-msgstr "Concedido uma vez quando um membro adiciona uma biografia ao perfil do WordPress."
+msgstr ""
+"Concedido uma vez quando um membro adiciona uma biografia ao perfil do "
+"WordPress."
 
 #: integrations/wordpress.php:110
 msgid "Receive a comment on a post"
@@ -1065,7 +1081,9 @@ msgstr "Publicar um post no blog"
 msgid ""
 "Awarded when the author publishes a post. Editing a published post earns "
 "nothing."
-msgstr "Concedido quando o autor publica um post. Editar um post publicado não rende nada."
+msgstr ""
+"Concedido quando o autor publica um post. Editar um post publicado não rende "
+"nada."
 
 #: integrations/wordpress.php:203
 msgid "Publish your first post"
@@ -4883,7 +4901,9 @@ msgstr "A regra não foi adicionada. Escolha um nível, uma ação e a meta dela
 msgid ""
 "Some values were not valid and were not saved. Their previous settings are "
 "kept."
-msgstr "Alguns valores não eram válidos e não foram salvos. As configurações anteriores foram mantidas."
+msgstr ""
+"Alguns valores não eram válidos e não foram salvos. As configurações "
+"anteriores foram mantidas."
 
 #. translators: %s = site name
 #: src/Admin/SettingsPage.php:384 src/Engine/WeeklyEmailEngine.php:542
@@ -7544,7 +7564,7 @@ msgstr ""
 msgid "Could not delete badge."
 msgstr "Não foi possível excluir o emblema."
 
-#: src/API/BadgesController.php:776 src/API/KudosController.php:284
+#: src/API/BadgesController.php:776 src/API/KudosController.php:288
 msgid "User not found."
 msgstr "Usuário não encontrado."
 
@@ -7708,6 +7728,11 @@ msgstr "Nenhum evento fornecido."
 msgid "Import at most 500 events per request."
 msgstr "Importe no máximo 500 eventos por solicitação."
 
+#: src/API/EventsController.php:360
+msgid ""
+"A source_key cannot start with wbgam-demo: because the demo content uses it."
+msgstr "Um source_key não pode começar com wbgam-demo: porque o conteúdo de demonstração o usa."
+
 #: src/API/ImportController.php:124
 msgid ""
 "Run one page in this request instead of handing the run to the background "
@@ -7741,23 +7766,23 @@ msgstr "Você não tem permissão para executar importações."
 msgid "No intelligence signals available for this user yet."
 msgstr "Ainda não há sinais de inteligência disponíveis para este usuário."
 
-#: src/API/KudosController.php:162
+#: src/API/KudosController.php:165
 msgid "You do not have permission to moderate kudos."
 msgstr "Você não tem permissão para moderar kudos."
 
-#: src/API/KudosController.php:199
+#: src/API/KudosController.php:202
 msgid "You must be logged in to give kudos."
 msgstr "Você precisa estar conectado para dar kudos."
 
-#: src/API/KudosController.php:205
+#: src/API/KudosController.php:209
 msgid "You can only give kudos as yourself."
 msgstr ""
 
-#: src/API/KudosController.php:220 src/API/MembersController.php:976
+#: src/API/KudosController.php:224 src/API/MembersController.php:976
 msgid "You must be logged in."
 msgstr "Você precisa estar conectado."
 
-#: src/API/KudosController.php:278
+#: src/API/KudosController.php:282
 msgid "Recipient not found."
 msgstr "Destinatário não encontrado."
 
@@ -11171,46 +11196,46 @@ msgid "Earned points"
 msgstr ""
 
 #. translators: 1: kind asked for, 2: comma-separated kinds.
-#: src/Services/DemoService.php:161
+#: src/Services/DemoService.php:172
 #, php-format
 msgid "There is no demo kind called %1$s. Kinds: %2$s."
 msgstr ""
 
 #. translators: %d: user id.
-#: src/Services/DemoService.php:169
+#: src/Services/DemoService.php:180
 #, php-format
 msgid "There is no user %d."
 msgstr ""
 
-#: src/Services/DemoService.php:175
+#: src/Services/DemoService.php:186
 msgid "start_date must be a past day, such as 2026-10-01."
 msgstr ""
 
-#: src/Services/DemoService.php:202
+#: src/Services/DemoService.php:213
 msgid ""
 "Gamification is not live yet, so visitors see none of this until you launch "
 "it."
 msgstr ""
 
-#: src/Services/DemoService.php:229
+#: src/Services/DemoService.php:240
 msgid "Already loaded. Nothing was added."
 msgstr ""
 
-#: src/Services/DemoService.php:231
+#: src/Services/DemoService.php:242
 msgid ""
 "Members can complete a demo challenge; points they earned from it stay when "
 "the demo is removed."
 msgstr ""
 
-#: src/Services/DemoService.php:451
+#: src/Services/DemoService.php:462
 msgid "Part of the demo could not be removed. Try again."
 msgstr ""
 
-#: src/Services/DemoService.php:504
+#: src/Services/DemoService.php:522
 msgid "There is nobody to give points to. Ask for members, or send people."
 msgstr ""
 
-#: src/Services/DemoService.php:514
+#: src/Services/DemoService.php:532
 msgid "Nothing was added."
 msgstr ""
 

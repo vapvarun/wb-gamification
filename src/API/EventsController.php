@@ -353,7 +353,12 @@ class EventsController extends WP_REST_Controller {
 		// the shared ingestion service (same path the competitor importers use).
 		$normalized = array();
 		foreach ( $rows as $row ) {
-			$row          = (array) $row;
+			$row        = (array) $row;
+			$source_key = isset( $row['source_key'] ) ? sanitize_text_field( (string) $row['source_key'] ) : null;
+			// Removing the demo deletes what these keys point at, so only the demo itself may write them.
+			if ( null !== $source_key && 0 === stripos( $source_key, \WBGam\Services\DemoService::KEY_PREFIX ) ) {
+				return new WP_Error( 'rest_reserved_source_key', __( 'A source_key cannot start with wbgam-demo: because the demo content uses it.', 'wb-gamification' ), array( 'status' => 400 ) );
+			}
 			$normalized[] = array(
 				'action_id'   => isset( $row['action_id'] ) ? sanitize_key( (string) $row['action_id'] ) : '',
 				'user_id'     => absint( $row['user_id'] ?? 0 ),
@@ -361,7 +366,7 @@ class EventsController extends WP_REST_Controller {
 				'points'      => isset( $row['points'] ) ? (int) $row['points'] : null,
 				'point_type'  => isset( $row['point_type'] ) ? sanitize_key( (string) $row['point_type'] ) : null,
 				'occurred_at' => isset( $row['occurred_at'] ) ? sanitize_text_field( (string) $row['occurred_at'] ) : null,
-				'source_key'  => isset( $row['source_key'] ) ? sanitize_text_field( (string) $row['source_key'] ) : null,
+				'source_key'  => $source_key,
 				'metadata'    => isset( $row['metadata'] ) && is_array( $row['metadata'] ) ? $this->sanitize_metadata( $row['metadata'] ) : array(),
 			);
 		}

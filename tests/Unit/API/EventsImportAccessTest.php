@@ -83,4 +83,30 @@ class EventsImportAccessTest extends TestCase {
 
 		$this->assertSame( array( 'order_total' => 42, 'note' => 'hello' ), $clean );
 	}
+
+	#[Test]
+	public function an_import_cannot_pass_rows_off_as_demo_content(): void {
+		foreach ( array( 'wbgam-demo:challenge:0:0', 'WBGAM-demo:kudos:1' ) as $key ) {
+			$out = ( new EventsController() )->import_items( array( 'events' => array( array( 'action_id' => 'x', 'user_id' => 1, 'object_id' => 7, 'source_key' => $key ) ) ) );
+			$this->assertInstanceOf( \WP_Error::class, $out );
+			$this->assertSame( 'rest_reserved_source_key', $out->get_error_code() );
+		}
+	}
+
+	#[Test]
+	public function giving_kudos_as_someone_else_needs_the_points_capability(): void {
+		Functions\when( 'get_current_user_id' )->justReturn( 5 );
+		$request = new class() {
+			public function get_param( string $key ): ?int {
+				return 'user_id' === $key ? 9 : null;
+			}
+		};
+		$kudos = new \WBGam\API\KudosController();
+
+		$this->grant( array( 'wb_gam_manage_members' ) );
+		$this->assertInstanceOf( \WP_Error::class, $kudos->create_item_permissions_check( $request ) );
+
+		$this->grant( array( 'wb_gam_award_manual' ) );
+		$this->assertTrue( $kudos->create_item_permissions_check( $request ) );
+	}
 }

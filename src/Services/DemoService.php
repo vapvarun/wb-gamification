@@ -44,7 +44,7 @@ final class DemoService {
 	public const BADGE_PREFIX = 'wbgam_demo_';
 
 	/**
-	 * Demo accounts: login wbgam-demo-1, and an address on the reserved .invalid domain.
+	 * Demo accounts: login wbgam-demo-1 (see login()), and an address on the reserved .invalid domain.
 	 */
 	private const LOGIN = 'wbgam-demo-';
 	private const EMAIL = '@demo.invalid';
@@ -116,8 +116,17 @@ final class DemoService {
 	}
 
 	/**
+	 * How this site's demo logins start. A network shares one users table, so there each site has its own.
+	 *
+	 * @return string
+	 */
+	private static function login(): string {
+		return self::LOGIN . ( is_multisite() ? get_current_blog_id() . '-' : '' );
+	}
+
+	/**
 	 * Demo accounts, oldest first. Both the login and the address must be ours, and an account
-	 * somebody made an administrator is not a demo member any more.
+	 * somebody made an administrator, or took off this site, is not a demo member any more.
 	 *
 	 * @return int[]
 	 */
@@ -126,22 +135,24 @@ final class DemoService {
 		$ids = $wpdb->get_col(
 			$wpdb->prepare(
 				"SELECT ID FROM {$wpdb->users} WHERE user_email LIKE %s AND user_login LIKE %s ORDER BY ID ASC",
-				$wpdb->esc_like( self::LOGIN ) . '%' . $wpdb->esc_like( self::EMAIL ),
-				$wpdb->esc_like( self::LOGIN ) . '%'
+				$wpdb->esc_like( self::login() ) . '%' . $wpdb->esc_like( self::EMAIL ),
+				$wpdb->esc_like( self::login() ) . '%'
 			)
 		);
-		return array_values( array_filter( array_map( 'intval', $ids ), static fn( int $id ): bool => ! user_can( $id, 'edit_others_posts' ) ) );
+		return array_values( array_filter( array_map( 'intval', $ids ), static fn( int $id ): bool => is_user_member_of_blog( $id ) && ! user_can( $id, 'edit_others_posts' ) ) );
 	}
 
 	/**
-	 * Rows the demo made in a table of ours, read from its events.
+	 * Rows the demo made in a table of ours, read from its events. BINARY because the column's collation
+	 * also matches look-alike letters, and these ids are deleted.
 	 *
 	 * @param string $what 'kudos' or 'challenge'.
 	 * @return int[]
 	 */
 	private static function object_ids( string $what ): array {
 		global $wpdb;
-		return array_map( 'intval', $wpdb->get_col( $wpdb->prepare( "SELECT DISTINCT object_id FROM {$wpdb->prefix}wb_gam_events WHERE source_key LIKE %s AND object_id > 0", ImportLedger::like( self::KEY_PREFIX . $what . ':' ) ) ) );
+		$like = ImportLedger::like( self::KEY_PREFIX . $what . ':' );
+		return array_map( 'intval', $wpdb->get_col( $wpdb->prepare( "SELECT DISTINCT object_id FROM {$wpdb->prefix}wb_gam_events WHERE source_key LIKE %s AND source_key LIKE BINARY %s AND object_id > 0", $like, $like ) ) );
 	}
 
 	/**
@@ -248,7 +259,7 @@ final class DemoService {
 		$at      = static fn( float $part ): int => $start + (int) round( $span * $part );
 
 		foreach ( $content['people'] as $i => $name ) {
-			$login = self::LOGIN . ( $i + 1 );
+			$login = self::login() . ( $i + 1 );
 			if ( username_exists( $login ) || email_exists( $login . self::EMAIL ) ) {
 				continue;
 			}
@@ -456,8 +467,15 @@ final class DemoService {
 			require_once ABSPATH . 'wp-admin/includes/ms.php';
 		}
 		foreach ( self::member_ids() as $id ) {
-			if ( get_current_user_id() !== $id ) {
-				is_multisite() ? wpmu_delete_user( $id ) : wp_delete_user( $id );
+			if ( get_current_user_id() === $id ) {
+				continue;
+			}
+			if ( ! is_multisite() ) {
+				wp_delete_user( $id );
+			} elseif ( array_diff( array_keys( get_blogs_of_user( $id, true ) ), array( get_current_blog_id() ) ) ) {
+				remove_user_from_blog( $id, get_current_blog_id() ); // Another site took the account on.
+			} else {
+				wpmu_delete_user( $id );
 			}
 		}
 		LeaderboardEngine::write_snapshot();

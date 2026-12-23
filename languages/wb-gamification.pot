@@ -9,7 +9,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-23T14:36:53+00:00\n"
+"POT-Creation-Date: 2026-12-23T14:45:12+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: wb-gamification\n"
@@ -6557,7 +6557,7 @@ msgid "Could not delete badge."
 msgstr ""
 
 #: src/API/BadgesController.php:776
-#: src/API/KudosController.php:284
+#: src/API/KudosController.php:288
 msgid "User not found."
 msgstr ""
 
@@ -6726,6 +6726,10 @@ msgstr ""
 msgid "Import at most 500 events per request."
 msgstr ""
 
+#: src/API/EventsController.php:360
+msgid "A source_key cannot start with wbgam-demo: because the demo content uses it."
+msgstr ""
+
 #: src/API/ImportController.php:124
 msgid "Run one page in this request instead of handing the run to the background queue."
 msgstr ""
@@ -6753,24 +6757,24 @@ msgstr ""
 msgid "No intelligence signals available for this user yet."
 msgstr ""
 
-#: src/API/KudosController.php:162
+#: src/API/KudosController.php:165
 msgid "You do not have permission to moderate kudos."
 msgstr ""
 
-#: src/API/KudosController.php:199
+#: src/API/KudosController.php:202
 msgid "You must be logged in to give kudos."
 msgstr ""
 
-#: src/API/KudosController.php:205
+#: src/API/KudosController.php:209
 msgid "You can only give kudos as yourself."
 msgstr ""
 
-#: src/API/KudosController.php:220
+#: src/API/KudosController.php:224
 #: src/API/MembersController.php:976
 msgid "You must be logged in."
 msgstr ""
 
-#: src/API/KudosController.php:278
+#: src/API/KudosController.php:282
 msgid "Recipient not found."
 msgstr ""
 
@@ -10104,42 +10108,42 @@ msgid "Earned points"
 msgstr ""
 
 #. translators: 1: kind asked for, 2: comma-separated kinds.
-#: src/Services/DemoService.php:161
+#: src/Services/DemoService.php:172
 #, php-format
 msgid "There is no demo kind called %1$s. Kinds: %2$s."
 msgstr ""
 
 #. translators: %d: user id.
-#: src/Services/DemoService.php:169
+#: src/Services/DemoService.php:180
 #, php-format
 msgid "There is no user %d."
 msgstr ""
 
-#: src/Services/DemoService.php:175
+#: src/Services/DemoService.php:186
 msgid "start_date must be a past day, such as 2026-10-01."
 msgstr ""
 
-#: src/Services/DemoService.php:202
+#: src/Services/DemoService.php:213
 msgid "Gamification is not live yet, so visitors see none of this until you launch it."
 msgstr ""
 
-#: src/Services/DemoService.php:229
+#: src/Services/DemoService.php:240
 msgid "Already loaded. Nothing was added."
 msgstr ""
 
-#: src/Services/DemoService.php:231
+#: src/Services/DemoService.php:242
 msgid "Members can complete a demo challenge; points they earned from it stay when the demo is removed."
 msgstr ""
 
-#: src/Services/DemoService.php:451
+#: src/Services/DemoService.php:462
 msgid "Part of the demo could not be removed. Try again."
 msgstr ""
 
-#: src/Services/DemoService.php:504
+#: src/Services/DemoService.php:522
 msgid "There is nobody to give points to. Ask for members, or send people."
 msgstr ""
 
-#: src/Services/DemoService.php:514
+#: src/Services/DemoService.php:532
 msgid "Nothing was added."
 msgstr ""
 
