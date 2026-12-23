@@ -11,7 +11,7 @@ namespace WBGam\API;
 defined( 'ABSPATH' ) || exit;
 
 /**
- * sanitize_text_field() stores a "<" as "&lt;", so a challenge named "5 < 6" reached apps, toasts and
+ * Gives plain text back as typed. sanitize_text_field() stores a "<" as "&lt;", so a challenge named "5 < 6" reached apps, toasts and
  * email subjects as "5 &lt; 6". HTML output is unaffected: esc_html() does not encode twice.
  */
 final class PlainText {

@@ -2,7 +2,7 @@
 Contributors: vapvarun, wbcomdesigns
 Tags: gamification, points, badges, leaderboard, buddypress
 Requires at least: 6.5
-Tested up to: 7.1
+Tested up to: 7.2
 Requires PHP: 8.1
 Stable tag: 1.7.3
 License: GPL-2.0+
@@ -171,6 +171,7 @@ Since 1.6.4 a badge is private until the member shares it, so links published be
 * Fix      - Text in WB Gamification blocks and shortcodes is printed exactly as it was typed.
 * Fix      - A name, title or note with a < in it, such as "5 < 6", is shown as typed in apps, pop-up messages and email subjects.
 * Fix      - Updating the plugin on a busy site no longer writes "Duplicate key name" errors to the debug log.
+* Security - On a multisite network, a site admin can leave only members of that site out of leaderboards.
 
 = 1.7.2 - December 2026 =
 
