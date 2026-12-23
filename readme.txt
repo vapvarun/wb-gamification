@@ -152,7 +152,10 @@ Since 1.6.4 a badge is private until the member shares it, so links published be
 * New      - AI assistants can set up, configure and fill the plugin with demo content for an administrator, through WordPress abilities.
 * New      - AI assistants can do for an administrator what the Gamification admin screens do, such as levels, currencies, rewards, submissions, members and webhooks.
 * New      - Demo content: sample members, points, badges, levels, kudos and challenges, added and removed with one ability.
+* Improve  - AI tools get short lists: 10 rows at a time, only the main fields, and the address of the admin screen with the whole list.
+* Improve  - The Members screen can be opened with a search, by adding s= to its address.
 * Improve  - Abilities are for administrators only.
+* Fix      - AI tools could not read past the first 100 submissions.
 * Fix      - A mistyped role or permission sent to the staff permissions API is refused and changes nothing; it used to take the role's other permissions away.
 * Fix      - Challenges and point multipliers for an unknown action, or that end before they start, are refused instead of saved.
 * Fix      - Editing a multiplier keeps the start, end and condition it was given over the API.

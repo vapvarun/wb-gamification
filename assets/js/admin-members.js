@@ -27,6 +27,7 @@
 
 	if ( searchEl ) {
 		searchEl.placeholder = i18n.search || '';
+		state.search = searchEl.value.trim(); // A link can open the page with a search.
 	}
 
 	function el( tag, className, text ) {

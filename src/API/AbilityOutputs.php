@@ -2,7 +2,7 @@
 /**
  * What each ability answers, as JSON schemas.
  *
- * A route may send more than a schema names; what is named has the type given here.
+ * What is named has the type given here. A row of a list holds only the named fields.
  *
  * @package WB_Gamification
  * @since   1.7.3
@@ -230,9 +230,13 @@ final class AbilityOutputs {
 					'history' => self::items(
 						self::of(
 							array(
-								'id'        => $int,
-								'action_id' => $text,
-								'points'    => $int,
+								'id'         => $int,
+								'action_id'  => $text,
+								'label'      => $maybe,
+								'message'    => $maybe,
+								'points'     => $int,
+								'point_type' => $maybe,
+								'created_at' => $text,
 							)
 						)
 					),
@@ -293,8 +297,10 @@ final class AbilityOutputs {
 								'id'          => $int,
 								'title'       => $text,
 								'points_cost' => $int,
+								'point_type'  => $maybe,
 								'reward_type' => $text,
 								'stock'       => $maybe_int,
+								'is_active'   => $flag,
 							),
 							array( 'id', 'title', 'points_cost' )
 						)
@@ -315,9 +321,11 @@ final class AbilityOutputs {
 				self::of(
 					array(
 						'id'          => $int,
-						'item_id'     => $int,
+						'title'       => $text,
+						'reward_type' => $text,
 						'points_cost' => $int,
 						'status'      => $text,
+						'coupon_code' => $maybe,
 						'created_at'  => $text,
 					),
 					array( 'id' )

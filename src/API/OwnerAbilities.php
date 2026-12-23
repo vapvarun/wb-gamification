@@ -311,7 +311,16 @@ final class OwnerAbilities {
 				AbilityOutputs::of(
 					array(
 						'webhook_id' => $int,
-						'entries'    => array( 'type' => 'array' ),
+						'entries'    => AbilityOutputs::items(
+							AbilityOutputs::of(
+								array(
+									'event'       => $text,
+									'status_code' => $int,
+									'success'     => $flag,
+									'timestamp'   => $text,
+								)
+							)
+						),
 						'count'      => $int,
 					),
 					array( 'entries' )
@@ -325,11 +334,30 @@ final class OwnerAbilities {
 				'/submissions',
 				'GET',
 				array(
-					'status'   => $text + array( 'enum' => array( 'pending', 'approved', 'rejected' ) ),
-					'per_page' => $page['per_page'],
-				),
+					'status' => $text + array( 'enum' => array( 'pending', 'approved', 'rejected' ) ),
+				) + $page,
 				self::READ,
-				AbilityOutputs::of( array( 'rows' => array( 'type' => 'array' ) ), array( 'rows' ) )
+				AbilityOutputs::of(
+					array(
+						'rows'  => AbilityOutputs::items(
+							AbilityOutputs::of(
+								array(
+									'id'           => $int,
+									'user_id'      => $int,
+									'action_id'    => $text,
+									'evidence'     => $maybe,
+									'evidence_url' => $maybe,
+									'status'       => $text,
+									'notes'        => $maybe,
+									'created_at'   => $text,
+								),
+								array( 'id', 'user_id', 'action_id', 'status' )
+							)
+						),
+						'total' => $int,
+					),
+					array( 'rows', 'total' )
+				)
 			),
 			'approve-submission'         => self::row( 'Approve a submission', 'Accept what a member sent in and give the points.', '/submissions/{id}/approve', 'POST', $id( 'Submission id, from list-submissions.' ) + $notes, self::OUTSIDE, $review_out ),
 			'reject-submission'          => self::row( 'Reject a submission', 'Turn down what a member sent in. No points are given.', '/submissions/{id}/reject', 'POST', $id( 'Submission id, from list-submissions.' ) + $notes, self::OUTSIDE, $review_out ),
@@ -351,7 +379,22 @@ final class OwnerAbilities {
 				'GET',
 				array( 'status' => $text + array( 'enum' => array( 'pending', 'pending_fulfillment', 'fulfilled', 'refunded' ) ) ) + $page,
 				self::READ,
-				AbilityOutputs::listing( array( 'type' => 'object' ) )
+				AbilityOutputs::listing(
+					AbilityOutputs::of(
+						array(
+							'id'          => $int,
+							'user_id'     => $int,
+							'item_id'     => $int,
+							'title'       => $text,
+							'reward_type' => $text,
+							'points_cost' => $int,
+							'status'      => $text,
+							'coupon_code' => $maybe,
+							'created_at'  => $text,
+						),
+						array( 'id', 'user_id', 'status' )
+					)
+				)
 			),
 			'fulfill-redemption'         => self::row( 'Mark a reward order as done', 'The member has received the reward.', '/redemptions/{id}/fulfill', 'POST', $id( 'Order id, from list-redemptions.' ), self::NOTIFY, $order_out ),
 			'refund-redemption'          => self::row( 'Refund a reward order', 'Give the points back and put the reward back in stock.', '/redemptions/{id}/refund', 'POST', $id( 'Order id, from list-redemptions.' ) + array( 'note' => $text ), array( false, true, false, true ), $order_out ),
@@ -366,12 +409,14 @@ final class OwnerAbilities {
 				AbilityOutputs::listing(
 					AbilityOutputs::of(
 						array(
-							'id'       => $int,
-							'name'     => $text,
-							'login'    => $text,
-							'points'   => $int,
-							'badges'   => $int,
-							'excluded' => $flag,
+							'id'          => $int,
+							'name'        => $text,
+							'login'       => $text,
+							'points'      => $int,
+							'level'       => $text,
+							'badges'      => $int,
+							'excluded'    => $flag,
+							'profile_url' => $text,
 						),
 						array( 'id', 'name', 'points' )
 					)
@@ -455,7 +500,20 @@ final class OwnerAbilities {
 					),
 				),
 				self::READ,
-				AbilityOutputs::listing( array( 'type' => 'object' ) )
+				AbilityOutputs::listing(
+					AbilityOutputs::of(
+						array(
+							'id'            => $int,
+							'giver_id'      => $int,
+							'giver_name'    => $text,
+							'receiver_id'   => $int,
+							'receiver_name' => $text,
+							'message'       => $maybe,
+							'created_at'    => $text,
+						),
+						array( 'id', 'giver_id', 'receiver_id' )
+					)
+				)
 			),
 			'delete-kudos'               => self::row(
 				'Delete kudos',

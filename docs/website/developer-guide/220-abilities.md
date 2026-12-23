@@ -20,6 +20,17 @@ curl -u admin:APP_PASSWORD -X POST -H "Content-Type: application/json" \
 
 Some abilities ask for `confirm: true` because they delete something, take points away, reach many people or open the site to members. Without it nothing changes and the answer says why. Ask the site owner before sending it.
 
+## Lists
+
+A list is a short answer with a link to the rest:
+
+- It returns 10 rows when you send no `per_page` (`limit` for `read-leaderboard` and `list-kudos`), and 100 at most. `list-kudos` returns the latest 50 at most.
+- `page` asks for the next rows, `has_more` says whether there are any, and `total` counts them. `read-leaderboard` pages with `cursor` and `next_cursor`. In `read-member-points`, `total` is the points balance.
+- `more_url` is the admin screen with the whole list. `list-members` keeps your search in it. The other screens open without the filters you sent, so they can show more. Lists about one member have no such screen and leave it out.
+- A row holds only the fields the output schema names. The REST route behind the ability still returns every field.
+
+`get-settings` starts at 10 settings too, and each has `where`, its own admin address. Use `search` or `section` to narrow it.
+
 ## Setting up and running the plugin
 
 | Ability | Run with | Confirm needed | What it does |

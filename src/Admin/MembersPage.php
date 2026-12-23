@@ -146,7 +146,7 @@ final class MembersPage {
 					<div id="wb-gam-members-app" class="wb-gam-members">
 						<div class="wb-gam-members__toolbar">
 							<label for="wb-gam-members-search" class="screen-reader-text"><?php esc_html_e( 'Search members', 'wb-gamification' ); ?></label>
-								<input type="search" id="wb-gam-members-search" class="wbgam-input wb-gam-members__search" autocomplete="off" placeholder="<?php esc_attr_e( 'Search members…', 'wb-gamification' ); ?>" aria-label="<?php esc_attr_e( 'Search members', 'wb-gamification' ); ?>" />
+								<input type="search" id="wb-gam-members-search" value="<?php echo esc_attr( isset( $_GET['s'] ) ? sanitize_text_field( wp_unslash( $_GET['s'] ) ) : '' ); // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- fills the search box only. ?>" class="wbgam-input wb-gam-members__search" autocomplete="off" placeholder="<?php esc_attr_e( 'Search members…', 'wb-gamification' ); ?>" aria-label="<?php esc_attr_e( 'Search members', 'wb-gamification' ); ?>" />
 						</div>
 						<div id="wb-gam-members-table" class="wb-gam-members__table" aria-live="polite"></div>
 						<div id="wb-gam-members-pager" class="wb-gam-members__pager"></div>

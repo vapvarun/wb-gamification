@@ -90,6 +90,31 @@ final class AbilitiesRegistration {
 		'import-settings'      => array( false, true, false, false ), // Not promised: as a DELETE the whole document would have to fit in the address.
 	);
 
+	/** Rows a list answers when the caller does not say how many. */
+	private const SHORT_LIST = 10;
+
+	/** Where a list holds its rows, first match wins. */
+	private const ROW_KEYS = array( 'items', 'rows', 'history', 'entries', 'settings' );
+
+	/** Admin screen with the whole list, by ability. A list not named here has none. */
+	private const SCREENS = array(
+		'read-badges'               => 'wb-gamification-badges',
+		'read-challenges'           => 'wb-gam-challenges',
+		'read-actions'              => 'wb-gamification#points',
+		'list-rewards'              => 'wb-gam-redemption',
+		'read-levels'               => 'wb-gam-levels',
+		'list-api-keys'             => 'wb-gam-api-keys',
+		'list-rules'                => 'wb-gamification#rules',
+		'list-point-types'          => 'wb-gam-point-types',
+		'list-conversions'          => 'wb-gam-conversions',
+		'list-webhooks'             => 'wb-gam-webhooks',
+		'list-submissions'          => 'wb-gam-submissions',
+		'list-community-challenges' => 'wb-gam-community-challenges',
+		'list-redemptions'          => 'wb-gam-redemption',
+		'list-members'              => 'wb-gamification-members',
+		'list-kudos'                => 'wb-gamification-kudos-moderation',
+	);
+
 	/**
 	 * Boot abilities registration.
 	 *
@@ -286,6 +311,14 @@ final class AbilitiesRegistration {
 	private static function make_execute_callback( array $ability ): callable {
 		return static function ( $input = array() ) use ( $ability ) {
 			$input = is_array( $input ) ? $input : array();
+			$list  = $ability['list'] ?? array();
+			if ( $list ) {
+				$input += $list['defaults'];
+			}
+			$asked = $input;
+			if ( ! empty( $list['slice'] ) ) {
+				unset( $input['page'], $input['per_page'] ); // The route answers the whole list.
+			}
 			if ( self::needs_confirm( $ability ) && empty( $ability['route_confirm'] ) ) {
 				unset( $input['confirm'] ); // Core checked it; the route does not know it.
 			}
@@ -343,8 +376,96 @@ final class AbilitiesRegistration {
 					$data['total'] = (int) $total;
 				}
 			}
-			return $data;
+			return $list && is_array( $data ) ? self::short_list( $data, $response->get_headers(), $ability, $asked ) : $data;
 		};
+	}
+
+	/**
+	 * Give a reading ability that answers a list its page inputs and the fields every list has.
+	 *
+	 * @param string               $name    Ability name without the prefix.
+	 * @param array<string, mixed> $ability Definition.
+	 * @return array<string, mixed>
+	 */
+	private static function as_list( string $name, array $ability ): array {
+		$fields = $ability['output']['properties'];
+		$key    = current( array_intersect( self::ROW_KEYS, array_keys( $fields ) ) );
+		if ( ! $ability['annotations']['readonly'] || ! $key ) {
+			return $ability;
+		}
+
+		$parameters = (array) ( $ability['parameters'] ?? array() );
+		$size       = isset( $parameters['limit'] ) ? 'limit' : 'per_page';
+		$slice      = ! isset( $parameters[ $size ] );
+		if ( $slice ) {
+			$parameters += array(
+				'page'     => array(
+					'type'    => 'integer',
+					'minimum' => 1,
+				),
+				'per_page' => array(
+					'type'    => 'integer',
+					'minimum' => 1,
+				),
+			);
+		}
+		$parameters[ $size ]['default'] = self::SHORT_LIST;
+		$parameters[ $size ]['maximum'] = min( 100, $parameters[ $size ]['maximum'] ?? 100 );
+
+		$defaults = array( $size => self::SHORT_LIST );
+		if ( isset( $parameters['page'] ) ) {
+			$parameters['page']['default'] = 1;
+			$defaults['page']              = 1;
+			$fields                       += array( 'has_more' => array( 'type' => 'boolean' ) );
+		}
+		$screen = self::SCREENS[ $name ] ?? '';
+		if ( $screen ) {
+			$fields['more_url'] = array(
+				'type'        => 'string',
+				'description' => 'Admin screen with the whole list. Give the site owner this link when there is more. It may show more than the filters asked for.',
+			);
+		}
+
+		$ability['parameters']           = $parameters;
+		$ability['output']['properties'] = $fields;
+		$ability['list']                 = compact( 'key', 'slice', 'defaults', 'screen' );
+		return $ability;
+	}
+
+	/**
+	 * One page of a list, with only the row fields its schema names.
+	 *
+	 * @param array<string, mixed> $data    Answer of the route.
+	 * @param array<string, mixed> $headers Its headers.
+	 * @param array<string, mixed> $ability Definition.
+	 * @param array<string, mixed> $asked   Input, page and size filled in.
+	 * @return array<string, mixed>
+	 */
+	private static function short_list( array $data, array $headers, array $ability, array $asked ): array {
+		$list  = $ability['list'];
+		$rows  = (array) ( $data[ $list['key'] ] ?? array() );
+		$total = (int) ( $headers['X-WP-Total'] ?? $data['total'] ?? 0 );
+		if ( $list['slice'] ) {
+			$total = count( $rows );
+			$rows  = array_slice( $rows, ( $asked['page'] - 1 ) * $asked['per_page'], (int) $asked['per_page'] );
+
+			$data['total'] = $total;
+			if ( isset( $data['pages'] ) ) {
+				$data['pages'] = max( 1, (int) ceil( $total / $asked['per_page'] ) );
+			}
+		}
+
+		$named = $ability['output']['properties'][ $list['key'] ]['items']['properties'] ?? array();
+
+		$data[ $list['key'] ] = array_map( static fn( $row ): array => $named ? array_intersect_key( (array) $row, $named ) : (array) $row, $rows );
+		if ( isset( $asked['page'] ) ) {
+			$data['has_more'] = $asked['page'] * $asked['per_page'] < $total;
+		}
+		if ( $list['screen'] ) {
+			$search           = (string) ( $asked['search'] ?? '' );
+			$data['more_url'] = admin_url( 'admin.php?page=' . $list['screen'] . ( '' === $search ? '' : '&s=' . rawurlencode( $search ) ) );
+		}
+		return $data;
 	}
 
 	/**
@@ -661,10 +782,20 @@ final class AbilitiesRegistration {
 			// === Member outcomes (1.7.1) ===
 			'wb-gamification/read-member-points'   => array(
 				'label'       => 'Get member points',
-				'description' => 'A member\'s balance in each point type.',
+				'description' => 'A member\'s balance in each point type, and their points history, newest first, one page at a time.',
 				'endpoint'    => $base . '/members/{id}/points',
 				'methods'     => array( 'GET' ),
 				'me_default'  => true,
+				'parameters'  => array(
+					'page'     => array(
+						'type'    => 'integer',
+						'minimum' => 1,
+					),
+					'per_page' => array(
+						'type'    => 'integer',
+						'minimum' => 1,
+					),
+				),
 				'category'    => 'gamification',
 			),
 			'wb-gamification/read-member-level'    => array(
@@ -762,7 +893,7 @@ final class AbilitiesRegistration {
 			),
 			'wb-gamification/read-my-redemptions'  => array(
 				'label'       => 'Get my redemptions',
-				'description' => 'Rewards the current member redeemed and their status.',
+				'description' => 'The latest 20 rewards the current member redeemed and their status.',
 				'endpoint'    => $base . '/redemptions/me',
 				'methods'     => array( 'GET' ),
 				'category'    => 'gamification',
@@ -981,6 +1112,9 @@ final class AbilitiesRegistration {
 				'annotations' => array_combine( array( 'readonly', 'destructive', 'idempotent', 'open_world' ), $row['notes'] ),
 				'output'      => $row['output'],
 			) + $one( $row['label'], $row['description'], $row['path'], $row['method'], $row['parameters'], array_intersect_key( $row, array_flip( array( 'ask', 'route_confirm' ) ) ) );
+		}
+		foreach ( $abilities as $id => $ability ) {
+			$abilities[ $id ] = self::as_list( substr( $id, strlen( 'wb-gamification/' ) ), $ability );
 		}
 		return $abilities;
 	}

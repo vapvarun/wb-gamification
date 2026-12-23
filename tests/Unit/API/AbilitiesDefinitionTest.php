@@ -104,6 +104,51 @@ class AbilitiesDefinitionTest extends TestCase {
 		}
 	}
 
+	/** Ten rows, only the fields the schema names, whether there is more, and where to find it. */
+	public function test_a_list_is_short_and_says_where_the_rest_is(): void {
+		Monkey\Functions\when( 'admin_url' )->alias( static fn( $p = '' ) => 'https://example.test/wp-admin/' . $p );
+		$all   = AbilitiesRegistration::get_abilities();
+		$short = new \ReflectionMethod( AbilitiesRegistration::class, 'short_list' );
+		foreach ( $all as $id => $ability ) {
+			if ( ! empty( $ability['list'] ) ) {
+				$list = $ability['list'];
+				$this->assertSame( 10, $ability['parameters'][ isset( $ability['parameters']['limit'] ) ? 'limit' : 'per_page' ]['default'], $id );
+				$this->assertNotEmpty( $ability['output']['properties'][ $list['key'] ]['items']['properties'], "$id: its rows name their fields" );
+			} elseif ( $ability['annotations']['readonly'] ) {
+				$this->assertArrayNotHasKey( 'items', $ability['output']['properties'], "$id: a list is shortened" );
+			}
+		}
+
+		$rows = array_fill(
+			0,
+			12,
+			array(
+				'id'    => 'a',
+				'label' => 'A',
+				'icon'  => 'x',
+			)
+		);
+		$page = array(
+			'page'     => 1,
+			'per_page' => 10,
+		);
+		$one  = $short->invoke( null, array( 'items' => $rows ), array(), $all['wb-gamification/read-actions'], $page );
+		$this->assertCount( 10, $one['items'] );
+		$this->assertSame( array( 'id', 'label' ), array_keys( $one['items'][0] ) );
+		$this->assertSame( array( 12, true ), array( $one['total'], $one['has_more'] ) );
+		$this->assertStringEndsWith( 'page=wb-gamification#points', $one['more_url'] );
+		$two = $short->invoke( null, array( 'items' => $rows ), array(), $all['wb-gamification/read-actions'], array( 'page' => 2 ) + $page );
+		$this->assertCount( 2, $two['items'] );
+		$this->assertFalse( $two['has_more'] );
+
+		// The route pages, its header counts, and `total` in the answer is the points balance.
+		$points = $short->invoke( null, array( 'total' => 5, 'history' => array() ), array( 'X-WP-Total' => '11' ), $all['wb-gamification/read-member-points'], $page );
+		$this->assertSame( array( 5, true ), array( $points['total'], $points['has_more'] ) );
+
+		$members = $short->invoke( null, array( 'items' => array(), 'total' => 0 ), array(), $all['wb-gamification/list-members'], array( 'search' => 'a b' ) + $page );
+		$this->assertStringEndsWith( 'page=wb-gamification-members&s=a%20b', $members['more_url'] );
+	}
+
 	public function test_a_call_with_no_input_is_accepted_when_nothing_is_required(): void {
 		$make = new \ReflectionMethod( AbilitiesRegistration::class, 'make_input_schema' );
 		$all  = AbilitiesRegistration::get_abilities();

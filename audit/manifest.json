@@ -8662,7 +8662,7 @@
   },
   "generated": {
     "generator": "bin/refresh-manifest-live.php (header, rest, shortcodes, abilities) + wp-plugin-qa scanner (other sections)",
-    "at": "2026-12-23T15:32:33+00:00"
+    "at": "2026-12-23T17:03:57+00:00"
   },
   "rest": {
     "namespace": "wb-gamification/v1",
@@ -9106,7 +9106,7 @@
           "PATCH"
         ],
         "permission": "ChallengesController::admin_check",
-        "callback": "src/API/ChallengesController.php:339"
+        "callback": "src/API/ChallengesController.php:344"
       },
       {
         "route": "/wb-gamification/v1/challenges/(?P<id>[\\d]+)",
@@ -9114,7 +9114,7 @@
           "DELETE"
         ],
         "permission": "ChallengesController::admin_check",
-        "callback": "src/API/ChallengesController.php:409"
+        "callback": "src/API/ChallengesController.php:424"
       },
       {
         "route": "/wb-gamification/v1/events",
@@ -9236,7 +9236,7 @@
           "GET"
         ],
         "permission": "RulesController::admin_check",
-        "callback": "src/API/RulesController.php:193"
+        "callback": "src/API/RulesController.php:198"
       },
       {
         "route": "/wb-gamification/v1/rules",
@@ -9244,7 +9244,7 @@
           "POST"
         ],
         "permission": "RulesController::admin_check",
-        "callback": "src/API/RulesController.php:248"
+        "callback": "src/API/RulesController.php:253"
       },
       {
         "route": "/wb-gamification/v1/rules/(?P<id>[\\d]+)",
@@ -9252,7 +9252,7 @@
           "GET"
         ],
         "permission": "RulesController::admin_check",
-        "callback": "src/API/RulesController.php:235"
+        "callback": "src/API/RulesController.php:240"
       },
       {
         "route": "/wb-gamification/v1/rules/(?P<id>[\\d]+)",
@@ -9262,7 +9262,7 @@
           "PATCH"
         ],
         "permission": "RulesController::admin_check",
-        "callback": "src/API/RulesController.php:295"
+        "callback": "src/API/RulesController.php:300"
       },
       {
         "route": "/wb-gamification/v1/rules/(?P<id>[\\d]+)",
@@ -9270,7 +9270,7 @@
           "DELETE"
         ],
         "permission": "RulesController::admin_check",
-        "callback": "src/API/RulesController.php:354"
+        "callback": "src/API/RulesController.php:368"
       },
       {
         "route": "/wb-gamification/v1/members/(?P<id>[\\d]+)/recap",
@@ -9544,7 +9544,7 @@
           "PATCH"
         ],
         "permission": "CommunityChallengesController::admin_check",
-        "callback": "src/API/CommunityChallengesController.php:285"
+        "callback": "src/API/CommunityChallengesController.php:289"
       },
       {
         "route": "/wb-gamification/v1/community-challenges/(?P<id>\\d+)",
@@ -9552,7 +9552,7 @@
           "DELETE"
         ],
         "permission": "CommunityChallengesController::admin_check",
-        "callback": "src/API/CommunityChallengesController.php:361"
+        "callback": "src/API/CommunityChallengesController.php:372"
       },
       {
         "route": "/wb-gamification/v1/settings/emails",
@@ -9704,7 +9704,7 @@
           "DELETE"
         ],
         "permission": "SubmissionsController::admin_check",
-        "callback": "src/API/SubmissionsController.php:147"
+        "callback": "src/API/SubmissionsController.php:153"
       },
       {
         "route": "/wb-gamification/v1/submissions/(?P<id>[\\d]+)/approve",
@@ -9712,7 +9712,7 @@
           "POST"
         ],
         "permission": "SubmissionsController::admin_check",
-        "callback": "src/API/SubmissionsController.php:123"
+        "callback": "src/API/SubmissionsController.php:129"
       },
       {
         "route": "/wb-gamification/v1/submissions/(?P<id>[\\d]+)/reject",
@@ -9720,7 +9720,7 @@
           "POST"
         ],
         "permission": "SubmissionsController::admin_check",
-        "callback": "src/API/SubmissionsController.php:132"
+        "callback": "src/API/SubmissionsController.php:138"
       },
       {
         "route": "/wb-gamification/v1/abilities",
@@ -9728,7 +9728,7 @@
           "GET"
         ],
         "permission": "closure",
-        "callback": "src/API/AbilitiesRegistration.php:372"
+        "callback": "src/API/AbilitiesRegistration.php:493"
       }
     ]
   },
