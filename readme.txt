@@ -153,6 +153,7 @@ Since 1.6.4 a badge is private until the member shares it, so links published be
 * Fix      - Four descriptions on How to earn no longer carry notes meant for developers.
 * Fix      - How to earn says only what earns points, without notes about farming, spam or trust level codes.
 * Fix      - Points are no longer recorded again for a member who has just been deleted.
+* Fix      - Updating the plugin on a busy site no longer writes "Duplicate key name" errors to the debug log.
 
 = 1.7.2 - December 2026 =
 
