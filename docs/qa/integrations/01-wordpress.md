@@ -44,7 +44,7 @@ Developer result: Not run yet. The hook exists in the plugin source, which does 
 
 ### Complete WordPress profile (`wp_profile_complete`)
 
-Awarded once when the user saves their WP profile with a bio.
+Awarded once when a member adds a bio to their WordPress profile.
 
 Default: **10 points**. Limit: once ever.
 
@@ -74,7 +74,7 @@ Developer result: Fixed: a comment held for moderation never paid. Tested throug
 
 ### Publish a blog post (`wp_publish_post`)
 
-Awarded when the author publishes a new post - once per transition into the published state. Editing an already-published post does NOT re-award.
+Awarded when the author publishes a post. Editing a published post earns nothing.
 
 Default: **25 points**. No limit by default.
 
@@ -85,7 +85,7 @@ Developer result: Not run yet. The hook exists in the plugin source, which does 
 
 ### Publish your first post (`wp_first_post`)
 
-Awarded once on the author's very first transition-to-publish for a post.
+Awarded once, when the author publishes their first post.
 
 Default: **20 points**. Limit: once ever.
 

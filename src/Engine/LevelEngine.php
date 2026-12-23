@@ -339,7 +339,7 @@ final class LevelEngine {
 		if ( $heal && $level && $user_id > 0 ) {
 			$cached_id   = (int) get_user_meta( $user_id, 'wb_gam_level_id', true );
 			$cached_name = (string) get_user_meta( $user_id, 'wb_gam_level_name', true );
-			if ( $cached_id !== $level['id'] || $cached_name !== $level['name'] ) {
+			if ( ( $cached_id !== $level['id'] || $cached_name !== $level['name'] ) && get_userdata( $user_id ) ) {
 				update_user_meta( $user_id, 'wb_gam_level_id', $level['id'] );
 				update_user_meta( $user_id, 'wb_gam_level_name', $level['name'] );
 			}

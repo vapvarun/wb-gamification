@@ -498,6 +498,12 @@ final class Engine {
 			return false;
 		}
 
+		// Another plugin's clean-up can fire an earning action for a member who was just deleted.
+		// Their points are purged by then, and nothing would ever remove a new row.
+		if ( ! get_userdata( $event->user_id ) ) {
+			return false;
+		}
+
 		// Import mode: a bulk backfill / competitor migration. Historical events
 		// carry their own occurred-at (persisted verbatim), skip rate limits
 		// (the windows are meaningless for years-old rows), and skip per-event

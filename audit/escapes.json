@@ -39,6 +39,30 @@
       "guard": "presentation:leaderboard-owner-colours",
       "added": "2026-11-19",
       "proof": "fails on ae69914 (Reign dark: title 1.13:1, rank 1.68:1), passes on 1.6.8 on Reign, BuddyX, BuddyX Pro and Twenty Twenty-Five, light and dark, 1440/1024/390"
+    },
+    {
+      "card": "10627292224",
+      "title": "Activate a membership paid 25 points for every free course enrolment Jetonomy announced",
+      "class": 1,
+      "guard": "unit:TriggerDecisionsTest::a_course_seat_is_not_a_membership",
+      "added": "2026-12-22",
+      "proof": "fails on 1.7.2 (a LearnDash course seat earns), passes on 1.7.3"
+    },
+    {
+      "card": "10628685464",
+      "title": "How to earn showed members a developer note naming a class",
+      "class": 5,
+      "guard": "unit:ManifestDescriptionsTest::no_description_names_code",
+      "added": "2026-12-22",
+      "proof": "fails on 0e0be58b (bn_reaction_received, wp_publish_post, wp_first_post, evnm order), passes on 1.7.3"
+    },
+    {
+      "card": "10624874818",
+      "title": "Points rows came back for a member who had just been deleted",
+      "class": 5,
+      "guard": "unit:UnregisteredEventExclusionTest::a_deleted_member_gets_no_points_row_back",
+      "added": "2026-12-22",
+      "proof": "fails on 2e274aea (the engine goes on to write), passes on 1.7.3"
     }
   ]
 }

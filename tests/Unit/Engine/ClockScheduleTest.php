@@ -54,6 +54,8 @@ class ClockScheduleTest extends TestCase {
 
 		$this->assertSame( '2026-07-15 00:00', Clock::site_label( '2026-07-14 12:00:00', '', 'Y-m-d H:i' ), 'Auckland site: noon UTC is midnight there.' );
 		$this->assertSame( 'none', Clock::site_label( '0000-00-00 00:00:00', 'none' ) );
+		$this->assertSame( 'none', Clock::site_label( '', 'none' ), 'No date is not today.' );
+		$this->assertSame( 'none', Clock::site_label( null, 'none' ) );
 	}
 
 	private static function utc( int $ts ): string {

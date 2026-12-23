@@ -42,6 +42,7 @@ A Jetonomy custom badge is paid once: its reputation bonus reaches the points le
 `jetonomy_membership_activated` ("Activate a membership", 25 points by default) rewards a member for joining a paid plan. Since 1.6.6:
 
 - **Once per member per plan.** Membership adapters re-announce a membership on every renewal, admin date change and monthly/yearly switch. Those re-announcements no longer pay again. Joining a different plan still earns, once. The check reads the points ledger, so an activation that a cap blocked does not count as earned.
+- **Courses, cohorts and groups do not count.** Jetonomy reports every kind of access it grants, course enrolments included. Since 1.7.3 WB Gamification asks Jetonomy whether the level is bought, so only plans and subscriptions earn. This needs Jetonomy 2.0.7 or newer; with an older version only Learnomy course, cohort and space seats are left out.
 - **Free plans can opt out.** Adapters also report free levels, such as a default plan every new member is placed on. The source that knows its levels answers the `wb_gam_membership_level_earns` filter with `false` for a free one, and the award is skipped. BuddyNext Pro does this for its free plans. See the [filters reference](../developer-guide/130-filters-reference.md).
 - The award runs in the request rather than the background queue, so a second announcement seconds later already sees the first award.
 

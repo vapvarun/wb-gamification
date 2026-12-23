@@ -2,9 +2,9 @@
 Contributors: vapvarun, wbcomdesigns
 Tags: gamification, points, badges, leaderboard, buddypress
 Requires at least: 6.5
-Tested up to: 7.1
+Tested up to: 7.2
 Requires PHP: 8.1
-Stable tag: 1.7.2
+Stable tag: 1.7.3
 License: GPL-2.0+
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -21,7 +21,7 @@ The engine awards points automatically when members perform actions on your site
 * **Zero config** - Setup finds every plugin on your site with gamification actions. Pick the ones to reward, choose a pace, and launch.
 * **Universal** - Works with plain WordPress, BuddyPress, WooCommerce, LearnDash, bbPress and 18 more plugins. Auto-detects what you have installed.
 * **Scalable** - Async award pipeline, snapshot-cached leaderboards, object caching everywhere. Built for 100K+ members.
-* **API-first** - 84 REST endpoints, outbound webhooks, WP Abilities API. Mobile apps, headless frontends, and AI agents are first-class consumers. Admin UI is REST-driven internally - what the admin saves is what the API exposes (no parallel form-post surface).
+* **API-first** - 88 REST endpoints, outbound webhooks, WP Abilities API. Mobile apps, headless frontends, and AI agents are first-class consumers. Admin UI is REST-driven internally - what the admin saves is what the API exposes (no parallel form-post surface).
 * **No add-on model** - Every integration, every advanced engagement mechanic, every admin surface ships free. No paid extensions for BuddyPress support, cohort leagues, redemption store, or webhooks.
 
 = Core Features (Free) =
@@ -35,7 +35,7 @@ The engine awards points automatically when members perform actions on your site
 * **Peer Kudos** - Members recognize each other with kudos. Configurable daily limits and point awards for both sender and receiver.
 * **19 Gutenberg Blocks** - Leaderboard, member points, badge showcase, level progress, challenges, streak, top members, kudos feed, year recap, points history, earning guide, hub, redemption store, community challenges, cohort rank, daily bonus, give kudos, submit achievement, user status bar. Every block follows the Wbcom Block Quality Standard (apiVersion 3, per-side spacing × 3 breakpoints, hover/focus states, design tokens, per-instance scoped CSS).
 * **18 Shortcodes** - Every customer-facing block is also available as a shortcode for classic editor and page builders (Elementor, Beaver Builder, Bricks).
-* **REST API** - 84 endpoints across 28 controllers. Full CRUD for all resources. API key authentication for cross-site setups. Admin UI consumes the same REST API as 3rd-party integrations.
+* **REST API** - 88 endpoints across 29 controllers. Full CRUD for all resources. API key authentication for cross-site setups. Admin UI consumes the same REST API as 3rd-party integrations.
 * **BuddyPress Integration** - Profile rank display, activity feed events, member directory badges, notification bridge.
 * **Toast Notifications** - Real-time popups (bottom-center by default, placement set in Settings > Realtime) when members earn points, badges, or level up. 6 notification types with auto-dismiss. Promise-based confirm modals replace native browser dialogs (a11y-friendly).
 * **Analytics Dashboard** - 6 KPI cards, top actions, top earners, daily points sparkline. Period selector (7/30/90 days).
@@ -146,6 +146,33 @@ Daily caps, weekly caps and per-action cooldowns are enforced silently. A member
 Since 1.6.4 a badge is private until the member shares it, so links published before the upgrade stop resolving until the member presses Share on their badge board. That is what stops strangers enumerating badge pages by guessing IDs. If you deliberately run an open community and want the old links working again, `wp wb-gamification share grandfather` publishes every existing badge in one pass, and `wp wb-gamification share reset` makes them private again.
 
 == Changelog ==
+
+= 1.7.3 - December 2026 =
+
+* New      - AI assistants can set up, configure and fill the plugin with demo content for an administrator, through WordPress abilities.
+* New      - AI assistants can do for an administrator what the Gamification admin screens do, such as levels, currencies, rewards, submissions, members and webhooks.
+* New      - Demo content: sample members, points, badges, levels, kudos and challenges, added and removed with one ability.
+* Improve  - AI tools get short lists: 10 rows at a time, only the main fields, and the address of the admin screen with the whole list.
+* Improve  - The Members screen can be opened with a search, by adding s= to its address.
+* Improve  - Abilities are for administrators only.
+* Improve  - Every input an AI tool can fill in says what it means.
+* Fix      - AI tools could not read past the first 100 submissions.
+* Fix      - A mistyped role or permission sent to the staff permissions API is refused and changes nothing; it used to take the role's other permissions away.
+* Fix      - Challenges and point multipliers for an unknown action, or that end before they start, are refused instead of saved.
+* Fix      - Editing a multiplier keeps the start, end and condition it was given over the API.
+* Fix      - A badge closing date that is not a date is refused, not saved as an empty one.
+* Fix      - Updating a rule, a currency or a conversion through the REST API keeps the fields you leave out. A paused rule was switched on again.
+* Fix      - Setting one role's staff permissions through the REST API leaves the other roles as they are, and a rule can be created paused.
+* Fix      - A badge given for a past day expires counting from that day.
+* Fix      - Joining a course or a group no longer earns the "Activate a membership" points. Only plans and subscriptions do.
+* Fix      - Four descriptions on How to earn no longer carry notes meant for developers.
+* Fix      - How to earn says only what earns points, without notes about farming, spam or trust level codes.
+* Fix      - Points are no longer recorded again for a member who has just been deleted.
+* Fix      - Text in WB Gamification blocks and shortcodes is printed exactly as it was typed.
+* Fix      - A name, title or note with a < in it, such as "5 < 6", is shown as typed in apps, pop-up messages and email subjects.
+* Fix      - Updating the plugin on a busy site no longer writes "Duplicate key name" errors to the debug log.
+* Fix      - A challenge without dates shows no dates on the Challenges screen, and editing it no longer fills in today and a week from now.
+* Security - On a multisite network, a site admin can leave only members of that site out of leaderboards.
 
 = 1.7.2 - December 2026 =
 

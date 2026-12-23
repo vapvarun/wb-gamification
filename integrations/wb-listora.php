@@ -64,7 +64,7 @@ return array(
 		array(
 			'id'                => 'listora_listing_submitted',
 			'label'             => static fn(): string => __( 'Submit a listing', 'wb-gamification' ),
-			'description'       => static fn(): string => __( 'Awarded to the owner when a listing is submitted. Cooldown prevents bulk-submit farming.', 'wb-gamification' ),
+			'description'       => static fn(): string => __( 'Awarded to the owner when a listing is submitted.', 'wb-gamification' ),
 			// Fires: do_action( 'wb_listora_listing_submitted', int $post_id, string $status, $request, $context ). No user id - owner is post_author.
 			'hook'              => 'wb_listora_listing_submitted',
 			'once_per_object'   => static fn( int $post_id ): int => $post_id,
@@ -121,7 +121,7 @@ return array(
 		array(
 			'id'                => 'listora_review_written',
 			'label'             => static fn(): string => __( 'Write a review', 'wb-gamification' ),
-			'description'       => static fn(): string => __( 'Awarded to the reviewer when their listing review is published (approved). Cooldown limits review farming.', 'wb-gamification' ),
+			'description'       => static fn(): string => __( 'Awarded to the reviewer when their listing review is published (approved).', 'wb-gamification' ),
 			// Fires: the bridge above, ( int $review_id, int $user_id, int $listing_id ), once the review is approved.
 			'hook'              => 'wb_gam_listora_review_published',
 			'user_callback'     => function ( int $review_id, int $user_id, int $listing_id = 0 ): int {

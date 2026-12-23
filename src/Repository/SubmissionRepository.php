@@ -194,10 +194,21 @@ final class SubmissionRepository {
 	 * sidebar badge.
 	 */
 	public function count_pending(): int {
+		return $this->count( 'pending' );
+	}
+
+	/**
+	 * Count submissions.
+	 *
+	 * @since 1.7.3
+	 *
+	 * @param string $status Status to count, or '' for all.
+	 */
+	public function count( string $status = '' ): int {
 		global $wpdb;
 		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
 		return (int) $wpdb->get_var(
-			"SELECT COUNT(*) FROM {$wpdb->prefix}wb_gam_submissions WHERE status = 'pending'"
+			$wpdb->prepare( "SELECT COUNT(*) FROM {$wpdb->prefix}wb_gam_submissions WHERE %s = '' OR status = %s", $status, $status )
 		);
 	}
 }

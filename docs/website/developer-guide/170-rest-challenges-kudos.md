@@ -111,6 +111,7 @@ Give kudos to another member. One of `receiver_id` or `recipient_login` is requi
 | `receiver_id` | int | conditional | User ID of recipient |
 | `recipient_login` | string | conditional | Added in 1.4.0. Username or profile slug (user nicename) of the recipient, resolved server-side. Email is not accepted. Use this when the giver does not know the recipient's user ID (e.g. the `[wb_gam_give_kudos]` shortcode) |
 | `message` | string | No | Optional message (max 255 chars) |
+| `user_id` | int | No | Added in 1.7.3. Member who gives it; you when left out. For someone else you need `wb_gam_award_manual` |
 
 ```bash
 curl -X POST https://example.com/wp-json/wb-gamification/v1/kudos \

@@ -3,7 +3,7 @@
  * Plugin Name: WB Gamification
  * Plugin URI:  https://wbcomdesigns.com/
  * Description: Complete gamification plugin for BuddyPress and WordPress. Part of the Reign Stack. Points, badges, levels, leaderboards, challenges, and streaks - zero config, works out of the box.
- * Version:     1.7.2
+ * Version:     1.7.3
  * Author:      Wbcom Designs
  * Author URI:  https://wbcomdesigns.com/
  * License:     GPL-2.0+
@@ -33,7 +33,7 @@ if ( defined( 'WB_GAM_VERSION' ) ) {
 // Plugin Check's internal phpcs invocation.
 // phpcs:disable WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
 
-define( 'WB_GAM_VERSION', '1.7.2' );
+define( 'WB_GAM_VERSION', '1.7.3' );
 define( 'WB_GAM_FILE', __FILE__ );
 define( 'WB_GAM_PATH', plugin_dir_path( __FILE__ ) );
 define( 'WB_GAM_URL', plugin_dir_url( __FILE__ ) );
@@ -267,6 +267,7 @@ final class WB_Gamification {
 		add_action( 'init', array( $this, 'handle_unsubscribe' ) );
 		add_action( 'rest_api_init', array( $this, 'register_routes' ) );
 		\WBGam\API\RestArgsEnforcer::init(); // Declared arg limits are enforced on every route.
+		\WBGam\API\PlainText::init();
 		add_action( 'init', array( $this, 'register_blocks' ) );
 		( new \WBGam\Blocks\Registrar( WB_GAM_PATH . 'build' ) )->init();
 		add_action( 'init', array( ShortcodeHandler::class, 'init' ) );
@@ -534,6 +535,7 @@ final class WB_Gamification {
 		( new CommunityChallengesController() )->register_routes();
 		( new EmailSettingsController() )->register_routes();
 		( new ToolsController() )->register_routes();
+		( new \WBGam\API\AdminController() )->register_routes();
 		( new SubmissionsController() )->register_routes();
 	}
 

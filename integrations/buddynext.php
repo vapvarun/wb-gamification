@@ -41,7 +41,7 @@ return array(
 		array(
 			'id'                => 'bn_post_created',
 			'label'             => static fn(): string => __( 'Create a post', 'wb-gamification' ),
-			'description'       => static fn(): string => __( 'Awarded each time a member creates a post. Daily cap prevents farming.', 'wb-gamification' ),
+			'description'       => static fn(): string => __( 'Awarded each time a member creates a post.', 'wb-gamification' ),
 			// Fires: do_action( 'buddynext_post_created', int $post_id, int $user_id, string $type ).
 			'hook'              => 'buddynext_post_created',
 			'user_callback'     => function ( int $post_id, int $user_id, string $type ): int {
@@ -80,7 +80,7 @@ return array(
 		array(
 			'id'                => 'bn_post_shared',
 			'label'             => static fn(): string => __( 'Share a post', 'wb-gamification' ),
-			'description'       => static fn(): string => __( 'Awarded when a member shares an existing post. Daily cap limits farming.', 'wb-gamification' ),
+			'description'       => static fn(): string => __( 'Awarded when a member shares an existing post.', 'wb-gamification' ),
 			// Fires: do_action( 'buddynext_post_shared', int $share_id, int $post_id, int $user_id ).
 			'hook'              => 'buddynext_post_shared',
 			'user_callback'     => function ( int $share_id, int $post_id, int $user_id ): int {
@@ -110,7 +110,7 @@ return array(
 		array(
 			'id'                => 'bn_comment_created',
 			'label'             => static fn(): string => __( 'Write a comment', 'wb-gamification' ),
-			'description'       => static fn(): string => __( 'Awarded when a member comments on a post. Cooldown prevents rapid-fire farming.', 'wb-gamification' ),
+			'description'       => static fn(): string => __( 'Awarded when a member comments on a post.', 'wb-gamification' ),
 			// Fires: do_action( 'buddynext_comment_created', int $comment_id, string $object_type, int $object_id, int $user_id ).
 			'hook'              => 'buddynext_comment_created',
 			'user_callback'     => function ( int $comment_id, string $object_type, int $object_id, int $user_id ): int {
@@ -152,7 +152,8 @@ return array(
 		array(
 			'id'                => 'bn_reaction_received',
 			'label'             => static fn(): string => __( 'Receive a reaction on your content', 'wb-gamification' ),
-			'description'       => static fn(): string => __( 'Awarded to the content owner when another member reacts to their post. BuddyNext only fires this for cross-user reactions (self-reactions are excluded upstream in ReactionService).', 'wb-gamification' ),
+			// BuddyNext's ReactionService does not fire the hook for a member's own post, so there is no check here.
+			'description'       => static fn(): string => __( 'Awarded to the content owner when another member reacts to their post. Reacting to your own post earns nothing.', 'wb-gamification' ),
 			// Fires: do_action( 'buddynext_post_reaction_received', int $object_id, int $author_id, int $reactor_id, string $emoji ).
 			'hook'              => 'buddynext_post_reaction_received',
 			'user_callback'     => function ( int $object_id, int $author_id, int $reactor_id, string $emoji ): int {
@@ -185,7 +186,7 @@ return array(
 		array(
 			'id'                => 'bn_poll_voted',
 			'label'             => static fn(): string => __( 'Vote on a poll', 'wb-gamification' ),
-			'description'       => static fn(): string => __( 'Awarded when a member votes on a poll. Daily cap prevents ballot-box farming.', 'wb-gamification' ),
+			'description'       => static fn(): string => __( 'Awarded when a member votes on a poll.', 'wb-gamification' ),
 			// Fires: do_action( 'buddynext_poll_voted', int $post_id, int $option_id, int $user_id ).
 			'hook'              => 'buddynext_poll_voted',
 			'user_callback'     => function ( int $post_id, int $option_id, int $user_id ): int {
@@ -215,7 +216,7 @@ return array(
 		array(
 			'id'                => 'bn_post_bookmarked',
 			'label'             => static fn(): string => __( 'Bookmark a post', 'wb-gamification' ),
-			'description'       => static fn(): string => __( 'Awarded the first time a member bookmarks a post. Daily cap limits farming.', 'wb-gamification' ),
+			'description'       => static fn(): string => __( 'Awarded the first time a member bookmarks a post.', 'wb-gamification' ),
 			// Fires: do_action( 'buddynext_post_bookmarked', int $post_id, int $user_id ), again after a remove and re-add.
 			'hook'              => 'buddynext_post_bookmarked',
 			'once_per_object'   => static fn( int $post_id, int $user_id ): int => \WBGam\Engine\Registry::object_key( $user_id, $post_id ),
@@ -244,7 +245,7 @@ return array(
 		array(
 			'id'                => 'bn_followed',
 			'label'             => static fn(): string => __( 'Gain a follower', 'wb-gamification' ),
-			'description'       => static fn(): string => __( 'Awarded to the member who gains a new follower. Daily cap prevents follow-farming.', 'wb-gamification' ),
+			'description'       => static fn(): string => __( 'Awarded to the member who gains a new follower.', 'wb-gamification' ),
 			// Fires: do_action( 'buddynext_follower_gained', int $following_id, int $follower_id ).
 			// The recipient is the member who GAINED the follower ($following_id = arg1).
 			'hook'              => 'buddynext_follower_gained',
@@ -326,7 +327,7 @@ return array(
 		array(
 			'id'                => 'bn_space_joined',
 			'label'             => static fn(): string => __( 'Join a space', 'wb-gamification' ),
-			'description'       => static fn(): string => __( 'Awarded when a member joins a community space. Daily cap prevents bulk-join farming.', 'wb-gamification' ),
+			'description'       => static fn(): string => __( 'Awarded when a member joins a community space.', 'wb-gamification' ),
 			// Fires: do_action( 'buddynext_space_member_joined', int $space_id, int $user_id, string $role ).
 			'hook'              => 'buddynext_space_member_joined',
 			'user_callback'     => function ( int $space_id, int $user_id, string $role ): int {

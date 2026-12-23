@@ -161,7 +161,7 @@ Developer result: Fixed: the description says once per group but every upload pa
 
 ### Send a private message (`bp_message_sent`)
 
-Awarded for sending a 1:1 message. Cooldown applies to limit spam.
+Awarded for sending a 1:1 message.
 
 Default: **3 points**. Limit: 60s wait.
 

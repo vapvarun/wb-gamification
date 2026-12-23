@@ -1,6 +1,6 @@
 <?php
 /**
- * Refresh audit/manifest.json from the LIVE registries: plugin header, REST routes, shortcodes.
+ * Refresh audit/manifest.json from the LIVE registries: plugin header, REST routes, shortcodes, abilities.
  *
  * The static scanner (bin/write-manifest.mjs) cannot see routes built by concatenation or
  * shortcodes registered through ShortcodeHandler, and it mis-reads an examples/ file as the plugin
@@ -75,8 +75,18 @@ foreach ( $shortcode_tags as $tag => $cb ) {
 sort( $shortcodes );
 $manifest['shortcodes'] = $shortcodes;
 
+// Abilities, with whether outside tools may see them.
+$abilities = array_filter( wp_get_abilities(), static fn( $ability ): bool => str_starts_with( $ability->get_name(), 'wb-gamification/' ) );
+$manifest['abilities'] = array(
+	'file'       => 'src/API/AbilitiesRegistration.php',
+	'permission' => 'manage_options, then the route\'s own check',
+	'count'      => count( $abilities ),
+	'names'      => array_keys( $abilities ),
+	'not_public' => array_keys( array_filter( $abilities, static fn( $ability ): bool => empty( $ability->get_meta()['public'] ) ) ),
+);
+
 $manifest['generated'] = array(
-	'generator' => 'bin/refresh-manifest-live.php (header, rest, shortcodes) + wp-plugin-qa scanner (other sections)',
+	'generator' => 'bin/refresh-manifest-live.php (header, rest, shortcodes, abilities) + wp-plugin-qa scanner (other sections)',
 	'at'        => gmdate( 'c' ),
 );
 

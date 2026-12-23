@@ -15,6 +15,7 @@ namespace WBGam\Admin;
 
 use WBGam\Engine\Privacy;
 use WBGam\Engine\Registry;
+use WBGam\Services\SetupService;
 
 defined( 'ABSPATH' ) || exit;
 // Silencing convention-driven false positives so Plugin Check signal stays clean:
@@ -420,29 +421,11 @@ final class SetupWizard {
 				Registry::get_actions(),
 				$post,
 				(array) get_option( 'wb_gam_action_overrides', array() ),
-				array(
-					'jetonomy'     => defined( 'JETONOMY_VERSION' ),
-					'host_privacy' => Privacy::host_decides(),
-				)
+				SetupService::site()
 			);
-			foreach ( $plan as $option => $value ) {
-				update_option( $option, $value, 'wb_gam_action_overrides' === $option ? false : null );
-			}
-			// Launching in the wizard is launching the community.
-			\WBGam\Engine\Launch::set_live( true );
 		}
-
-		update_option( self::COMPLETED_OPTION, true );
-		// Setup is answered, Skip or Launch: the activation redirect has nothing left to ask. Left
-		// behind, maybe_redirect() sends the owner straight back here from Overview.
-		delete_option( self::PENDING_REDIRECT_OPTION );
-
-		/**
-		 * Fires after Setup has been saved.
-		 *
-		 * @param string $choice 'launch' or 'skip'.
-		 */
-		do_action( 'wb_gamification_setup_wizard_completed', $choice );
+		// Launching in the wizard is launching the community.
+		SetupService::finish( $plan ?? array(), 'launch' === $choice );
 
 		wp_safe_redirect( admin_url( 'admin.php?page=wb-gamification&setup=complete' ) );
 		exit;
@@ -577,7 +560,7 @@ final class SetupWizard {
 	 *
 	 * @return array<string, array<string, array>>
 	 */
-	private static function groups(): array {
+	public static function groups(): array {
 		$groups = array();
 		foreach ( Registry::get_actions() as $id => $action ) {
 			$groups[ self::plugin_of( $action ) ][ (string) $id ] = $action;

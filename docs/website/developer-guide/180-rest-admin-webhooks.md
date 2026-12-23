@@ -280,7 +280,7 @@ Set the delegation matrix. Goes through the same write path as the Gamification 
 
 | Field | Type | Required | Description |
 |-------|------|----------|-------------|
-| `roles` | object | Yes | Map of role slug to the array of `wb_gam_*` capabilities that role should hold. A role mapped to an empty list loses all plugin capabilities |
+| `roles` | object | Yes | Map of role slug to the array of `wb_gam_*` capabilities that role should hold. A role mapped to an empty list loses all plugin capabilities. A role left out keeps what it has |
 
 ```bash
 curl -X POST https://example.com/wp-json/wb-gamification/v1/settings/capabilities \
@@ -573,3 +573,20 @@ curl -X POST https://example.com/wp-json/wb-gamification/v1/settings/emails \
   --cookie "wordpress_logged_in_xxx=..." \
   -d '{ "challenge_completed": true }'
 ```
+
+## Settings, setup and demo
+
+One door for reading and changing the plugin's own settings, finishing setup and loading sample content. The admin screens and the [abilities](220-abilities.md#setting-up-and-running-the-plugin) use the same rules. Added in 1.7.3. All `manage_options`.
+
+| Method | Endpoint | What it does |
+|--------|----------|--------------|
+| `GET` | `/admin/describe` | What the plugin does, its version, features and guides |
+| `GET` | `/admin/settings` | Find settings (`search`, `section`, `page`, `per_page`) |
+| `POST` | `/admin/settings` | Change settings (`settings`, `dry_run`, `confirm`) |
+| `GET` | `/admin/setup` | Each setup step and what is missing |
+| `POST` | `/admin/setup` | Answer the open setup questions, and launch |
+| `GET` | `/admin/demo` | What demo content is on the site |
+| `POST` | `/admin/demo` | Load demo content (`kinds`, `people`, `start_date`, `dry_run`) |
+| `DELETE` | `/admin/demo` | Remove it (`confirm`) |
+
+A wrong value answers 400 with every problem under `data.errors`, and nothing is saved.

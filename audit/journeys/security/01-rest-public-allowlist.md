@@ -27,7 +27,6 @@ Each `GET` must return 200 with a JSON body. List taken from `audit/ROLE_MATRIX.
 
 | Route | Expected |
 |---|---|
-| `/wb-gamification/v1/abilities` | 200 — discovery list |
 | `/wb-gamification/v1/actions` | 200 — registered action catalog |
 | `/wb-gamification/v1/badges` | 200 — badge defs |
 | `/wb-gamification/v1/capabilities` | 200 — capability list |

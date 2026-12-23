@@ -77,6 +77,7 @@ final class Registrar {
 	public function init(): void {
 		add_action( 'init', array( $this, 'register_blocks' ), 20 );
 		add_filter( 'render_block', array( $this, 'enqueue_shared_block_assets' ), 10, 2 );
+		BlockOutput::boot();
 	}
 
 	/**

@@ -20,7 +20,7 @@ For every action: do it for real, then confirm the points appear in the member's
 
 ### Submit a listing (`listora_listing_submitted`)
 
-Awarded to the owner when a listing is submitted. Cooldown prevents bulk-submit farming.
+Awarded to the owner when a listing is submitted.
 
 Default: **10 points**. Limit: once per item, 60s wait.
 
@@ -49,7 +49,7 @@ Developer result: Fixed: deactivating and reactivating paid again. Now once per 
 
 ### Write a review (`listora_review_written`)
 
-Awarded to the reviewer when their listing review is published (approved). Cooldown limits review farming.
+Awarded to the reviewer when their listing review is published (approved).
 
 Default: **8 points**. Limit: 300s wait, once per review while it is published.
 

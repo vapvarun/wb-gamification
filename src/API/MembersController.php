@@ -712,7 +712,8 @@ class MembersController extends WP_REST_Controller {
 	 */
 	public function set_excluded( WP_REST_Request $request ): WP_REST_Response|WP_Error {
 		$id = (int) $request['id'];
-		if ( ! get_userdata( $id ) ) {
+		// The exclusion is user meta, shared by a whole network: a site's admin sets it for that site's own members.
+		if ( ! get_userdata( $id ) || ( is_multisite() && ! is_user_member_of_blog( $id ) && ! is_super_admin() ) ) {
 			return new WP_Error( 'rest_user_invalid', __( 'Member not found.', 'wb-gamification' ), array( 'status' => 404 ) );
 		}
 

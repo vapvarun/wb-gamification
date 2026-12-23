@@ -3,7 +3,7 @@
     "info": {
         "title": "WB Gamification API",
         "description": "Gamification engine REST API for points, badges, levels, leaderboards, challenges, kudos, and more.",
-        "version": "1.7.2",
+        "version": "1.7.3",
         "contact": {
             "name": "Wbcom Designs",
             "url": "https://wbcomdesigns.com"
@@ -1509,6 +1509,10 @@
                                     "user_id": {
                                         "type": "integer",
                                         "description": "User to award the badge to."
+                                    },
+                                    "earned_at": {
+                                        "type": "string",
+                                        "description": "When it was earned, UTC, for something that happened before today. Now when left out."
                                     }
                                 },
                                 "required": [
@@ -1782,6 +1786,10 @@
                                     "message": {
                                         "type": "string",
                                         "description": "Optional short message (max 255 chars)."
+                                    },
+                                    "user_id": {
+                                        "type": "integer",
+                                        "description": "Member who gives it. You when left out; for someone else you need the permission to award points."
                                     }
                                 }
                             }
@@ -4381,6 +4389,190 @@
                                 ]
                             }
                         }
+                    }
+                }
+            }
+        },
+        "/admin/describe": {
+            "get": {
+                "summary": "Get admin",
+                "responses": {
+                    "200": {
+                        "description": "Successful response"
+                    }
+                }
+            }
+        },
+        "/admin/settings": {
+            "get": {
+                "summary": "Get admin",
+                "responses": {
+                    "200": {
+                        "description": "Successful response"
+                    }
+                }
+            },
+            "post": {
+                "summary": "Create admin",
+                "responses": {
+                    "200": {
+                        "description": "Successful response"
+                    }
+                },
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "properties": {
+                                    "settings": {
+                                        "type": "object",
+                                        "description": "Setting id and its new value, for example { \"wb_gam_kudos_daily_limit\": 8 }."
+                                    },
+                                    "dry_run": {
+                                        "type": "boolean",
+                                        "description": "Check and say what would change, without changing it."
+                                    },
+                                    "confirm": {
+                                        "type": "boolean",
+                                        "description": "Needed to delete history sooner, let points expire or hand out a role. Ask the site owner first."
+                                    }
+                                },
+                                "required": [
+                                    "settings"
+                                ]
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/admin/setup": {
+            "get": {
+                "summary": "Get admin",
+                "responses": {
+                    "200": {
+                        "description": "Successful response"
+                    }
+                }
+            },
+            "post": {
+                "summary": "Create admin",
+                "responses": {
+                    "200": {
+                        "description": "Successful response"
+                    }
+                },
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "properties": {
+                                    "plugins": {
+                                        "type": "array",
+                                        "description": "Plugins members earn for, by the names Setup shows. One left out stops earning. Leave it out to keep all."
+                                    },
+                                    "pace": {
+                                        "type": "string",
+                                        "description": "How fast members can earn: relaxed halves the daily and weekly limits, competitive doubles them."
+                                    },
+                                    "leaderboard": {
+                                        "type": "string",
+                                        "description": "Whose leaderboard members see, when Jetonomy is active."
+                                    },
+                                    "profile_public": {
+                                        "type": "boolean",
+                                        "description": "Show members' points, badges and rank to other people."
+                                    },
+                                    "email_level_up": {
+                                        "type": "boolean",
+                                        "description": "Email a member who reaches a new level."
+                                    },
+                                    "email_badge_earned": {
+                                        "type": "boolean",
+                                        "description": "Email a member who earns a badge."
+                                    },
+                                    "email_weekly": {
+                                        "type": "boolean",
+                                        "description": "Send the weekly recap email."
+                                    },
+                                    "launch": {
+                                        "type": "boolean",
+                                        "description": "Open gamification to members and visitors. Needs confirm: true."
+                                    },
+                                    "confirm": {
+                                        "type": "boolean",
+                                        "description": "The site owner agreed to launch."
+                                    },
+                                    "dry_run": {
+                                        "type": "boolean",
+                                        "description": "Say what would happen without doing it."
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/admin/demo": {
+            "get": {
+                "summary": "Get admin",
+                "responses": {
+                    "200": {
+                        "description": "Successful response"
+                    }
+                }
+            },
+            "post": {
+                "summary": "Create admin",
+                "responses": {
+                    "200": {
+                        "description": "Successful response"
+                    }
+                },
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "properties": {
+                                    "kinds": {
+                                        "type": "object",
+                                        "description": "How many of each kind, such as {\"members\": 6, \"kudos\": 5}. Leave it out for all. describe lists the kinds."
+                                    },
+                                    "profile": {
+                                        "type": "object",
+                                        "description": "business, audience, tone and language, for a content pack that words the demo. Without one it is in English."
+                                    },
+                                    "people": {
+                                        "type": "array",
+                                        "description": "User ids of sample members who earn instead of demo members. Their accounts are never removed."
+                                    },
+                                    "start_date": {
+                                        "type": "string",
+                                        "description": "The day of the oldest points, such as 2026-10-01. 90 days ago when left out."
+                                    },
+                                    "dry_run": {
+                                        "type": "boolean",
+                                        "description": "Say what it would add, without adding it."
+                                    },
+                                    "step": {
+                                        "type": "string",
+                                        "description": "The next_step of the last answer. This demo loads in one step, so it is always null."
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            },
+            "delete": {
+                "summary": "Delete admin",
+                "responses": {
+                    "200": {
+                        "description": "Successful response"
                     }
                 }
             }

@@ -216,7 +216,7 @@ return [
 		[
 			'id'                => 'wc_add_to_cart',
 			'label'             => static fn(): string => __( 'Add a product to cart', 'wb-gamification' ),
-			'description'       => static fn(): string => __( 'Awarded when a logged-in member adds a product to their cart. Cooldown limits farming.', 'wb-gamification' ),
+			'description'       => static fn(): string => __( 'Awarded when a logged-in member adds a product to their cart.', 'wb-gamification' ),
 			// WC fires: do_action( 'woocommerce_add_to_cart', $cart_item_key, $product_id, $quantity, $variation_id, $variation, $cart_item_data ).
 			'hook'              => 'woocommerce_add_to_cart',
 			'user_callback'     => function ( string $cart_item_key, int $product_id ): int {

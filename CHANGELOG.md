@@ -4,6 +4,33 @@ All notable changes to **WB Gamification** are documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.7.3] - 2026-12-23
+
+### Added
+
+- Abilities for what the Gamification admin screens do, plus setup, settings and demo content, for administrators.
+- `s=` in the address of the Members screen opens it with a search.
+
+### Changed
+
+- Abilities need `manage_options`. Ability lists answer 10 rows with the total and a link to the admin screen.
+- REST updates keep the fields that are left out (rules, currencies, conversions, staff permissions).
+
+### Fixed
+
+- A challenge without dates shows no dates on the Challenges screen, and editing it no longer fills in today and a week from now.
+- Unknown actions, an end before the start, and unknown roles or permissions are refused with a 400 and change nothing.
+- Editing a multiplier keeps its start, end and condition. A badge given for a past day expires counting from that day.
+- Text in blocks and shortcodes is printed exactly as typed.
+- A name, title or note with a "<" in it is shown as typed in apps, toasts and email subjects.
+- Every ability input says what it is.
+
+- Course, cohort and group enrolments reported by Jetonomy no longer earn `jetonomy_membership_activated`. The answer comes from Jetonomy's `Adapter_Registry::membership_level_is_purchase()` (2.0.7+).
+
+### Security
+
+- On a multisite network, a site admin can leave only members of that site out of leaderboards.
+
 ## [1.7.2] - 2026-12-16
 
 ### Added

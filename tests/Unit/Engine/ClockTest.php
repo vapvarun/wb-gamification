@@ -107,4 +107,14 @@ class ClockTest extends TestCase {
 		$this->zone( 'Europe/London' );
 		$this->assertFalse( Clock::is_utc_site( time() - 86400 * 400, time() ), 'London is UTC in winter but not in summer.' );
 	}
+
+	#[Test]
+	public function a_sent_date_is_stored_as_utc_or_refused(): void {
+		$this->zone( 'America/New_York' );
+		$this->assertSame( '2026-10-01 00:00:00', Clock::from_input( '2026-10-01' ), 'No zone means UTC, whatever the site uses.' );
+		$this->assertSame( '2026-10-01 07:30:00', Clock::from_input( '2026-10-01T09:30:00+02:00' ) );
+		foreach ( array( 'soon', '2026-02-30', '', '0000-00-00 00:00:00', 5, null ) as $bad ) {
+			$this->assertNull( Clock::from_input( $bad ) );
+		}
+	}
 }

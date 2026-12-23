@@ -282,7 +282,7 @@ final class CommunityChallengesPage {
 								<td>
 									<input type="datetime-local" name="starts_at" id="wb-gam-cc-starts" class="wbgam-input"
 										data-wb-gam-utc data-wb-gam-tz="<?php echo esc_attr( \WBGam\Engine\Clock::display_timezone()->getName() ); ?>"
-										value="<?php echo esc_attr( $edit_data['starts_at'] ?? gmdate( 'Y-m-d\TH:i' ) ); ?>">
+										value="<?php echo esc_attr( $editing ? (string) ( $edit_data['starts_at'] ?? '' ) : gmdate( 'Y-m-d\TH:i' ) ); ?>">
 									<p class="description"><?php esc_html_e( 'When this community challenge becomes active. Actions before this date will not count.', 'wb-gamification' ); ?></p>
 								</td>
 							</tr>
@@ -291,7 +291,7 @@ final class CommunityChallengesPage {
 								<td>
 									<input type="datetime-local" name="ends_at" id="wb-gam-cc-ends" class="wbgam-input"
 										data-wb-gam-utc data-wb-gam-tz="<?php echo esc_attr( \WBGam\Engine\Clock::display_timezone()->getName() ); ?>"
-										value="<?php echo esc_attr( $edit_data['ends_at'] ?? gmdate( 'Y-m-d\TH:i', time() + ( 14 * DAY_IN_SECONDS ) ) ); ?>">
+										value="<?php echo esc_attr( $editing ? (string) ( $edit_data['ends_at'] ?? '' ) : gmdate( 'Y-m-d\TH:i', time() + ( 14 * DAY_IN_SECONDS ) ) ); ?>">
 									<p class="description"><?php esc_html_e( 'Deadline for the challenge. Defaults to 14 days from now.', 'wb-gamification' ); ?></p>
 								</td>
 							</tr>

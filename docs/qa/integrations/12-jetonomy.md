@@ -20,7 +20,7 @@ For every action: do it for real, then confirm the points appear in the member's
 
 ### Join a space (`jetonomy_space_joined`)
 
-Awarded once when a member joins a Jetonomy community space. Daily cap prevents bulk-join farming.
+Awarded once when a member joins a Jetonomy community space.
 
 Default: **5 points**. Limit: 60s wait, 5 a day.
 
@@ -45,7 +45,7 @@ Developer result: Run on a test site through the plugin's REST route. Paid the r
 
 ### Get promoted to a higher trust level (`jetonomy_trust_level_up`)
 
-Awarded when a member is promoted to a higher Jetonomy trust level (TL0 -> TL5). Demotions never award.
+Awarded when a member is promoted to a higher Jetonomy trust level.
 
 Default: **50 points**. No limit by default.
 
@@ -56,7 +56,7 @@ Developer result: Run on a test site through the plugin's REST route. Paid the r
 
 ### Activate a membership (`jetonomy_membership_activated`)
 
-Awarded once per plan when a paid membership becomes active for the member (RCP / PMPro / MemberPress / WooCommerce Subscriptions / Sensei / LearnDash / MasterStudy / Tutor / LifterLMS).
+Awarded once per plan when a paid membership or subscription becomes active for the member. Joining a course or a group does not count.
 
 Default: **25 points**. No limit by default.
 

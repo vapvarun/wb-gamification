@@ -32,7 +32,7 @@ Developer result: Run on a test site through the plugin's REST route. Paid the r
 
 ### Add items to an album (`mvs_create_album`)
 
-Awarded when a member adds media to an album (rewards the actor, not just the album owner).
+Awarded when a member adds media to an album.
 
 Default: **15 points**. Limit: 10s wait.
 

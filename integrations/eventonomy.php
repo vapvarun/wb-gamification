@@ -136,7 +136,7 @@ return array(
 		array(
 			'id'                => 'evnm_ticket_purchased',
 			'label'             => static fn(): string => __( 'Complete a ticket order', 'wb-gamification' ),
-			'description'       => static fn(): string => __( 'Awarded when a member completes a paid ticket order. Free and immediately paid orders settle through this event; orders paid later have their own action.', 'wb-gamification' ),
+			'description'       => static fn(): string => __( 'Awarded when a member completes a ticket order, free or paid right away. Orders paid later earn under their own rule.', 'wb-gamification' ),
 			// Free fires: do_action( 'evnm_after_create_order', array|null $full, array $context )
 			// with status 'paid' for free / immediately paid orders.
 			'hook'              => 'evnm_after_create_order',

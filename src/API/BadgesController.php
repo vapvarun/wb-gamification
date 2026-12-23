@@ -155,12 +155,17 @@ class BadgesController extends WP_REST_Controller {
 					'args'                => array_merge(
 						$this->get_badge_id_args(),
 						array(
-							'user_id' => array(
+							'user_id'   => array(
 								'required'          => true,
 								'type'              => 'integer',
 								'minimum'           => 1,
 								'sanitize_callback' => 'absint',
 								'description'       => 'User to award the badge to.',
+							),
+							'earned_at' => array(
+								'type'              => 'string',
+								'validate_callback' => array( \WBGam\Engine\Clock::class, 'validate_input' ),
+								'description'       => 'When it was earned, UTC, for something that happened before today. Now when left out.',
 							),
 						)
 					),
@@ -320,7 +325,7 @@ class BadgesController extends WP_REST_Controller {
 			),
 			'closes_at'     => array(
 				'type'              => 'string',
-				'sanitize_callback' => 'sanitize_text_field',
+				'validate_callback' => array( \WBGam\Engine\Clock::class, 'validate_input' ),
 				'description'       => 'UTC timestamp (Y-m-d H:i:s) after which the badge stops awarding. Empty string clears the cutoff.',
 			),
 			'max_earners'   => array(
@@ -394,10 +399,9 @@ class BadgesController extends WP_REST_Controller {
 			$row['is_credential'] = $request->get_param( 'is_credential' ) ? 1 : 0;
 			$formats[]            = '%d';
 		}
-		// closes_at: empty string clears the cutoff; non-empty stored verbatim (callers send UTC).
+		// closes_at: an empty string clears the cutoff.
 		if ( $request->has_param( 'closes_at' ) ) {
-			$raw              = (string) $request->get_param( 'closes_at' );
-			$row['closes_at'] = '' === $raw ? null : $raw;
+			$row['closes_at'] = \WBGam\Engine\Clock::from_input( $request->get_param( 'closes_at' ) );
 			$formats[]        = '%s';
 		}
 		// Nullable caps. Gate on has_param(), not `null !== get_param()`: a blank
@@ -774,7 +778,21 @@ class BadgesController extends WP_REST_Controller {
 			);
 		}
 
-		$awarded = BadgeEngine::award_badge( $user_id, $badge_id );
+		$earned_at = \WBGam\Engine\Clock::from_input( $request->get_param( 'earned_at' ) );
+		if ( null !== $earned_at && $earned_at > current_time( 'mysql', true ) ) {
+			return new WP_Error( 'rest_invalid_param', __( 'A badge cannot be earned in the future.', 'wb-gamification' ), array( 'status' => 400 ) );
+		}
+
+		$held    = BadgeEngine::has_badge( $user_id, $badge_id );
+		$awarded = BadgeEngine::award_badge( $user_id, $badge_id, $earned_at );
+		if ( ! $awarded && ! $held ) {
+			return new WP_Error(
+				'wb_gam_badge_not_awarded',
+				/* translators: %s: badge name */
+				sprintf( __( 'Badge "%s" was not awarded: it is closed, or as many members as allowed already hold it.', 'wb-gamification' ), $def['name'] ),
+				array( 'status' => 409 )
+			);
+		}
 
 		return rest_ensure_response(
 			array(

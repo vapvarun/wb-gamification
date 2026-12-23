@@ -50,7 +50,7 @@ Developer result: Fixed: Save draft paid. Now pays when the event leaves draft, 
 
 ### Complete a ticket order (`evnm_ticket_purchased`)
 
-Awarded when a member completes a paid ticket order. Free and immediately paid orders settle through this event; orders paid later have their own action.
+Awarded when a member completes a ticket order, free or paid right away. Orders paid later earn under their own rule.
 
 Default: **20 points**. No limit by default.
 

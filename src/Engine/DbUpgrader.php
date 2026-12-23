@@ -97,6 +97,41 @@ final class DbUpgrader {
 	}
 
 	/**
+	 * Every feature migration, in the order it runs, with the option that says it is done.
+	 *
+	 * @var array<string, string>
+	 */
+	private const FEATURE_STEPS = array(
+		'ensure_point_types_schema'                    => 'wb_gam_feature_point_types_v1',
+		'ensure_redemption_point_type_column'          => 'wb_gam_feature_redemption_point_type_v1',
+		'ensure_point_type_conversions_table'          => 'wb_gam_feature_point_type_conversions_v1',
+		'ensure_leaderboard_cache_point_type_column'   => 'wb_gam_feature_leaderboard_cache_point_type_v1',
+		'ensure_leaderboard_cache_prev_rank_column'    => 'wb_gam_feature_leaderboard_cache_prev_rank_v1',
+		'ensure_user_totals_table'                     => 'wb_gam_feature_user_totals_v1',
+		'ensure_earned_points'                         => 'wb_gam_feature_earned_points_v1',
+		'ensure_earned_floor'                          => 'wb_gam_feature_earned_floor_v1',
+		'ensure_ledger_keep_default'                   => 'wb_gam_feature_ledger_keep_v1',
+		'ensure_member_timezone_column'                => 'wb_gam_feature_member_timezone_v1',
+		'ensure_point_type_singular'                   => 'wb_gam_feature_point_type_singular_v1',
+		'ensure_leaderboard_cache_unique_key'          => 'wb_gam_feature_leaderboard_cache_unique_key_v1',
+		'ensure_submissions_table'                     => 'wb_gam_feature_submissions_v1',
+		'ensure_api_keys_table'                        => 'wb_gam_feature_api_keys_table_v1',
+		'ensure_side_effect_failures_table'            => 'wb_gam_feature_side_effect_failures_v1',
+		'ensure_notifications_queue_table'             => 'wb_gam_feature_notifications_queue_v1',
+		'ensure_notifications_queue_kudos_id'          => 'wb_gam_feature_notifications_queue_kudos_id_v1',
+		'ensure_notifications_skip_purge'              => 'wb_gam_feature_notifications_skip_purge_v1',
+		'ensure_user_intelligence_table'               => 'wb_gam_feature_user_intelligence_v1',
+		'ensure_superseded_badge_condition_action_ids' => 'wb_gam_feature_superseded_badge_action_ids_v1',
+		'ensure_streak_sort_indexes'                   => 'wb_gam_feature_streak_sort_idx_v1',
+		'ensure_kudos_moderation_schema'               => 'wb_gam_feature_kudos_moderation_v1',
+		'ensure_events_source_key'                     => 'wb_gam_feature_events_source_key_v1',
+		'ensure_scale_indexes'                         => 'wb_gam_feature_scale_indexes_v2',
+		'ensure_redemption_stock_null_unlimited'       => 'wb_gam_migrated_stock_null_unlimited',
+		'ensure_badge_rule_groups'                     => 'wb_gam_feature_badge_rule_groups_v1',
+		'ensure_engine_badges_become_rules'            => 'wb_gam_feature_engine_badges_are_rules_v1',
+	);
+
+	/**
 	 * Run idempotent feature-flag-gated schema migrations.
 	 *
 	 * Each migration uses its own option flag so it runs exactly once per site,
@@ -107,33 +142,21 @@ final class DbUpgrader {
 	 * @since 1.0.0
 	 */
 	private static function ensure_feature_migrations(): void {
-		self::ensure_point_types_schema();
-		self::ensure_redemption_point_type_column();
-		self::ensure_point_type_conversions_table();
-		self::ensure_leaderboard_cache_point_type_column();
-		self::ensure_leaderboard_cache_prev_rank_column();
-		self::ensure_user_totals_table();
-		self::ensure_earned_points();
-		self::ensure_earned_floor();
-		self::ensure_ledger_keep_default();
-		self::ensure_member_timezone_column();
-		self::ensure_point_type_singular();
-		self::ensure_leaderboard_cache_unique_key();
-		self::ensure_submissions_table();
-		self::ensure_api_keys_table();
-		self::ensure_side_effect_failures_table();
-		self::ensure_notifications_queue_table();
-		self::ensure_notifications_queue_kudos_id();
-		self::ensure_notifications_skip_purge();
-		self::ensure_user_intelligence_table();
-		self::ensure_superseded_badge_condition_action_ids();
-		self::ensure_streak_sort_indexes();
-		self::ensure_kudos_moderation_schema();
-		self::ensure_events_source_key();
-		self::ensure_scale_indexes();
-		self::ensure_redemption_stock_null_unlimited();
-		self::ensure_badge_rule_groups();
-		self::ensure_engine_badges_become_rules();
+		$pending = array_filter( self::FEATURE_STEPS, static fn( string $flag ): bool => ! get_option( $flag ) );
+
+		// One request does the work: two at once both saw a missing index and both added it ("Duplicate key name").
+		// A request that finds the lock taken leaves it to the one that holds it.
+		if ( $pending ) {
+			Lock::run(
+				'feature_migrations',
+				static function () use ( $pending ): void {
+					foreach ( array_keys( $pending ) as $step ) {
+						self::$step();
+					}
+				}
+			);
+		}
+
 		UtcStorageMigration::boot();
 	}
 

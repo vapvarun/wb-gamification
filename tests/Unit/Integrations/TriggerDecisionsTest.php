@@ -254,4 +254,30 @@ class TriggerDecisionsTest extends TestCase {
 		$this->assertSame( 0, $cb( 21, 'bnpro:9', 'buddynext-pro' ), 'A free plan never earns.' );
 		unset( $GLOBALS['wpdb'] );
 	}
+
+	#[Test]
+	public function a_course_seat_is_not_a_membership(): void {
+		$earns = null;
+		Monkey\Filters\expectAdded( 'wb_gam_membership_level_earns' )->whenHappen(
+			static function ( callable $callback ) use ( &$earns ): void {
+				$earns = $callback;
+			}
+		);
+		$this->trigger( 'jetonomy.php', 'jetonomy_membership_activated' );
+
+		// A Jetonomy without the rule: only Learnomy's own seats are left out.
+		$this->assertFalse( $earns( true, 'lrn_course_2', 'learnomy' ) );
+		$this->assertTrue( $earns( true, 'lrn_membership_2', 'learnomy' ) );
+
+		// Jetonomy 2.0.7+ answers for every adapter.
+		$jetonomy = new class() {
+			public static function membership_level_is_purchase( string $level_id ): bool {
+				return ! str_contains( $level_id, '_course_' );
+			}
+		};
+		class_alias( $jetonomy::class, 'Jetonomy\Adapters\Adapter_Registry' );
+		$this->assertFalse( $earns( true, 'ld_course_5', 'learndash' ), 'A free LearnDash enrolment earned 25 points.' );
+		$this->assertTrue( $earns( true, 'pmpro_1', 'pmpro' ) );
+		$this->assertFalse( $earns( false, 'pmpro_1', 'pmpro' ), 'A free level stays free.' );
+	}
 }

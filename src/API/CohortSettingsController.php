@@ -124,7 +124,7 @@ final class CohortSettingsController extends WP_REST_Controller {
 	 * @return WP_REST_Response
 	 */
 	public function get_item( $request ): WP_REST_Response {
-		return new WP_REST_Response( $this->current_state(), 200 );
+		return new WP_REST_Response( self::current_state(), 200 );
 	}
 
 	/**
@@ -179,7 +179,7 @@ final class CohortSettingsController extends WP_REST_Controller {
 		// Backwards-compatible legacy hook (kept until 1.1.0).
 		do_action( 'wb_gam_cohort_settings_saved', $settings, $enabled );
 
-		return new WP_REST_Response( $this->current_state(), 200 );
+		return new WP_REST_Response( self::current_state(), 200 );
 	}
 
 	/**
@@ -187,7 +187,7 @@ final class CohortSettingsController extends WP_REST_Controller {
 	 *
 	 * @return array<string, mixed>
 	 */
-	private function current_state(): array {
+	public static function current_state(): array {
 		$settings = (array) get_option( self::OPTION_KEY, array() );
 
 		return array(

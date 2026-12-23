@@ -116,8 +116,14 @@ final class SubmissionsController extends WP_REST_Controller {
 	public function handle_list( WP_REST_Request $request ): WP_REST_Response {
 		$status = (string) ( $request->get_param( 'status' ) ?? '' );
 		$limit  = max( 1, min( 100, (int) ( $request->get_param( 'per_page' ) ?: 50 ) ) );
-		$rows   = ( new \WBGam\Repository\SubmissionRepository() )->list( $status, $limit, 0 );
-		return rest_ensure_response( array( 'rows' => $rows ) );
+		$page   = max( 1, (int) $request->get_param( 'page' ) );
+		$repo   = new \WBGam\Repository\SubmissionRepository();
+		return rest_ensure_response(
+			array(
+				'rows'  => $repo->list( $status, $limit, ( $page - 1 ) * $limit ),
+				'total' => $repo->count( $status ),
+			)
+		);
 	}
 
 	public function handle_approve( WP_REST_Request $request ) {

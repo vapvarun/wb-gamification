@@ -1291,7 +1291,7 @@ final class NotificationBridge {
 		foreach ( $out as $i => $event ) {
 			$out[ $i ]['_ack'] = $head;
 		}
-		return $out;
+		return \WBGam\API\PlainText::decode( $out );
 	}
 
 	/**

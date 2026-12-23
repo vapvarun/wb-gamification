@@ -231,10 +231,22 @@ final class CapabilitiesController extends WP_REST_Controller {
 	 * system that disagrees with itself is the one place you really cannot afford it.
 	 *
 	 * @param WP_REST_Request $request Request.
-	 * @return WP_REST_Response
+	 * @return WP_REST_Response|WP_Error
 	 */
-	public function update_role_caps( $request ): WP_REST_Response {
-		$map = (array) $request->get_param( 'roles' );
+	public function update_role_caps( $request ): WP_REST_Response|WP_Error {
+		$known = \WBGam\Engine\Capabilities::role_map();
+		$sent  = (array) $request->get_param( 'roles' );
+		$wrong = array_diff( array_map( 'strval', array_keys( $sent ) ), array_keys( $known ) );
+		foreach ( $sent as $caps ) {
+			$wrong = array_merge( $wrong, is_array( $caps ) ? array_diff( array_map( static fn( $cap ): string => is_string( $cap ) ? $cap : (string) wp_json_encode( $cap ), $caps ), \WBGam\Engine\Capabilities::all() ) : array( (string) wp_json_encode( $caps ) ) );
+		}
+		if ( $wrong ) {
+			/* translators: %s: the names that were sent and do not exist. */
+			return new WP_Error( 'wb_gam_unknown_permission', sprintf( __( 'Nothing was changed. No such role or permission: %s', 'wb-gamification' ), implode( ', ', array_unique( $wrong ) ) ), array( 'status' => 400 ) );
+		}
+
+		// The writer takes the whole table, as the settings screen sends it: a role left out here keeps what it has.
+		$map = $sent + wp_list_pluck( $known, 'caps' );
 
 		$applied = \WBGam\Engine\Capabilities::set_role_caps( $map );
 

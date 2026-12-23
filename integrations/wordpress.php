@@ -91,7 +91,7 @@ return [
 		[
 			'id'              => 'wp_profile_complete',
 			'label'           => static fn(): string => __( 'Complete WordPress profile', 'wb-gamification' ),
-			'description'     => static fn(): string => __( 'Awarded once when the user saves their WP profile with a bio.', 'wb-gamification' ),
+			'description'     => static fn(): string => __( 'Awarded once when a member adds a bio to their WordPress profile.', 'wb-gamification' ),
 			// personal_options_update fires before the bio is saved; this fires after.
 			'hook'            => 'profile_update',
 			'user_callback'   => function ( int $user_id ): int {
@@ -165,7 +165,7 @@ return [
 		[
 			'id'              => 'wp_publish_post',
 			'label'           => static fn(): string => __( 'Publish a blog post', 'wb-gamification' ),
-			'description'     => static fn(): string => __( 'Awarded when the author publishes a new post - once per transition into the published state. Editing an already-published post does NOT re-award.', 'wb-gamification' ),
+			'description'     => static fn(): string => __( 'Awarded when the author publishes a post. Editing a published post earns nothing.', 'wb-gamification' ),
 			// `transition_post_status` (not `publish_post`) because the
 			// latter fires on every save where status ends as `publish` -
 			// including edits - so authors re-earned 25pts on every
@@ -201,7 +201,7 @@ return [
 		[
 			'id'              => 'wp_first_post',
 			'label'           => static fn(): string => __( 'Publish your first post', 'wb-gamification' ),
-			'description'     => static fn(): string => __( 'Awarded once on the author\'s very first transition-to-publish for a post.', 'wb-gamification' ),
+			'description'     => static fn(): string => __( 'Awarded once, when the author publishes their first post.', 'wb-gamification' ),
 			// Same transition_post_status pattern as wp_publish_post.
 			// Without this fix, the first-post check also re-ran on every
 			// update because `count_user_posts` returned 1 for a single

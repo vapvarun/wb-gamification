@@ -128,7 +128,8 @@ All gates evaluate `current_user_can('manage_options')`. Only `administrator` ro
 
 | Route | Method | Permission callback | Effective default |
 |---|---|---|---|
-| `/abilities` | GET | `__return_true` | Public. |
+| `/abilities` | GET | `manage_options` | Administrators only since 1.7.3, like every ability. |
+| `/admin/describe`, `/admin/settings`, `/admin/setup`, `/admin/demo` | GET, POST, DELETE | `manage_options` | Settings, setup and demo; never delegated. |
 | `/actions` | GET | `__return_true` | Public. |
 | `/actions/{id}` | GET | `__return_true` | Public. |
 | `/badges` | GET | `__return_true` | Public. |

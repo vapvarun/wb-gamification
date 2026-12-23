@@ -7,7 +7,7 @@ they add up to. This file does.
 **Trust order:** `audit/manifest.summary.json` (code-verified state) > this file > code.
 Anything else (dated snapshots, plan docs) is history — verify before trusting.
 
-**Last verified against code: 2026-12-16 (branch `1.7.2`).** Rows added for 1.7.1 and 1.7.2 are under "Since 1.7".
+**Last verified against code: 2026-12-23 (branch `1.7.3`).** Rows added for 1.7.1 to 1.7.3 are under "Since 1.7".
 Status: `YES` shipped & code-verified · `PARTIAL` works with a named limit · `PLANNED` unbuilt · `NO` absent.
 
 ---
@@ -104,7 +104,7 @@ Status: `YES` shipped & code-verified · `PARTIAL` works with a named limit · `
 
 | Can it… | Status | How |
 |---|---|---|
-| Let AI tools and automation run its actions? | YES (1.7.2) | 38 abilities on the WordPress Abilities API (WP 6.9+), one HTTP method each; `docs/website/developer-guide/220-abilities.md` |
+| Let AI tools and automation run its actions? | YES (1.7.2, wider in 1.7.3) | 104 abilities on the WordPress Abilities API (WP 6.9+), administrators only; lists answer 10 rows with a link to the admin screen; setup, settings and demo content included; `docs/website/developer-guide/220-abilities.md` |
 | Keep a balance when old history is pruned? | YES (1.7.2) | `wb_gam_user_totals` holds the balance; pruning is off by default and keeps rows that still count |
 | Show times in each member's own zone? | YES (1.7.2) | Profile choice "Show times in"; `wb_gam_display_timezone`. Leaderboard periods and daily limits follow the site |
 | Run weekly jobs on the site's clock? | YES (1.7.2) | `WeeklySchedule`; `wb_gam_weekly_job_slot` |

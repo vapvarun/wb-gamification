@@ -79,7 +79,7 @@ return array(
 		array(
 			'id'                => 'wcb_application_submitted',
 			'label'             => static fn(): string => __( 'Apply to a job', 'wb-gamification' ),
-			'description'       => static fn(): string => __( 'Awarded to the candidate when they submit a job application. Daily cap prevents spam applications.', 'wb-gamification' ),
+			'description'       => static fn(): string => __( 'Awarded to the candidate when they submit a job application.', 'wb-gamification' ),
 			// Fires: do_action( 'wcb_application_submitted', int $app_id, int $job_id, int $candidate_id ).
 			'hook'              => 'wcb_application_submitted',
 			'user_callback'     => function ( int $app_id, int $job_id, int $candidate_id ): int {

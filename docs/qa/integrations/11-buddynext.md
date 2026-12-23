@@ -20,7 +20,7 @@ For every action: do it for real, then confirm the points appear in the member's
 
 ### Create a post (`bn_post_created`)
 
-Awarded each time a member creates a post. Daily cap prevents farming.
+Awarded each time a member creates a post.
 
 Default: **5 points**. Limit: 30s wait, 20 a day.
 
@@ -33,7 +33,7 @@ Developer result: Run on a test site through the plugin's REST route. Paid the r
 
 ### Share a post (`bn_post_shared`)
 
-Awarded when a member shares an existing post. Daily cap limits farming.
+Awarded when a member shares an existing post.
 
 Default: **5 points**. Limit: 10 a day.
 
@@ -45,7 +45,7 @@ Developer result: Run on a test site through the plugin's REST route. Paid the r
 
 ### Write a comment (`bn_comment_created`)
 
-Awarded when a member comments on a post. Cooldown prevents rapid-fire farming.
+Awarded when a member comments on a post.
 
 Default: **3 points**. Limit: 30s wait.
 
@@ -57,7 +57,7 @@ Developer result: Run on a test site through the plugin's REST route. Paid the r
 
 ### Receive a reaction on your content (`bn_reaction_received`)
 
-Awarded to the content owner when another member reacts to their post. BuddyNext only fires this for cross-user reactions (self-reactions are excluded upstream in ReactionService).
+Awarded to the content owner when another member reacts to their post. Reacting to your own post earns nothing.
 
 Default: **2 points**. Limit: 20 a day.
 
@@ -69,7 +69,7 @@ Developer result: Run on a test site through the plugin's REST route. Paid the r
 
 ### Vote on a poll (`bn_poll_voted`)
 
-Awarded when a member votes on a poll. Daily cap prevents ballot-box farming.
+Awarded when a member votes on a poll.
 
 Default: **1 points**. Limit: 5 a day.
 
@@ -81,7 +81,7 @@ Developer result: Run on a test site through the plugin's REST route. Paid the r
 
 ### Bookmark a post (`bn_post_bookmarked`)
 
-Awarded the first time a member bookmarks a post. Daily cap limits farming.
+Awarded the first time a member bookmarks a post.
 
 Default: **1 points**. Limit: once per item, 5 a day.
 
@@ -95,7 +95,7 @@ Developer result: Fixed: remove and re-add paid again. Now once per post. Run on
 
 ### Gain a follower (`bn_followed`)
 
-Awarded to the member who gains a new follower. Daily cap prevents follow-farming.
+Awarded to the member who gains a new follower.
 
 Default: **5 points**. Limit: 10 a day.
 
@@ -131,7 +131,7 @@ Developer result: Run on a test site through the plugin's REST route. Paid the r
 
 ### Join a space (`bn_space_joined`)
 
-Awarded when a member joins a community space. Daily cap prevents bulk-join farming.
+Awarded when a member joins a community space.
 
 Default: **5 points**. Limit: 5 a day.
 
