@@ -150,10 +150,12 @@ Since 1.6.4 a badge is private until the member shares it, so links published be
 = 1.7.3 - Unreleased =
 
 * New      - AI assistants can set up, configure and fill the plugin with demo content for an administrator, through WordPress abilities.
+* New      - AI assistants can do for an administrator what the Gamification admin screens do, such as levels, currencies, rewards, submissions, members and webhooks.
 * New      - Demo content: sample members, points, badges, levels, kudos and challenges, added and removed with one ability.
 * Improve  - Abilities are for administrators only.
 * Fix      - A badge closing date that is not a date is refused, not saved as an empty one.
 * Fix      - Updating a rule, a currency or a conversion through the REST API keeps the fields you leave out. A paused rule was switched on again.
+* Fix      - Setting one role's staff permissions through the REST API leaves the other roles as they are, and a rule can be created paused.
 * Fix      - A badge given for a past day expires counting from that day.
 * Fix      - Joining a course or a group no longer earns the "Activate a membership" points. Only plans and subscriptions do.
 * Fix      - Four descriptions on How to earn no longer carry notes meant for developers.

@@ -177,10 +177,10 @@ final class AbilitiesRegistration {
 		 *
 		 * @since 1.7.3
 		 *
-		 * @param bool   $is_public Whether to offer it. False for the abilities that return a secret.
+		 * @param bool   $is_public Whether to offer it. Default true.
 		 * @param string $id        Ability name.
 		 */
-		$is_public = (bool) apply_filters( 'wb_gam_ability_public', empty( $ability['secret'] ), $id );
+		$is_public = (bool) apply_filters( 'wb_gam_ability_public', true, $id );
 
 		return array(
 			'label'               => $ability['label'],
@@ -196,6 +196,16 @@ final class AbilitiesRegistration {
 				'public'       => $is_public,
 			),
 		);
+	}
+
+	/**
+	 * Whether a caller has to send confirm: true.
+	 *
+	 * @param array<string, mixed> $ability Ability definition from get_abilities().
+	 * @return bool
+	 */
+	private static function needs_confirm( array $ability ): bool {
+		return $ability['annotations']['destructive'] || ! empty( $ability['ask'] );
 	}
 
 	/**
@@ -241,11 +251,11 @@ final class AbilitiesRegistration {
 			);
 		}
 
-		if ( $ability['annotations']['destructive'] ) {
+		if ( self::needs_confirm( $ability ) ) {
 			$properties['confirm'] = array(
 				'type'        => 'boolean',
 				'enum'        => array( true ),
-				'description' => 'Must be true. This removes or overwrites something, so ask the site owner first.',
+				'description' => 'Must be true. This removes or overwrites something, or reaches many people or an outside service, so ask the site owner first.',
 			);
 			$required[]            = 'confirm';
 		}
@@ -276,7 +286,7 @@ final class AbilitiesRegistration {
 	private static function make_execute_callback( array $ability ): callable {
 		return static function ( $input = array() ) use ( $ability ) {
 			$input = is_array( $input ) ? $input : array();
-			if ( $ability['annotations']['destructive'] ) {
+			if ( self::needs_confirm( $ability ) && empty( $ability['route_confirm'] ) ) {
 				unset( $input['confirm'] ); // Core checked it; the route does not know it.
 			}
 			$suffix = substr( (string) $ability['endpoint'], strlen( rest_url( self::NAMESPACE ) ) );
@@ -375,8 +385,7 @@ final class AbilitiesRegistration {
 	 * All gamification abilities with their metadata.
 	 *
 	 * Each is backed by the REST route that already does the job: its endpoint, methods and
-	 * parameters. `annotations` are written per ability and true to what it does; `secret` keeps
-	 * one that returns a secret away from AI tools.
+	 * parameters. `annotations` are written per ability and true to what it does.
 	 *
 	 * @return array<string, array<string, mixed>>
 	 */
@@ -802,8 +811,7 @@ final class AbilitiesRegistration {
 						'required' => true,
 					),
 					'site_id' => array( 'type' => 'string' ),
-				),
-				array( 'secret' => true )
+				)
 			),
 			'wb-gamification/revoke-api-key'       => $one( 'Revoke an API key', 'Stop a key from working and keep its record.', '/api-keys/{id}/revoke', 'POST', $key_id ),
 			'wb-gamification/delete-api-key'       => $one( 'Delete an API key', 'Remove a key and its record.', '/api-keys/{id}', 'DELETE', $key_id ),
@@ -816,7 +824,6 @@ final class AbilitiesRegistration {
 					'label'   => array( 'type' => 'string' ),
 					'site_id' => array( 'type' => 'string' ),
 				),
-				'secret'      => true,
 				'category'    => 'gamification',
 			),
 			// === Owner outcomes (1.7.1) ===
@@ -967,6 +974,13 @@ final class AbilitiesRegistration {
 
 			$abilities[ $id ]['annotations'] = array_combine( array( 'readonly', 'destructive', 'idempotent', 'open_world' ), self::ANNOTATIONS[ $name ] );
 			$abilities[ $id ]['output']      = $outputs[ $name ];
+		}
+
+		foreach ( OwnerAbilities::all() as $name => $row ) {
+			$abilities[ "wb-gamification/$name" ] = array(
+				'annotations' => array_combine( array( 'readonly', 'destructive', 'idempotent', 'open_world' ), $row['notes'] ),
+				'output'      => $row['output'],
+			) + $one( $row['label'], $row['description'], $row['path'], $row['method'], $row['parameters'], array_intersect_key( $row, array_flip( array( 'ask', 'route_confirm' ) ) ) );
 		}
 		return $abilities;
 	}

@@ -18,7 +18,7 @@ curl -u admin:APP_PASSWORD -X POST -H "Content-Type: application/json" \
   https://example.com/wp-json/wp-abilities/v1/abilities/wb-gamification/award-points/run
 ```
 
-Some abilities ask for `confirm: true` because they delete something, take points away or open the site to members. Without it nothing changes and the answer says why. Ask the site owner before sending it.
+Some abilities ask for `confirm: true` because they delete something, take points away, reach many people or open the site to members. Without it nothing changes and the answer says why. Ask the site owner before sending it.
 
 ## Setting up and running the plugin
 
@@ -49,7 +49,7 @@ curl -u admin:APP_PASSWORD -X POST -H "Content-Type: application/json" \
 - All values are saved, or none: one wrong value gives a 400 that names it.
 - `dry_run: true` answers with the old and new values and saves nothing.
 - Changes that delete history, expire points or change people's roles need `confirm: true`.
-- What each action pays is not in this list. Use `change-action`. Staff permissions are changed on the Access screen only.
+- What each action pays is not in this list. Use `change-action`. For staff permissions use `update-role-permissions`.
 
 ### Setup
 
@@ -106,9 +106,76 @@ Members can complete a demo challenge while it is there. Points they earned from
 | `create-challenge` | POST |  | Create a challenge |
 | `end-challenge` | DELETE | Yes | Delete a challenge |
 
+## Running the site day to day
+
+Everything on the Gamification admin screens. Each ability uses the same route as its screen, so the same rules apply. When you change something, the fields you leave out stay as they are.
+
+| Ability | Run with | Confirm needed | What it does |
+|---|---|---|---|
+| `create-level` | POST |  | Create a level |
+| `update-level` | POST |  | Change a level |
+| `delete-level` | DELETE | Yes | Delete a level |
+| `list-rules` | GET |  | List rules |
+| `create-rule` | POST |  | Create a rule |
+| `update-rule` | POST |  | Change a rule |
+| `delete-rule` | DELETE | Yes | Delete a rule |
+| `list-point-types` | GET |  | List currencies |
+| `create-point-type` | POST |  | Create a currency |
+| `update-point-type` | POST |  | Change a currency |
+| `delete-point-type` | DELETE | Yes | Delete a currency |
+| `list-conversions` | GET |  | List conversion rates |
+| `create-conversion` | POST |  | Create a conversion rate |
+| `update-conversion` | POST |  | Change a conversion rate |
+| `delete-conversion` | DELETE | Yes | Delete a conversion rate |
+| `list-webhooks` | GET |  | List webhooks |
+| `create-webhook` | POST | Yes | Create a webhook |
+| `update-webhook` | POST | Yes | Change a webhook |
+| `delete-webhook` | DELETE | Yes | Delete a webhook |
+| `read-webhook-log` | GET |  | Read a webhook's delivery log |
+| `clear-webhook-log` | DELETE | Yes | Clear a webhook's delivery log |
+| `list-submissions` | GET |  | List submissions |
+| `approve-submission` | POST |  | Approve a submission |
+| `reject-submission` | POST |  | Reject a submission |
+| `delete-submission` | DELETE | Yes | Delete a submission |
+| `update-challenge` | POST |  | Change a challenge |
+| `list-community-challenges` | GET |  | List community challenges |
+| `create-community-challenge` | POST |  | Create a community challenge |
+| `update-community-challenge` | POST |  | Change a community challenge |
+| `delete-community-challenge` | DELETE | Yes | Delete a community challenge |
+| `create-reward` | POST |  | Create a reward |
+| `update-reward` | POST |  | Change a reward |
+| `delete-reward` | DELETE | Yes | Delete a reward |
+| `list-redemptions` | GET |  | List reward orders |
+| `fulfill-redemption` | POST |  | Mark a reward order as done |
+| `refund-redemption` | POST | Yes | Refund a reward order |
+| `list-members` | GET |  | List members |
+| `exclude-member` | POST |  | Exclude or include a member |
+| `reset-member-points` | POST | Yes | Reset a member's points |
+| `set-member-streak` | POST |  | Correct a member's streak |
+| `reset-member-streak` | DELETE | Yes | Reset a member's streak |
+| `remove-points-entry` | DELETE | Yes | Remove a points entry |
+| `award-points-bulk` | POST | Yes | Award points to many members |
+| `list-kudos` | GET |  | List kudos |
+| `delete-kudos` | DELETE | Yes | Delete kudos |
+| `get-role-permissions` | GET |  | See who may manage gamification |
+| `update-role-permissions` | POST | Yes | Change who may manage gamification |
+| `list-import-sources` | GET |  | List import sources |
+| `run-import` | POST |  | Import from another plugin |
+| `get-import-progress` | GET |  | See how an import is going |
+| `resume-import` | POST |  | Continue a stopped import |
+| `undo-import` | POST | Yes | Undo an import |
+| `recompute-leaderboard` | POST |  | Rebuild the leaderboard |
+| `reset-all-progress` | POST | Yes | Reset every member's progress |
+| `retry-failed-task` | POST |  | Retry a failed background task |
+
+- `run-import` and `undo-import` only preview the result. Send `dry_run: false` to do it.
+- `create-webhook`, `update-webhook` and `award-points-bulk` need `confirm: true` because they reach an outside address or many members at once.
+- `list-webhooks` does not show the signing key.
+- `remove-points-entry` takes the `id` of a line in the `history` that `read-member-points` answers with.
+
 `read-my-*`, `set-my-visibility` and `redeem-reward` act for the administrator who is signed in. `give-kudos` and `submit-event` accept a `user_id` to act for a member.
 
-`create-api-key` and `manage-api-keys` are not offered to outside AI tools, because their answer holds a key.
+Every ability is offered to AI tools that sign in as an administrator. `create-api-key` answers with the new key once, as the API keys screen does; saved keys are never shown again.
 
 ## Hiding an ability
 
@@ -141,6 +208,7 @@ These keep working for existing clients. Use the single-purpose IDs above in new
 - `revoke-api-key` now runs with `DELETE`, and every ability that deletes or takes something needs `confirm: true`.
 - `manage-badges` and `manage-api-keys` list and create only.
 - New: settings, setup, demo, launch, export and import.
+- New: levels, rules, currencies, conversion rates, webhooks, submissions, community challenges, rewards and orders, members, kudos, staff permissions, plugin imports and tools.
 - Reads that answered with a bare list now answer with `items`.
 
 ## Changed in 1.7.2

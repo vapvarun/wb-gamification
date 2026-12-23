@@ -227,7 +227,15 @@ final class AbilityOutputs {
 				array(
 					'total'   => $int,
 					'by_type' => $any_map,
-					'history' => self::items( self::of( array( 'action_id' => $text ) ) ),
+					'history' => self::items(
+						self::of(
+							array(
+								'id'        => $int,
+								'action_id' => $text,
+								'points'    => $int,
+							)
+						)
+					),
 				),
 				array( 'total' )
 			),
@@ -498,7 +506,7 @@ final class AbilityOutputs {
 	 * @param string[]                            $required   What is always there.
 	 * @return array<string, mixed>
 	 */
-	private static function of( array $properties, array $required = array() ): array {
+	public static function of( array $properties, array $required = array() ): array {
 		$schema = array(
 			'type'       => 'object',
 			'properties' => $properties,
@@ -515,7 +523,7 @@ final class AbilityOutputs {
 	 * @param array<string, mixed> $schema One of them.
 	 * @return array<string, mixed>
 	 */
-	private static function items( array $schema ): array {
+	public static function items( array $schema ): array {
 		return array(
 			'type'  => 'array',
 			'items' => $schema,
@@ -528,7 +536,7 @@ final class AbilityOutputs {
 	 * @param array<string, mixed> $schema One item.
 	 * @return array<string, mixed>
 	 */
-	private static function listing( array $schema ): array {
+	public static function listing( array $schema ): array {
 		return self::of(
 			array(
 				'items' => self::items( $schema ),

@@ -8662,7 +8662,7 @@
   },
   "generated": {
     "generator": "bin/refresh-manifest-live.php (header, rest, shortcodes, abilities) + wp-plugin-qa scanner (other sections)",
-    "at": "2026-12-23T14:33:02+00:00"
+    "at": "2026-12-23T15:32:33+00:00"
   },
   "rest": {
     "namespace": "wb-gamification/v1",
@@ -8841,7 +8841,7 @@
           "GET"
         ],
         "permission": "__return_true",
-        "callback": "src/API/PointTypesController.php:152"
+        "callback": "src/API/PointTypesController.php:155"
       },
       {
         "route": "/wb-gamification/v1/point-types",
@@ -8849,7 +8849,7 @@
           "POST"
         ],
         "permission": "PointTypesController::admin_permission_check",
-        "callback": "src/API/PointTypesController.php:176"
+        "callback": "src/API/PointTypesController.php:179"
       },
       {
         "route": "/wb-gamification/v1/point-types/(?P<slug>[a-z0-9_-]+)",
@@ -8859,7 +8859,7 @@
           "PATCH"
         ],
         "permission": "PointTypesController::admin_permission_check",
-        "callback": "src/API/PointTypesController.php:200"
+        "callback": "src/API/PointTypesController.php:203"
       },
       {
         "route": "/wb-gamification/v1/point-types/(?P<slug>[a-z0-9_-]+)",
@@ -8867,7 +8867,7 @@
           "DELETE"
         ],
         "permission": "PointTypesController::admin_permission_check",
-        "callback": "src/API/PointTypesController.php:225"
+        "callback": "src/API/PointTypesController.php:228"
       },
       {
         "route": "/wb-gamification/v1/point-type-conversions",
@@ -8875,7 +8875,7 @@
           "GET"
         ],
         "permission": "__return_true",
-        "callback": "src/API/PointTypeConversionsController.php:197"
+        "callback": "src/API/PointTypeConversionsController.php:200"
       },
       {
         "route": "/wb-gamification/v1/point-type-conversions",
@@ -8883,7 +8883,7 @@
           "POST"
         ],
         "permission": "PointTypeConversionsController::admin_permission_check",
-        "callback": "src/API/PointTypeConversionsController.php:201"
+        "callback": "src/API/PointTypeConversionsController.php:204"
       },
       {
         "route": "/wb-gamification/v1/point-type-conversions/(?P<id>[\\d]+)",
@@ -8893,7 +8893,7 @@
           "PATCH"
         ],
         "permission": "PointTypeConversionsController::admin_permission_check",
-        "callback": "src/API/PointTypeConversionsController.php:226"
+        "callback": "src/API/PointTypeConversionsController.php:229"
       },
       {
         "route": "/wb-gamification/v1/point-type-conversions/(?P<id>[\\d]+)",
@@ -8901,7 +8901,7 @@
           "DELETE"
         ],
         "permission": "PointTypeConversionsController::admin_permission_check",
-        "callback": "src/API/PointTypeConversionsController.php:246"
+        "callback": "src/API/PointTypeConversionsController.php:249"
       },
       {
         "route": "/wb-gamification/v1/point-types/(?P<from>[a-z0-9_-]+)/convert",
@@ -8909,7 +8909,7 @@
           "POST"
         ],
         "permission": "PointTypeConversionsController::authenticated_permission_check",
-        "callback": "src/API/PointTypeConversionsController.php:257"
+        "callback": "src/API/PointTypeConversionsController.php:260"
       },
       {
         "route": "/wb-gamification/v1/badges",
@@ -9024,7 +9024,7 @@
           "GET"
         ],
         "permission": "__return_true",
-        "callback": "src/API/KudosController.php:235"
+        "callback": "src/API/KudosController.php:239"
       },
       {
         "route": "/wb-gamification/v1/kudos",
@@ -9032,7 +9032,7 @@
           "POST"
         ],
         "permission": "KudosController::create_item_permissions_check",
-        "callback": "src/API/KudosController.php:248"
+        "callback": "src/API/KudosController.php:252"
       },
       {
         "route": "/wb-gamification/v1/kudos/me",
@@ -9040,7 +9040,7 @@
           "GET"
         ],
         "permission": "KudosController::require_logged_in",
-        "callback": "src/API/KudosController.php:320"
+        "callback": "src/API/KudosController.php:324"
       },
       {
         "route": "/wb-gamification/v1/kudos/(?P<id>[\\d]+)",
@@ -9048,7 +9048,7 @@
           "DELETE"
         ],
         "permission": "KudosController::admin_permissions_check",
-        "callback": "src/API/KudosController.php:175"
+        "callback": "src/API/KudosController.php:178"
       },
       {
         "route": "/wb-gamification/v1/badges/(?P<badge_id>[a-z0-9_-]+)/share/(?P<user_id>[\\d]+)",
@@ -9728,7 +9728,7 @@
           "GET"
         ],
         "permission": "closure",
-        "callback": "src/API/AbilitiesRegistration.php:362"
+        "callback": "src/API/AbilitiesRegistration.php:372"
       }
     ]
   },
@@ -12349,7 +12349,7 @@
   "abilities": {
     "file": "src/API/AbilitiesRegistration.php",
     "permission": "manage_options, then the route's own check",
-    "count": 49,
+    "count": 104,
     "names": [
       "wb-gamification/read-leaderboard",
       "wb-gamification/read-member",
@@ -12399,11 +12399,63 @@
       "wb-gamification/remove-demo",
       "wb-gamification/launch",
       "wb-gamification/export-settings",
-      "wb-gamification/import-settings"
+      "wb-gamification/import-settings",
+      "wb-gamification/create-level",
+      "wb-gamification/update-level",
+      "wb-gamification/delete-level",
+      "wb-gamification/list-rules",
+      "wb-gamification/create-rule",
+      "wb-gamification/update-rule",
+      "wb-gamification/delete-rule",
+      "wb-gamification/list-point-types",
+      "wb-gamification/create-point-type",
+      "wb-gamification/update-point-type",
+      "wb-gamification/delete-point-type",
+      "wb-gamification/list-conversions",
+      "wb-gamification/create-conversion",
+      "wb-gamification/update-conversion",
+      "wb-gamification/delete-conversion",
+      "wb-gamification/list-webhooks",
+      "wb-gamification/create-webhook",
+      "wb-gamification/update-webhook",
+      "wb-gamification/delete-webhook",
+      "wb-gamification/read-webhook-log",
+      "wb-gamification/clear-webhook-log",
+      "wb-gamification/list-submissions",
+      "wb-gamification/approve-submission",
+      "wb-gamification/reject-submission",
+      "wb-gamification/delete-submission",
+      "wb-gamification/update-challenge",
+      "wb-gamification/list-community-challenges",
+      "wb-gamification/create-community-challenge",
+      "wb-gamification/update-community-challenge",
+      "wb-gamification/delete-community-challenge",
+      "wb-gamification/create-reward",
+      "wb-gamification/update-reward",
+      "wb-gamification/delete-reward",
+      "wb-gamification/list-redemptions",
+      "wb-gamification/fulfill-redemption",
+      "wb-gamification/refund-redemption",
+      "wb-gamification/list-members",
+      "wb-gamification/exclude-member",
+      "wb-gamification/reset-member-points",
+      "wb-gamification/set-member-streak",
+      "wb-gamification/reset-member-streak",
+      "wb-gamification/remove-points-entry",
+      "wb-gamification/award-points-bulk",
+      "wb-gamification/list-kudos",
+      "wb-gamification/delete-kudos",
+      "wb-gamification/get-role-permissions",
+      "wb-gamification/update-role-permissions",
+      "wb-gamification/list-import-sources",
+      "wb-gamification/run-import",
+      "wb-gamification/get-import-progress",
+      "wb-gamification/resume-import",
+      "wb-gamification/undo-import",
+      "wb-gamification/recompute-leaderboard",
+      "wb-gamification/reset-all-progress",
+      "wb-gamification/retry-failed-task"
     ],
-    "not_public": [
-      "wb-gamification/create-api-key",
-      "wb-gamification/manage-api-keys"
-    ]
+    "not_public": []
   }
 }

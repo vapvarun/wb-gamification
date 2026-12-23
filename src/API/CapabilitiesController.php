@@ -234,7 +234,8 @@ final class CapabilitiesController extends WP_REST_Controller {
 	 * @return WP_REST_Response
 	 */
 	public function update_role_caps( $request ): WP_REST_Response {
-		$map = (array) $request->get_param( 'roles' );
+		// The writer takes the whole table, as the settings screen sends it: a role left out here keeps what it has.
+		$map = (array) $request->get_param( 'roles' ) + wp_list_pluck( \WBGam\Engine\Capabilities::role_map(), 'caps' );
 
 		$applied = \WBGam\Engine\Capabilities::set_role_caps( $map );
 

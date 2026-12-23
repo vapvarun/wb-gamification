@@ -280,7 +280,7 @@ Set the delegation matrix. Goes through the same write path as the Gamification 
 
 | Field | Type | Required | Description |
 |-------|------|----------|-------------|
-| `roles` | object | Yes | Map of role slug to the array of `wb_gam_*` capabilities that role should hold. A role mapped to an empty list loses all plugin capabilities |
+| `roles` | object | Yes | Map of role slug to the array of `wb_gam_*` capabilities that role should hold. A role mapped to an empty list loses all plugin capabilities. A role left out keeps what it has |
 
 ```bash
 curl -X POST https://example.com/wp-json/wb-gamification/v1/settings/capabilities \

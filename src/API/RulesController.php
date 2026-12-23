@@ -270,7 +270,7 @@ class RulesController extends WP_REST_Controller {
 				'rule_type'   => $request['rule_type'],
 				'target_id'   => $request['target_id'] ?? null,
 				'rule_config' => wp_json_encode( $rule_config ),
-				'is_active'   => 1,
+				'is_active'   => (int) rest_sanitize_boolean( $request['is_active'] ?? true ),
 				'created_at'  => current_time( 'mysql', true ),
 			),
 			array( '%s', '%s', '%s', '%d', '%s' )

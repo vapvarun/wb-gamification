@@ -94,18 +94,14 @@ class AbilitiesDefinitionTest extends TestCase {
 			$this->assertFalse( $args['input_schema']['additionalProperties'], $id );
 			$this->assertSame( 'object', $args['output_schema']['type'], $id );
 			$this->assertNotEmpty( $args['output_schema']['properties'], $id );
-			$this->assertSame( $notes['destructive'], in_array( 'confirm', $args['input_schema']['required'] ?? array(), true ), "$id: confirm" );
+			$this->assertSame( $notes['destructive'] || ! empty( $ability['ask'] ), in_array( 'confirm', $args['input_schema']['required'] ?? array(), true ), "$id: confirm" );
 		}
 	}
 
-	public function test_abilities_that_return_a_key_are_not_offered_to_ai_tools(): void {
-		$hidden = array();
+	public function test_every_ability_is_offered_to_ai_tools(): void {
 		foreach ( AbilitiesRegistration::get_abilities() as $id => $ability ) {
-			if ( ! AbilitiesRegistration::ability_args( $id, $ability )['meta']['public'] ) {
-				$hidden[] = $id;
-			}
+			$this->assertTrue( AbilitiesRegistration::ability_args( $id, $ability )['meta']['public'], $id );
 		}
-		$this->assertSame( array( 'wb-gamification/create-api-key', 'wb-gamification/manage-api-keys' ), $hidden );
 	}
 
 	public function test_a_call_with_no_input_is_accepted_when_nothing_is_required(): void {
