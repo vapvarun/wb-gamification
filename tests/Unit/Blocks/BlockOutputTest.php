@@ -41,6 +41,12 @@ class BlockOutputTest extends TestCase {
 		$this->assertSame( $html, BlockOutput::shortcode( $html, 'gallery' ) );
 	}
 
+	public function test_typed_block_markup_in_our_shortcodes_stays_text(): void {
+		$html = BlockOutput::shortcode( '<p><!-- wp:x /--> <!-- /wp:x --> <!--<!-- wp:y /--> ok</p>', 'wb_gam_hub' );
+		$this->assertDoesNotMatchRegularExpression( '#<!--\s*/?wp:#', $html );
+		$this->assertStringContainsString( ' ok</p>', $html );
+	}
+
 	public function test_a_block_printed_outside_the_page_content_is_unchanged(): void {
 		Functions\when( 'doing_filter' )->justReturn( false );
 		$this->assertSame( 'a [b]', BlockOutput::mark( 'a [b]', array( 'blockName' => 'wb-gamification/hub' ) ) );
