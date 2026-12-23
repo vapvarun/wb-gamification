@@ -72,6 +72,6 @@ final class PlainText {
 	 * @return string
 	 */
 	public static function text( string $text ): string {
-		return str_contains( $text, '&lt;' ) ? wp_specialchars_decode( $text, ENT_QUOTES ) : $text;
+		return str_contains( $text, '&lt;' ) ? wp_specialchars_decode( $text, ENT_QUOTES ) : $text; // decode-ok: goes out as JSON or a mail subject, never as HTML.
 	}
 }

@@ -308,10 +308,10 @@ final class ProfilePage {
 			array(
 				'@context'         => 'https://schema.org',
 				'@type'            => 'Person',
-				'name'             => wp_specialchars_decode( $name, ENT_QUOTES ),
+				'name'             => wp_specialchars_decode( $name, ENT_QUOTES ), // decode-ok: JSON-LD, printed with JSON_HEX_TAG.
 				'image'            => $avatar,
 				'url'              => $page_url,
-				'description'      => wp_specialchars_decode( $desc, ENT_QUOTES ),
+				'description'      => wp_specialchars_decode( $desc, ENT_QUOTES ), // decode-ok: JSON-LD, printed with JSON_HEX_TAG.
 				'mainEntityOfPage' => $page_url,
 			),
 			JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_HEX_TAG | JSON_HEX_AMP
