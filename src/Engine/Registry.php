@@ -519,6 +519,23 @@ final class Registry {
 	}
 
 	/**
+	 * The refusal for an action no plugin on this site registers, or null.
+	 *
+	 * @since 1.7.3
+	 *
+	 * @param string $action_id Action ID.
+	 * @return \WP_Error|null
+	 */
+	public static function unknown_action_error( string $action_id ): ?\WP_Error {
+		return isset( self::get_actions()[ $action_id ] ) ? null : new \WP_Error(
+			'wb_gam_unknown_action',
+			/* translators: %s: action ID that was sent. */
+			sprintf( __( 'No plugin on this site has the action "%s". The action list shows the ones you can use.', 'wb-gamification' ), $action_id ),
+			array( 'status' => 400 )
+		);
+	}
+
+	/**
 	 * Get all registered actions.
 	 *
 	 * @return array<string, array>

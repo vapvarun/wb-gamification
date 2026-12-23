@@ -76,4 +76,35 @@ class RolePermissionsUpdateTest extends TestCase {
 		$this->assertSame( array( 'wb_gam_award_manual' ), $roles['author']->caps, 'Left out: unchanged.' );
 		$this->assertSame( array(), $roles['subscriber']->caps, 'An empty list takes them away.' );
 	}
+
+	/**
+	 * @dataProvider wrong_names
+	 */
+	public function test_an_unknown_role_or_permission_changes_nothing( array $sent, string $named ): void {
+		$editor = \Mockery::mock();
+		$editor->shouldReceive( 'has_cap' )->andReturn( true );
+		$editor->shouldNotReceive( 'add_cap' );
+		$editor->shouldNotReceive( 'remove_cap' );
+		$roles = \Mockery::mock();
+		$roles->shouldReceive( 'get_names' )->andReturn( array( 'editor' => 'Editor' ) );
+		Monkey\Functions\when( 'wp_roles' )->justReturn( $roles );
+		Monkey\Functions\when( 'get_role' )->alias( static fn( $slug ) => 'editor' === $slug ? $editor : null );
+		Monkey\Functions\when( '__' )->returnArg( 1 );
+		Monkey\Functions\when( 'wp_json_encode' )->alias( 'json_encode' );
+
+		$request = \Mockery::mock( 'WP_REST_Request' );
+		$request->shouldReceive( 'get_param' )->with( 'roles' )->andReturn( $sent );
+		$answer = ( new CapabilitiesController() )->update_role_caps( $request );
+
+		$this->assertInstanceOf( \WP_Error::class, $answer );
+		$this->assertStringContainsString( $named, $answer->get_error_message() );
+	}
+
+	public static function wrong_names(): array {
+		return array(
+			'mistyped permission' => array( array( 'editor' => array( 'wb_gam_award_manuel' ) ), 'wb_gam_award_manuel' ),
+			'unknown role'        => array( array( 'zz' => array( 'wb_gam_award_manual' ) ), 'zz' ),
+			'not a list'          => array( array( 'editor' => 'wb_gam_award_manual' ), 'wb_gam_award_manual' ),
+		);
+	}
 }

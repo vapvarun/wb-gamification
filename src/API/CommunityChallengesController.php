@@ -236,7 +236,11 @@ final class CommunityChallengesController extends WP_REST_Controller {
 	 * @return WP_REST_Response|WP_Error
 	 */
 	public function create_item( $request ) {
-		$data = $this->collect_payload( $request );
+		$data  = $this->collect_payload( $request );
+		$error = \WBGam\Engine\Clock::window_error( $data['starts_at'], $data['ends_at'] );
+		if ( $error ) {
+			return $error;
+		}
 
 		/**
 		 * Filter - abort the create by returning WP_Error.
@@ -313,6 +317,13 @@ final class CommunityChallengesController extends WP_REST_Controller {
 
 		if ( empty( $updates ) ) {
 			return new WP_REST_Response( $current, 200 );
+		}
+
+		if ( isset( $updates['starts_at'] ) || isset( $updates['ends_at'] ) ) {
+			$error = \WBGam\Engine\Clock::window_error( $updates['starts_at'] ?? $current['starts_at'], $updates['ends_at'] ?? $current['ends_at'] );
+			if ( $error ) {
+				return $error;
+			}
 		}
 
 		/**

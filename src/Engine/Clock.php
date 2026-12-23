@@ -113,6 +113,21 @@ final class Clock {
 	}
 
 	/**
+	 * The refusal for a challenge that ends before it starts, or null.
+	 *
+	 * @since 1.7.3
+	 *
+	 * @param string|null $starts Stored UTC datetime, empty for none.
+	 * @param string|null $ends   Stored UTC datetime, empty for none.
+	 * @return \WP_Error|null
+	 */
+	public static function window_error( ?string $starts, ?string $ends ): ?\WP_Error {
+		$from = strtotime( (string) $starts );
+		$to   = strtotime( (string) $ends );
+		return false === $from || false === $to || $to > $from ? null : new \WP_Error( 'wb_gam_invalid_window', __( 'The end must be after the start.', 'wb-gamification' ), array( 'status' => 400 ) );
+	}
+
+	/**
 	 * The current instant, as a Unix timestamp. One door so tests can pin it.
 	 *
 	 * @since 1.7.2

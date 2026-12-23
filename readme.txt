@@ -153,6 +153,9 @@ Since 1.6.4 a badge is private until the member shares it, so links published be
 * New      - AI assistants can do for an administrator what the Gamification admin screens do, such as levels, currencies, rewards, submissions, members and webhooks.
 * New      - Demo content: sample members, points, badges, levels, kudos and challenges, added and removed with one ability.
 * Improve  - Abilities are for administrators only.
+* Fix      - A mistyped role or permission sent to the staff permissions API is refused and changes nothing; it used to take the role's other permissions away.
+* Fix      - Challenges and point multipliers for an unknown action, or that end before they start, are refused instead of saved.
+* Fix      - Editing a multiplier keeps the start, end and condition it was given over the API.
 * Fix      - A badge closing date that is not a date is refused, not saved as an empty one.
 * Fix      - Updating a rule, a currency or a conversion through the REST API keeps the fields you leave out. A paused rule was switched on again.
 * Fix      - Setting one role's staff permissions through the REST API leaves the other roles as they are, and a rule can be created paused.

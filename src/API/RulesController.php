@@ -25,7 +25,7 @@
  *
  *   points_multiplier - temporary or permanent per-action point multipliers
  *     Config examples:
- *       { "action_id": "bp_activity_update", "multiplier": 2.0 }
+ *       { "multiplier": 2.0 } with target_id "bp_activity_update" for one action; without, for all
  *       { "multiplier": 1.5, "starts_at": "2026-10-03", "ends_at": "2026-10-04" }
  *     starts_at / ends_at are optional and read in the site time zone; a bare end date covers that
  *     whole day. Outside the window the multiplier does not apply; an unreadable date is a 400.
@@ -92,6 +92,11 @@ class RulesController extends WP_REST_Controller {
 	 * @var string[]
 	 */
 	private const VALID_RULE_TYPES = array( 'badge_condition', 'points_multiplier' );
+
+	/**
+	 * What a points_multiplier config may hold.
+	 */
+	private const MULTIPLIER_KEYS = array( 'multiplier', 'starts_at', 'ends_at', 'condition' );
 
 	/**
 	 * Condition types a badge rule may use.
@@ -259,9 +264,9 @@ class RulesController extends WP_REST_Controller {
 				return $rule_config;
 			}
 		}
-		$window_error = 'points_multiplier' === $request['rule_type'] ? $this->check_multiplier_window( (array) $rule_config ) : null;
-		if ( $window_error ) {
-			return $window_error;
+		$error = 'points_multiplier' === $request['rule_type'] ? $this->check_multiplier( (string) ( $request['target_id'] ?? '' ), (array) $rule_config ) : null;
+		if ( $error ) {
+			return $error;
 		}
 
 		$inserted = $wpdb->insert(
@@ -320,11 +325,20 @@ class RulesController extends WP_REST_Controller {
 					return $config;
 				}
 			}
-			$window_error = 'points_multiplier' === $rule_type ? $this->check_multiplier_window( (array) $config ) : null;
-			if ( $window_error ) {
-				return $window_error;
+			// A campaign's dates or condition left out stay: the admin form only sends the number. Send '' to clear a date.
+			if ( 'points_multiplier' === $rule_type && $rule_type === $row['rule_type'] ) {
+				$config = (array) $config + array_intersect_key( (array) json_decode( $row['rule_config'], true ), array_flip( self::MULTIPLIER_KEYS ) );
 			}
 			$data['rule_config'] = wp_json_encode( $config );
+		}
+
+		// Pausing or resuming alone is never refused.
+		if ( $data && 'points_multiplier' === ( $data['rule_type'] ?? $row['rule_type'] ) ) {
+			$target = (string) ( $data['target_id'] ?? '' );
+			$error  = $this->check_multiplier( (string) $row['target_id'] === $target ? '' : $target, (array) json_decode( $data['rule_config'] ?? $row['rule_config'], true ) );
+			if ( $error ) {
+				return $error;
+			}
 		}
 
 		if ( isset( $request['is_active'] ) ) {
@@ -415,13 +429,22 @@ class RulesController extends WP_REST_Controller {
 	}
 
 	/**
-	 * Reject a multiplier campaign window the engine could not read, instead of storing it and
-	 * ignoring it. Dates are read in the site's time zone.
+	 * Reject a multiplier the engine would ignore, or apply to more than was meant, instead of
+	 * storing it. Dates are read in the site's time zone.
 	 *
-	 * @param array $config The rule_config array from the request.
+	 * @param string $target Action the rule is for; empty for every action, or one that did not change.
+	 * @param array  $config The rule_config array from the request.
 	 * @return WP_Error|null
 	 */
-	private function check_multiplier_window( array $config ): ?WP_Error {
+	private function check_multiplier( string $target, array $config ): ?WP_Error {
+		$error = '' === $target ? null : \WBGam\Engine\Registry::unknown_action_error( $target );
+		if ( $error ) {
+			return $error;
+		}
+		$extra = array_diff( array_keys( $config ), self::MULTIPLIER_KEYS );
+		if ( $extra || ! is_numeric( $config['multiplier'] ?? null ) || $config['multiplier'] < 0 ) {
+			return new WP_Error( 'wb_gam_invalid_multiplier', __( 'A points multiplier needs "multiplier", a number such as 2 or 1.5, and may have "starts_at", "ends_at" and "condition". To limit it to one action, send that action as "target_id".', 'wb-gamification' ), array( 'status' => 400 ) );
+		}
 		foreach ( array(
 			'starts_at' => false,
 			'ends_at'   => true,

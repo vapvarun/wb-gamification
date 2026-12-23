@@ -294,6 +294,11 @@ class ChallengesController extends WP_REST_Controller {
 			$formats[]       = '%s';
 		}
 
+		$error = \WBGam\Engine\Registry::unknown_action_error( $data['action_id'] ) ?? \WBGam\Engine\Clock::window_error( $data['starts_at'] ?? null, $data['ends_at'] ?? null );
+		if ( $error ) {
+			return $error;
+		}
+
 		$inserted = $wpdb->insert( $wpdb->prefix . 'wb_gam_challenges', $data, $formats ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery -- REST write operation.
 
 		if ( ! $inserted ) {
@@ -342,7 +347,7 @@ class ChallengesController extends WP_REST_Controller {
 		$id  = (int) $request['id'];
 		$row = $wpdb->get_row( // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery,WordPress.DB.DirectDatabaseQuery.NoCaching -- Existence check before update.
 			$wpdb->prepare(
-				"SELECT id FROM {$wpdb->prefix}wb_gam_challenges WHERE id = %d",
+				"SELECT id, action_id, starts_at, ends_at FROM {$wpdb->prefix}wb_gam_challenges WHERE id = %d",
 				$id
 			),
 			ARRAY_A
@@ -377,6 +382,16 @@ class ChallengesController extends WP_REST_Controller {
 		}
 		if ( isset( $request['status'] ) ) {
 			$data['status'] = sanitize_key( $request['status'] );
+		}
+
+		// Only what changes is checked, so a challenge whose plugin is off can still be edited or paused.
+		$error = isset( $data['action_id'] ) && $data['action_id'] !== $row['action_id'] ? \WBGam\Engine\Registry::unknown_action_error( $data['action_id'] ) : null;
+		if ( ! $error && ( array_key_exists( 'starts_at', $data ) || array_key_exists( 'ends_at', $data ) ) ) {
+			$dates = array_merge( $row, $data );
+			$error = \WBGam\Engine\Clock::window_error( $dates['starts_at'], $dates['ends_at'] );
+		}
+		if ( $error ) {
+			return $error;
 		}
 
 		if ( $data ) {
