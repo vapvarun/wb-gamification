@@ -542,7 +542,7 @@ final class TransactionalEmailEngine {
 			'Content-Type: text/html; charset=UTF-8',
 			'From: ' . Email::from_header(),
 		);
-		$sent    = wp_mail( $to, $subject, $body, $headers );
+		$sent    = wp_mail( $to, \WBGam\API\PlainText::text( $subject ), $body, $headers );
 		if ( ! $sent ) {
 			Log::error(
 				'TransactionalEmailEngine::send_now - wp_mail returned false',

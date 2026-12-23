@@ -155,6 +155,7 @@ Since 1.6.4 a badge is private until the member shares it, so links published be
 * Improve  - AI tools get short lists: 10 rows at a time, only the main fields, and the address of the admin screen with the whole list.
 * Improve  - The Members screen can be opened with a search, by adding s= to its address.
 * Improve  - Abilities are for administrators only.
+* Improve  - Every input an AI tool can fill in says what it means.
 * Fix      - AI tools could not read past the first 100 submissions.
 * Fix      - A mistyped role or permission sent to the staff permissions API is refused and changes nothing; it used to take the role's other permissions away.
 * Fix      - Challenges and point multipliers for an unknown action, or that end before they start, are refused instead of saved.
@@ -168,6 +169,7 @@ Since 1.6.4 a badge is private until the member shares it, so links published be
 * Fix      - How to earn says only what earns points, without notes about farming, spam or trust level codes.
 * Fix      - Points are no longer recorded again for a member who has just been deleted.
 * Fix      - Text in WB Gamification blocks and shortcodes is printed exactly as it was typed.
+* Fix      - A name, title or note with a < in it, such as "5 < 6", is shown as typed in apps, pop-up messages and email subjects.
 * Fix      - Updating the plugin on a busy site no longer writes "Duplicate key name" errors to the debug log.
 
 = 1.7.2 - December 2026 =

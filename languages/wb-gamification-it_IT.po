@@ -4,7 +4,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: WB Gamification 1.7.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/wb-gamification\n"
-"POT-Creation-Date: 2026-12-23T14:45:12+00:00\n"
+"POT-Creation-Date: 2026-12-23T17:41:30+00:00\n"
 "PO-Revision-Date: 2026-11-18T07:34:55+00:00\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: none\n"
@@ -71,7 +71,7 @@ msgid "Awarded to the topic author when their topic is closed (resolved)."
 msgstr ""
 "Assegnato all'autore dell'argomento quando questo viene chiuso (risolto)."
 
-#: integrations/buddynext.php:43 src/Engine/Registry.php:870
+#: integrations/buddynext.php:43 src/Engine/Registry.php:887
 msgid "Create a post"
 msgstr "Crea un post"
 
@@ -87,7 +87,7 @@ msgstr "Condividi un post"
 msgid "Awarded when a member shares an existing post."
 msgstr "Ottenuto quando un membro condivide un post esistente."
 
-#: integrations/buddynext.php:112 src/Engine/Registry.php:871
+#: integrations/buddynext.php:112 src/Engine/Registry.php:888
 msgid "Write a comment"
 msgstr "Scrivi un commento"
 
@@ -95,7 +95,7 @@ msgstr "Scrivi un commento"
 msgid "Awarded when a member comments on a post."
 msgstr "Ottenuto quando un membro commenta un post."
 
-#: integrations/buddynext.php:154 src/Engine/Registry.php:872
+#: integrations/buddynext.php:154 src/Engine/Registry.php:889
 msgid "Receive a reaction on your content"
 msgstr "Ricevi una reazione sul tuo contenuto"
 
@@ -141,7 +141,7 @@ msgstr ""
 "Ottenuto una sola volta quando un membro segue per la prima volta un altro "
 "membro."
 
-#: integrations/buddynext.php:297 src/Engine/Registry.php:873
+#: integrations/buddynext.php:297 src/Engine/Registry.php:890
 msgid "Have a connection request accepted"
 msgstr "Fai accettare una richiesta di connessione"
 
@@ -153,7 +153,7 @@ msgstr ""
 "questa viene accettata."
 
 #: integrations/buddynext.php:329 integrations/jetonomy.php:237
-#: src/Engine/Registry.php:874
+#: src/Engine/Registry.php:891
 msgid "Join a space"
 msgstr "Unisciti a uno spazio"
 
@@ -169,7 +169,7 @@ msgstr "Crea uno spazio"
 msgid "Awarded when a member creates a new community space."
 msgstr "Ottenuto quando un membro crea un nuovo spazio della community."
 
-#: integrations/buddynext.php:386 src/Engine/Registry.php:875
+#: integrations/buddynext.php:386 src/Engine/Registry.php:892
 msgid "Complete your profile"
 msgstr "Completa il tuo profilo"
 
@@ -191,7 +191,7 @@ msgstr ""
 "Ottenuto una sola volta quando un membro completa la procedura guidata di "
 "onboarding di BuddyNext."
 
-#: integrations/buddypress.php:47 src/Engine/Registry.php:876
+#: integrations/buddypress.php:47 src/Engine/Registry.php:893
 msgid "Post an activity update"
 msgstr "Pubblica un aggiornamento di attività"
 
@@ -199,7 +199,7 @@ msgstr "Pubblica un aggiornamento di attività"
 msgid "Awarded when a member posts an activity update."
 msgstr "Ottenuto quando un membro pubblica un aggiornamento di attività."
 
-#: integrations/buddypress.php:72 src/Engine/Registry.php:877
+#: integrations/buddypress.php:72 src/Engine/Registry.php:894
 msgid "Comment on an activity"
 msgstr "Commenta un'attività"
 
@@ -207,7 +207,7 @@ msgstr "Commenta un'attività"
 msgid "Awarded when a member comments on an activity update."
 msgstr "Ottenuto quando un membro commenta un aggiornamento di attività."
 
-#: integrations/buddypress.php:106 src/Engine/Registry.php:878
+#: integrations/buddypress.php:106 src/Engine/Registry.php:895
 msgid "Accept a friendship"
 msgstr "Accetta un'amicizia"
 
@@ -215,7 +215,7 @@ msgstr "Accetta un'amicizia"
 msgid "Awarded to the member who accepts a friendship request."
 msgstr "Assegnato al membro che accetta una richiesta di amicizia."
 
-#: integrations/buddypress.php:128 src/Engine/Registry.php:879
+#: integrations/buddypress.php:128 src/Engine/Registry.php:896
 msgid "Join a group"
 msgstr "Unisciti a un gruppo"
 
@@ -223,7 +223,7 @@ msgstr "Unisciti a un gruppo"
 msgid "Awarded when a member joins a BuddyPress group."
 msgstr "Ottenuto quando un membro si unisce a un gruppo di BuddyPress."
 
-#: integrations/buddypress.php:149 src/Engine/Registry.php:880
+#: integrations/buddypress.php:149 src/Engine/Registry.php:897
 msgid "Create a group"
 msgstr "Crea un gruppo"
 
@@ -231,7 +231,7 @@ msgstr "Crea un gruppo"
 msgid "Awarded when a member creates a new BuddyPress group."
 msgstr "Ottenuto quando un membro crea un nuovo gruppo di BuddyPress."
 
-#: integrations/buddypress.php:170 src/Engine/Registry.php:881
+#: integrations/buddypress.php:170 src/Engine/Registry.php:898
 msgid "Complete extended profile"
 msgstr "Completa il profilo esteso"
 
@@ -241,7 +241,7 @@ msgstr ""
 "Ottenuto una sola volta quando un membro salva il proprio profilo esteso di "
 "BuddyPress."
 
-#: integrations/buddypress.php:184 src/Engine/Registry.php:882
+#: integrations/buddypress.php:184 src/Engine/Registry.php:899
 msgid "Receive a reaction"
 msgstr "Ricevi una reazione"
 
@@ -250,7 +250,7 @@ msgid "Awarded when another member reacts to their content."
 msgstr "Ottenuto quando un altro membro reagisce ai suoi contenuti."
 
 #: integrations/buddypress.php:218 integrations/jetonomy-pro.php:48
-#: src/Engine/Registry.php:883
+#: src/Engine/Registry.php:900
 msgid "Create a poll"
 msgstr "Crea un sondaggio"
 
@@ -820,7 +820,7 @@ msgstr ""
 "Assegnato quando un membro riscatta un codice regalo per un corso o un "
 "codice di abbonamento."
 
-#: integrations/learnomy.php:39 src/Engine/Registry.php:884
+#: integrations/learnomy.php:39 src/Engine/Registry.php:901
 msgid "Complete a lesson"
 msgstr "Completare una lezione"
 
@@ -840,7 +840,7 @@ msgstr ""
 "Assegnato una volta per quiz, quando un membro lo supera. I tentativi "
 "falliti e le ripetizioni non assegnano nulla."
 
-#: integrations/learnomy.php:88 src/Engine/Registry.php:885
+#: integrations/learnomy.php:88 src/Engine/Registry.php:902
 msgid "Complete a course"
 msgstr "Completare un corso"
 
@@ -849,7 +849,7 @@ msgid "Awarded when a member finishes every lesson and quiz in a course."
 msgstr ""
 "Assegnato quando un membro termina tutte le lezioni e i quiz di un corso."
 
-#: integrations/learnomy.php:111 src/Engine/Registry.php:886
+#: integrations/learnomy.php:111 src/Engine/Registry.php:903
 msgid "Enrol in a course"
 msgstr "Iscriversi a un corso"
 
@@ -857,7 +857,7 @@ msgstr "Iscriversi a un corso"
 msgid "Awarded when a member enrols in a course."
 msgstr "Assegnato quando un membro si iscrive a un corso."
 
-#: integrations/learnomy.php:141 src/Engine/Registry.php:887
+#: integrations/learnomy.php:141 src/Engine/Registry.php:904
 msgid "Earn a certificate"
 msgstr "Ottenere un certificato"
 
@@ -1507,7 +1507,7 @@ msgid "Setup"
 msgstr "Configurazione"
 
 #: src/Admin/AdminNav.php:520 src/Admin/SettingsPage.php:97
-#: src/API/AbilitiesRegistration.php:139 src/Engine/Installer.php:750
+#: src/API/AbilitiesRegistration.php:164 src/Engine/Installer.php:750
 #: src/Services/SettingsService.php:314
 msgid "Gamification"
 msgstr "Gamification"
@@ -4120,7 +4120,7 @@ msgid "Conversion rule saved."
 msgstr "Regola di conversione salvata."
 
 #: src/Admin/PointTypeConversionsPage.php:73
-#: src/API/PointTypeConversionsController.php:294
+#: src/API/PointTypeConversionsController.php:297
 msgid "Failed to save the conversion rule."
 msgstr "Impossibile salvare la regola di conversione."
 
@@ -4294,7 +4294,7 @@ msgstr "Aggiungi regola"
 msgid "Point type saved."
 msgstr "Tipo di punti salvato."
 
-#: src/Admin/PointTypesPage.php:74 src/API/PointTypesController.php:254
+#: src/Admin/PointTypesPage.php:74 src/API/PointTypesController.php:257
 msgid "Failed to save the point type."
 msgstr "Impossibile salvare il tipo di punti."
 
@@ -6844,7 +6844,7 @@ msgstr "Plugin che assegnano premi"
 msgid "Change"
 msgstr "Modifica"
 
-#: src/Admin/SetupWizard.php:901 src/Engine/Registry.php:836
+#: src/Admin/SetupWizard.php:901 src/Engine/Registry.php:853
 msgid "Daily login bonus"
 msgstr "Bonus di accesso giornaliero"
 
@@ -7496,7 +7496,7 @@ msgid "Failed to save the webhook. Check the error log for details."
 msgstr ""
 "Impossibile salvare il webhook. Controlla il log degli errori per i dettagli."
 
-#: src/API/AbilitiesRegistration.php:140
+#: src/API/AbilitiesRegistration.php:165
 msgid ""
 "Points, badges, levels, leaderboards, challenges, and streaks provided by WB "
 "Gamification."
@@ -7505,7 +7505,7 @@ msgstr ""
 "Gamification."
 
 #. translators: 1: HTTP method, 2: comma-separated list of allowed methods.
-#: src/API/AbilitiesRegistration.php:308
+#: src/API/AbilitiesRegistration.php:352
 #, php-format
 msgid "Method %1$s is not supported by this ability. Allowed: %2$s."
 msgstr "Il metodo %1$s non è supportato da questa abilità. Consentiti: %2$s."
@@ -7706,6 +7706,12 @@ msgstr "%1$s ha guadagnato il distintivo %2$s su %3$s"
 msgid "You do not have permission to manage staff permissions."
 msgstr "Non hai il permesso di gestire i permessi dello staff."
 
+#. translators: %s: the names that were sent and do not exist.
+#: src/API/CapabilitiesController.php:245
+#, php-format
+msgid "Nothing was changed. No such role or permission: %s"
+msgstr ""
+
 #: src/API/ChallengesController.php:227
 msgid "You do not have permission to manage challenges."
 msgstr "Non hai il permesso di gestire le sfide."
@@ -7714,19 +7720,19 @@ msgstr "Non hai il permesso di gestire le sfide."
 msgid "Challenge not found or not active."
 msgstr "Sfida non trovata o non attiva."
 
-#: src/API/ChallengesController.php:302 src/API/ChallengesController.php:325
+#: src/API/ChallengesController.php:307 src/API/ChallengesController.php:330
 msgid "Could not create challenge."
 msgstr "Impossibile creare la sfida."
 
-#: src/API/ChallengesController.php:354 src/API/ChallengesController.php:425
+#: src/API/ChallengesController.php:359 src/API/ChallengesController.php:440
 msgid "Challenge not found."
 msgstr "Sfida non trovata."
 
-#: src/API/ChallengesController.php:386
+#: src/API/ChallengesController.php:401
 msgid "Could not update challenge."
 msgstr "Impossibile aggiornare la sfida."
 
-#: src/API/ChallengesController.php:443
+#: src/API/ChallengesController.php:458
 msgid "Could not delete challenge."
 msgstr "Impossibile eliminare la sfida."
 
@@ -7740,20 +7746,20 @@ msgstr "Non hai il permesso di gestire le sfide della community."
 
 #: src/API/CommunityChallengesController.php:209
 #: src/API/CommunityChallengesController.php:224
-#: src/API/CommunityChallengesController.php:291
-#: src/API/CommunityChallengesController.php:367
+#: src/API/CommunityChallengesController.php:295
+#: src/API/CommunityChallengesController.php:378
 msgid "Community challenge not found."
 msgstr "Sfida della community non trovata."
 
-#: src/API/CommunityChallengesController.php:266
+#: src/API/CommunityChallengesController.php:270
 msgid "Could not create community challenge."
 msgstr "Impossibile creare la sfida della community."
 
-#: src/API/CommunityChallengesController.php:344
+#: src/API/CommunityChallengesController.php:355
 msgid "Could not update community challenge."
 msgstr "Impossibile aggiornare la sfida della community."
 
-#: src/API/CommunityChallengesController.php:392
+#: src/API/CommunityChallengesController.php:403
 msgid "Could not delete community challenge."
 msgstr "Impossibile eliminare la sfida della community."
 
@@ -7805,7 +7811,9 @@ msgstr "Importa al massimo 500 eventi per richiesta."
 #: src/API/EventsController.php:360
 msgid ""
 "A source_key cannot start with wbgam-demo: because the demo content uses it."
-msgstr "Un source_key non può iniziare con wbgam-demo: perché lo usano i contenuti demo."
+msgstr ""
+"Un source_key non può iniziare con wbgam-demo: perché lo usano i contenuti "
+"demo."
 
 #: src/API/ImportController.php:124
 msgid ""
@@ -8028,104 +8036,104 @@ msgstr "Ruolo di destinazione sconosciuto."
 msgid "You do not have permission to manage points."
 msgstr "Non hai i permessi per gestire i punti."
 
-#: src/API/PointTypeConversionsController.php:280
+#: src/API/PointTypeConversionsController.php:283
 msgid "Source and destination currencies must differ."
 msgstr "La valuta di origine e quella di destinazione devono essere diverse."
 
-#: src/API/PointTypeConversionsController.php:281
+#: src/API/PointTypeConversionsController.php:284
 msgid "One or both point types are unknown."
 msgstr "Uno o entrambi i tipi di punti sono sconosciuti."
 
-#: src/API/PointTypeConversionsController.php:282
+#: src/API/PointTypeConversionsController.php:285
 msgid "A conversion rule for this pair already exists."
 msgstr "Esiste già una regola di conversione per questa coppia."
 
-#: src/API/PointTypeConversionsController.php:283
+#: src/API/PointTypeConversionsController.php:286
 msgid "Rate amounts must be positive integers."
 msgstr "Gli importi del tasso devono essere numeri interi positivi."
 
-#: src/API/PointTypeConversionsController.php:284
+#: src/API/PointTypeConversionsController.php:287
 msgid "You must be signed in to convert balance."
 msgstr "Devi aver effettuato l'accesso per convertire il saldo."
 
-#: src/API/PointTypeConversionsController.php:285
+#: src/API/PointTypeConversionsController.php:288
 msgid "No conversion rule is configured for this pair."
 msgstr "Non è configurata alcuna regola di conversione per questa coppia."
 
-#: src/API/PointTypeConversionsController.php:286
+#: src/API/PointTypeConversionsController.php:289
 msgid "Amount is below the minimum allowed for this conversion."
 msgstr "L'importo è inferiore al minimo consentito per questa conversione."
 
-#: src/API/PointTypeConversionsController.php:287
+#: src/API/PointTypeConversionsController.php:290
 msgid "Amount is below one full conversion unit."
 msgstr "L'importo è inferiore a un'unità intera di conversione."
 
-#: src/API/PointTypeConversionsController.php:288
+#: src/API/PointTypeConversionsController.php:291
 msgid "You converted recently. Please wait before converting again."
 msgstr "Hai convertito di recente. Attendi prima di convertire di nuovo."
 
-#: src/API/PointTypeConversionsController.php:289
+#: src/API/PointTypeConversionsController.php:292
 msgid "Daily conversion cap reached for this pair."
 msgstr "Limite giornaliero di conversione raggiunto per questa coppia."
 
-#: src/API/PointTypeConversionsController.php:290
+#: src/API/PointTypeConversionsController.php:293
 msgid "Insufficient balance to perform this conversion."
 msgstr "Saldo insufficiente per eseguire questa conversione."
 
-#: src/API/PointTypeConversionsController.php:291
+#: src/API/PointTypeConversionsController.php:294
 msgid "Could not debit the source balance."
 msgstr "Impossibile detrarre il saldo di origine."
 
-#: src/API/PointTypeConversionsController.php:292
+#: src/API/PointTypeConversionsController.php:295
 msgid "Could not credit the destination balance."
 msgstr "Impossibile accreditare il saldo di destinazione."
 
-#: src/API/PointTypeConversionsController.php:293
+#: src/API/PointTypeConversionsController.php:296
 msgid "Conversion rule not found."
 msgstr "Regola di conversione non trovata."
 
-#: src/API/PointTypeConversionsController.php:295
+#: src/API/PointTypeConversionsController.php:298
 msgid "Failed to update the conversion rule."
 msgstr "Impossibile aggiornare la regola di conversione."
 
-#: src/API/PointTypeConversionsController.php:296
+#: src/API/PointTypeConversionsController.php:299
 msgid "Failed to delete the conversion rule."
 msgstr "Impossibile eliminare la regola di conversione."
 
-#: src/API/PointTypeConversionsController.php:300
-#: src/API/PointTypesController.php:260
+#: src/API/PointTypeConversionsController.php:303
+#: src/API/PointTypesController.php:263
 msgid "Unexpected error."
 msgstr "Errore imprevisto."
 
-#: src/API/PointTypesController.php:249
+#: src/API/PointTypesController.php:252
 msgid "Invalid slug. Use lowercase letters, numbers, dashes, underscores only."
 msgstr ""
 "Slug non valido. Usa solo lettere minuscole, numeri, trattini e trattini "
 "bassi."
 
-#: src/API/PointTypesController.php:250
+#: src/API/PointTypesController.php:253
 msgid "A point type with that slug already exists."
 msgstr "Esiste già un tipo di punti con questo slug."
 
-#: src/API/PointTypesController.php:251
+#: src/API/PointTypesController.php:254
 msgid "Label cannot be empty."
 msgstr "L'etichetta non può essere vuota."
 
-#: src/API/PointTypesController.php:252
+#: src/API/PointTypesController.php:255
 msgid "Point type not found."
 msgstr "Tipo di punti non trovato."
 
-#: src/API/PointTypesController.php:253
+#: src/API/PointTypesController.php:256
 msgid "Cannot delete the default point type. Promote a different type first."
 msgstr ""
 "Impossibile eliminare il tipo di punti predefinito. Imposta prima un altro "
 "tipo come predefinito."
 
-#: src/API/PointTypesController.php:255
+#: src/API/PointTypesController.php:258
 msgid "Failed to update the point type."
 msgstr "Impossibile aggiornare il tipo di punti."
 
-#: src/API/PointTypesController.php:256
+#: src/API/PointTypesController.php:259
 msgid "Failed to delete the point type."
 msgstr "Impossibile eliminare il tipo di punti."
 
@@ -8188,25 +8196,32 @@ msgstr "Non hai il permesso di gestire le ricompense."
 msgid "Login required."
 msgstr "Accesso richiesto."
 
-#: src/API/RulesController.php:239 src/API/RulesController.php:301
-#: src/API/RulesController.php:360
+#: src/API/RulesController.php:244 src/API/RulesController.php:306
+#: src/API/RulesController.php:374
 msgid "Rule not found."
 msgstr "Regola non trovata."
 
-#: src/API/RulesController.php:280
+#: src/API/RulesController.php:285
 msgid "Could not create rule."
 msgstr "Impossibile creare la regola."
 
-#: src/API/RulesController.php:341
+#: src/API/RulesController.php:355
 msgid "Could not update rule."
 msgstr "Impossibile aggiornare la regola."
 
-#: src/API/RulesController.php:366
+#: src/API/RulesController.php:380
 msgid "Could not delete rule."
 msgstr "Impossibile eliminare la regola."
 
+#: src/API/RulesController.php:446
+msgid ""
+"A points multiplier needs \"multiplier\", a number such as 2 or 1.5, and may "
+"have \"starts_at\", \"ends_at\" and \"condition\". To limit it to one "
+"action, send that action as \"target_id\"."
+msgstr ""
+
 #. translators: %s: starts_at or ends_at.
-#: src/API/RulesController.php:433
+#: src/API/RulesController.php:456
 #, php-format
 msgid ""
 "\"%s\" must be a date such as 2026-10-04 or 2026-10-04 18:00 (site time)."
@@ -8214,18 +8229,18 @@ msgstr ""
 "\"%s\" deve essere una data come 2026-10-04 o 2026-10-04 18:00 (ora del "
 "sito)."
 
-#: src/API/RulesController.php:441
+#: src/API/RulesController.php:464
 msgid "\"ends_at\" must be after \"starts_at\"."
 msgstr "\"ends_at\" deve essere successivo a \"starts_at\"."
 
 #. translators: %s = comma-separated list of valid condition types
-#: src/API/RulesController.php:470
+#: src/API/RulesController.php:493
 #, php-format
 msgid "A badge_condition rule needs at least one condition. Valid types: %s."
 msgstr ""
 "Una regola badge_condition richiede almeno una condizione. Tipi validi: %s."
 
-#: src/API/RulesController.php:534
+#: src/API/RulesController.php:560
 msgid "You do not have permission to manage rules."
 msgstr "Non hai il permesso di gestire le regole."
 
@@ -9187,19 +9202,19 @@ msgstr "Condividi il tuo anno"
 msgid "Link copied!"
 msgstr "Link copiato!"
 
-#: src/BuddyPress/ActivityIntegration.php:86 src/Engine/Registry.php:841
+#: src/BuddyPress/ActivityIntegration.php:86 src/Engine/Registry.php:858
 msgid "Earned a badge"
 msgstr "Ha ottenuto un distintivo"
 
-#: src/BuddyPress/ActivityIntegration.php:87 src/Engine/Registry.php:840
+#: src/BuddyPress/ActivityIntegration.php:87 src/Engine/Registry.php:857
 msgid "Reached a new level"
 msgstr "Ha raggiunto un nuovo livello"
 
-#: src/BuddyPress/ActivityIntegration.php:88 src/Engine/Registry.php:832
+#: src/BuddyPress/ActivityIntegration.php:88 src/Engine/Registry.php:849
 msgid "Gave kudos"
 msgstr "Ha dato kudos"
 
-#: src/BuddyPress/ActivityIntegration.php:89 src/Engine/Registry.php:838
+#: src/BuddyPress/ActivityIntegration.php:89 src/Engine/Registry.php:855
 msgid "Completed a challenge"
 msgstr "Ha completato una sfida"
 
@@ -9550,8 +9565,12 @@ msgstr "Visualizza analisi"
 msgid "See the analytics dashboard."
 msgstr "Consulta la bacheca delle analisi."
 
+#: src/Engine/Clock.php:127
+msgid "The end must be after the start."
+msgstr ""
+
 #. translators: %s: field name.
-#: src/Engine/Clock.php:220
+#: src/Engine/Clock.php:235
 #, php-format
 msgid "%s must be a date such as 2026-10-01 09:30 (UTC)."
 msgstr ""
@@ -10284,7 +10303,7 @@ msgstr "Sei salito di livello!"
 msgid "Awesome!"
 msgstr "Fantastico!"
 
-#: src/Engine/NotificationBridge.php:603 src/Engine/Registry.php:837
+#: src/Engine/NotificationBridge.php:603 src/Engine/Registry.php:854
 msgid "Streak milestone"
 msgstr "Traguardo della serie"
 
@@ -10962,127 +10981,135 @@ msgstr "Competizione"
 msgid "Member Blog"
 msgstr "Blog dei membri"
 
-#: src/Engine/Registry.php:825 src/Engine/Registry.php:826
-#: src/Engine/Registry.php:827 src/Engine/Registry.php:845
+#. translators: %s: action ID that was sent.
+#: src/Engine/Registry.php:533
+#, php-format
+msgid ""
+"No plugin on this site has the action \"%s\". The action list shows the ones "
+"you can use."
+msgstr ""
+
+#: src/Engine/Registry.php:842 src/Engine/Registry.php:843
+#: src/Engine/Registry.php:844 src/Engine/Registry.php:862
 msgid "Manual award"
 msgstr "Assegnazione manuale"
 
-#: src/Engine/Registry.php:828 src/Engine/Registry.php:829
+#: src/Engine/Registry.php:845 src/Engine/Registry.php:846
 msgid "Manual adjustment"
 msgstr "Rettifica manuale"
 
-#: src/Engine/Registry.php:830
+#: src/Engine/Registry.php:847
 msgid "Debit"
 msgstr "Addebito"
 
-#: src/Engine/Registry.php:831
+#: src/Engine/Registry.php:848
 msgid "Redemption"
 msgstr "Riscatto"
 
-#: src/Engine/Registry.php:833
+#: src/Engine/Registry.php:850
 msgid "Received kudos"
 msgstr "Kudos ricevuti"
 
-#: src/Engine/Registry.php:839
+#: src/Engine/Registry.php:856
 msgid "Community challenge completed"
 msgstr "Sfida della community completata"
 
-#: src/Engine/Registry.php:842
+#: src/Engine/Registry.php:859
 msgid "Redeemed a reward"
 msgstr "Ricompensa riscattata"
 
-#: src/Engine/Registry.php:843
+#: src/Engine/Registry.php:860
 msgid "Reward refunded"
 msgstr "Ricompensa rimborsata"
 
-#: src/Engine/Registry.php:844
+#: src/Engine/Registry.php:861
 msgid "Kudos withdrawn"
 msgstr "Kudos ritirati"
 
-#: src/Engine/Registry.php:846
+#: src/Engine/Registry.php:863
 msgid "Points reset by an admin"
 msgstr "Punti azzerati da un amministratore"
 
-#: src/Engine/Registry.php:847
+#: src/Engine/Registry.php:864
 msgid "Streak changed by an admin"
 msgstr "Serie modificata da un amministratore"
 
-#: src/Engine/Registry.php:848
+#: src/Engine/Registry.php:865
 msgid "Streak reset by an admin"
 msgstr "Serie azzerata da un amministratore"
 
-#: src/Engine/Registry.php:849
+#: src/Engine/Registry.php:866
 msgid "Points expired"
 msgstr "Punti scaduti"
 
-#: src/Engine/Registry.php:850 src/Engine/Registry.php:851
+#: src/Engine/Registry.php:867 src/Engine/Registry.php:868
 msgid "Order refunded"
 msgstr "Ordine rimborsato"
 
-#: src/Engine/Registry.php:854
+#: src/Engine/Registry.php:871
 msgid "Send a connection request"
 msgstr "Invia una richiesta di connessione"
 
-#: src/Engine/Registry.php:855
+#: src/Engine/Registry.php:872
 msgid "Send a direct message"
 msgstr "Invia un messaggio diretto"
 
-#: src/Engine/Registry.php:856
+#: src/Engine/Registry.php:873
 msgid "Update your profile"
 msgstr "Aggiorna il tuo profilo"
 
-#: src/Engine/Registry.php:857
+#: src/Engine/Registry.php:874
 msgid "Upload media"
 msgstr "Carica media"
 
-#: src/Engine/Registry.php:858
+#: src/Engine/Registry.php:875
 msgid "Publish a member blog post"
 msgstr "Pubblica un articolo del blog dei membri"
 
-#: src/Engine/Registry.php:859
+#: src/Engine/Registry.php:876
 msgid "Make a recurring donation payment"
 msgstr "Effettua un pagamento di donazione ricorrente"
 
-#: src/Engine/Registry.php:860
+#: src/Engine/Registry.php:877
 msgid "Start a Jetonomy conversation"
 msgstr "Avvia una conversazione Jetonomy"
 
-#: src/Engine/Registry.php:861
+#: src/Engine/Registry.php:878
 msgid "Receive a Jetonomy private message"
 msgstr "Ricevi un messaggio privato Jetonomy"
 
-#: src/Engine/Registry.php:862
+#: src/Engine/Registry.php:879
 msgid "Send a Jetonomy private message"
 msgstr "Invia un messaggio privato Jetonomy"
 
-#: src/Engine/Registry.php:863
+#: src/Engine/Registry.php:880
 msgid "Apply to teach"
 msgstr "Candidati a insegnare"
 
-#: src/Engine/Registry.php:864
+#: src/Engine/Registry.php:881
 msgid "Favourite a listing"
 msgstr "Aggiungi un'inserzione ai preferiti"
 
-#: src/Engine/Registry.php:865
+#: src/Engine/Registry.php:882
 msgid "Bookmark a photo"
 msgstr "Aggiungi una foto ai segnalibri"
 
-#: src/Engine/Registry.php:866
+#: src/Engine/Registry.php:883
 msgid "Follow another member"
 msgstr "Segui un altro membro"
 
-#: src/Engine/Registry.php:867
+#: src/Engine/Registry.php:884
 msgid "Review approved by a moderator"
 msgstr "Recensione approvata da un moderatore"
 
 #. translators: %s: the action that earned the points, e.g. "Publish a blog post".
-#: src/Engine/Registry.php:895
+#: src/Engine/Registry.php:912
 #, php-format
 msgid "%s (content removed)"
 msgstr "%s (contenuto rimosso)"
 
 #. translators: %s: the action that earned the points, e.g. "Publish a blog post".
-#: src/Engine/Registry.php:896
+#: src/Engine/Registry.php:913
 #, php-format
 msgid "%s (content restored)"
 msgstr "%s (contenuto ripristinato)"
@@ -11975,23 +12002,23 @@ msgstr ""
 "da un pacchetto completo per ripristinarli. Tutte le altre funzioni "
 "funzionano normalmente."
 
-#: wb-gamification.php:489 wb-gamification.php:492
+#: wb-gamification.php:490 wb-gamification.php:493
 msgid "You are unsubscribed"
 msgstr "Non sei più iscritto"
 
-#: wb-gamification.php:490
+#: wb-gamification.php:491
 msgid "You will no longer get gamification emails, including the weekly recap."
 msgstr ""
 "Non riceverai più le email di gamification, incluso il riepilogo settimanale."
 
-#: wb-gamification.php:491
+#: wb-gamification.php:492
 msgid ""
 "To turn them back on, open your profile and change your gamification choices."
 msgstr ""
 "Per riattivarle, apri il tuo profilo e modifica le tue preferenze di "
 "gamification."
 
-#: wb-gamification.php:496
+#: wb-gamification.php:497
 msgid "Back to the site"
 msgstr "Torna al sito"
 

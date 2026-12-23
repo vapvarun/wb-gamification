@@ -213,7 +213,7 @@ final class AbilitiesRegistration {
 			'category'            => $ability['category'],
 			'execute_callback'    => self::make_execute_callback( $ability ),
 			'permission_callback' => static fn(): bool => current_user_can( 'manage_options' ),
-			'input_schema'        => self::make_input_schema( $ability ),
+			'input_schema'        => self::make_input_schema( $id, $ability ),
 			'output_schema'       => $ability['output'],
 			'meta'                => array(
 				'annotations'  => $ability['annotations'],
@@ -241,10 +241,11 @@ final class AbilitiesRegistration {
 	 * per-parameter `required` booleans collapse into the object-level
 	 * `required` array JSON Schema expects.
 	 *
+	 * @param string               $id      Ability name.
 	 * @param array<string, mixed> $ability Ability definition from get_abilities().
 	 * @return array<string, mixed>
 	 */
-	private static function make_input_schema( array $ability ): array {
+	private static function make_input_schema( string $id, array $ability ): array {
 		$properties = array();
 		$required   = array();
 
@@ -290,7 +291,7 @@ final class AbilitiesRegistration {
 			'additionalProperties' => false,
 		);
 		if ( array() !== $properties ) {
-			$schema['properties'] = $properties;
+			$schema['properties'] = AbilityInputs::describe( substr( $id, strlen( 'wb-gamification/' ) ), $properties );
 		}
 		if ( array() !== $required ) {
 			$schema['required'] = $required;

@@ -21,6 +21,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) 
 - Unknown actions, an end before the start, and unknown roles or permissions are refused with a 400 and change nothing.
 - Editing a multiplier keeps its start, end and condition. A badge given for a past day expires counting from that day.
 - Text in blocks and shortcodes is printed exactly as typed.
+- A name, title or note with a "<" in it is shown as typed in apps, toasts and email subjects.
+- Every ability input says what it is.
 
 - Course, cohort and group enrolments reported by Jetonomy no longer earn `jetonomy_membership_activated`. The answer comes from Jetonomy's `Adapter_Registry::membership_level_is_purchase()` (2.0.7+).
 

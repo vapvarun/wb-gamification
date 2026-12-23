@@ -2,7 +2,7 @@
   "header": {
     "name": "WB Gamification",
     "slug": "wb-gamification",
-    "version": "1.7.2",
+    "version": "1.7.3",
     "textDomain": "wb-gamification",
     "domainPath": "/languages",
     "requiresWP": "6.5",
@@ -8662,7 +8662,7 @@
   },
   "generated": {
     "generator": "bin/refresh-manifest-live.php (header, rest, shortcodes, abilities) + wp-plugin-qa scanner (other sections)",
-    "at": "2026-12-23T17:03:57+00:00"
+    "at": "2026-12-23T17:41:59+00:00"
   },
   "rest": {
     "namespace": "wb-gamification/v1",
@@ -9728,7 +9728,7 @@
           "GET"
         ],
         "permission": "closure",
-        "callback": "src/API/AbilitiesRegistration.php:493"
+        "callback": "src/API/AbilitiesRegistration.php:494"
       }
     ]
   },

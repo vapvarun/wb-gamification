@@ -267,6 +267,7 @@ final class WB_Gamification {
 		add_action( 'init', array( $this, 'handle_unsubscribe' ) );
 		add_action( 'rest_api_init', array( $this, 'register_routes' ) );
 		\WBGam\API\RestArgsEnforcer::init(); // Declared arg limits are enforced on every route.
+		\WBGam\API\PlainText::init();
 		add_action( 'init', array( $this, 'register_blocks' ) );
 		( new \WBGam\Blocks\Registrar( WB_GAM_PATH . 'build' ) )->init();
 		add_action( 'init', array( ShortcodeHandler::class, 'init' ) );

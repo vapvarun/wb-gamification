@@ -92,6 +92,9 @@ class AbilitiesDefinitionTest extends TestCase {
 			$this->assertSame( array( 'GET' ) === $ability['methods'], $notes['readonly'], $id );
 
 			$this->assertFalse( $args['input_schema']['additionalProperties'], $id );
+			foreach ( $args['input_schema']['properties'] ?? array() as $input => $schema ) {
+				$this->assertNotEmpty( $schema['description'] ?? '', "$id: $input says what it is" );
+			}
 			$this->assertSame( 'object', $args['output_schema']['type'], $id );
 			$this->assertNotEmpty( $args['output_schema']['properties'], $id );
 			$this->assertSame( $notes['destructive'] || ! empty( $ability['ask'] ), in_array( 'confirm', $args['input_schema']['required'] ?? array(), true ), "$id: confirm" );
@@ -152,8 +155,8 @@ class AbilitiesDefinitionTest extends TestCase {
 	public function test_a_call_with_no_input_is_accepted_when_nothing_is_required(): void {
 		$make = new \ReflectionMethod( AbilitiesRegistration::class, 'make_input_schema' );
 		$all  = AbilitiesRegistration::get_abilities();
-		$this->assertSame( array(), $make->invoke( null, $all['wb-gamification/read-levels'] )['default'] ?? null );
-		$this->assertArrayNotHasKey( 'default', $make->invoke( null, $all['wb-gamification/deduct-points'] ) );
+		$this->assertSame( array(), $make->invoke( null, 'wb-gamification/read-levels', $all['wb-gamification/read-levels'] )['default'] ?? null );
+		$this->assertArrayNotHasKey( 'default', $make->invoke( null, 'wb-gamification/deduct-points', $all['wb-gamification/deduct-points'] ) );
 	}
 
 	/**
