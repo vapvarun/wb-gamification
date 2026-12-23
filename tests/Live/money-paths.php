@@ -130,5 +130,36 @@ $is( 400, $call( 'POST', "/webhooks/{$id}", array( 'secret' => 'short' ) )->get_
 $call( 'POST', "/webhooks/{$id}", array( 'secret' => '', 'is_active' => false ) );
 $is( 'second-key-1234567', $key(), 'a blank key keeps the one there is' );
 
+// A community challenge whose dates are emptied counts again (card 10634818268).
+$table = "{$wpdb->prefix}wb_gam_community_challenges";
+$wpdb->insert( $table, array( 'title' => 'No dates', 'target_count' => 5, 'target_action' => '*', 'bonus_points' => 10, 'status' => 'active' ) );
+$id    = (int) $wpdb->insert_id;
+$dates = static fn(): array => $wpdb->get_row( "SELECT starts_at, ends_at, bonus_points FROM {$table} WHERE id = {$id}", ARRAY_A );
+$call( 'POST', "/community-challenges/{$id}", array( 'title' => 'Named', 'starts_at' => '', 'ends_at' => '' ) );
+$now = $dates();
+$is( array( true, 14, '10' ), array( abs( time() - strtotime( $now['starts_at'] . ' UTC' ) ) < 60, (int) round( ( strtotime( $now['ends_at'] . ' UTC' ) - time() ) / DAY_IN_SECONDS ), (string) $now['bonus_points'] ), 'empty dates become now and 14 days on' );
+$call( 'POST', "/community-challenges/{$id}", array( 'starts_at' => '2026-01-01 00:00:00', 'ends_at' => '' ) );
+$is( array( '2026-01-01 00:00:00', true ), array( $dates()['starts_at'], strtotime( $dates()['ends_at'] . ' UTC' ) > time() ), 'an early start does not end it at once' );
+$was = $dates();
+$call( 'POST', "/community-challenges/{$id}", array( 'title' => 'Only the name' ) );
+$is( $was, $dates(), 'a new name keeps the dates' );
+
+// A badge that would already have expired.
+$badge = 'lasts-30-days';
+$wpdb->insert( "{$wpdb->prefix}wb_gam_badge_defs", array( 'id' => $badge, 'name' => 'Lasts 30 days', 'validity_days' => 30 ) );
+$who  = $member();
+$told = 0;
+add_action( 'wb_gam_badge_awarded', static function () use ( &$told ): void {
+	++$told;
+} );
+$give = static fn( int $days ): int => $call( 'POST', "/badges/{$badge}/award", array( 'user_id' => $who, 'earned_at' => gmdate( 'Y-m-d H:i:s', time() - $days * DAY_IN_SECONDS ) ) )->get_status();
+$is( array( 400, 0 ), array( $give( 365 ), $told ), 'a badge that has expired by then is refused and not announced' );
+$is( array( 200, 1 ), array( $give( 10 ), $told ), 'one that still runs is given' );
+
+// The list of excluded members says who is wrong.
+$gone   = 99999999;
+$answer = \WBGam\Services\SettingsService::update( array( 'wb_gam_excluded_users' => array( $who, $gone ) ) );
+$is( array( true, false ), is_wp_error( $answer ) ? array( str_contains( $answer->get_error_message(), (string) $gone ), str_contains( $answer->get_error_message(), ": {$who}" ) ) : array(), 'the message names the missing member only' );
+
 WP_CLI::log( $fail ? "{$fail} failed" : 'All passed' );
 exit( $fail ? 1 : 0 );

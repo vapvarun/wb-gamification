@@ -724,9 +724,14 @@ final class SettingsService {
 
 			case 'users':
 				$ids = is_array( $value ) ? array_values( array_unique( array_map( 'intval', array_filter( $value, 'rest_is_integer' ) ) ) ) : array();
-				if ( ! is_array( $value ) || count( $ids ) !== count( array_unique( $value, SORT_REGULAR ) ) || count( $ids ) !== count( array_filter( array_map( 'get_userdata', $ids ) ) ) ) {
+				if ( ! is_array( $value ) || count( $ids ) !== count( array_unique( $value, SORT_REGULAR ) ) ) {
 					/* translators: %s: setting name. */
 					return $bad( sprintf( __( '"%s" takes a list of user ids of this site.', 'wb-gamification' ), $name ) );
+				}
+				$gone = array_filter( $ids, static fn( int $id ): bool => ! get_userdata( $id ) );
+				if ( $gone ) {
+					/* translators: 1: setting name, 2: comma-separated user ids. */
+					return $bad( sprintf( __( '"%1$s" names users this site does not have: %2$s. Leave them out and save again.', 'wb-gamification' ), $name, implode( ', ', $gone ) ) );
 				}
 				return $ids;
 

@@ -297,6 +297,11 @@ final class CommunityChallengesController extends WP_REST_Controller {
 			);
 		}
 
+		// An emptied date gets the default, as when creating: without dates nothing counts.
+		$starts = $request->get_param( 'starts_at' );
+		$ends   = $request->get_param( 'ends_at' );
+		$dates  = '' === $starts || '' === $ends ? self::window( (string) ( $starts ?? $current['starts_at'] ), (string) ( $ends ?? $current['ends_at'] ) ) : array();
+
 		$updates = array();
 		$formats = array();
 		foreach ( array(
@@ -309,8 +314,9 @@ final class CommunityChallengesController extends WP_REST_Controller {
 			'bonus_points'  => '%d',
 			'status'        => '%s',
 		) as $field => $fmt ) {
-			if ( null !== $request->get_param( $field ) ) {
-				$updates[ $field ] = $request->get_param( $field );
+			$value = $dates[ $field ] ?? $request->get_param( $field );
+			if ( null !== $value ) {
+				$updates[ $field ] = $value;
 				$formats[]         = $fmt;
 			}
 		}
@@ -417,26 +423,39 @@ final class CommunityChallengesController extends WP_REST_Controller {
 	}
 
 	/**
+	 * The dates of a challenge, with the admin form's window for an empty one: from now, for 14 days (UTC, as stored).
+	 *
+	 * The engine counts only inside starts_at..ends_at, so a challenge saved without dates never counted anything.
+	 *
+	 * @param string $starts Start, or ''.
+	 * @param string $ends   End, or ''.
+	 * @return array{starts_at: string, ends_at: string}
+	 */
+	private static function window( string $starts, string $ends ): array {
+		$starts = '' !== $starts ? $starts : gmdate( 'Y-m-d H:i:s' );
+		return array(
+			'starts_at' => $starts,
+			// From today when it started earlier, or it would be over the moment it is saved.
+			'ends_at'   => '' !== $ends ? $ends : gmdate( 'Y-m-d H:i:s', max( time(), (int) strtotime( $starts . ' UTC' ) ) + 14 * DAY_IN_SECONDS ),
+		);
+	}
+
+	/**
 	 * Collect + sanitise the create/update payload from the request.
 	 *
 	 * @param WP_REST_Request $request Request.
 	 * @return array<string, mixed>
 	 */
 	private function collect_payload( WP_REST_Request $request ): array {
-		// The engine counts only inside starts_at..ends_at, so a challenge saved without dates never
-		// counted anything. Default to the admin form's window: now, for 14 days (UTC, as stored).
-		$starts = (string) $request->get_param( 'starts_at' );
-		$starts = '' !== $starts ? $starts : gmdate( 'Y-m-d H:i:s' );
-		$ends   = (string) $request->get_param( 'ends_at' );
-		$ends   = '' !== $ends ? $ends : gmdate( 'Y-m-d H:i:s', (int) strtotime( $starts . ' UTC' ) + 14 * DAY_IN_SECONDS );
+		$window = self::window( (string) $request->get_param( 'starts_at' ), (string) $request->get_param( 'ends_at' ) );
 
 		return array(
 			'title'         => (string) $request->get_param( 'title' ),
 			'description'   => (string) $request->get_param( 'description' ),
 			'target_count'  => max( 1, (int) $request->get_param( 'target_count' ) ),
 			'target_action' => (string) $request->get_param( 'target_action' ),
-			'starts_at'     => $starts,
-			'ends_at'       => $ends,
+			'starts_at'     => $window['starts_at'],
+			'ends_at'       => $window['ends_at'],
 			'bonus_points'  => max( 0, (int) $request->get_param( 'bonus_points' ) ),
 			'status'        => (string) ( $request->get_param( 'status' ) ?? 'active' ),
 		);
