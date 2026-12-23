@@ -9905,7 +9905,7 @@
       "type": "action",
       "purpose": "",
       "fired_at": [
-        "src/API/BadgesController.php:591"
+        "src/API/BadgesController.php:595"
       ],
       "consumed_by": []
     },
@@ -9914,7 +9914,7 @@
       "type": "action",
       "purpose": "",
       "fired_at": [
-        "src/API/CommunityChallengesController.php:272"
+        "src/API/CommunityChallengesController.php:276"
       ],
       "consumed_by": []
     },
@@ -9941,7 +9941,7 @@
       "type": "action",
       "purpose": "",
       "fired_at": [
-        "src/API/CommunityChallengesController.php:395"
+        "src/API/CommunityChallengesController.php:406"
       ],
       "consumed_by": []
     },
@@ -9977,7 +9977,7 @@
       "type": "action",
       "purpose": "",
       "fired_at": [
-        "src/API/BadgesController.php:661"
+        "src/API/BadgesController.php:665"
       ],
       "consumed_by": []
     },
@@ -9986,7 +9986,7 @@
       "type": "action",
       "purpose": "",
       "fired_at": [
-        "src/API/CommunityChallengesController.php:349"
+        "src/API/CommunityChallengesController.php:360"
       ],
       "consumed_by": []
     },
@@ -10022,7 +10022,7 @@
       "type": "action",
       "purpose": "",
       "fired_at": [
-        "src/Engine/Engine.php:524",
+        "src/Engine/Engine.php:530",
         "src/Engine/PointsEngine.php:1222",
         "src/Engine/PointsEngine.php:340",
         "src/Engine/PointsEngine.php:355",
@@ -10065,7 +10065,7 @@
       "type": "action",
       "purpose": "",
       "fired_at": [
-        "src/API/BadgesController.php:739"
+        "src/API/BadgesController.php:743"
       ],
       "consumed_by": [
         "src/Engine/CommunityNotifications.php:51 array( __CLASS__"
@@ -10105,7 +10105,7 @@
       "type": "action",
       "purpose": "",
       "fired_at": [
-        "src/API/CommunityChallengesController.php:372"
+        "src/API/CommunityChallengesController.php:383"
       ],
       "consumed_by": []
     },
@@ -10123,7 +10123,7 @@
       "type": "action",
       "purpose": "",
       "fired_at": [
-        "src/Engine/Engine.php:701"
+        "src/Engine/Engine.php:707"
       ],
       "consumed_by": []
     },
@@ -10219,7 +10219,7 @@
       "type": "action",
       "purpose": "",
       "fired_at": [
-        "src/API/CommunityChallengesController.php:274"
+        "src/API/CommunityChallengesController.php:278"
       ],
       "consumed_by": []
     },
@@ -10228,7 +10228,7 @@
       "type": "action",
       "purpose": "",
       "fired_at": [
-        "src/API/CommunityChallengesController.php:396"
+        "src/API/CommunityChallengesController.php:407"
       ],
       "consumed_by": []
     },
@@ -10237,7 +10237,7 @@
       "type": "action",
       "purpose": "",
       "fired_at": [
-        "src/API/CommunityChallengesController.php:350"
+        "src/API/CommunityChallengesController.php:361"
       ],
       "consumed_by": []
     },
@@ -10292,7 +10292,7 @@
       "type": "action",
       "purpose": "",
       "fired_at": [
-        "src/Engine/Engine.php:798"
+        "src/Engine/Engine.php:804"
       ],
       "consumed_by": []
     },
@@ -10517,7 +10517,7 @@
       "type": "action",
       "purpose": "",
       "fired_at": [
-        "src/Engine/Engine.php:769"
+        "src/Engine/Engine.php:775"
       ],
       "consumed_by": [
         "src/Engine/BadgeEngine.php:466 array( __CLASS__",
@@ -10874,7 +10874,7 @@
       "type": "action",
       "purpose": "",
       "fired_at": [
-        "src/Admin/SetupWizard.php:445"
+        "src/Services/SetupService.php:189"
       ],
       "consumed_by": []
     },
@@ -10883,7 +10883,16 @@
       "type": "action",
       "purpose": "",
       "fired_at": [
-        "src/Admin/SetupWizard.php:407"
+        "src/Admin/SetupWizard.php:408"
+      ],
+      "consumed_by": []
+    },
+    {
+      "name": "wb_gam_ability_public",
+      "type": "filter",
+      "purpose": "",
+      "fired_at": [
+        "src/API/AbilitiesRegistration.php:208"
       ],
       "consumed_by": []
     },
@@ -10892,7 +10901,7 @@
       "type": "filter",
       "purpose": "",
       "fired_at": [
-        "src/Engine/Registry.php:920"
+        "src/Engine/Registry.php:937"
       ],
       "consumed_by": [
         "src/Integrations/Jetonomy/JetonomyIntegration.php:76 array( __CLASS__"
@@ -11004,7 +11013,7 @@
       "type": "filter",
       "purpose": "",
       "fired_at": [
-        "src/API/BadgesController.php:551"
+        "src/API/BadgesController.php:555"
       ],
       "consumed_by": []
     },
@@ -11013,7 +11022,7 @@
       "type": "filter",
       "purpose": "",
       "fired_at": [
-        "src/API/CommunityChallengesController.php:247"
+        "src/API/CommunityChallengesController.php:251"
       ],
       "consumed_by": []
     },
@@ -11031,7 +11040,7 @@
       "type": "filter",
       "purpose": "",
       "fired_at": [
-        "src/Engine/Engine.php:627"
+        "src/Engine/Engine.php:633"
       ],
       "consumed_by": []
     },
@@ -11058,7 +11067,7 @@
       "type": "filter",
       "purpose": "",
       "fired_at": [
-        "src/API/BadgesController.php:622"
+        "src/API/BadgesController.php:626"
       ],
       "consumed_by": []
     },
@@ -11067,7 +11076,7 @@
       "type": "filter",
       "purpose": "",
       "fired_at": [
-        "src/API/CommunityChallengesController.php:325"
+        "src/API/CommunityChallengesController.php:336"
       ],
       "consumed_by": []
     },
@@ -11193,7 +11202,7 @@
       "type": "filter",
       "purpose": "",
       "fired_at": [
-        "src/Blocks/Registrar.php:123"
+        "src/Blocks/Registrar.php:124"
       ],
       "consumed_by": []
     },
@@ -11315,6 +11324,15 @@
       "consumed_by": []
     },
     {
+      "name": "wb_gam_demo_content",
+      "type": "filter",
+      "purpose": "",
+      "fired_at": [
+        "src/Services/DemoService.php:196"
+      ],
+      "consumed_by": []
+    },
+    {
       "name": "wb_gam_display_timezone",
       "type": "filter",
       "purpose": "The timezone times are shown in to a person; default the site timezone, return a member's own to show them local times. Storage stays UTC.",
@@ -11391,7 +11409,7 @@
       "type": "filter",
       "purpose": "",
       "fired_at": [
-        "src/Engine/Engine.php:595"
+        "src/Engine/Engine.php:601"
       ],
       "consumed_by": [
         "src/API/ApiKeyAuth.php:61 static function ( $metadata"
@@ -11600,10 +11618,10 @@
       "type": "filter",
       "purpose": "",
       "fired_at": [
-        "integrations/jetonomy.php:329"
+        "integrations/jetonomy.php:339"
       ],
       "consumed_by": [
-        "integrations/jetonomy.php:29 static fn( $earns"
+        "integrations/jetonomy.php:30 static function ( $earns"
       ]
     },
     {
@@ -11656,7 +11674,7 @@
       "type": "filter",
       "purpose": "",
       "fired_at": [
-        "src/Engine/Engine.php:671"
+        "src/Engine/Engine.php:677"
       ],
       "consumed_by": []
     },
@@ -12344,7 +12362,7 @@
     }
   ],
   "plugin": {
-    "version": "1.7.2"
+    "version": "1.7.3"
   },
   "abilities": {
     "file": "src/API/AbilitiesRegistration.php",
