@@ -26,6 +26,7 @@ The list adds a **Condition** column only when at least one multiplier has a con
 - Every active multiplier that matches the action applies, one after the other. A `2` on All actions and a `1.5` on "Publish a blog post" make a published post pay 3 times its base points.
 - Points are rounded to a whole number after each multiplier, and never go below zero.
 - Multipliers change new awards only. Points already earned stay as they are.
+- A refunded reward gives back exactly what the member paid, and imported history keeps its own amounts. Neither is multiplied.
 - Daily caps and cooldowns on an action still apply; a multiplier changes the amount, not how often a member can earn.
 
 ## Scheduled Campaigns

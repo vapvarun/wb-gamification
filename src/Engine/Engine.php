@@ -186,6 +186,7 @@ final class Engine {
 		'manual_debit',
 		'debit',
 		'redemption',
+		'redemption_refund',
 	);
 
 	/**
@@ -609,6 +610,8 @@ final class Engine {
 					'metadata'   => $enriched,
 					'created_at' => $event->created_at,
 					'event_id'   => $event->event_id,
+					'point_type' => $event->point_type,
+					'source_key' => $event->source_key, // Without it a repeated import pays again.
 				)
 			);
 		}

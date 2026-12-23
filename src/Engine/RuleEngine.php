@@ -51,12 +51,15 @@ final class RuleEngine {
 	 * Rules in wb_gam_rules with rule_type = 'points_multiplier' are evaluated
 	 * in ID order. Each matching rule multiplies the running points total.
 	 *
+	 * Only what a member earns now is multiplied: a refund gives back what was paid, and imported
+	 * history keeps its own amounts.
+	 *
 	 * @param int   $points Base points (before multipliers).
 	 * @param Event $event  The event being processed.
 	 * @return int          Adjusted points (never negative).
 	 */
 	public static function apply_multipliers( int $points, Event $event ): int {
-		if ( $points <= 0 ) {
+		if ( $points <= 0 || ! empty( $event->metadata['_spend'] ) || ! empty( $event->metadata['_import'] ) ) {
 			return $points;
 		}
 

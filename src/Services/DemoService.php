@@ -23,6 +23,7 @@ use WBGam\Engine\ImportUndo;
 use WBGam\Engine\Launch;
 use WBGam\Engine\LeaderboardEngine;
 use WBGam\Engine\LevelEngine;
+use WBGam\Engine\Lock;
 use WP_Error;
 
 defined( 'ABSPATH' ) || exit;
@@ -229,7 +230,11 @@ final class DemoService {
 		add_filter( 'pre_wp_mail', $no_mail, PHP_INT_MAX ); // Another plugin may greet a new account by email.
 		try {
 			// Import mode: no toast, bell, email, activity post or webhook for history that never happened.
-			$created = ImportMode::run( static fn(): array => self::build( $kinds, $content, $people, (int) $start ) );
+			$created = Lock::run(
+				'demo',
+				static fn(): array|WP_Error => ImportMode::run( static fn(): array|WP_Error => self::build( $kinds, $content, $people, (int) $start ) ),
+				new WP_Error( 'wb_gam_demo_busy', __( 'The demo is being loaded already. Try again in a moment.', 'wb-gamification' ), array( 'status' => 409 ) )
+			);
 		} finally {
 			remove_filter( 'pre_wp_mail', $no_mail, PHP_INT_MAX );
 		}
@@ -434,11 +439,7 @@ final class DemoService {
 		foreach ( self::object_ids( 'kudos' ) as $id ) {
 			$wpdb->delete( $wpdb->prefix . 'wb_gam_kudos', array( 'id' => $id ), array( '%d' ) );
 		}
-		foreach ( self::object_ids( 'challenge' ) as $id ) {
-			$wpdb->delete( $wpdb->prefix . 'wb_gam_challenge_log', array( 'challenge_id' => $id ), array( '%d' ) );
-			$wpdb->delete( $wpdb->prefix . 'wb_gam_challenges', array( 'id' => $id ), array( '%d' ) );
-		}
-		ChallengeEngine::bust_action_cache();
+		self::remove_challenges();
 
 		// Events, the points they gave and the badges: the same undo an import has.
 		$state = array(
@@ -491,6 +492,20 @@ final class DemoService {
 			'counts'  => $after,
 			'present' => array_sum( $after ) > 0,
 		);
+	}
+
+	/**
+	 * Take out the demo's challenges and who did them. Before their events go: those are what finds them.
+	 *
+	 * @return void
+	 */
+	public static function remove_challenges(): void {
+		global $wpdb;
+		foreach ( self::object_ids( 'challenge' ) as $id ) {
+			$wpdb->delete( $wpdb->prefix . 'wb_gam_challenge_log', array( 'challenge_id' => $id ), array( '%d' ) );
+			$wpdb->delete( $wpdb->prefix . 'wb_gam_challenges', array( 'id' => $id ), array( '%d' ) );
+		}
+		ChallengeEngine::bust_action_cache();
 	}
 
 	/**

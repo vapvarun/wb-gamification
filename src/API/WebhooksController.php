@@ -227,20 +227,9 @@ class WebhooksController extends WP_REST_Controller {
 		// receiver already verifies against, and every delivery then failed its signature check for a
 		// reason nothing on screen could explain.
 		//
-		// A supplied secret has to be long enough to be worth signing with; below that we would be
-		// letting someone weaken their own HMAC by accident.
-		$supplied = trim( (string) $request->get_param( 'secret' ) );
-
-		if ( '' !== $supplied && strlen( $supplied ) < 16 ) {
-			return new WP_Error(
-				'rest_secret_too_short',
-				__( 'The signing secret must be at least 16 characters. Leave it blank to have one generated.', 'wb-gamification' ),
-				// params names the field, so the admin form shows the reason next to it.
-				array(
-					'status' => 400,
-					'params' => array( 'secret' => __( 'The signing secret must be at least 16 characters. Leave it blank to have one generated.', 'wb-gamification' ) ),
-				)
-			);
+		$supplied = $this->supplied_secret( $request );
+		if ( is_wp_error( $supplied ) ) {
+			return $supplied;
 		}
 
 		$secret = '' !== $supplied ? $supplied : wp_generate_password( 32, false );
@@ -275,6 +264,32 @@ class WebhooksController extends WP_REST_Controller {
 	}
 
 	/**
+	 * The signing secret sent with a request.
+	 *
+	 * It has to be long enough to be worth signing with; below that we would be letting someone
+	 * weaken their own HMAC by accident.
+	 *
+	 * @param WP_REST_Request $request Request.
+	 * @return string|WP_Error '' when none was sent.
+	 */
+	private function supplied_secret( WP_REST_Request $request ): string|WP_Error {
+		$supplied = trim( (string) $request->get_param( 'secret' ) );
+		if ( '' === $supplied || strlen( $supplied ) >= 16 ) {
+			return $supplied;
+		}
+		$message = __( 'The signing secret must be at least 16 characters. Leave it blank to have one generated.', 'wb-gamification' );
+		return new WP_Error(
+			'rest_secret_too_short',
+			$message,
+			// params names the field, so the admin form shows the reason next to it.
+			array(
+				'status' => 400,
+				'params' => array( 'secret' => $message ),
+			)
+		);
+	}
+
+	/**
 	 * Update an existing webhook registration.
 	 *
 	 * @param WP_REST_Request $request Full details about the request.
@@ -298,6 +313,13 @@ class WebhooksController extends WP_REST_Controller {
 		}
 		if ( isset( $request['is_active'] ) ) {
 			$data['is_active'] = (int) $request['is_active'];
+		}
+		$secret = $this->supplied_secret( $request ); // Blank keeps the one it has.
+		if ( is_wp_error( $secret ) ) {
+			return $secret;
+		}
+		if ( '' !== $secret ) {
+			$data['secret'] = $secret;
 		}
 
 		if ( empty( $data ) ) {
@@ -484,7 +506,7 @@ class WebhooksController extends WP_REST_Controller {
 				'required'          => false,
 				'type'              => 'string',
 				'sanitize_callback' => 'sanitize_text_field',
-				'description'       => 'Signing secret for the HMAC-SHA256 payload signature. At least 16 characters. Leave blank to generate one.',
+				'description'       => 'Signing secret for the HMAC-SHA256 payload signature. At least 16 characters. Left blank, a new webhook gets one made for it and an existing one keeps its own.',
 			),
 			'is_active' => array(
 				'type' => 'boolean',

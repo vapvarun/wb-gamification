@@ -74,7 +74,8 @@ final class SettingsService {
 	 * @return array<string, array<string, mixed>>
 	 */
 	public static function rows(): array {
-		$shorter = static fn( $old, $new ): bool => $new > 0 && ( 0 === $old || $new < $old );
+		$shorter  = static fn( $old, $new ): bool => $new > 0 && ( 0 === $old || $new < $old );
+		$expiring = static fn(): bool => (bool) get_option( 'wb_gam_points_decay_enabled', false );
 
 		$rows = array(
 			'wb_gam_log_retention_months'    => array(
@@ -112,6 +113,7 @@ final class SettingsService {
 				'default' => 90,
 				'min'     => 1,
 				'max'     => 3650,
+				'confirm' => static fn( $old, $new ): bool => $new < $old && $expiring(),
 			),
 			'wb_gam_points_decay_percent'    => array(
 				'section' => 'points',
@@ -120,6 +122,7 @@ final class SettingsService {
 				'default' => 100,
 				'min'     => 1,
 				'max'     => 100,
+				'confirm' => static fn( $old, $new ): bool => $new > $old && $expiring(),
 			),
 			'wb_gam_kudos_daily_limit'       => array(
 				'section'     => 'kudos',

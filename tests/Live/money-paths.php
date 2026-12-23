@@ -1,0 +1,134 @@
+<?php
+/**
+ * Refunds, imports, the demo and webhook keys, run for real against a database.
+ *
+ * It resets all progress and removes members, so only on a throwaway site:
+ *   WB_GAM_DISPOSABLE_SITE=1 wp eval-file wp-content/plugins/wb-gamification/tests/Live/money-paths.php
+ *
+ * @package WB_Gamification
+ */
+
+use WBGam\Engine\Engine;
+use WBGam\Engine\Event;
+use WBGam\Engine\ImportService;
+use WBGam\Engine\PointsEngine;
+use WBGam\Engine\ProgressReset;
+use WBGam\Engine\RedemptionEngine;
+use WBGam\Services\DemoService;
+
+if ( ! defined( 'WP_CLI' ) || '1' !== getenv( 'WB_GAM_DISPOSABLE_SITE' ) ) {
+	echo "Refusing to run: this deletes site data. Set WB_GAM_DISPOSABLE_SITE=1 on a throwaway site.\n";
+	exit( 2 );
+}
+
+global $wpdb;
+$fail = 0;
+$is   = static function ( $want, $got, string $what ) use ( &$fail ): void {
+	$fail += $want === $got ? 0 : 1;
+	WP_CLI::log( ( $want === $got ? '  PASS: ' : '  FAIL: ' ) . $what . ( $want === $got ? '' : ' - wanted ' . wp_json_encode( $want ) . ', got ' . wp_json_encode( $got ) ) );
+};
+$call = static function ( string $method, string $route, array $body = array() ): WP_REST_Response {
+	$r = new WP_REST_Request( $method, '/wb-gamification/v1' . $route );
+	$r->set_body_params( $body );
+	return rest_do_request( $r );
+};
+$member = static fn(): int => (int) wp_insert_user( array( 'user_login' => 'm' . wp_generate_password( 10, false ), 'user_pass' => wp_generate_password(), 'user_email' => wp_generate_password( 10, false ) . '@example.test', 'role' => 'subscriber' ) );
+$reward = static function ( string $type = 'custom', string $points = '' ) use ( $wpdb ): int {
+	$wpdb->insert( "{$wpdb->prefix}wb_gam_redemption_items", array_filter( array( 'title' => 'Reward', 'points_cost' => 500, 'reward_type' => $type, 'is_active' => 1, 'point_type' => $points ), static fn( $v ) => '' !== $v ) );
+	return (int) $wpdb->insert_id;
+};
+wp_set_current_user( 1 );
+WBGam\Engine\Launch::set_live( true ); // Before launch only staff earn.
+$rule = static function ( float $by ) use ( $wpdb ): void {
+	$wpdb->query( "DELETE FROM {$wpdb->prefix}wb_gam_rules WHERE rule_type = 'points_multiplier'" );
+	$wpdb->insert( "{$wpdb->prefix}wb_gam_rules", array( 'rule_type' => 'points_multiplier', 'target_id' => '', 'rule_config' => wp_json_encode( array( 'multiplier' => $by ) ), 'is_active' => 1 ) );
+	wp_cache_delete( 'wb_gam_multiplier_rules', 'wb_gamification' );
+};
+$rule( 1 );
+
+// Refunds.
+foreach ( array( 2, 0.5 ) as $by ) {
+	$who = $member();
+	PointsEngine::award( $who, 'manual', 2000, 0, null, true );
+	$had = PointsEngine::get_total( $who );
+	$rule( $by );
+	$order = RedemptionEngine::redeem( $who, $reward() );
+	RedemptionEngine::refund( (int) $order['redemption_id'] );
+	RedemptionEngine::refund( (int) $order['redemption_id'] );
+	$is( $had, PointsEngine::get_total( $who ), "a refund with {$by}x gives back what was paid, once" );
+	$rule( 1 );
+}
+$who = $member();
+PointsEngine::award( $who, 'manual', 2000, 0, null, true );
+$had = PointsEngine::get_total( $who );
+$rule( 2 );
+$order = RedemptionEngine::redeem( $who, $reward( 'free_product' ) );
+$is( array( false, $had ), array( $order['success'], PointsEngine::get_total( $who ) ), 'a coupon that cannot be made costs and pays nothing' );
+$before = PointsEngine::get_total( $who );
+Engine::process( new Event( array( 'action_id' => 'streak_milestone', 'user_id' => $who, 'metadata' => array( 'points' => 10 ) ) ) );
+$is( $before + 20, PointsEngine::get_total( $who ), 'what a member earns is still doubled' );
+
+$order = RedemptionEngine::redeem( $who, $reward() );
+$no    = static fn(): bool => false;
+add_filter( 'wb_gam_user_can_earn', $no );
+RedemptionEngine::refund( (int) $order['redemption_id'] );
+remove_filter( 'wb_gam_user_can_earn', $no );
+$is( $before + 20, PointsEngine::get_total( $who ), 'a member who may not earn still gets a refund' );
+
+$order = RedemptionEngine::redeem( $who, $reward() );
+add_filter( 'wb_gam_before_evaluate', $no );
+$done = RedemptionEngine::refund( (int) $order['redemption_id'] );
+remove_filter( 'wb_gam_before_evaluate', $no );
+$again = RedemptionEngine::refund( (int) $order['redemption_id'] );
+$is( array( false, true, $before + 20 ), array( $done['success'], $again['success'], PointsEngine::get_total( $who ) ), 'a refund that could not pay says so, and can be tried again' );
+
+( new WBGam\Services\PointTypeService() )->create( array( 'slug' => 'coins', 'label' => 'Coins' ) );
+PointsEngine::award( $who, 'manual', 1, 0, 'coins', true );
+$coins = PointsEngine::get_total( $who, 'coins' );
+$item  = $reward();
+$order = RedemptionEngine::redeem( $who, $item );
+$wpdb->update( "{$wpdb->prefix}wb_gam_redemption_items", array( 'point_type' => 'coins' ), array( 'id' => $item ) );
+wp_cache_flush();
+RedemptionEngine::refund( (int) $order['redemption_id'] );
+$is( array( $before + 20, $coins ), array( PointsEngine::get_total( $who ), PointsEngine::get_total( $who, 'coins' ) ), 'a refund goes to the balance it was paid from' );
+
+// Imports.
+$rows = array( array( 'action_id' => 'wp_publish_post', 'user_id' => $who, 'points' => 25, 'occurred_at' => '2024-01-01T00:00:00Z', 'source_key' => 'live:1' ) );
+$add  = static fn( array $meta ): array => $meta + array( 'remote' => 'a' );
+add_filter( 'wb_gam_event_metadata', $add );
+ImportService::ingest( $rows, false );
+ImportService::ingest( $rows, false );
+remove_filter( 'wb_gam_event_metadata', $add );
+$is( $before + 45, PointsEngine::get_total( $who ), 'imported points are not multiplied, and a second import adds nothing' );
+
+// The demo.
+$demo = "SELECT COUNT(*) FROM {$wpdb->prefix}wb_gam_challenges";
+$had  = (int) $wpdb->get_var( $demo );
+DemoService::seed( array() );
+$is( $had + 2, (int) $wpdb->get_var( $demo ), 'the demo adds two challenges' );
+$held = new wpdb( DB_USER, DB_PASSWORD, DB_NAME, DB_HOST );
+$held->get_var( "SELECT GET_LOCK('wb_gam_demo', 0)" );
+$busy = DemoService::seed( array() );
+$held->query( "SELECT RELEASE_LOCK('wb_gam_demo')" );
+$is( 'wb_gam_demo_busy', is_wp_error( $busy ) ? $busy->get_error_code() : '', 'a second load at the same moment is refused' );
+DemoService::remove();
+$is( $had, (int) $wpdb->get_var( $demo ), 'and removing takes them out' );
+$mine = wp_insert_user( array( 'user_login' => 'wbgam-demo-' . wp_rand( 1000, 999999 ), 'user_pass' => wp_generate_password(), 'user_email' => wp_generate_password( 10, false ) . '@example.test', 'role' => 'subscriber' ) );
+DemoService::seed( array() );
+ProgressReset::reset();
+$is( $had, (int) $wpdb->get_var( $demo ), 'a progress reset takes the demo challenges out' );
+DemoService::remove();
+$is( array( false, true ), array( DemoService::state()['present'], is_int( $mine ) && (bool) get_userdata( $mine ) ), 'nothing is left, and an account that is not ours stays' );
+
+// A webhook's key.
+$hook = $call( 'POST', '/webhooks', array( 'url' => 'https://example.com/hook', 'events' => array( 'points_awarded' ), 'secret' => 'first-key-1234567' ) )->get_data();
+$key  = static fn(): string => (string) $wpdb->get_var( "SELECT secret FROM {$wpdb->prefix}wb_gam_webhooks ORDER BY id DESC LIMIT 1" );
+$id   = (int) ( $hook['id'] ?? 0 );
+$call( 'POST', "/webhooks/{$id}", array( 'secret' => 'second-key-1234567' ) );
+$is( 'second-key-1234567', $key(), 'a new key replaces the old one' );
+$is( 400, $call( 'POST', "/webhooks/{$id}", array( 'secret' => 'short' ) )->get_status(), 'a short key is refused' );
+$call( 'POST', "/webhooks/{$id}", array( 'secret' => '', 'is_active' => false ) );
+$is( 'second-key-1234567', $key(), 'a blank key keeps the one there is' );
+
+WP_CLI::log( $fail ? "{$fail} failed" : 'All passed' );
+exit( $fail ? 1 : 0 );

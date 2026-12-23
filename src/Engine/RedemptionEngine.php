@@ -406,7 +406,7 @@ final class RedemptionEngine {
 		global $wpdb;
 		$reds = $wpdb->prefix . 'wb_gam_redemptions';
 
-		$row = $wpdb->get_row( $wpdb->prepare( "SELECT user_id, item_id, points_cost, status FROM {$reds} WHERE id = %d", $redemption_id ), ARRAY_A );
+		$row = $wpdb->get_row( $wpdb->prepare( "SELECT user_id, item_id, points_cost, status, created_at FROM {$reds} WHERE id = %d", $redemption_id ), ARRAY_A );
 		if ( ! $row ) {
 			return array(
 				'success'       => false,
@@ -414,8 +414,16 @@ final class RedemptionEngine {
 				'redemption_id' => $redemption_id,
 			);
 		}
-		// Idempotent: never double-refund.
-		if ( 'refunded' === $row['status'] ) {
+		// Idempotent: never double-refund. The status moves first, and only one of two requests at the same moment moves it.
+		$claimed = 'refunded' !== $row['status'] && $wpdb->update(
+			$reds,
+			array( 'status' => 'refunded' ),
+			array(
+				'id'     => $redemption_id,
+				'status' => $row['status'],
+			)
+		);
+		if ( ! $claimed ) {
 			return array(
 				'success'       => true,
 				'reason'        => 'already_refunded',
@@ -427,13 +435,28 @@ final class RedemptionEngine {
 		$item_id = (int) $row['item_id'];
 		$cost    = (int) $row['points_cost'];
 		$item    = self::get_item( $item_id );
-		$type    = ( new \WBGam\Services\PointTypeService() )->resolve( (string) ( $item['point_type'] ?? '' ) );
+
+		// The balance it was paid from: the reward may have another type of points by now, or be gone.
+		$paid = $wpdb->get_var(
+			$wpdb->prepare(
+				"SELECT point_type FROM {$wpdb->prefix}wb_gam_points WHERE user_id = %d AND is_spend = 1 AND points = %d AND created_at <= %s ORDER BY created_at DESC, id DESC LIMIT 1",
+				$user_id,
+				-$cost,
+				$row['created_at']
+			)
+		);
+		$type = ( new \WBGam\Services\PointTypeService() )->resolve( (string) ( $paid ?: ( $item['point_type'] ?? '' ) ) );
 
 		// Credit the points back ($force = true: a reversal must bypass the
-		// earning-exclusion that award() enforces).
-		if ( $cost > 0 && $user_id > 0 ) {
-			// A refund reverses a spend: back to the balance, while earned (level, rank) never moved.
-			PointsEngine::award( $user_id, 'redemption_refund', $cost, $redemption_id, $type ?: null, true, true );
+		// earning-exclusion that award() enforces). A deleted member has no balance to pay into.
+		// A refund reverses a spend: back to the balance, while earned (level, rank) never moved.
+		if ( $cost > 0 && get_userdata( $user_id ) && ! PointsEngine::award( $user_id, 'redemption_refund', $cost, $redemption_id, $type ?: null, true, true ) ) {
+			$wpdb->update( $reds, array( 'status' => $row['status'] ), array( 'id' => $redemption_id ) );
+			return array(
+				'success'       => false,
+				'reason'        => 'refund_failed',
+				'redemption_id' => $redemption_id,
+			);
 		}
 
 		// Restore the unit only when the item still exists with finite stock
@@ -446,8 +469,6 @@ final class RedemptionEngine {
 				)
 			);
 		}
-
-		$wpdb->update( $reds, array( 'status' => 'refunded' ), array( 'id' => $redemption_id ) );
 
 		/**
 		 * Fires after a redemption is refunded (points credited back, stock restored).
@@ -500,7 +521,22 @@ final class RedemptionEngine {
 			);
 		}
 
-		$wpdb->update( $reds, array( 'status' => 'fulfilled' ), array( 'id' => $redemption_id ) );
+		// Only from the status read above: a refund at the same moment wins.
+		$fulfilled = $wpdb->update(
+			$reds,
+			array( 'status' => 'fulfilled' ),
+			array(
+				'id'     => $redemption_id,
+				'status' => $row['status'],
+			)
+		);
+		if ( ! $fulfilled ) {
+			return array(
+				'success'       => false,
+				'reason'        => 'not_fulfillable',
+				'redemption_id' => $redemption_id,
+			);
+		}
 
 		/**
 		 * Fires after an owner marks a redemption fulfilled.

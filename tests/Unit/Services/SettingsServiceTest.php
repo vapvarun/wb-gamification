@@ -121,4 +121,18 @@ class SettingsServiceTest extends TestCase {
 			$this->assertFileExists( dirname( __DIR__, 3 ) . '/assets/badges/' . $badge['image'] );
 		}
 	}
+
+	#[Test]
+	public function points_that_expire_sooner_or_more_of_them_ask_first(): void {
+		$this->options = array( 'wb_gam_points_decay_enabled' => 1, 'wb_gam_points_decay_days' => 365, 'wb_gam_points_decay_percent' => 10 );
+		$asks          = static fn( array $values ): bool => SettingsService::update( $values ) instanceof \WP_Error;
+
+		$this->assertTrue( $asks( array( 'wb_gam_points_decay_days' => 1 ) ) );
+		$this->assertTrue( $asks( array( 'wb_gam_points_decay_percent' => 100 ) ) );
+		$this->assertSame( 0, $this->writes );
+		$this->assertFalse( $asks( array( 'wb_gam_points_decay_days' => 400, 'wb_gam_points_decay_percent' => 5 ) ) );
+
+		$this->options['wb_gam_points_decay_enabled'] = 0;
+		$this->assertFalse( $asks( array( 'wb_gam_points_decay_days' => 1 ) ), 'Nothing expires while it is off; turning it on asks.' );
+	}
 }
