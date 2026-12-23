@@ -18,7 +18,7 @@ if ( ! defined( 'ABSPATH' ) ) {
  * Keeps "[" in our blocks as a plain character.
  *
  * WordPress prints blocks at the_content priority 9 and reads shortcodes in the
- * finished page at 11. What our blocks print is final, so "[" becomes "&#91;"
+ * finished page at 11. What our blocks print is final, so "[" becomes "&#x5B;"
  * there, which browsers show and read back as "[". The page's own shortcodes
  * are outside our blocks and work as before.
  *
@@ -30,6 +30,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 final class BlockOutput {
 
 	private const PREFIXES = array( 'wb-gamification/' );
+	private const TAG      = 'wb_gam_';
 	private const FILTERS  = array( 'the_content', 'widget_block_content' );
 
 	/**
@@ -48,6 +49,7 @@ final class BlockOutput {
 	public static function boot(): void {
 		self::$mark = bin2hex( random_bytes( 16 ) );
 		add_filter( 'render_block', array( self::class, 'mark' ), PHP_INT_MAX, 2 );
+		add_filter( 'do_shortcode_tag', array( self::class, 'shortcode' ), PHP_INT_MAX, 2 );
 		// Late, so it runs after every filter that adds a block at priority 10.
 		add_action( 'wp_loaded', array( self::class, 'hook_content' ), PHP_INT_MAX );
 	}
@@ -89,6 +91,23 @@ final class BlockOutput {
 	}
 
 	/**
+	 * Replace "[" in what one of our shortcodes prints.
+	 *
+	 * @since 1.7.3
+	 *
+	 * @param mixed $html Shortcode output.
+	 * @param mixed $tag  Shortcode name.
+	 * @return mixed
+	 */
+	public static function shortcode( $html, $tag ) {
+		if ( ! is_string( $html ) || ! str_starts_with( (string) $tag, self::TAG ) ) {
+			return $html;
+		}
+		$open = '<!--' . self::$mark . '-->';
+		return str_contains( $html, '[' ) ? self::clean( $open . $html . '<!--/' . self::$mark . '-->' ) : $html;
+	}
+
+	/**
 	 * Replace "[" between the marks and remove the marks.
 	 *
 	 * Scripts and styles stay as they are: "[" is code there. Never print typed
@@ -114,7 +133,7 @@ final class BlockOutput {
 			} elseif ( $close === $part ) {
 				--$depth;
 			} else {
-				$out .= $depth > 0 && ! preg_match( '#^<(?:script|style)\b#i', $part ) ? str_replace( '[', '&#91;', $part ) : $part;
+				$out .= $depth > 0 && ! preg_match( '#^<(?:script|style)\b#i', $part ) ? str_replace( '[', '&#x5B;', $part ) : $part;
 			}
 		}
 		return $out;

@@ -35,6 +35,12 @@ class BlockOutputTest extends TestCase {
 		$this->assertSame( '<p>a &#91;b]</p><script>x=["a"]</script><p>[c]</p>', BlockOutput::clean( $ours . $other ) );
 	}
 
+	public function test_only_our_shortcodes_are_cleaned_and_scripts_stay(): void {
+		$html = '<p>a [b]</p><script>x["y"]</script>';
+		$this->assertSame( '<p>a &#x5B;b]</p><script>x["y"]</script>', BlockOutput::shortcode( $html, 'wb_gam_hub' ) );
+		$this->assertSame( $html, BlockOutput::shortcode( $html, 'gallery' ) );
+	}
+
 	public function test_a_block_printed_outside_the_page_content_is_unchanged(): void {
 		Functions\when( 'doing_filter' )->justReturn( false );
 		$this->assertSame( 'a [b]', BlockOutput::mark( 'a [b]', array( 'blockName' => 'wb-gamification/hub' ) ) );
