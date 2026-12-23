@@ -49,8 +49,8 @@ from the parameter metadata.
   $mine = array_filter( array_keys( wp_get_abilities() ), fn( $k ) => str_starts_with( $k, "wb-gamification/" ) );
   echo "abilities=" . count( $mine ) . "\n";'
   ```
-- **Expect**: `category-ok` and `abilities=38`. A missing category or a
-  count below 38 means a definition fails `WP_Ability::prepare_properties()`
+- **Expect**: `category-ok` and `abilities=49`. A missing category or a
+  count below 49 means a definition fails `WP_Ability::prepare_properties()`
   and is emitting `_doing_it_wrong` on every page load.
 - **On fail**: `src/API/AbilitiesRegistration.php` — `register_category()`
   must run on `wp_abilities_api_categories_init`; every entry from
@@ -78,21 +78,10 @@ from the parameter metadata.
 - **On fail**: `make_input_schema()` / `make_execute_callback()` in
   `src/API/AbilitiesRegistration.php`.
 
-### 4. Permission gates mirror the documented auth levels
-- **Action**:
-  ```bash
-  wp eval '
-  $k = wp_get_ability( "wb-gamification/manage-api-keys" );
-  echo $k->check_permissions() === false ? "anon-denied\n" : "anon-ALLOWED-bug\n";
-  wp_set_current_user( 1 );
-  echo $k->check_permissions() === true ? "admin-allowed\n" : "admin-DENIED-bug\n";'
-  ```
-- **Expect**: `anon-denied` then `admin-allowed`. Admin-level abilities
-  (`manage-badges`, `manage-api-keys`, `award-points`) must require
-  `manage_options`; `auth: required` abilities must require a logged-in
-  user.
-- **On fail**: `make_permission_callback()` auth mapping drifted from the
-  `auth` values in `get_abilities()`.
+### 4. Administrators only (1.7.3)
+- **Action**: send valid input to every ability's `/run` route as a visitor, subscriber, author and editor (Application Password), then as admin. Invalid input answers 400 before the permission check, so it proves nothing.
+- **Expect**: 401 or 403 for all four, for every ability, reads included; admin gets 200. `create-api-key` and `manage-api-keys` have `meta.public` false.
+- **On fail**: `make_permission_callback()` in `src/API/AbilitiesRegistration.php`.
 
 ### 4b. Every ability runs with exactly the verb its annotations name (1.7.2)
 - **Action**: as admin, call `/wp-abilities/v1/abilities/<id>/run` for every `wb-gamification/*` ability with GET, POST, PUT and DELETE and no input.
@@ -100,10 +89,10 @@ from the parameter metadata.
 - **On fail**: `AbilitiesRegistration::annotations()`.
 
 ### 5. Fallback REST discovery contract unchanged
-- **Action**: `curl -sk "$SITE_URL/wp-json/wb-gamification/v1/abilities"`
-- **Expect**: HTTP 200 JSON with `plugin`, `version`, `abilities` keys and
-  38 ability entries each carrying `endpoint`, `methods`, `auth` — the
-  pre-existing public discovery shape consumed by older WP versions.
-- **On fail**: `get_abilities()` shape changed — that array is a public
+- **Action**: `curl -sk -u admin:APP_PASSWORD "$SITE_URL/wp-json/wb-gamification/v1/abilities"`
+- **Expect**: 401 without a login (1.7.3); as admin HTTP 200 JSON with `plugin`, `version`, `abilities` keys and
+  49 ability entries each carrying `endpoint`, `methods`, `auth` — the
+  pre-existing discovery shape consumed by older WP versions.
+- **On fail**: `get_abilities()` shape changed — that array is a
   REST contract; map new Abilities-API args in `register_abilities()`
   instead of editing the definitions.

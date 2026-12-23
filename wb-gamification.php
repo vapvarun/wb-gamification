@@ -534,6 +534,7 @@ final class WB_Gamification {
 		( new CommunityChallengesController() )->register_routes();
 		( new EmailSettingsController() )->register_routes();
 		( new ToolsController() )->register_routes();
+		( new \WBGam\API\AdminController() )->register_routes();
 		( new SubmissionsController() )->register_routes();
 	}
 

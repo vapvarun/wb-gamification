@@ -6,6 +6,9 @@
  * GET  /wb-gamification/v1/kudos              Recent kudos feed
  * GET  /wb-gamification/v1/kudos/me           Current user's kudos sent/received counts
  *
+ * @public-member-data No public route reads user_id: it is the giver on POST only, checked against
+ * wb_gam_manage_members. The public feed takes no member.
+ *
  * @package WB_Gamification
  * @since   0.1.0
  */
@@ -96,6 +99,12 @@ class KudosController extends WP_REST_Controller {
 							'default'           => '',
 							'sanitize_callback' => 'sanitize_text_field',
 							'description'       => 'Optional short message (max 255 chars).',
+						),
+						'user_id'         => array(
+							'type'              => 'integer',
+							'minimum'           => 1,
+							'sanitize_callback' => 'absint',
+							'description'       => 'Member who gives it. You when left out; for someone else you need the permission to manage members.',
 						),
 					),
 				),
@@ -194,6 +203,10 @@ class KudosController extends WP_REST_Controller {
 				array( 'status' => 401 )
 			);
 		}
+		$giver = (int) $request->get_param( 'user_id' );
+		if ( $giver && get_current_user_id() !== $giver && ! \WBGam\Engine\Capabilities::user_can( 'wb_gam_manage_members' ) ) {
+			return new WP_Error( 'rest_forbidden', __( 'You can only give kudos as yourself.', 'wb-gamification' ), array( 'status' => 403 ) );
+		}
 		return true;
 	}
 
@@ -236,7 +249,8 @@ class KudosController extends WP_REST_Controller {
 	 * @return WP_REST_Response|WP_Error Response on success, WP_Error on failure.
 	 */
 	public function create_item( $request ): WP_REST_Response|WP_Error {
-		$giver_id    = get_current_user_id();
+		$giver_id    = (int) $request->get_param( 'user_id' );
+		$giver_id    = $giver_id ? $giver_id : get_current_user_id();
 		$receiver_id = (int) $request->get_param( 'receiver_id' );
 		$message     = (string) $request->get_param( 'message' );
 
@@ -267,6 +281,10 @@ class KudosController extends WP_REST_Controller {
 				__( 'Recipient not found.', 'wb-gamification' ),
 				array( 'status' => 404 )
 			);
+		}
+
+		if ( ! get_userdata( $giver_id ) ) {
+			return new WP_Error( 'rest_user_invalid', __( 'User not found.', 'wb-gamification' ), array( 'status' => 404 ) );
 		}
 
 		$result = KudosEngine::send( $giver_id, $receiver_id, $message );

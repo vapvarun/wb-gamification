@@ -1138,7 +1138,7 @@ final class BadgeEngine {
 
 		$validity   = $def ? (int) ( $def['validity_days'] ?? 0 ) : 0;
 		$expires_at = $validity > 0
-			? gmdate( 'Y-m-d H:i:s', strtotime( "+{$validity} days" ) )
+			? gmdate( 'Y-m-d H:i:s', strtotime( "{$earned_at} UTC +{$validity} days" ) )
 			: null;
 
 		// Race-safe insert. The has_badge() check above is a cache-backed

@@ -8661,8 +8661,8 @@
     "totalLines": 101236
   },
   "generated": {
-    "generator": "bin/refresh-manifest-live.php (header, rest, shortcodes) + wp-plugin-qa scanner (other sections)",
-    "at": "2026-12-17T04:56:12+00:00"
+    "generator": "bin/refresh-manifest-live.php (header, rest, shortcodes, abilities) + wp-plugin-qa scanner (other sections)",
+    "at": "2026-12-23T14:33:02+00:00"
   },
   "rest": {
     "namespace": "wb-gamification/v1",
@@ -8917,7 +8917,7 @@
           "GET"
         ],
         "permission": "__return_true",
-        "callback": "src/API/BadgesController.php:216"
+        "callback": "src/API/BadgesController.php:221"
       },
       {
         "route": "/wb-gamification/v1/badges",
@@ -8925,7 +8925,7 @@
           "POST"
         ],
         "permission": "BadgesController::admin_check",
-        "callback": "src/API/BadgesController.php:519"
+        "callback": "src/API/BadgesController.php:523"
       },
       {
         "route": "/wb-gamification/v1/badges/(?P<id>[a-z0-9_-]+)",
@@ -8933,7 +8933,7 @@
           "GET"
         ],
         "permission": "__return_true",
-        "callback": "src/API/BadgesController.php:264"
+        "callback": "src/API/BadgesController.php:269"
       },
       {
         "route": "/wb-gamification/v1/badges/(?P<id>[a-z0-9_-]+)",
@@ -8943,7 +8943,7 @@
           "PATCH"
         ],
         "permission": "BadgesController::admin_check",
-        "callback": "src/API/BadgesController.php:597"
+        "callback": "src/API/BadgesController.php:601"
       },
       {
         "route": "/wb-gamification/v1/badges/(?P<id>[a-z0-9_-]+)",
@@ -8951,7 +8951,7 @@
           "DELETE"
         ],
         "permission": "BadgesController::admin_check",
-        "callback": "src/API/BadgesController.php:677"
+        "callback": "src/API/BadgesController.php:681"
       },
       {
         "route": "/wb-gamification/v1/badges/(?P<id>[a-z0-9_-]+)/award",
@@ -8959,7 +8959,7 @@
           "POST"
         ],
         "permission": "BadgesController::award_permissions_check",
-        "callback": "src/API/BadgesController.php:756"
+        "callback": "src/API/BadgesController.php:760"
       },
       {
         "route": "/wb-gamification/v1/leaderboard",
@@ -9024,7 +9024,7 @@
           "GET"
         ],
         "permission": "__return_true",
-        "callback": "src/API/KudosController.php:225"
+        "callback": "src/API/KudosController.php:235"
       },
       {
         "route": "/wb-gamification/v1/kudos",
@@ -9032,7 +9032,7 @@
           "POST"
         ],
         "permission": "KudosController::create_item_permissions_check",
-        "callback": "src/API/KudosController.php:238"
+        "callback": "src/API/KudosController.php:248"
       },
       {
         "route": "/wb-gamification/v1/kudos/me",
@@ -9040,7 +9040,7 @@
           "GET"
         ],
         "permission": "KudosController::require_logged_in",
-        "callback": "src/API/KudosController.php:305"
+        "callback": "src/API/KudosController.php:320"
       },
       {
         "route": "/wb-gamification/v1/kudos/(?P<id>[\\d]+)",
@@ -9048,7 +9048,7 @@
           "DELETE"
         ],
         "permission": "KudosController::admin_permissions_check",
-        "callback": "src/API/KudosController.php:169"
+        "callback": "src/API/KudosController.php:175"
       },
       {
         "route": "/wb-gamification/v1/badges/(?P<badge_id>[a-z0-9_-]+)/share/(?P<user_id>[\\d]+)",
@@ -9080,7 +9080,7 @@
           "GET"
         ],
         "permission": "__return_true",
-        "callback": "src/API/ChallengesController.php:234"
+        "callback": "src/API/ChallengesController.php:238"
       },
       {
         "route": "/wb-gamification/v1/challenges",
@@ -9088,7 +9088,7 @@
           "POST"
         ],
         "permission": "ChallengesController::admin_check",
-        "callback": "src/API/ChallengesController.php:272"
+        "callback": "src/API/ChallengesController.php:276"
       },
       {
         "route": "/wb-gamification/v1/challenges/(?P<id>[\\d]+)",
@@ -9096,7 +9096,7 @@
           "GET"
         ],
         "permission": "__return_true",
-        "callback": "src/API/ChallengesController.php:247"
+        "callback": "src/API/ChallengesController.php:251"
       },
       {
         "route": "/wb-gamification/v1/challenges/(?P<id>[\\d]+)",
@@ -9106,7 +9106,7 @@
           "PATCH"
         ],
         "permission": "ChallengesController::admin_check",
-        "callback": "src/API/ChallengesController.php:335"
+        "callback": "src/API/ChallengesController.php:339"
       },
       {
         "route": "/wb-gamification/v1/challenges/(?P<id>[\\d]+)",
@@ -9114,7 +9114,7 @@
           "DELETE"
         ],
         "permission": "ChallengesController::admin_check",
-        "callback": "src/API/ChallengesController.php:405"
+        "callback": "src/API/ChallengesController.php:409"
       },
       {
         "route": "/wb-gamification/v1/events",
@@ -9576,7 +9576,7 @@
           "GET"
         ],
         "permission": "ToolsController::admin_permissions_check",
-        "callback": "src/API/ToolsController.php:245"
+        "callback": "src/API/ToolsController.php:251"
       },
       {
         "route": "/wb-gamification/v1/tools/recompute-leaderboard",
@@ -9584,7 +9584,7 @@
           "POST"
         ],
         "permission": "ToolsController::admin_permissions_check",
-        "callback": "src/API/ToolsController.php:191"
+        "callback": "src/API/ToolsController.php:197"
       },
       {
         "route": "/wb-gamification/v1/tools/reset-progress",
@@ -9592,7 +9592,7 @@
           "POST"
         ],
         "permission": "ToolsController::admin_permissions_check",
-        "callback": "src/API/ToolsController.php:230"
+        "callback": "src/API/ToolsController.php:236"
       },
       {
         "route": "/wb-gamification/v1/tools/launch",
@@ -9608,7 +9608,7 @@
           "POST"
         ],
         "permission": "ToolsController::admin_permissions_check",
-        "callback": "src/API/ToolsController.php:207"
+        "callback": "src/API/ToolsController.php:213"
       },
       {
         "route": "/wb-gamification/v1/tools/import-settings",
@@ -9616,7 +9616,71 @@
           "POST"
         ],
         "permission": "ToolsController::admin_permissions_check",
-        "callback": "src/API/ToolsController.php:255"
+        "callback": "src/API/ToolsController.php:261"
+      },
+      {
+        "route": "/wb-gamification/v1/admin/describe",
+        "methods": [
+          "GET"
+        ],
+        "permission": "AdminController::permission_check",
+        "callback": "src/API/AdminController.php:239"
+      },
+      {
+        "route": "/wb-gamification/v1/admin/settings",
+        "methods": [
+          "GET"
+        ],
+        "permission": "AdminController::permission_check",
+        "callback": "src/API/AdminController.php:261"
+      },
+      {
+        "route": "/wb-gamification/v1/admin/settings",
+        "methods": [
+          "POST"
+        ],
+        "permission": "AdminController::permission_check",
+        "callback": "src/API/AdminController.php:278"
+      },
+      {
+        "route": "/wb-gamification/v1/admin/setup",
+        "methods": [
+          "GET"
+        ],
+        "permission": "AdminController::permission_check",
+        "callback": "src/API/AdminController.php:287"
+      },
+      {
+        "route": "/wb-gamification/v1/admin/setup",
+        "methods": [
+          "POST"
+        ],
+        "permission": "AdminController::permission_check",
+        "callback": "src/API/AdminController.php:297"
+      },
+      {
+        "route": "/wb-gamification/v1/admin/demo",
+        "methods": [
+          "GET"
+        ],
+        "permission": "AdminController::permission_check",
+        "callback": "src/API/AdminController.php:307"
+      },
+      {
+        "route": "/wb-gamification/v1/admin/demo",
+        "methods": [
+          "POST"
+        ],
+        "permission": "AdminController::permission_check",
+        "callback": "src/API/AdminController.php:317"
+      },
+      {
+        "route": "/wb-gamification/v1/admin/demo",
+        "methods": [
+          "DELETE"
+        ],
+        "permission": "AdminController::permission_check",
+        "callback": "src/API/AdminController.php:330"
       },
       {
         "route": "/wb-gamification/v1/submissions",
@@ -9663,8 +9727,8 @@
         "methods": [
           "GET"
         ],
-        "permission": "__return_true",
-        "callback": "src/API/AbilitiesRegistration.php:306"
+        "permission": "closure",
+        "callback": "src/API/AbilitiesRegistration.php:362"
       }
     ]
   },
@@ -12284,7 +12348,8 @@
   },
   "abilities": {
     "file": "src/API/AbilitiesRegistration.php",
-    "count": 38,
+    "permission": "manage_options, then the route's own check",
+    "count": 49,
     "names": [
       "wb-gamification/read-leaderboard",
       "wb-gamification/read-member",
@@ -12323,7 +12388,22 @@
       "wb-gamification/deduct-points",
       "wb-gamification/award-badge",
       "wb-gamification/create-challenge",
-      "wb-gamification/end-challenge"
+      "wb-gamification/end-challenge",
+      "wb-gamification/describe",
+      "wb-gamification/get-settings",
+      "wb-gamification/update-settings",
+      "wb-gamification/get-setup-state",
+      "wb-gamification/run-setup",
+      "wb-gamification/get-demo-state",
+      "wb-gamification/seed-demo",
+      "wb-gamification/remove-demo",
+      "wb-gamification/launch",
+      "wb-gamification/export-settings",
+      "wb-gamification/import-settings"
+    ],
+    "not_public": [
+      "wb-gamification/create-api-key",
+      "wb-gamification/manage-api-keys"
     ]
   }
 }

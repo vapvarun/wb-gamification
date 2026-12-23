@@ -187,7 +187,14 @@ class ActionPointTypeMappingTest extends TestCase {
 		$this->save_with_currency( 'wp_publish_post', 'coins' );
 		$_POST = array( 'wb_gam_log_retention_months' => '6' );
 
-		( new ReflectionClass( SettingsPage::class ) )->getMethod( 'save_points_settings' )->invoke( null );
+		Functions\when( 'get_bloginfo' )->justReturn( 'Site' );
+		Functions\when( 'wp_roles' )->justReturn( new class() {
+			/** @return array<string, string> */
+			public function get_names(): array {
+				return array( 'subscriber' => 'Subscriber' );
+			}
+		} );
+		( new ReflectionClass( SettingsPage::class ) )->getMethod( 'save_section' )->invoke( null, 'points', 'Saved.' );
 
 		$this->assertSame( 1, (int) $this->options['wb_gam_enabled_wp_publish_post'], 'Before 1.7.0 the form switched off every action it did not carry.' );
 		$this->assertSame( 12, (int) $this->options['wb_gam_points_wp_publish_post'] );

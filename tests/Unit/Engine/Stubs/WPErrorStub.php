@@ -30,6 +30,15 @@ if ( ! class_exists( 'WP_Error' ) ) {
 		}
 
 		/**
+		 * Error message.
+		 *
+		 * @return string
+		 */
+		public function get_error_message(): string {
+			return $this->message;
+		}
+
+		/**
 		 * Error data.
 		 *
 		 * @return mixed

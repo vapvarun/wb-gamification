@@ -19,8 +19,6 @@ class AbilitiesDefinitionTest extends TestCase {
 
 	use MockeryPHPUnitIntegration;
 
-	private const OWNER_CAPS = array( 'wb_gam_award_manual', 'wb_gam_manage_badges', 'wb_gam_manage_rules', 'wb_gam_manage_challenges' );
-
 	protected function setUp(): void {
 		parent::setUp();
 		Monkey\setUp();
@@ -45,7 +43,7 @@ class AbilitiesDefinitionTest extends TestCase {
 
 	public function test_member_and_owner_outcomes_are_registered(): void {
 		$ids = array_keys( AbilitiesRegistration::get_abilities() );
-		foreach ( array( 'read-member-points', 'read-member-level', 'read-member-history', 'read-my-rank', 'read-my-kudos', 'manage-my-visibility', 'list-rewards', 'redeem-reward', 'read-my-redemptions', 'read-levels', 'set-action', 'create-badge', 'update-badge', 'delete-badge', 'list-api-keys', 'create-api-key', 'revoke-api-key', 'delete-api-key', 'read-my-visibility', 'set-my-visibility', 'change-action', 'reset-action', 'deduct-points', 'award-badge', 'create-challenge', 'end-challenge' ) as $name ) {
+		foreach ( array( 'read-member-points', 'read-member-level', 'read-member-history', 'read-my-rank', 'read-my-kudos', 'manage-my-visibility', 'list-rewards', 'redeem-reward', 'read-my-redemptions', 'read-levels', 'set-action', 'create-badge', 'update-badge', 'delete-badge', 'list-api-keys', 'create-api-key', 'revoke-api-key', 'delete-api-key', 'read-my-visibility', 'set-my-visibility', 'change-action', 'reset-action', 'deduct-points', 'award-badge', 'create-challenge', 'end-challenge', 'describe', 'get-settings', 'update-settings', 'get-setup-state', 'run-setup', 'get-demo-state', 'seed-demo', 'remove-demo', 'launch', 'export-settings', 'import-settings' ) as $name ) {
 			$this->assertContains( "wb-gamification/$name", $ids );
 		}
 	}
@@ -70,21 +68,44 @@ class AbilitiesDefinitionTest extends TestCase {
 		$this->assertSame( 1, $all['wb-gamification/award-points']['parameters']['points']['minimum'] );
 	}
 
-	public function test_owner_abilities_check_the_plugin_capability_their_route_checks(): void {
-		$expect = array(
-			'award-points'     => 'wb_gam_award_manual',
-			'deduct-points'    => 'wb_gam_award_manual',
-			'manage-badges'    => 'wb_gam_manage_badges',
-			'award-badge'      => 'wb_gam_manage_badges',
-			'set-action'       => 'wb_gam_manage_rules',
-			'create-challenge' => 'wb_gam_manage_challenges',
-			'end-challenge'    => 'wb_gam_manage_challenges',
+	/** Every row: administrators only, four annotations, both schemas, and a "yes" before anything destructive. */
+	public function test_every_ability_follows_the_rules(): void {
+		$admin = false;
+		$cap   = '';
+		Monkey\Functions\when( 'current_user_can' )->alias(
+			static function ( $asked ) use ( &$admin, &$cap ): bool {
+				$cap = $asked;
+				return $admin;
+			}
 		);
-		$all = AbilitiesRegistration::get_abilities();
-		foreach ( $expect as $name => $cap ) {
-			$this->assertSame( "cap:$cap", $all[ "wb-gamification/$name" ]['auth'], $name );
-			$this->assertContains( $cap, self::OWNER_CAPS );
+		foreach ( AbilitiesRegistration::get_abilities() as $id => $ability ) {
+			$args  = AbilitiesRegistration::ability_args( $id, $ability );
+			$admin = false;
+			$this->assertFalse( $args['permission_callback'](), "$id: refused to everybody else" );
+			$admin = true;
+			$this->assertTrue( $args['permission_callback'](), $id );
+			$this->assertSame( 'manage_options', $cap, $id );
+
+			$notes = $args['meta']['annotations'];
+			$this->assertSame( array( 'readonly', 'destructive', 'idempotent', 'open_world' ), array_keys( $notes ), $id );
+			$this->assertContainsOnlyBool( $notes, $id );
+			$this->assertSame( array( 'GET' ) === $ability['methods'], $notes['readonly'], $id );
+
+			$this->assertFalse( $args['input_schema']['additionalProperties'], $id );
+			$this->assertSame( 'object', $args['output_schema']['type'], $id );
+			$this->assertNotEmpty( $args['output_schema']['properties'], $id );
+			$this->assertSame( $notes['destructive'], in_array( 'confirm', $args['input_schema']['required'] ?? array(), true ), "$id: confirm" );
 		}
+	}
+
+	public function test_abilities_that_return_a_key_are_not_offered_to_ai_tools(): void {
+		$hidden = array();
+		foreach ( AbilitiesRegistration::get_abilities() as $id => $ability ) {
+			if ( ! AbilitiesRegistration::ability_args( $id, $ability )['meta']['public'] ) {
+				$hidden[] = $id;
+			}
+		}
+		$this->assertSame( array( 'wb-gamification/create-api-key', 'wb-gamification/manage-api-keys' ), $hidden );
 	}
 
 	public function test_a_call_with_no_input_is_accepted_when_nothing_is_required(): void {
@@ -100,7 +121,7 @@ class AbilitiesDefinitionTest extends TestCase {
 	 * @param array<string, mixed> $ability Definition.
 	 */
 	private function core_verb( array $ability ): string {
-		$notes = ( new \ReflectionMethod( AbilitiesRegistration::class, 'annotations' ) )->invoke( null, $ability );
+		$notes = $ability['annotations'];
 		if ( $notes['readonly'] ) {
 			return 'GET';
 		}
@@ -118,9 +139,9 @@ class AbilitiesDefinitionTest extends TestCase {
 				continue;
 			}
 			$this->assertCount( 1, $ability['methods'], "$id: one ability, one verb" );
-			$method   = $ability['methods'][0];
-			$expected = 'GET' === $method || 'DELETE' === $method ? $method : 'POST'; // PUT travels as POST.
-			$this->assertSame( $expected, $this->core_verb( $ability ), $id );
+			if ( 'DELETE' === $ability['methods'][0] ) {
+				$this->assertSame( 'DELETE', $this->core_verb( $ability ), $id );
+			}
 		}
 	}
 

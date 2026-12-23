@@ -124,6 +124,8 @@ Site-owner controls added in 1.5.3 (Gamification > Members > Access and Gamifica
 | `wb_gam_module_enabled` | Whether an optional module is enabled. Modules: `kudos`, `streaks`, `challenges`, `community_challenges`, `cohort_leagues`, `redemption`. Default ON; only an explicit `'0'` in the `wb_gam_modules` option disables one. A disabled module's blocks and shortcodes render nothing, its admin page and links are removed, and (since 1.6.5) its REST routes answer 404 `wb_gam_module_disabled` (data is preserved). Cohort leagues and community challenges have one switch that also stops their background engine. Added in 1.5.3. | `bool $enabled`, `string $slug` | `bool` whether the module is on |
 
 > **Two related event hooks are actions, not filters.** `wb_gam_progress_reset` (fires after a member-progress reset wipes the progress tables, keeping config) and `wb_gam_points_decayed` (fires after each inactivity point-decay sweep, with the number of members decayed) are documented in the [Actions reference](120-actions-reference.md). Listen with `add_action()`, not `add_filter()`.
+| `wb_gam_ability_public` | Whether outside AI tools are offered an ability. Default `true`, `false` for the two whose answer holds an API key. The ability stays runnable over REST either way. Added in 1.7.3. | `bool $public`, `string $name` | `bool` whether to offer it |
+| `wb_gam_demo_content` | The people, badges, kudos and challenges `seed-demo` adds, so a theme or add-on can bring its own. Added in 1.7.3. | `array $content`, `array $profile` | `array` content |
 
 ## Public profiles
 

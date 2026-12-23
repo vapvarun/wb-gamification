@@ -10,8 +10,8 @@
     "extension_hook_fired": "wb_gam_free_loaded"
   },
   "counts": {
-    "rest_endpoints": 84,
-    "rest_endpoint_method_rows": 122,
+    "rest_endpoints": 88,
+    "rest_endpoint_method_rows": 130,
     "ajax_handlers": 0,
     "admin_pages": 16,
     "shortcodes": 18,

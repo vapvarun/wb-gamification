@@ -67,7 +67,6 @@ check_unauthenticated_rest_allowlist() {
     # permission map" for the rationale on each. New __return_true outside
     # this allowlist signals an unintended public route.
     local allowed_files=(
-        'AbilitiesRegistration.php'   # /abilities - WP Abilities API discovery
         'ActionsController.php'       # /actions, /actions/{id} - public action catalog
         'BadgesController.php'        # /badges, /badges/{id} READ - public badge defs
         'BadgeShareController.php'    # /badges/{id}/share/{user_id} - OG share endpoint

@@ -691,7 +691,7 @@ final class Installer {
 	 *
 	 * @since 1.0.0
 	 */
-	private static function maybe_create_hub_page(): void {
+	public static function maybe_create_hub_page(): void {
 		// Tier 1 - option already points at a valid live page.
 		$stored_id = (int) get_option( 'wb_gam_hub_page_id', 0 );
 		if ( $stored_id > 0 ) {

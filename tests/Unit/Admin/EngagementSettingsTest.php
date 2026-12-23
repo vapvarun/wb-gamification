@@ -18,10 +18,10 @@ use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\Attributes\CoversMethod;
 use PHPUnit\Framework\Attributes\Test;
 use PHPUnit\Framework\TestCase;
-use WBGam\Admin\SettingsPage;
+use WBGam\Services\SettingsService;
 
-#[CoversClass( \WBGam\Admin\SettingsPage::class )]
-#[CoversMethod( \WBGam\Admin\SettingsPage::class, 'parse_login_bonus_tiers' )]
+#[CoversClass( \WBGam\Services\SettingsService::class )]
+#[CoversMethod( \WBGam\Services\SettingsService::class, 'parse_tiers' )]
 class EngagementSettingsTest extends TestCase {
 
 	protected function setUp(): void {
@@ -36,15 +36,8 @@ class EngagementSettingsTest extends TestCase {
 		parent::tearDown();
 	}
 
-	/**
-	 * Call the private static parser via reflection.
-	 *
-	 * @param string $raw Raw textarea value.
-	 * @return array<int,int>
-	 */
 	private function parse( string $raw ): array {
-		$m = new \ReflectionMethod( SettingsPage::class, 'parse_login_bonus_tiers' );
-		return $m->invoke( null, $raw );
+		return SettingsService::parse_tiers( $raw );
 	}
 
 	#[Test]

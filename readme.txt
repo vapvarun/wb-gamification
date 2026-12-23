@@ -149,6 +149,11 @@ Since 1.6.4 a badge is private until the member shares it, so links published be
 
 = 1.7.3 - Unreleased =
 
+* New      - AI assistants can set up, configure and fill the plugin with demo content for an administrator, through WordPress abilities.
+* New      - Demo content: sample members, points, badges, levels, kudos and challenges, added and removed with one ability.
+* Improve  - Abilities are for administrators only.
+* Fix      - A badge closing date that is not a date is refused, not saved as an empty one.
+* Fix      - A badge given for a past day expires counting from that day.
 * Fix      - Joining a course or a group no longer earns the "Activate a membership" points. Only plans and subscriptions do.
 * Fix      - Four descriptions on How to earn no longer carry notes meant for developers.
 * Fix      - How to earn says only what earns points, without notes about farming, spam or trust level codes.

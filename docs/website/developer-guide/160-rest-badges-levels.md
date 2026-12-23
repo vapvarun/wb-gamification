@@ -62,6 +62,9 @@ Manually award a badge to a user.
 | Field | Type | Required | Description |
 |-------|------|----------|-------------|
 | `user_id` | int | Yes | Target user ID |
+| `earned_at` | string | No | When it was earned, UTC, such as `2026-10-01`. Not in the future. Now when left out. A badge with a validity period expires counting from this day. Added in 1.7.3 |
+
+Answers 409 `wb_gam_badge_not_awarded` when the badge is closed or its last place is taken.
 
 ```bash
 curl -X POST https://example.com/wp-json/wb-gamification/v1/badges/top_contributor/award \

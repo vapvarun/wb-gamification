@@ -283,10 +283,16 @@ class BadgeEngineTest extends TestCase {
 	public function award_with_validity_window_binds_expires_at_placeholder(): void {
 		$this->setup_award_environment();
 
+		$bound = array();
 		global $wpdb;
 		$wpdb         = Mockery::mock();
 		$wpdb->prefix = 'wp_';
-		$wpdb->shouldReceive( 'prepare' )->andReturnUsing( static fn ( $q ) => $q );
+		$wpdb->shouldReceive( 'prepare' )->andReturnUsing(
+			static function ( $q, ...$args ) use ( &$bound ) {
+				$bound = 0 === strpos( $q, 'INSERT' ) ? $args : $bound;
+				return $q;
+			}
+		);
 		$wpdb->shouldReceive( 'get_col' )->andReturn( array() );
 		$wpdb->shouldReceive( 'get_row' )->andReturn(
 			array( 'name' => 'Test badge', 'description' => '', 'image_url' => '', 'is_credential' => 0, 'category' => 'general', 'id' => 'cert_30d', 'closes_at' => null, 'max_earners' => null, 'validity_days' => 30 )
@@ -304,7 +310,8 @@ class BadgeEngineTest extends TestCase {
 			->andReturn( 1 );
 		$wpdb->shouldReceive( 'get_results' )->andReturn( array() );
 
-		$this->assertTrue( BadgeEngine::award_badge( 7, 'cert_30d' ) );
+		$this->assertTrue( BadgeEngine::award_badge( 7, 'cert_30d', '2026-11-01 08:00:00' ) );
+		$this->assertContains( '2026-12-01 08:00:00', $bound, 'Counted from the day it was earned.' );
 	}
 
 	#[Test]

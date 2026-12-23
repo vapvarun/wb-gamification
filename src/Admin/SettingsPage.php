@@ -22,6 +22,7 @@ namespace WBGam\Admin;
 use WBGam\Admin\AnalyticsDashboard;
 use WBGam\Admin\CohortSettingsPage;
 use WBGam\Engine\Registry;
+use WBGam\Services\SettingsService;
 
 defined( 'ABSPATH' ) || exit;
 // Silencing convention-driven false positives so Plugin Check signal stays clean:
@@ -36,11 +37,6 @@ defined( 'ABSPATH' ) || exit;
  * Points, Levels, and Automation tabs.
  */
 final class SettingsPage {
-
-	/**
-	 * Largest points value a single action can award from the Points tab (the field's own max).
-	 */
-
 
 	/**
 	 * Register admin_menu and form-handler hooks.
@@ -125,21 +121,21 @@ final class SettingsPage {
 		$tab = isset( $_GET['tab'] ) ? sanitize_key( wp_unslash( $_GET['tab'] ) ) : 'points';
 
 		if ( 'points' === $tab ) {
-			self::save_points_settings();
+			self::save_section( 'points', __( 'Settings saved.', 'wb-gamification' ) );
 		} elseif ( 'kudos' === $tab ) {
-			self::save_kudos_settings();
+			self::save_section( 'kudos', __( 'Kudos settings saved.', 'wb-gamification' ) );
 		} elseif ( 'automation' === $tab ) {
 			self::save_automation_settings();
 		} elseif ( 'realtime' === $tab ) {
-			self::save_realtime_settings();
+			self::save_section( 'realtime', __( 'Realtime settings saved.', 'wb-gamification' ), __( 'Not saved: choose a transport and a toast position from the lists. The previous settings are kept.', 'wb-gamification' ) );
 		} elseif ( 'access' === $tab ) {
 			self::save_access_settings();
 		} elseif ( 'modules' === $tab ) {
-			self::save_modules_settings();
+			self::save_section( 'modules', __( 'Modules saved.', 'wb-gamification' ) );
 		} elseif ( 'engagement' === $tab ) {
-			self::save_engagement_settings();
+			self::save_section( 'engagement', __( 'Engagement settings saved.', 'wb-gamification' ) );
 		} elseif ( 'appearance' === $tab ) {
-			self::save_appearance_settings();
+			self::save_section( 'appearance', __( 'Appearance settings saved.', 'wb-gamification' ) );
 		}
 
 		// Preserve the active sidebar section after save (Basecamp 9925119779).
@@ -269,7 +265,7 @@ final class SettingsPage {
 	 *
 	 * @param int $page_id Hub page ID.
 	 */
-	private static function hub_in_menu( int $page_id ): bool {
+	public static function hub_in_menu( int $page_id ): bool {
 		foreach ( wp_get_nav_menus() as $menu ) {
 			foreach ( (array) wp_get_nav_menu_items( $menu->term_id, array( 'update_post_term_cache' => false ) ) as $item ) {
 				if ( 'page' === $item->object && $page_id === (int) $item->object_id ) {
@@ -338,175 +334,25 @@ final class SettingsPage {
 	}
 
 	/**
-	 * Save the Points tab form: history retention and point expiry. Each action's own settings
-	 * (switch, amount, point type, limits) save on their own through
-	 * POST /actions/{id}/overrides, so the form never carries them (one save path).
-	 * Nonce is verified by check_admin_referer() in handle_save().
+	 * Save one settings form through the shared settings list. Nonce and capability are checked by
+	 * handle_save(). Each earning action saves on its own through POST /actions/{id}/overrides.
+	 *
+	 * @param string $section Which settings the form shows.
+	 * @param string $saved   What to say when everything was saved.
+	 * @param string $refused What to say when a value was not one the form offers.
 	 */
-	private static function save_points_settings(): void {
-		// phpcs:disable WordPress.Security.NonceVerification.Missing -- Nonce verified by check_admin_referer() in handle_save().
-		// Also save log retention.
-		if ( isset( $_POST['wb_gam_log_retention_months'] ) ) {
-			$months = max( 0, min( 24, absint( wp_unslash( $_POST['wb_gam_log_retention_months'] ) ) ) ); // 0 = keep everything.
-			update_option( 'wb_gam_log_retention_months', $months );
+	private static function save_section( string $section, string $saved, string $refused = '' ): void {
+		// phpcs:ignore WordPress.Security.NonceVerification.Missing, WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- nonce verified in handle_save(); each value is checked and cleaned by its row in SettingsService.
+		$form = wp_unslash( $_POST );
+		if ( isset( $form['wb_gam_accent_color_field'] ) ) {
+			$form['wb_gam_accent_color'] = empty( $form['wb_gam_accent_color_reset'] ) ? $form['wb_gam_accent_color_field'] : '';
 		}
-		if ( isset( $_POST['wb_gam_events_retention_months'] ) ) {
-			update_option( 'wb_gam_events_retention_months', max( 1, min( 60, absint( wp_unslash( $_POST['wb_gam_events_retention_months'] ) ) ) ) );
+		if ( SettingsService::save_form( $section, (array) $form ) ) {
+			// Only say "saved" when everything sent was saved (Basecamp 10565475456).
+			add_settings_error( 'wb_gamification', $section . '_invalid', '' !== $refused ? $refused : __( 'Some values were not valid and were not saved. Their previous settings are kept.', 'wb-gamification' ) );
+			return;
 		}
-
-		// Point expiry / inactivity decay (opt-in).
-		update_option( 'wb_gam_points_decay_enabled', isset( $_POST['wb_gam_points_decay_enabled'] ) ? 1 : 0 );
-		if ( isset( $_POST['wb_gam_points_decay_days'] ) ) {
-			update_option( 'wb_gam_points_decay_days', max( 1, min( 3650, absint( wp_unslash( $_POST['wb_gam_points_decay_days'] ) ) ) ) );
-		}
-		if ( isset( $_POST['wb_gam_points_decay_percent'] ) ) {
-			update_option( 'wb_gam_points_decay_percent', max( 1, min( 100, absint( wp_unslash( $_POST['wb_gam_points_decay_percent'] ) ) ) ) );
-		}
-		// phpcs:enable WordPress.Security.NonceVerification.Missing
-
-		add_settings_error( 'wb_gamification', 'saved', __( 'Settings saved.', 'wb-gamification' ), 'success' );
-	}
-
-	/**
-	 * Persist Appearance-tab settings (member-facing accent color).
-	 *
-	 * The reset checkbox clears the override (back to theme default); otherwise
-	 * store the sanitized hex. Appearance::set_accent() sanitizes via
-	 * sanitize_hex_color and deletes the option on an empty/invalid value. Runs
-	 * only when handle_save() routes tab=appearance. Nonce verified by
-	 * check_admin_referer() in handle_save().
-	 *
-	 * @return void
-	 */
-	private static function save_appearance_settings(): void {
-		// phpcs:disable WordPress.Security.NonceVerification.Missing -- Nonce verified by check_admin_referer() in handle_save().
-		if ( isset( $_POST['wb_gam_accent_color_field'] ) ) {
-			$reset = ! empty( $_POST['wb_gam_accent_color_reset'] );
-			$value = $reset ? '' : sanitize_hex_color( wp_unslash( (string) $_POST['wb_gam_accent_color_field'] ) );
-			\WBGam\Engine\Appearance::set_accent( (string) $value );
-		}
-		if ( isset( $_POST['wb_gam_leaderboard_authority'] ) ) {
-			$authority = ( 'jetonomy' === sanitize_key( wp_unslash( (string) $_POST['wb_gam_leaderboard_authority'] ) ) ) ? 'jetonomy' : 'gamification';
-			update_option( 'wb_gam_leaderboard_authority', $authority );
-		}
-		// phpcs:enable WordPress.Security.NonceVerification.Missing
-
-		add_settings_error( 'wb_gamification', 'saved', __( 'Appearance settings saved.', 'wb-gamification' ), 'success' );
-	}
-
-	/**
-	 * Persist Engagement-tab settings (login bonus, streaks, weekly email,
-	 * leaderboard nudge, BuddyPress activity stream, public-profile slug).
-	 *
-	 * Every toggle is written unconditionally so an unchecked box correctly
-	 * saves as 0. This runs only when handle_save() routes tab=engagement, so
-	 * it never clobbers another section's options. Nonce verified by
-	 * check_admin_referer() in handle_save().
-	 *
-	 * @return void
-	 */
-	private static function save_engagement_settings(): void {
-		// phpcs:disable WordPress.Security.NonceVerification.Missing -- Nonce verified by check_admin_referer() in handle_save().
-		// Show anonymous visitors a top-3 leaderboard preview on the hub.
-		update_option( 'wb_gam_hub_anon_leaderboard', isset( $_POST['wb_gam_hub_anon_leaderboard'] ) ? 1 : 0 );
-
-		// Daily login bonus.
-		update_option( 'wb_gam_login_bonus_enabled', isset( $_POST['wb_gam_login_bonus_enabled'] ) ? 1 : 0 );
-		if ( isset( $_POST['wb_gam_login_bonus_tiers'] ) ) {
-			$tiers = self::parse_login_bonus_tiers( sanitize_textarea_field( wp_unslash( $_POST['wb_gam_login_bonus_tiers'] ) ) );
-			if ( ! empty( $tiers ) ) {
-				update_option( 'wb_gam_login_bonus_tiers', (string) wp_json_encode( $tiers ) );
-			} else {
-				delete_option( 'wb_gam_login_bonus_tiers' );
-			}
-		}
-
-		// Streaks.
-		if ( isset( $_POST['wb_gam_streak_grace_days'] ) ) {
-			update_option( 'wb_gam_streak_grace_days', max( 0, min( 30, absint( wp_unslash( $_POST['wb_gam_streak_grace_days'] ) ) ) ) );
-		}
-		if ( isset( $_POST['wb_gam_streak_milestone_bonus'] ) ) {
-			update_option( 'wb_gam_streak_milestone_bonus', max( 0, min( 100000, absint( wp_unslash( $_POST['wb_gam_streak_milestone_bonus'] ) ) ) ) );
-		}
-
-		// Weekly recap email - the one switch: the send option and the engine flag together. Not
-		// shown while the community plugin sends its own digest, so its absence is not an "off".
-		if ( ! \WBGam\Engine\WeeklyEmailEngine::defers_to_host() ) {
-			$weekly_on = isset( $_POST['wb_gam_weekly_email_enabled'] );
-			update_option( 'wb_gam_weekly_email_enabled', $weekly_on ? 1 : 0 );
-			$flags                  = \WBGam\Engine\FeatureFlags::get_all();
-			$flags['weekly_emails'] = $weekly_on;
-			\WBGam\Engine\FeatureFlags::update( $flags );
-		}
-		if ( isset( $_POST['wb_gam_weekly_email_subject'] ) ) {
-			$subject = sanitize_text_field( wp_unslash( $_POST['wb_gam_weekly_email_subject'] ) );
-			if ( '' !== $subject ) {
-				update_option( 'wb_gam_weekly_email_subject', $subject );
-			} else {
-				delete_option( 'wb_gam_weekly_email_subject' );
-			}
-		}
-
-		// Leaderboard nudge email.
-		update_option( 'wb_gam_nudge_email', isset( $_POST['wb_gam_nudge_email'] ) ? 1 : 0 );
-
-		// BuddyPress activity-stream event toggles.
-		// BuddyPress activity-stream toggles are shown, and so saved, only with BuddyPress: saving
-		// them from a form that does not show them would switch all four off.
-		if ( function_exists( 'buddypress' ) ) {
-			update_option( 'wb_gam_bp_stream_badge_earned', isset( $_POST['wb_gam_bp_stream_badge_earned'] ) ? 1 : 0 );
-			update_option( 'wb_gam_bp_stream_challenge_completed', isset( $_POST['wb_gam_bp_stream_challenge_completed'] ) ? 1 : 0 );
-			update_option( 'wb_gam_bp_stream_kudos_given', isset( $_POST['wb_gam_bp_stream_kudos_given'] ) ? 1 : 0 );
-			update_option( 'wb_gam_bp_stream_level_changed', isset( $_POST['wb_gam_bp_stream_level_changed'] ) ? 1 : 0 );
-			update_option( 'wb_gam_bp_profile_rank', isset( $_POST['wb_gam_bp_profile_rank'] ) ? 1 : 0 );
-		}
-
-		// Public profiles (site-wide). Only when gamification decides privacy itself; a host
-		// community's profile privacy applies otherwise and the switch is not shown.
-		if ( ! \WBGam\Engine\Privacy::host_decides() ) {
-			update_option( 'wb_gam_profile_public_enabled', isset( $_POST['wb_gam_profile_public_enabled'] ) ? 1 : 0 );
-		}
-
-		// Public-profile URL slug base (e.g. /u/{login}). sanitize_title keeps it
-		// URL-safe; an empty result leaves the existing/default 'u' untouched.
-		if ( isset( $_POST['wb_gam_profile_slug_base'] ) ) {
-			$slug = sanitize_title( wp_unslash( $_POST['wb_gam_profile_slug_base'] ) );
-			if ( '' !== $slug ) {
-				update_option( 'wb_gam_profile_slug_base', $slug );
-			}
-		}
-		// phpcs:enable WordPress.Security.NonceVerification.Missing
-
-		add_settings_error( 'wb_gamification', 'saved', __( 'Engagement settings saved.', 'wb-gamification' ), 'success' );
-	}
-
-	/**
-	 * Parse the login-bonus tier textarea ("day:points" per line) into a
-	 * normalised day => points map matching LoginBonusEngine::get_tiers().
-	 *
-	 * Invalid / non-positive lines are skipped; the map is sorted by day so the
-	 * ladder reads naturally. Returns an empty array when nothing valid is
-	 * found, which the caller treats as "reset to defaults".
-	 *
-	 * @param string $raw Raw textarea value.
-	 * @return array<int,int> day => points
-	 */
-	private static function parse_login_bonus_tiers( string $raw ): array {
-		$tiers = array();
-		foreach ( preg_split( '/\r\n|\r|\n/', $raw ) as $line ) {
-			$line = trim( (string) $line );
-			if ( '' === $line || false === strpos( $line, ':' ) ) {
-				continue;
-			}
-			list( $day, $points ) = array_map( 'trim', explode( ':', $line, 2 ) );
-			$day                  = absint( $day );
-			$points               = absint( $points );
-			if ( $day > 0 && $points > 0 ) {
-				$tiers[ $day ] = $points;
-			}
-		}
-		ksort( $tiers );
-		return $tiers;
+		add_settings_error( 'wb_gamification', 'saved', $saved, 'success' );
 	}
 
 	/**
@@ -515,7 +361,7 @@ final class SettingsPage {
 	 * streaks, weekly recap email, leaderboard nudge email, BuddyPress
 	 * activity-stream event toggles, and the public-profile URL slug.
 	 *
-	 * One form, posted to tab=engagement so save_engagement_settings() handles
+	 * One form, posted to tab=engagement so save_section() handles
 	 * it in isolation. Nonce verified by check_admin_referer() in handle_save().
 	 *
 	 * @return void
@@ -711,60 +557,6 @@ final class SettingsPage {
 			</div>
 		</form>
 		<?php
-	}
-
-	/**
-	 * Persist the Realtime transport selection.
-	 *
-	 * Nonce is verified by check_admin_referer() in handle_save().
-	 */
-	private static function save_realtime_settings(): void {
-		// phpcs:disable WordPress.Security.NonceVerification.Missing
-		$valid    = array(
-			\WBGam\API\SSEController::TRANSPORT_HEARTBEAT,
-			\WBGam\API\SSEController::TRANSPORT_SSE,
-			\WBGam\API\SSEController::TRANSPORT_AUTO,
-		);
-		$raw      = isset( $_POST['wb_gam_realtime_transport'] ) ? sanitize_key( wp_unslash( $_POST['wb_gam_realtime_transport'] ) ) : '';
-		$rejected = false;
-		if ( in_array( $raw, $valid, true ) ) {
-			update_option( \WBGam\API\SSEController::TRANSPORT_OPTION, $raw );
-		} elseif ( '' !== $raw ) {
-			$rejected = true;
-		}
-
-		// Toast stack position - validated against the allowed set so the
-		// value can only ever map to a known .wb-gam-toasts--* CSS modifier.
-		$position = isset( $_POST['wb_gam_toast_position'] ) ? sanitize_key( wp_unslash( $_POST['wb_gam_toast_position'] ) ) : '';
-		if ( in_array( $position, \WBGam\Engine\NotificationBridge::TOAST_POSITIONS, true ) ) {
-			update_option( \WBGam\Engine\NotificationBridge::TOAST_POSITION_OPTION, $position );
-		} elseif ( '' !== $position ) {
-			$rejected = true;
-		}
-		// phpcs:enable WordPress.Security.NonceVerification.Missing
-
-		// Only say "saved" when everything sent was saved (Basecamp 10565475456).
-		if ( $rejected ) {
-			add_settings_error( 'wb_gamification', 'realtime_invalid', __( 'Not saved: choose a transport and a toast position from the lists. The previous settings are kept.', 'wb-gamification' ) );
-			return;
-		}
-		add_settings_error( 'wb_gamification', 'saved', __( 'Realtime settings saved.', 'wb-gamification' ), 'success' );
-	}
-
-	private static function save_kudos_settings(): void {
-		// phpcs:disable WordPress.Security.NonceVerification.Missing -- Nonce verified by check_admin_referer() in handle_save().
-		if ( isset( $_POST['wb_gam_kudos_daily_limit'] ) ) {
-			update_option( 'wb_gam_kudos_daily_limit', max( 1, min( 999, absint( wp_unslash( $_POST['wb_gam_kudos_daily_limit'] ) ) ) ) );
-		}
-		if ( isset( $_POST['wb_gam_kudos_receiver_points'] ) ) {
-			update_option( 'wb_gam_kudos_receiver_points', max( 0, min( 9999, absint( wp_unslash( $_POST['wb_gam_kudos_receiver_points'] ) ) ) ) );
-		}
-		if ( isset( $_POST['wb_gam_kudos_giver_points'] ) ) {
-			update_option( 'wb_gam_kudos_giver_points', max( 0, min( 9999, absint( wp_unslash( $_POST['wb_gam_kudos_giver_points'] ) ) ) ) );
-		}
-		// phpcs:enable WordPress.Security.NonceVerification.Missing
-
-		add_settings_error( 'wb_gamification', 'saved', __( 'Kudos settings saved.', 'wb-gamification' ), 'success' );
 	}
 
 	/**
@@ -2323,54 +2115,6 @@ final class SettingsPage {
 	}
 
 	/**
-	 * Persist the optional-module on/off toggles (Settings > Modules).
-	 *
-	 * Nonce is verified by check_admin_referer() in handle_save().
-	 */
-	private static function save_modules_settings(): void {
-		// phpcs:disable WordPress.Security.NonceVerification.Missing -- Nonce verified by check_admin_referer() in handle_save().
-		$posted = array();
-		if ( isset( $_POST['wb_gam_modules'] ) && is_array( $_POST['wb_gam_modules'] ) ) {
-			$posted = array_map( 'sanitize_key', wp_unslash( (array) $_POST['wb_gam_modules'] ) );
-		}
-		// Checkbox semantics: present = enabled ('1'), absent = disabled ('0').
-		// Each change goes through the one module switch, so what switching on or off starts
-		// (the league assign, wb_gam_module_toggled) runs from this screen too (Basecamp 10570384111).
-		// Compared with the state the box was drawn from; set() writes the module switch and
-		// its engine flag together, so nothing below repeats it.
-		foreach ( array_keys( \WBGam\Engine\ModuleToggles::modules() ) as $slug ) {
-			$on = in_array( $slug, $posted, true );
-			if ( $on !== \WBGam\Engine\ModuleToggles::stored_enabled( $slug ) ) {
-				\WBGam\Engine\ModuleToggles::set( $slug, $on );
-			}
-		}
-
-		// Background features live in a different option (wb_gam_features) and gate whole ENGINES
-		// rather than presentation, so they are saved separately -- but they are saved from the same
-		// form, because to an owner "turn the weekly email off" is one decision, not two screens.
-		//
-		// Seven of these eight flags were read and enforced by FeatureFlags::boot_engines() while
-		// nothing on earth could write them: the class docblock advertised a "Settings > Features"
-		// screen that did not exist, so the only way to turn off the weekly-email engine was
-		// `wp option update`. Read-but-never-written is the mirror of the bug we usually chase, and
-		// it is worse, because the owner cannot even see the control they are being denied.
-		$posted_features = array();
-		if ( isset( $_POST['wb_gam_features'] ) && is_array( $_POST['wb_gam_features'] ) ) {
-			$posted_features = array_map( 'sanitize_key', wp_unslash( (array) $_POST['wb_gam_features'] ) );
-		}
-
-		// Only the flags this list shows. Flags that have their one switch elsewhere (a module's own
-		// checkbox above, the weekly email's checkbox beside its subject line) keep their value.
-		$features = \WBGam\Engine\FeatureFlags::get_all();
-		foreach ( array_keys( self::feature_labels() ) as $feature ) {
-			$features[ $feature ] = in_array( $feature, $posted_features, true );
-		}
-		\WBGam\Engine\FeatureFlags::update( $features );
-		// phpcs:enable WordPress.Security.NonceVerification.Missing
-		add_settings_error( 'wb_gamification', 'saved', __( 'Modules saved.', 'wb-gamification' ), 'success' );
-	}
-
-	/**
 	 * Render the Modules section: turn optional engagement modules on or off.
 	 * A disabled module's blocks/shortcodes render nothing and its admin page
 	 * is hidden, but its data is preserved (re-enabling restores it).
@@ -2444,7 +2188,7 @@ final class SettingsPage {
 	 *
 	 * @return array<string,string> Feature key => label.
 	 */
-	private static function feature_labels(): array {
+	public static function feature_labels(): array {
 		$labels = array(
 			'cohort_leagues'       => __( 'Cohort leagues - weekly promotion and relegation between tiers', 'wb-gamification' ),
 			'weekly_emails'        => __( 'Weekly recap email', 'wb-gamification' ),

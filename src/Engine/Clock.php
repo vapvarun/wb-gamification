@@ -188,6 +188,39 @@ final class Clock {
 	}
 
 	/**
+	 * A date a person or client sent, as the UTC datetime we store. No zone means UTC.
+	 *
+	 * @since 1.7.3
+	 *
+	 * @param mixed $value Such as 2026-10-01, 2026-10-01T09:30 or 2026-10-01T09:30:00+02:00.
+	 * @return string|null `Y-m-d H:i:s`, or null when it is not a date.
+	 */
+	public static function from_input( $value ): ?string {
+		if ( ! is_string( $value ) || ! preg_match( '/^(\d{4})-(\d{2})-(\d{2})([T ]\d{2}:\d{2}(:\d{2}(\.\d+)?)?([zZ]|[+-]\d{2}:?\d{2})?)?$/', $value, $m ) || ! checkdate( (int) $m[2], (int) $m[3], (int) $m[1] ) ) {
+			return null;
+		}
+		$iso = self::iso( $value );
+		return null === $iso ? null : gmdate( 'Y-m-d H:i:s', (int) strtotime( $iso ) );
+	}
+
+	/**
+	 * REST validate_callback for a date that may be left empty.
+	 *
+	 * @since 1.7.3
+	 *
+	 * @param mixed            $value   Value sent.
+	 * @param \WP_REST_Request $request Request.
+	 * @param string           $param   Its name.
+	 * @return true|\WP_Error
+	 */
+	public static function validate_input( $value, $request, $param ) {
+		return '' === $value || null === $value || null !== self::from_input( $value )
+			? true
+			/* translators: %s: field name. */
+			: new \WP_Error( 'rest_invalid_param', sprintf( __( '%s must be a date such as 2026-10-01 09:30 (UTC).', 'wb-gamification' ), $param ), array( 'status' => 400 ) );
+	}
+
+	/**
 	 * A UTC bound, offset by a relative modifier resolved in the SITE calendar.
 	 *
 	 * "-1 month" or "monday this week" mean the site's month and week, so they are applied to the

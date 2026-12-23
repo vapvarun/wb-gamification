@@ -126,10 +126,12 @@ class ChallengesController extends WP_REST_Controller {
 						'starts_at'    => array(
 							'type'              => 'string',
 							'sanitize_callback' => 'sanitize_text_field',
+							'validate_callback' => array( \WBGam\Engine\Clock::class, 'validate_input' ),
 						),
 						'ends_at'      => array(
 							'type'              => 'string',
 							'sanitize_callback' => 'sanitize_text_field',
+							'validate_callback' => array( \WBGam\Engine\Clock::class, 'validate_input' ),
 						),
 					),
 				),
@@ -185,10 +187,12 @@ class ChallengesController extends WP_REST_Controller {
 						'starts_at'    => array(
 							'type'              => 'string',
 							'sanitize_callback' => 'sanitize_text_field',
+							'validate_callback' => array( \WBGam\Engine\Clock::class, 'validate_input' ),
 						),
 						'ends_at'      => array(
 							'type'              => 'string',
 							'sanitize_callback' => 'sanitize_text_field',
+							'validate_callback' => array( \WBGam\Engine\Clock::class, 'validate_input' ),
 						),
 						'status'       => array(
 							'type' => 'string',
@@ -282,11 +286,11 @@ class ChallengesController extends WP_REST_Controller {
 		$formats = array( '%s', '%s', '%d', '%d', '%s' );
 
 		if ( ! empty( $request['starts_at'] ) ) {
-			$data['starts_at'] = sanitize_text_field( $request['starts_at'] );
+			$data['starts_at'] = \WBGam\Engine\Clock::from_input( $request['starts_at'] );
 			$formats[]         = '%s';
 		}
 		if ( ! empty( $request['ends_at'] ) ) {
-			$data['ends_at'] = sanitize_text_field( $request['ends_at'] );
+			$data['ends_at'] = \WBGam\Engine\Clock::from_input( $request['ends_at'] );
 			$formats[]       = '%s';
 		}
 
@@ -366,10 +370,10 @@ class ChallengesController extends WP_REST_Controller {
 			$data['bonus_points'] = absint( $request['bonus_points'] );
 		}
 		if ( isset( $request['starts_at'] ) ) {
-			$data['starts_at'] = sanitize_text_field( $request['starts_at'] );
+			$data['starts_at'] = \WBGam\Engine\Clock::from_input( $request['starts_at'] ); // Empty clears it.
 		}
 		if ( isset( $request['ends_at'] ) ) {
-			$data['ends_at'] = sanitize_text_field( $request['ends_at'] );
+			$data['ends_at'] = \WBGam\Engine\Clock::from_input( $request['ends_at'] ); // Empty clears it.
 		}
 		if ( isset( $request['status'] ) ) {
 			$data['status'] = sanitize_key( $request['status'] );
