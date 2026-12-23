@@ -18,6 +18,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) 
 
 ### Fixed
 
+- A challenge without dates shows no dates on the Challenges screen, and editing it no longer fills in today and a week from now.
 - Unknown actions, an end before the start, and unknown roles or permissions are refused with a 400 and change nothing.
 - Editing a multiplier keeps its start, end and condition. A badge given for a past day expires counting from that day.
 - Text in blocks and shortcodes is printed exactly as typed.

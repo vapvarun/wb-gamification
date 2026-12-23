@@ -104,7 +104,7 @@ final class Clock {
 	 * @return string
 	 */
 	public static function site_label( $utc, string $fallback = '', ?string $format = null ): string {
-		$ts = is_int( $utc ) ? $utc : strtotime( (string) $utc . ' UTC' );
+		$ts = is_int( $utc ) ? $utc : ( '' === (string) $utc ? false : strtotime( (string) $utc . ' UTC' ) ); // " UTC" alone reads as now.
 		if ( false === $ts || $ts <= 0 || ( ! is_int( $utc ) && 0 === strpos( (string) $utc, '0000-00-00' ) ) ) {
 			return $fallback;
 		}
