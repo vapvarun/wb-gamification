@@ -64,4 +64,45 @@ class RestUpdateArgsTest extends TestCase {
 		$this->assertTrue( $this->args( $w, 'webhook_args', true )['is_active']['default'] );
 		$this->assertArrayNotHasKey( 'default', $this->args( $w, 'webhook_args', false )['is_active'] );
 	}
+
+	/**
+	 * A default is allowed on an update route only when it is an instruction, not a stored field.
+	 */
+	public function test_no_update_route_defaults_a_stored_field(): void {
+		if ( ! class_exists( 'WP_REST_Server' ) ) {
+			eval( 'class WP_REST_Server { const READABLE = "GET"; const CREATABLE = "POST"; const EDITABLE = "POST, PUT, PATCH"; const DELETABLE = "DELETE"; const ALLMETHODS = "GET, POST, PUT, PATCH, DELETE"; }' ); // phpcs:ignore Squiz.PHP.Eval.Discouraged -- test double for a core class.
+		}
+		$routes = array();
+		Monkey\Functions\when( 'register_rest_route' )->alias(
+			static function ( $ns, $route, $handlers ) use ( &$routes ) {
+				$routes[ $route ] = $handlers;
+			}
+		);
+		Monkey\Functions\when( '__' )->returnArg( 1 );
+		foreach ( glob( dirname( __DIR__, 3 ) . '/src/API/*Controller.php' ) as $file ) {
+			if ( ! str_contains( (string) file_get_contents( $file ), 'WP_REST_Server::EDITABLE' ) ) {
+				continue;
+			}
+			$class = new \ReflectionClass( 'WBGam\\API\\' . basename( $file, '.php' ) );
+			$class->newInstanceWithoutConstructor()->register_routes();
+		}
+
+		$checked = 0;
+		$found   = array();
+		foreach ( $routes as $route => $handlers ) {
+			foreach ( $handlers as $handler ) {
+				if ( ! is_array( $handler ) || \WP_REST_Server::EDITABLE !== ( $handler['methods'] ?? '' ) ) {
+					continue;
+				}
+				++$checked;
+				foreach ( $handler['args'] ?? array() as $name => $arg ) {
+					if ( array_key_exists( 'default', $arg ) && 'backfill' !== $name ) {
+						$found[] = "{$route} {$name}";
+					}
+				}
+			}
+		}
+		$this->assertGreaterThan( 8, $checked );
+		$this->assertSame( array(), $found );
+	}
 }

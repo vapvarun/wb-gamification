@@ -138,7 +138,7 @@ class PointTypeConversionsController extends WP_REST_Controller {
 	 * @param bool $is_create True for POST, false for PUT.
 	 */
 	private function rule_args( bool $is_create ): array {
-		return array(
+		$args = array(
 			'from_type'        => array(
 				'required'          => $is_create,
 				'type'              => 'string',
@@ -184,6 +184,9 @@ class PointTypeConversionsController extends WP_REST_Controller {
 				'default' => true,
 			),
 		);
+
+		// Defaults belong to create only: on update they would reset every field the caller left out.
+		return $is_create ? $args : array_map( static fn( array $arg ): array => array_diff_key( $arg, array( 'default' => 1 ) ), $args );
 	}
 
 	// ── Callbacks ───────────────────────────────────────────────────────────────

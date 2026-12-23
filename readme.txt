@@ -153,6 +153,7 @@ Since 1.6.4 a badge is private until the member shares it, so links published be
 * New      - Demo content: sample members, points, badges, levels, kudos and challenges, added and removed with one ability.
 * Improve  - Abilities are for administrators only.
 * Fix      - A badge closing date that is not a date is refused, not saved as an empty one.
+* Fix      - Updating a rule, a currency or a conversion through the REST API keeps the fields you leave out. A paused rule was switched on again.
 * Fix      - A badge given for a past day expires counting from that day.
 * Fix      - Joining a course or a group no longer earns the "Activate a membership" points. Only plans and subscriptions do.
 * Fix      - Four descriptions on How to earn no longer carry notes meant for developers.

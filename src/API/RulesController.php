@@ -492,7 +492,7 @@ class RulesController extends WP_REST_Controller {
 	 * @return array Argument definition array.
 	 */
 	private function rule_args( bool $required = true ): array {
-		return array(
+		$args = array(
 			'rule_type'   => array(
 				'required'          => $required,
 				'type'              => 'string',
@@ -514,6 +514,9 @@ class RulesController extends WP_REST_Controller {
 				'default' => true,
 			),
 		);
+
+		// Defaults belong to create only: on update they would reset every field the caller left out.
+		return $required ? $args : array_map( static fn( array $arg ): array => array_diff_key( $arg, array( 'default' => 1 ) ), $args );
 	}
 
 	/**
