@@ -161,6 +161,16 @@ $gone   = 99999999;
 $answer = \WBGam\Services\SettingsService::update( array( 'wb_gam_excluded_users' => array( $who, $gone ) ) );
 $is( array( true, false ), is_wp_error( $answer ) ? array( str_contains( $answer->get_error_message(), (string) $gone ), str_contains( $answer->get_error_message(), ": {$who}" ) ) : array(), 'the message names the missing member only' );
 
+// Points an admin gives are the number they typed, also while points are doubled; what a member earns still doubles.
+$who = $member();
+$row = static fn( string $action ): int => (int) $wpdb->get_var( $wpdb->prepare( "SELECT SUM( points ) FROM {$wpdb->prefix}wb_gam_points WHERE user_id = %d AND action_id = %s", $who, $action ) );
+$rule( 2 );
+$call( 'POST', '/points/award', array( 'user_id' => $who, 'points' => 100 ) );
+$is( 100, $row( 'manual_award' ), 'an admin gives 100 while points are doubled: 100 arrive' );
+PointsEngine::award( $who, 'wb_gam_test_bonus', 10, 0, null, true );
+$is( 20, $row( 'wb_gam_test_bonus' ), 'a bonus of 10 is still doubled' );
+$rule( 1 );
+
 // A kudos sent in a member's name keeps who sent it, also past the points limit; a member's own names nobody.
 $giver = $member();
 $other = $member();

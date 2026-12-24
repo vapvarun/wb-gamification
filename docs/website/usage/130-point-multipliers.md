@@ -27,6 +27,7 @@ The list adds a **Condition** column only when at least one multiplier has a con
 - Points are rounded to a whole number after each multiplier, and never go below zero.
 - Multipliers change new awards only. Points already earned stay as they are.
 - A refunded reward gives back exactly what the member paid, and imported history keeps its own amounts. Neither is multiplied.
+- Points an administrator gives by hand are not multiplied: give 100 and the member gets 100.
 - Daily caps and cooldowns on an action still apply; a multiplier changes the amount, not how often a member can earn.
 
 ## Scheduled Campaigns
