@@ -551,7 +551,7 @@ final class Registry {
 	}
 
 	/**
-	 * Turn a manifest's lazy `label` / `description` into text.
+	 * Turn a manifest's lazy `label` / `description` / `done_label` into text.
 	 *
 	 * Manifests load before `init`, when a translation call would load the plugin's text domain too
 	 * early (a notice since WP 6.7, and the wrong locale for a user-locale switch). So a manifest gives
@@ -564,7 +564,7 @@ final class Registry {
 	 * @return array Action with `label` and `description` as strings.
 	 */
 	private static function resolve_text( array $action ): array {
-		foreach ( array( 'label', 'description' ) as $key ) {
+		foreach ( array( 'label', 'description', 'done_label' ) as $key ) {
 			if ( isset( $action[ $key ] ) && $action[ $key ] instanceof \Closure ) {
 				$action[ $key ] = (string) $action[ $key ]();
 			}
@@ -823,17 +823,19 @@ final class Registry {
 	 * @since 1.0.1
 	 *
 	 * @param string $action_id Action identifier (may be from a deactivated plugin).
+	 * @param bool   $done      True where the row is something that happened (history, toasts): "Published a
+	 *                          blog post", not the earning guide's "Publish a blog post".
 	 * @return string Display label. Always returns a non-empty string when
 	 *                $action_id is non-empty.
 	 */
-	public static function label_for( string $action_id ): string {
+	public static function label_for( string $action_id, bool $done = false ): string {
 		if ( '' === $action_id ) {
 			return '';
 		}
 
-		$label  = '';
 		$action = self::get_action( $action_id );
-		if ( is_array( $action ) && ! empty( $action['label'] ) ) {
+		$label  = $done ? (string) ( $action['done_label'] ?? self::done_labels()[ $action_id ] ?? '' ) : '';
+		if ( '' === $label && is_array( $action ) && ! empty( $action['label'] ) ) {
 			$label = (string) $action['label'];
 		}
 
@@ -915,7 +917,7 @@ final class Registry {
 			) as $suffix => $format ) {
 				$base = substr( $action_id, 0, -strlen( $suffix ) );
 				if ( '' !== $base && str_ends_with( $action_id, $suffix ) ) {
-					$label = sprintf( $format, self::label_for( $base ) );
+					$label = sprintf( $format, self::label_for( $base, $done ) );
 					break;
 				}
 			}
@@ -941,6 +943,156 @@ final class Registry {
 		}
 
 		return ucwords( str_replace( array( '_', '-' ), ' ', $action_id ) );
+	}
+
+	/**
+	 * What a member did, for each bundled action whose label is an instruction.
+	 *
+	 * Kept here, not in the manifests, so history still reads right after an integration is switched
+	 * off. Another plugin's manifest names its own with `done_label`.
+	 *
+	 * @return array<string, string>
+	 */
+	private static function done_labels(): array {
+		return array(
+			'wp_publish_post'                   => __( 'Published a blog post', 'wb-gamification' ),
+			'wp_first_post'                     => __( 'Published your first post', 'wb-gamification' ),
+			'wp_leave_comment'                  => __( 'Left a comment', 'wb-gamification' ),
+			'wp_comment_approved'               => __( 'Had a comment approved', 'wb-gamification' ),
+			'wp_post_receives_comment'          => __( 'Received a comment on a post', 'wb-gamification' ),
+			'wp_user_register'                  => __( 'Joined the site', 'wb-gamification' ),
+			'wp_first_login'                    => __( 'Logged in for the first time', 'wb-gamification' ),
+			'wp_profile_complete'               => __( 'Completed WordPress profile', 'wb-gamification' ),
+			'bn_post_created'                   => __( 'Created a post', 'wb-gamification' ),
+			'bn_post_shared'                    => __( 'Shared a post', 'wb-gamification' ),
+			'bn_comment_created'                => __( 'Wrote a comment', 'wb-gamification' ),
+			'bn_reaction_received'              => __( 'Received a reaction on your content', 'wb-gamification' ),
+			'bn_poll_voted'                     => __( 'Voted on a poll', 'wb-gamification' ),
+			'bn_post_bookmarked'                => __( 'Bookmarked a post', 'wb-gamification' ),
+			'bn_followed'                       => __( 'Gained a follower', 'wb-gamification' ),
+			'bn_first_follow'                   => __( 'Followed a member for the first time', 'wb-gamification' ),
+			'bn_connected'                      => __( 'Had a connection request accepted', 'wb-gamification' ),
+			'bn_connection_requested'           => __( 'Sent a connection request', 'wb-gamification' ),
+			'bn_space_joined'                   => __( 'Joined a space', 'wb-gamification' ),
+			'bn_space_created'                  => __( 'Created a space', 'wb-gamification' ),
+			'bn_profile_completed'              => __( 'Completed your profile', 'wb-gamification' ),
+			'bn_profile_updated'                => __( 'Updated your profile', 'wb-gamification' ),
+			'bn_onboarding_completed'           => __( 'Completed onboarding', 'wb-gamification' ),
+			'bn_dm_sent'                        => __( 'Sent a direct message', 'wb-gamification' ),
+			'bp_activity_update'                => __( 'Posted an activity update', 'wb-gamification' ),
+			'bp_activity_comment'               => __( 'Commented on an activity', 'wb-gamification' ),
+			'bp_friends_accepted'               => __( 'Accepted a friendship', 'wb-gamification' ),
+			'bp_groups_join'                    => __( 'Joined a group', 'wb-gamification' ),
+			'bp_groups_create'                  => __( 'Created a group', 'wb-gamification' ),
+			'bp_profile_complete'               => __( 'Completed extended profile', 'wb-gamification' ),
+			'bp_reactions_received'             => __( 'Received a reaction', 'wb-gamification' ),
+			'bp_polls_created'                  => __( 'Created a poll', 'wb-gamification' ),
+			'bp_avatar_upload'                  => __( 'Uploaded a profile photo', 'wb-gamification' ),
+			'bp_cover_upload'                   => __( 'Uploaded a cover photo', 'wb-gamification' ),
+			'bp_group_cover_upload'             => __( 'Uploaded a group cover photo', 'wb-gamification' ),
+			'bp_message_sent'                   => __( 'Sent a private message', 'wb-gamification' ),
+			'bp_media_upload'                   => __( 'Uploaded media', 'wb-gamification' ),
+			'bp_publish_post'                   => __( 'Published a member blog post', 'wb-gamification' ),
+			'bbp_new_topic'                     => __( 'Created a forum topic', 'wb-gamification' ),
+			'bbp_new_reply'                     => __( 'Posted a forum reply', 'wb-gamification' ),
+			'bbp_topic_closed'                  => __( 'Had a forum topic closed', 'wb-gamification' ),
+			'jetonomy_space_joined'             => __( 'Joined a space', 'wb-gamification' ),
+			'jetonomy_join_request_approved'    => __( 'Got approved into a gated space', 'wb-gamification' ),
+			'jetonomy_trust_level_up'           => __( 'Got promoted to a higher trust level', 'wb-gamification' ),
+			'jetonomy_membership_activated'     => __( 'Activated a membership', 'wb-gamification' ),
+			'jetonomy_pro_poll_created'         => __( 'Created a poll', 'wb-gamification' ),
+			'jetonomy_pro_poll_voted'           => __( 'Voted on a poll', 'wb-gamification' ),
+			'jetonomy_pro_reaction_added'       => __( 'Sent a reaction', 'wb-gamification' ),
+			'jetonomy_pro_conversation_created' => __( 'Started a Jetonomy conversation', 'wb-gamification' ),
+			'jetonomy_pro_dm_received'          => __( 'Received a Jetonomy private message', 'wb-gamification' ),
+			'jetonomy_pro_message_sent'         => __( 'Sent a Jetonomy private message', 'wb-gamification' ),
+			'mvs_upload_photo'                  => __( 'Uploaded a photo', 'wb-gamification' ),
+			'mvs_create_album'                  => __( 'Added items to an album', 'wb-gamification' ),
+			'mvs_receive_like'                  => __( 'Received a like on a photo', 'wb-gamification' ),
+			'mvs_receive_comment'               => __( 'Received a comment on a photo', 'wb-gamification' ),
+			'mvs_receive_follow'                => __( 'Gained a new follower', 'wb-gamification' ),
+			'mvs_receive_favorite'              => __( 'Had a photo bookmarked', 'wb-gamification' ),
+			'mvs_give_comment'                  => __( 'Wrote a meaningful comment', 'wb-gamification' ),
+			'mvs_battle_win'                    => __( 'Won a photo battle', 'wb-gamification' ),
+			'mvs_challenge_participate'         => __( 'Entered a photo challenge', 'wb-gamification' ),
+			'mvs_challenge_winner'              => __( 'Placed in a photo challenge', 'wb-gamification' ),
+			'mvs_tournament_round_win'          => __( 'Won a tournament round', 'wb-gamification' ),
+			'mvs_tournament_win'                => __( 'Won a tournament', 'wb-gamification' ),
+			'mvs_streak_milestone'              => __( 'Hit an upload streak milestone', 'wb-gamification' ),
+			'mvs_bookmark_photo'                => __( 'Bookmarked a photo', 'wb-gamification' ),
+			'mvs_give_follow'                   => __( 'Followed another member', 'wb-gamification' ),
+			'learnomy_lesson_completed'         => __( 'Completed a lesson', 'wb-gamification' ),
+			'learnomy_quiz_passed'              => __( 'Passed a quiz', 'wb-gamification' ),
+			'learnomy_course_completed'         => __( 'Completed a course', 'wb-gamification' ),
+			'learnomy_student_enrolled'         => __( 'Enrolled in a course', 'wb-gamification' ),
+			'learnomy_certificate_issued'       => __( 'Earned a certificate', 'wb-gamification' ),
+			'learnomy_review_submitted'         => __( 'Reviewed a course', 'wb-gamification' ),
+			'learnomy_instructor_application'   => __( 'Applied to teach', 'wb-gamification' ),
+			'learnomy_pro_path_completed'       => __( 'Completed a learning path', 'wb-gamification' ),
+			'learnomy_pro_path_enrolled'        => __( 'Enrolled in a learning path', 'wb-gamification' ),
+			'learnomy_pro_assignment_submitted' => __( 'Submitted an assignment', 'wb-gamification' ),
+			'learnomy_pro_cohort_joined'        => __( 'Joined a cohort', 'wb-gamification' ),
+			'learnomy_pro_gift_redeemed'        => __( 'Redeemed a course gift', 'wb-gamification' ),
+			'ld_course_completed'               => __( 'Completed a LearnDash course', 'wb-gamification' ),
+			'ld_lesson_completed'               => __( 'Completed a LearnDash lesson', 'wb-gamification' ),
+			'ld_topic_completed'                => __( 'Completed a LearnDash topic', 'wb-gamification' ),
+			'ld_quiz_passed'                    => __( 'Passed a LearnDash quiz', 'wb-gamification' ),
+			'ld_assignment_approved'            => __( 'Had an assignment approved', 'wb-gamification' ),
+			'ld_course_enrolled'                => __( 'Enrolled in a LearnDash course', 'wb-gamification' ),
+			'ld_assignment_uploaded'            => __( 'Submitted a LearnDash assignment', 'wb-gamification' ),
+			'ld_group_completed'                => __( 'Completed a LearnDash group', 'wb-gamification' ),
+			'tutor_course_completed'            => __( 'Completed a Tutor LMS course', 'wb-gamification' ),
+			'tutor_lesson_completed'            => __( 'Completed a Tutor LMS lesson', 'wb-gamification' ),
+			'tutor_quiz_passed'                 => __( 'Passed a Tutor LMS quiz', 'wb-gamification' ),
+			'tutor_course_enrolled'             => __( 'Enrolled in a Tutor LMS course', 'wb-gamification' ),
+			'tutor_review_posted'               => __( 'Reviewed a Tutor LMS course', 'wb-gamification' ),
+			'tutor_question_asked'              => __( 'Asked a question in a Tutor LMS course', 'wb-gamification' ),
+			'llms_course_completed'             => __( 'Completed a LifterLMS course', 'wb-gamification' ),
+			'llms_lesson_completed'             => __( 'Completed a LifterLMS lesson', 'wb-gamification' ),
+			'llms_quiz_passed'                  => __( 'Passed a LifterLMS quiz', 'wb-gamification' ),
+			'llms_course_enrolled'              => __( 'Enrolled in a LifterLMS course', 'wb-gamification' ),
+			'llms_membership_joined'            => __( 'Joined a LifterLMS membership', 'wb-gamification' ),
+			'llms_achievement_earned'           => __( 'Earned a LifterLMS achievement', 'wb-gamification' ),
+			'llms_certificate_earned'           => __( 'Earned a LifterLMS certificate', 'wb-gamification' ),
+			'evnm_rsvp_going'                   => __( 'Reserved a place at an event', 'wb-gamification' ),
+			'evnm_event_created'                => __( 'Submitted an event', 'wb-gamification' ),
+			'evnm_ticket_purchased'             => __( 'Completed a ticket order', 'wb-gamification' ),
+			'evnm_ticket_purchased_gateway'     => __( 'Paid for a ticket order after checkout', 'wb-gamification' ),
+			'evnm_event_attended'               => __( 'Attended an event', 'wb-gamification' ),
+			'evnm_follow'                       => __( 'Followed an event or organizer', 'wb-gamification' ),
+			'tec_rsvp_registered'               => __( 'Replied to an event', 'wb-gamification' ),
+			'tec_ticket_purchased'              => __( 'Purchased an event ticket', 'wb-gamification' ),
+			'tec_event_checked_in'              => __( 'Checked in to an event', 'wb-gamification' ),
+			'listora_listing_submitted'         => __( 'Submitted a listing', 'wb-gamification' ),
+			'listora_listing_published'         => __( 'Had a listing approved', 'wb-gamification' ),
+			'listora_review_written'            => __( 'Wrote a review', 'wb-gamification' ),
+			'listora_claim_approved'            => __( 'Claimed a listing', 'wb-gamification' ),
+			'listora_listing_renewed'           => __( 'Renewed a listing', 'wb-gamification' ),
+			'listora_favorite_added'            => __( 'Saved a listing', 'wb-gamification' ),
+			'listora_need_submitted'            => __( 'Posted a need', 'wb-gamification' ),
+			'listora_need_published'            => __( 'Had a need approved', 'wb-gamification' ),
+			'listora_need_response'             => __( 'Responded to a need', 'wb-gamification' ),
+			'wcb_job_posted'                    => __( 'Posted a job', 'wb-gamification' ),
+			'wcb_job_approved'                  => __( 'Had a job approved', 'wb-gamification' ),
+			'wcb_application_submitted'         => __( 'Applied to a job', 'wb-gamification' ),
+			'wcb_candidate_hired'               => __( 'Got hired', 'wb-gamification' ),
+			'wcb_candidate_registered'          => __( 'Joined as a candidate', 'wb-gamification' ),
+			'wcb_employer_registered'           => __( 'Joined as an employer', 'wb-gamification' ),
+			'wcbp_resume_published'             => __( 'Published your resume', 'wb-gamification' ),
+			'wc_order_completed'                => __( 'Paid for an order', 'wb-gamification' ),
+			'wc_first_purchase'                 => __( 'Made your first purchase', 'wb-gamification' ),
+			'wc_product_reviewed'               => __( 'Left a product review', 'wb-gamification' ),
+			'wc_wishlist_add'                   => __( 'Added a product to wishlist (YITH)', 'wb-gamification' ),
+			'wc_add_to_cart'                    => __( 'Added a product to cart', 'wb-gamification' ),
+			'wpss_order_completed'              => __( 'Completed a service order', 'wb-gamification' ),
+			'wpss_review_created'               => __( 'Reviewed a service', 'wb-gamification' ),
+			'give_donation_completed'           => __( 'Completed a donation', 'wb-gamification' ),
+			'give_first_donation'               => __( 'Made your first donation', 'wb-gamification' ),
+			'give_recurring_donation'           => __( 'Made a recurring donation payment', 'wb-gamification' ),
+			'mp_membership_activated'           => __( 'Activated a MemberPress membership', 'wb-gamification' ),
+			'mp_membership_renewed'             => __( 'Renewed a MemberPress membership', 'wb-gamification' ),
+			'mp_first_membership'               => __( 'Joined as a member for the first time', 'wb-gamification' ),
+		);
 	}
 
 	/**

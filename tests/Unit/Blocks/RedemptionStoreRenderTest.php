@@ -88,6 +88,7 @@ class RedemptionStoreRenderTest extends TestCase {
 
 		// Bridge classes the render template touches.
 		Functions\when( 'get_current_user_id' )->justReturn( 7 );
+		Functions\when( 'get_option' )->alias( static fn ( $name, $fallback = false ) => $fallback );
 		Functions\when( 'wp_cache_get' )->justReturn( false );
 		Functions\when( 'wp_cache_set' )->justReturn( true );
 
@@ -176,6 +177,25 @@ class RedemptionStoreRenderTest extends TestCase {
 	}
 
 	/**
+	 * The redeemed message names email only when this member gets that email.
+	 *
+	 * @return void
+	 */
+	public function test_redeemed_message_mentions_email_only_when_it_is_sent(): void {
+		$enabled = false;
+		Functions\when( 'apply_filters' )->alias(
+			static function ( $hook, $value ) use ( &$enabled ) {
+				return 'wb_gam_email_enabled' === $hook ? $enabled : $value;
+			}
+		);
+
+		$this->assertStringContainsString( 'data-i18n-pending="Redeemed! The site team will arrange your reward."', $this->render( array( 'uniqueId' => 'mail01' ) ) );
+
+		$enabled = true;
+		$this->assertStringContainsString( 'data-i18n-pending="Redeemed! Check your email', $this->render( array( 'uniqueId' => 'mail02' ) ) );
+	}
+
+	/**
 	 * The confirmation is a REAL dialog, not a div wearing a dialog's clothes.
 	 *
 	 * It used to be `role="dialog" aria-modal="false"` on a hidden <div>: it told a screen reader it
@@ -218,6 +238,47 @@ class RedemptionStoreRenderTest extends TestCase {
 		$this->assertArrayHasKey( 'pilot04', $styles );
 		$this->assertStringContainsString( '.wb-gam-block-pilot04', $styles['pilot04'] );
 		$this->assertStringContainsString( 'padding: 32px 24px 32px 24px;', $styles['pilot04'] );
+	}
+
+	/**
+	 * A reward is compared with, and the header shows, the balance in the reward's own currency.
+	 *
+	 * @return void
+	 */
+	public function test_each_reward_uses_the_balance_of_its_own_currency(): void {
+		global $wpdb;
+		$wpdb = new class {
+			public string $prefix = 'wp_';
+			public function get_results( string $sql, $output_type = null ): array {
+				if ( str_contains( $sql, 'wb_gam_point_types' ) ) {
+					return array(
+						array( 'slug' => 'points', 'label' => 'Points', 'is_default' => 1, 'position' => 0 ),
+						array( 'slug' => 'coins', 'label' => 'Coins', 'is_default' => 0, 'position' => 1 ),
+					);
+				}
+				$item = array( 'description' => '', 'reward_type' => 'custom', 'reward_config' => '{}', 'stock' => null, 'is_active' => 1 );
+				return array(
+					array( 'id' => 1, 'title' => 'For coins', 'points_cost' => 500, 'point_type' => 'coins' ) + $item,
+					array( 'id' => 2, 'title' => 'For points', 'points_cost' => 50, 'point_type' => 'points' ) + $item,
+				);
+			}
+			public function get_var( string $sql ): int {
+				return str_contains( $sql, 'coins' ) ? 1200 : 45;
+			}
+			public function prepare( string $sql, ...$args ): string {
+				return $sql . ' ' . implode( ' ', $args );
+			}
+		};
+		$this->resetPointTypeCache();
+
+		$output = $this->render( array( 'uniqueId' => 'types01' ) );
+
+		$this->assertStringContainsString( 'aria-label="Redeem For coins for 500 Coins"', $output );
+		$this->assertStringNotContainsString( 'aria-label="Redeem For points', $output );
+		$this->assertSame( 1, substr_count( $output, 'Need ' ) );
+		// In the header and in the question before redeeming.
+		$this->assertSame( 2, substr_count( $output, 'data-wb-gam-balance="coins" data-amount="1200"' ) );
+		$this->assertStringContainsString( 'data-wb-gam-balance="points" data-amount="45"', $output );
 	}
 
 	public function test_logged_out_visitor_sees_login_cta_not_redeem_button(): void {

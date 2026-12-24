@@ -211,7 +211,7 @@ BlockHooks::before( 'points-history', $wb_gam_attrs );
 						$wb_gam_pos_neg      = $wb_gam_pts >= 0 ? 'positive' : 'negative';
 						$wb_gam_row_type     = (string) ( $wb_gam_row['point_type'] ?? '' );
 						$wb_gam_row_action   = (string) ( $wb_gam_row['action_id'] ?? '' );
-						$wb_gam_action_label = Registry::label_for( $wb_gam_row_action );
+						$wb_gam_action_label = Registry::label_for( $wb_gam_row_action, true );
 						$wb_gam_message      = (string) ( $wb_gam_row['message'] ?? '' );
 						$wb_gam_time_label   = human_time_diff( (int) $wb_gam_row['_ts'], time() );
 						?>

@@ -156,6 +156,7 @@ Since 1.6.4 a badge is private until the member shares it, so links published be
 * Improve  - The Members screen can be opened with a search, by adding s= to its address.
 * Improve  - Abilities are for administrators only.
 * Improve  - Every input an AI tool can fill in says what it means.
+* Improve  - Points history, toasts and the year recap say what the member did ("Published a blog post"), and the earning guide keeps saying what to do.
 * Fix      - AI tools could not read past the first 100 submissions.
 * Fix      - A mistyped role or permission sent to the staff permissions API is refused and changes nothing; it used to take the role's other permissions away.
 * Fix      - Challenges and point multipliers for an unknown action, or that end before they start, are refused instead of saved.
@@ -173,6 +174,8 @@ Since 1.6.4 a badge is private until the member shares it, so links published be
 * Fix      - Updating the plugin on a busy site no longer writes "Duplicate key name" errors to the debug log.
 * Fix      - A challenge without dates shows no dates on the Challenges screen, and editing it no longer fills in today and a week from now.
 * Fix      - Refunding a reward gives back exactly the points that were paid, to the balance they came from, even while a points multiplier runs or after the reward was changed or deleted.
+* Fix      - The Redemption Store compares each reward with the balance in its own currency, shows a balance for every currency its rewards use, and keeps it right after a second redeem.
+* Fix      - The points pop-up keeps currencies apart: "+1,000 Coins, +30 Points", not one sum.
 * Fix      - Two refunds of the same reward at the same moment pay the points back once.
 * Fix      - Points an administrator gives by hand, or with the WP-CLI command, and points from an import are no longer raised by a multiplier.
 * Fix      - Running the same import again no longer adds the points a second time, and imported points keep their point type.
@@ -182,7 +185,9 @@ Since 1.6.4 a badge is private until the member shares it, so links published be
 * Fix      - A new signing secret sent for an existing webhook is saved, and one that is too short is refused.
 * Fix      - Resetting progress also removes the demo challenges.
 * Fix      - Kudos moderation shows who sent a kudos in another member's name.
+* Fix      - After redeeming a reward without a code, the message mentions email only when the redemption email is on. Otherwise it says the site team will arrange the reward.
 * Security - On a multisite network, a site admin can leave only members of that site out of leaderboards.
+* Dev      - A manifest can name its finished action with `done_label`; `wb_gam_get_action_label( $id, true )` returns it.
 
 = 1.7.2 - December 2026 =
 

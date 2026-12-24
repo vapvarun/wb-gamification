@@ -168,25 +168,25 @@ store( NS, {
 				} else {
 					ctx.successMessage =
 						root?.dataset?.i18nPending ||
-						'Redeemed! Check your email or your account for next steps.';
+						'Redeemed! The site team will arrange your reward.';
 				}
 
-				ctx.balance = Math.max( 0, Number( ctx.balance ) - Number( ctx.cost ) );
 				ctx.redeemed = true;
 
-				const balanceText = root?.querySelector?.( '[data-wb-gam-balance-text]' );
-				if ( balanceText ) {
-					balanceText.textContent = formatNumber( ctx.balance );
-					const unit = root?.querySelector?.( '[data-wb-gam-balance-unit]' );
-					if ( unit ) {
-						unit.textContent = 1 === ctx.balance ? unit.dataset.one : unit.dataset.many;
-					}
-				}
+				// The balance in this reward's currency, in the header and in every question. It is kept on the
+				// element so a second redeem counts on from the first.
+				root?.querySelectorAll?.( `[data-wb-gam-balance="${ ctx.pointType }"]` ).forEach( ( balance ) => {
+					const left = Math.max( 0, Number( balance.dataset.amount ) - Number( ctx.cost ) );
+					balance.dataset.amount = String( left );
+					balance.querySelector( '[data-wb-gam-balance-text]' ).textContent = formatNumber( left );
+					const unit = balance.querySelector( '[data-wb-gam-balance-unit]' );
+					unit.textContent = 1 === left ? unit.dataset.one : unit.dataset.many;
+				} );
 
 				// Force an immediate broker tick so the redemption-confirmed
 				// toast + any badge/level side-effects show up in <1s
 				// instead of waiting for the next heartbeat. We've already
-				// optimistically debited ctx.balance above; the broker tick
+				// lowered the shown balance above; the broker tick
 				// also reconciles in case the server-side debit diverged
 				// (rare, but the heartbeat user-channel will correct it).
 				if ( window.wbGamRealtime && typeof window.wbGamRealtime.ping === 'function' ) {

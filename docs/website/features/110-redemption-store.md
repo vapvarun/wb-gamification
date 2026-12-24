@@ -23,7 +23,7 @@ The Redemption Store lets members spend their accumulated points on rewards you 
 
 Members browse available rewards on the store page (use the `[wb_gam_store]` shortcode or the REST endpoint `GET /wp-json/wb-gamification/v1/redemption/items`). When they redeem an item, the `RedemptionController` deducts the points cost and creates a transaction record.
 
-For discount reward types, a WooCommerce coupon code is generated automatically and shown to the member. For `custom` rewards, you handle fulfillment manually and mark the redemption as fulfilled in the admin.
+For discount reward types, a WooCommerce coupon code is generated automatically and shown to the member. For `custom` rewards, you handle fulfillment manually and mark the redemption as fulfilled in the admin. The member reads that the site team will arrange the reward. If the redemption email is on for them, the message points to their email instead.
 
 ## Transaction Log
 

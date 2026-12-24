@@ -250,7 +250,7 @@ BlockHooks::before( 'year-recap', $wb_gam_attrs );
 			<ol class="wb-gam-recap__top-actions-list">
 				<?php foreach ( $wb_gam_recap['top_actions'] as $wb_gam_action ) : ?>
 					<li class="wb-gam-recap__top-action">
-						<span class="wb-gam-recap__top-action-id"><?php echo esc_html( wb_gam_get_action_label( (string) ( $wb_gam_action['action_id'] ?? '' ) ) ); ?></span>
+						<span class="wb-gam-recap__top-action-id"><?php echo esc_html( wb_gam_get_action_label( (string) ( $wb_gam_action['action_id'] ?? '' ), true ) ); ?></span>
 						<span class="wb-gam-recap__top-action-count">
 							<?php
 							$wb_gam_count = (int) ( $wb_gam_action['event_count'] ?? 0 );

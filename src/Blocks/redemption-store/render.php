@@ -87,6 +87,30 @@ $wb_gam_balance_pts = $wb_gam_user_id ? (int) PointsEngine::get_total( $wb_gam_u
 // type so a "Coins" reward says "100 Coins" not "100 pts".
 $wb_gam_pt_service = new \WBGam\Services\PointTypeService();
 
+// The member's balance in every currency a reward here is priced in, the block's own first.
+$wb_gam_balances = array();
+if ( $wb_gam_user_id ) {
+	$wb_gam_types = array_column( $wb_gam_items, 'point_type' );
+	if ( '' !== $wb_gam_point_type || ! $wb_gam_types ) {
+		array_unshift( $wb_gam_types, $wb_gam_point_type );
+	}
+	foreach ( array_unique( array_map( array( $wb_gam_pt_service, 'resolve' ), $wb_gam_types ) ) as $wb_gam_type ) {
+		$wb_gam_balances[ $wb_gam_type ] = (int) PointsEngine::get_total( $wb_gam_user_id, $wb_gam_type );
+	}
+}
+
+// A balance as the page shows it, in the header and in every question: view.js lowers each one after a
+// redeem, and the name follows the amount, from the two forms passed on the element.
+$wb_gam_live_balance = static function ( string $type ) use ( $wb_gam_balances, $wb_gam_pt_service ): string {
+	$amount = $wb_gam_balances[ $type ] ?? 0;
+	return '<span data-wb-gam-balance="' . esc_attr( $type ) . '" data-amount="' . esc_attr( (string) $amount ) . '">' . sprintf(
+		/* translators: 1: an amount, e.g. "+10" or "250", 2: the site's name for points, e.g. "Points" or "Karma". */
+		esc_html__( '%1$s %2$s', 'wb-gamification' ),
+		'<span data-wb-gam-balance-text>' . esc_html( number_format_i18n( $amount ) ) . '</span>',
+		'<span data-wb-gam-balance-unit data-one="' . esc_attr( $wb_gam_pt_service->name_for( 1, $type ) ) . '" data-many="' . esc_attr( $wb_gam_pt_service->name_for( 2, $type ) ) . '">' . esc_html( $wb_gam_pt_service->name_for( $amount, $type ) ) . '</span>'
+	) . '</span>';
+};
+
 WB_Gam_Block_CSS::add( $wb_gam_unique, $wb_gam_attrs );
 
 $wb_gam_visibility = WB_Gam_Block_CSS::get_visibility_classes( $wb_gam_attrs );
@@ -154,7 +178,10 @@ $wb_gam_wrapper_attrs = get_block_wrapper_attributes(
 		'data-redemption-endpoint'   => esc_url_raw( rest_url( 'wb-gamification/v1/redemptions' ) ),
 		'data-rest-nonce'            => $wb_gam_user_id ? wp_create_nonce( 'wp_rest' ) : '',
 		'data-i18n-failed'           => __( 'Redemption failed.', 'wb-gamification' ),
-		'data-i18n-pending'          => __( 'Redeemed! Check your email or your account for next steps.', 'wb-gamification' ),
+		// Email is named only when this member will get one.
+		'data-i18n-pending'          => \WBGam\Engine\TransactionalEmailEngine::is_enabled( 'redemption', $wb_gam_user_id )
+			? __( 'Redeemed! Check your email or your account for next steps.', 'wb-gamification' )
+			: __( 'Redeemed! The site team will arrange your reward.', 'wb-gamification' ),
 		'data-i18n-network'          => __( 'Network error. Please try again.', 'wb-gamification' ),
 		'data-i18n-missing-endpoint' => __( 'Redemption endpoint is unavailable.', 'wb-gamification' ),
 		'style'                      => '' !== $wb_gam_inline_overrides ? $wb_gam_inline_overrides : null,
@@ -188,18 +215,17 @@ BlockHooks::before(
 	<div class="wb-gam-redemption__header">
 		<h3 class="wb-gam-redemption__title"><?php esc_html_e( 'Redemption Store', 'wb-gamification' ); ?></h3>
 		<?php if ( $wb_gam_balance && $wb_gam_user_id ) : ?>
-			<span class="wb-gam-redemption__balance" data-wb-gam-balance>
+			<?php foreach ( array_keys( $wb_gam_balances ) as $wb_gam_type ) : ?>
+			<span class="wb-gam-redemption__balance">
 				<?php
-				// The number is live (view.js lowers it after a redeem); the name beside it follows the
-				// amount, from the two forms passed on the element.
 				printf(
-					/* translators: 1: the balance amount, 2: the site's name for points. */
-					esc_html__( 'Balance: %1$s %2$s', 'wb-gamification' ),
-					'<span data-wb-gam-balance-text>' . esc_html( number_format_i18n( $wb_gam_balance_pts ) ) . '</span>',
-					'<span data-wb-gam-balance-unit data-one="' . esc_attr( $wb_gam_pt_service->name_for( 1 ) ) . '" data-many="' . esc_attr( $wb_gam_pt_service->name_for( 2 ) ) . '">' . esc_html( $wb_gam_pt_service->name_for( $wb_gam_balance_pts ) ) . '</span>'
+					/* translators: %s: the member's balance, e.g. "297 Points". */
+					esc_html__( 'Balance: %s', 'wb-gamification' ),
+					$wb_gam_live_balance( (string) $wb_gam_type ) // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped in the closure.
 				);
 				?>
 			</span>
+			<?php endforeach; ?>
 		<?php endif; ?>
 	</div>
 
@@ -218,14 +244,15 @@ BlockHooks::before(
 				// let a sold-out reward keep advertising itself as available.
 				$wb_gam_is_unlimited   = ( null === $wb_gam_stock );
 				$wb_gam_out_of_stock   = ( ! $wb_gam_is_unlimited && (int) $wb_gam_stock <= 0 );
-				$wb_gam_insufficient   = $wb_gam_user_id && $wb_gam_balance_pts < $wb_gam_cost;
-				$wb_gam_missing_points = max( 0, $wb_gam_cost - $wb_gam_balance_pts );
-				$wb_gam_item_type      = (string) ( $wb_gam_item['point_type'] ?? $wb_gam_pt_service->default_slug() );
+				$wb_gam_item_type      = $wb_gam_pt_service->resolve( (string) ( $wb_gam_item['point_type'] ?? '' ) );
+				$wb_gam_item_balance   = $wb_gam_balances[ $wb_gam_item_type ] ?? 0;
+				$wb_gam_insufficient   = $wb_gam_user_id && $wb_gam_item_balance < $wb_gam_cost;
+				$wb_gam_missing_points = max( 0, $wb_gam_cost - $wb_gam_item_balance );
 				$wb_gam_card_context   = wp_json_encode(
 					array(
 						'itemId'         => (int) ( $wb_gam_item['id'] ?? 0 ),
 						'cost'           => $wb_gam_cost,
-						'balance'        => $wb_gam_balance_pts,
+						'pointType'      => $wb_gam_item_type,
 						'confirming'     => false,
 						'loading'        => false,
 						'redeemed'       => false,
@@ -333,14 +360,16 @@ BlockHooks::before(
 									</button>
 								</div>
 								<div class="wb-gam-dialog__body" id="wb-gam-redemption-confirm-body-<?php echo esc_attr( (string) (int) ( $wb_gam_item['id'] ?? 0 ) ); ?>">
+									<p>
 									<?php
 									printf(
 										/* translators: 1: the cost, e.g. "50 Points". 2: the member's balance, e.g. "297 Points". */
 										esc_html__( '%1$s will be deducted. You have %2$s.', 'wb-gamification' ),
 										esc_html( $wb_gam_pt_service->format( $wb_gam_cost, $wb_gam_item_type ) ),
-										esc_html( $wb_gam_pt_service->format( $wb_gam_balance_pts, $wb_gam_item_type ) )
+										$wb_gam_live_balance( $wb_gam_item_type ) // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped in the closure.
 									);
 									?>
+									</p>
 								</div>
 								<div class="wb-gam-dialog__footer">
 									<button type="button"

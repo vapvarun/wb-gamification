@@ -98,4 +98,31 @@ class ActionLabelTest extends TestCase {
 		$this->assertSame( 'Post an activity update', Registry::label_for( 'bp_activity_update' ) );
 		$this->assertSame( 'Create a post', Registry::label_for( 'bn_post_created' ) );
 	}
+
+	/**
+	 * History says what happened, the earning guide says what to do.
+	 */
+	#[Test]
+	public function history_reads_in_the_past_tense(): void {
+		$this->assertSame( 'Created a post', Registry::label_for( 'bn_post_created', true ) );
+		$this->assertSame( 'Followed another member (content removed)', Registry::label_for( 'mvs_give_follow_removed', true ) );
+		$this->assertSame( 'Daily login bonus', Registry::label_for( 'login_bonus', true ), 'Ids already named as events keep their label.' );
+		$this->assertSame( 'Replied in the forum', Registry::label_for( 'jetonomy_reply_created', true ) );
+	}
+
+	/**
+	 * Every bundled action has its past form, so a new manifest entry cannot bring the instruction back into history.
+	 */
+	#[Test]
+	public function every_bundled_action_has_a_past_form(): void {
+		$done    = ( new \ReflectionMethod( Registry::class, 'done_labels' ) )->invoke( null );
+		$root    = dirname( ( new \ReflectionClass( Registry::class ) )->getFileName(), 3 ) . '/integrations';
+		$missing = array();
+		foreach ( new \RecursiveIteratorIterator( new \RecursiveDirectoryIterator( $root, \FilesystemIterator::SKIP_DOTS ) ) as $file ) {
+			if ( preg_match_all( "/'id'\s*=>\s*'([a-z0-9_]+)',\s*'label'/", (string) file_get_contents( (string) $file ), $m ) ) {
+				$missing = array_merge( $missing, array_diff( $m[1], array_keys( $done ) ) );
+			}
+		}
+		$this->assertSame( array( 'give_campaign_goal_reached' ), array_values( $missing ), 'Only an action already named as an event may be left out.' );
+	}
 }

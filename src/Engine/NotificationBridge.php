@@ -699,7 +699,7 @@ final class NotificationBridge {
 				'type'    => 'submission',
 				'outcome' => 'approved',
 				'message' => __( 'Submission approved', 'wb-gamification' ),
-				'detail'  => wb_gam_get_action_label( $action_id ),
+				'detail'  => wb_gam_get_action_label( $action_id, true ),
 				'icon'    => 'icon-check',
 			)
 		);
@@ -726,8 +726,8 @@ final class NotificationBridge {
 				'message' => __( 'Submission not approved', 'wb-gamification' ),
 				'detail'  => '' !== trim( $notes )
 					/* translators: 1: a label (an action, or a short date), 2: its detail (a moderator's reason, or an amount with the site's name for points). */
-					? sprintf( __( '%1$s: %2$s', 'wb-gamification' ), wb_gam_get_action_label( $action_id ), wp_strip_all_tags( $notes ) )
-					: wb_gam_get_action_label( $action_id ),
+					? sprintf( __( '%1$s: %2$s', 'wb-gamification' ), wb_gam_get_action_label( $action_id, true ), wp_strip_all_tags( $notes ) )
+					: wb_gam_get_action_label( $action_id, true ),
 				'icon'    => 'icon-info',
 			)
 		);
@@ -1641,7 +1641,7 @@ final class NotificationBridge {
 	private static function action_label( string $action_id ): string {
 		// The one resolver every surface uses; a toast must never be empty, so fall back to a
 		// generic line that still says points were awarded.
-		$label = \WBGam\Engine\Registry::label_for( $action_id );
+		$label = \WBGam\Engine\Registry::label_for( $action_id, true );
 		return '' !== $label ? $label : __( 'Points awarded', 'wb-gamification' );
 	}
 }
