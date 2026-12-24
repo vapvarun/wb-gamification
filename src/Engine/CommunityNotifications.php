@@ -372,7 +372,7 @@ final class CommunityNotifications {
 			sprintf(
 				/* translators: %s: action label. */
 				__( 'Your submission was approved: %s.', 'wb-gamification' ),
-				wb_gam_get_action_label( $action_id )
+				wb_gam_get_action_label( $action_id, true )
 			),
 			self::notification_url( $user_id ),
 			'submission_' . $id
@@ -397,7 +397,7 @@ final class CommunityNotifications {
 			sprintf(
 				/* translators: %s: action label. */
 				__( 'Your submission was not approved: %s.', 'wb-gamification' ),
-				wb_gam_get_action_label( $action_id )
+				wb_gam_get_action_label( $action_id, true )
 			),
 			self::notification_url( $user_id ),
 			'submission_' . $id

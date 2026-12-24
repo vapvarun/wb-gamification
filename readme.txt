@@ -147,6 +147,11 @@ Since 1.6.4 a badge is private until the member shares it, so links published be
 
 == Changelog ==
 
+= 1.7.4 - January 2027 =
+
+* Improve  - Points history, toasts and the year recap say what the member did ("Published a blog post"), and the earning guide keeps saying what to do.
+* Dev      - A manifest can name its finished action with `done_label`; `wb_gam_get_action_label( $id, true )` returns it.
+
 = 1.7.3 - December 2026 =
 
 * New      - AI assistants can set up, configure and fill the plugin with demo content for an administrator, through WordPress abilities.
