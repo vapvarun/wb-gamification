@@ -96,7 +96,7 @@
 			return;
 		}
 		if ( ! sum || ! sum.handle || sum.handle.gone ) {
-			sum = { handle: null, total: 0, shown: 0, unitMany: '', unitOne: '', locale: '', firstMessage: '', pointItems: 0, labels: [], counts: {}, badges: [], challenges: [], kudos: [], streaks: [], singles: [], welcome: null, image: '', url: '', urlLabel: '' };
+			sum = { handle: null, total: 0, shown: 0, unitMany: '', unitOne: '', otherUnits: {}, locale: '', firstMessage: '', pointItems: 0, labels: [], counts: {}, badges: [], challenges: [], kudos: [], streaks: [], singles: [], welcome: null, image: '', url: '', urlLabel: '' };
 		}
 		items.forEach( add );
 		var opts = summarise();
@@ -134,9 +134,16 @@
 					var m = ( t.message || '' ).match( /\+(\d+)/ );
 					n = m ? parseInt( m[ 1 ], 10 ) : 0;
 				}
-				sum.total += n;
+				var unit = t.unit_many || toastI18n( 'points', 'points' );
 				sum.pointItems++;
-				sum.unitMany     = sum.unitMany || t.unit_many || toastI18n( 'points', 'points' );
+				sum.unitMany     = sum.unitMany || unit;
+				if ( unit === sum.unitMany ) {
+					sum.total += n;
+				} else {
+					// Another currency: never added to the first one, it gets its own amount in the title.
+					sum.otherUnits[ unit ] = sum.otherUnits[ unit ] || { n: 0, one: t.unit_one || unit };
+					sum.otherUnits[ unit ].n += n;
+				}
 				sum.unitOne      = sum.unitOne || t.unit_one || '';
 				sum.locale       = sum.locale || t.locale || '';
 				sum.firstMessage = sum.firstMessage || t.message || '';
@@ -190,6 +197,10 @@
 					count.unitMany = sum.unitMany;
 				}
 			}
+			Object.keys( sum.otherUnits ).forEach( function ( many ) {
+				var other = sum.otherUnits[ many ];
+				title += ', +' + other.n.toLocaleString( sum.locale || document.documentElement.lang || undefined ) + ' ' + ( 1 === other.n ? other.one : many );
+			} );
 			// The welcome greeting is the body line (at 360px it did not fit beside the points), so
 			// the title keeps its badges and other extras, as any summary does (Basecamp 10572469088).
 			if ( 1 === extras.length ) {

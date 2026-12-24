@@ -276,7 +276,8 @@ class RedemptionStoreRenderTest extends TestCase {
 		$this->assertStringContainsString( 'aria-label="Redeem For coins for 500 Coins"', $output );
 		$this->assertStringNotContainsString( 'aria-label="Redeem For points', $output );
 		$this->assertSame( 1, substr_count( $output, 'Need ' ) );
-		$this->assertStringContainsString( 'data-wb-gam-balance="coins" data-amount="1200"', $output );
+		// In the header and in the question before redeeming.
+		$this->assertSame( 2, substr_count( $output, 'data-wb-gam-balance="coins" data-amount="1200"' ) );
 		$this->assertStringContainsString( 'data-wb-gam-balance="points" data-amount="45"', $output );
 	}
 

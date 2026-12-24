@@ -70,6 +70,15 @@ test( 'repeats of one action add up', () => {
 	assert.deepStrictEqual( JSON.parse( JSON.stringify( p.drawn[ 0 ].o.count ) ), { from: 0, to: 6 } );
 } );
 
+test( 'two currencies are never added together', () => {
+	const p = page();
+	const coins = ( n ) => ( { _id: ++id, type: 'points', points: n, message: '+' + n + ' Coins', unit_many: 'Coins', unit_one: 'Coin' } );
+	p.send( [ coins( 1000 ), { ...pts( 30, 'Leave a comment' ), locale: 'en-US' }, pts( 5, 'Leave a comment' ) ] );
+	p.tick( 1500 );
+	assert.strictEqual( p.drawn[ 0 ].o.title, '+{count} Coins, +35 Points' );
+	assert.strictEqual( p.drawn[ 0 ].o.count.to, 1000 );
+} );
+
 test( 'a later award updates the summary on screen and counts on from its total', () => {
 	const p = page();
 	p.send( [ pts( 5, 'Leave a comment' ) ] );

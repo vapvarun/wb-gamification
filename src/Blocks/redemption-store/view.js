@@ -173,15 +173,15 @@ store( NS, {
 
 				ctx.redeemed = true;
 
-				// The balance in this reward's currency, kept on the element so a second redeem counts on from the first.
-				const balance = root?.querySelector?.( `[data-wb-gam-balance="${ ctx.pointType }"]` );
-				if ( balance ) {
+				// The balance in this reward's currency, in the header and in every question. It is kept on the
+				// element so a second redeem counts on from the first.
+				root?.querySelectorAll?.( `[data-wb-gam-balance="${ ctx.pointType }"]` ).forEach( ( balance ) => {
 					const left = Math.max( 0, Number( balance.dataset.amount ) - Number( ctx.cost ) );
 					balance.dataset.amount = String( left );
 					balance.querySelector( '[data-wb-gam-balance-text]' ).textContent = formatNumber( left );
 					const unit = balance.querySelector( '[data-wb-gam-balance-unit]' );
 					unit.textContent = 1 === left ? unit.dataset.one : unit.dataset.many;
-				}
+				} );
 
 				// Force an immediate broker tick so the redemption-confirmed
 				// toast + any badge/level side-effects show up in <1s

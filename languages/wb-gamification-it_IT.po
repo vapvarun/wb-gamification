@@ -4,7 +4,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: WB Gamification 1.7.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/wb-gamification\n"
-"POT-Creation-Date: 2026-12-24T19:08:14+00:00\n"
+"POT-Creation-Date: 2026-12-24T19:12:27+00:00\n"
 "PO-Revision-Date: 2026-11-18T07:34:55+00:00\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: none\n"
@@ -2098,7 +2098,7 @@ msgstr "Copia"
 
 #: src/Admin/ApiKeysPage.php:177 src/Admin/SettingsPage.php:1467
 #: src/Admin/WebhooksAdminPage.php:189
-#: src/Blocks/redemption-store/render.php:393
+#: src/Blocks/redemption-store/render.php:402
 #: src/Engine/NotificationBridge.php:1459 assets/js/toast-core.js:604
 msgid "Dismiss"
 msgstr "Chiudi"
@@ -2772,7 +2772,7 @@ msgstr "Aggiorna sfida"
 #: src/Admin/KudosModerationPage.php:140 src/Admin/MultipliersPage.php:199
 #: src/Admin/RedemptionStorePage.php:393 src/Admin/SettingsPage.php:75
 #: src/Admin/StreaksPage.php:116 src/Blocks/hub/render.php:676
-#: src/Blocks/redemption-store/render.php:368
+#: src/Blocks/redemption-store/render.php:377
 msgid "Cancel"
 msgstr "Annulla"
 
@@ -4800,7 +4800,7 @@ msgid "Confirm"
 msgstr "Conferma"
 
 #: src/Admin/SettingsPage.php:76 src/Admin/StreaksPage.php:122
-#: src/Blocks/hub/render.php:629 src/Blocks/redemption-store/render.php:349
+#: src/Blocks/hub/render.php:629 src/Blocks/redemption-store/render.php:358
 msgid "Close"
 msgstr "Chiudi"
 
@@ -4812,7 +4812,7 @@ msgstr "Sei sicuro?"
 msgid "Request timed out. Please try again."
 msgstr "Richiesta scaduta. Riprova."
 
-#: src/Admin/SettingsPage.php:80 src/Blocks/redemption-store/render.php:173
+#: src/Admin/SettingsPage.php:80 src/Blocks/redemption-store/render.php:185
 #: src/Engine/ShortcodeHandler.php:442
 msgid "Network error. Please try again."
 msgstr "Errore di rete. Riprova."
@@ -8920,7 +8920,7 @@ msgstr ""
 "alla community."
 
 #: src/Blocks/redemption-store/render.php:60
-#: src/Blocks/redemption-store/render.php:375
+#: src/Blocks/redemption-store/render.php:384
 msgid "Redeem"
 msgstr "Riscatta"
 
@@ -8928,78 +8928,85 @@ msgstr "Riscatta"
 msgid "No rewards available yet. Check back soon!"
 msgstr "Nessuna ricompensa disponibile per ora. Torna a controllare presto!"
 
-#: src/Blocks/redemption-store/render.php:168
+#. translators: 1: an amount, e.g. "+10" or "250", 2: the site's name for points, e.g. "Points" or "Karma".
+#: src/Blocks/redemption-store/render.php:108
+#: src/Services/PointTypeService.php:162
+#, php-format
+msgid "%1$s %2$s"
+msgstr "%1$s %2$s"
+
+#: src/Blocks/redemption-store/render.php:180
 msgid "Redemption failed."
 msgstr "Riscatto non riuscito."
 
-#: src/Blocks/redemption-store/render.php:171
+#: src/Blocks/redemption-store/render.php:183
 msgid "Redeemed! Check your email or your account for next steps."
 msgstr ""
 "Riscattato! Controlla la tua email o il tuo account per i prossimi passi."
 
-#: src/Blocks/redemption-store/render.php:172
+#: src/Blocks/redemption-store/render.php:184
 msgid "Redeemed! The site team will arrange your reward."
 msgstr ""
 
-#: src/Blocks/redemption-store/render.php:174
+#: src/Blocks/redemption-store/render.php:186
 msgid "Redemption endpoint is unavailable."
 msgstr "Il riscatto non è disponibile."
 
-#: src/Blocks/redemption-store/render.php:204
+#: src/Blocks/redemption-store/render.php:216
 #: src/Blocks/redemption-store/edit.js:317
 msgid "Redemption Store"
 msgstr "Negozio di riscatto"
 
-#. translators: 1: the balance amount, 2: the site's name for points.
-#: src/Blocks/redemption-store/render.php:213
+#. translators: %s: the member's balance, e.g. "297 Points".
+#: src/Blocks/redemption-store/render.php:223
 #, php-format
-msgid "Balance: %1$s %2$s"
-msgstr "Saldo: %1$s %2$s"
+msgid "Balance: %s"
+msgstr "Saldo: %s"
 
-#: src/Blocks/redemption-store/render.php:275
-#: src/Blocks/redemption-store/render.php:292
+#: src/Blocks/redemption-store/render.php:284
+#: src/Blocks/redemption-store/render.php:301
 msgid "Out of stock"
 msgstr "Esaurito"
 
 #. translators: %d: remaining stock
-#: src/Blocks/redemption-store/render.php:278
+#: src/Blocks/redemption-store/render.php:287
 #, php-format
 msgid "%d left"
 msgstr "%d rimasti"
 
-#: src/Blocks/redemption-store/render.php:288
+#: src/Blocks/redemption-store/render.php:297
 msgid "Log in to redeem"
 msgstr "Accedi per riscattare"
 
 #. translators: %s: the amount still needed, e.g. "5 Points".
-#: src/Blocks/redemption-store/render.php:299
+#: src/Blocks/redemption-store/render.php:308
 #, php-format
 msgid "Need %s more"
 msgstr "Mancano %s"
 
 #. translators: 1: reward name, 2: its cost, e.g. "50 Points".
-#: src/Blocks/redemption-store/render.php:313
+#: src/Blocks/redemption-store/render.php:322
 #, php-format
 msgid "Redeem %1$s for %2$s"
 msgstr "Riscatta %1$s per %2$s"
 
-#: src/Blocks/redemption-store/render.php:316
+#: src/Blocks/redemption-store/render.php:325
 msgid "Redeemed"
 msgstr "Riscattato"
 
 #. translators: %s: the reward name.
-#: src/Blocks/redemption-store/render.php:344
+#: src/Blocks/redemption-store/render.php:353
 #, php-format
 msgid "Redeem %s?"
 msgstr "Riscattare %s?"
 
 #. translators: 1: the cost, e.g. "50 Points". 2: the member's balance, e.g. "297 Points".
-#: src/Blocks/redemption-store/render.php:357
+#: src/Blocks/redemption-store/render.php:366
 #, php-format
 msgid "%1$s will be deducted. You have %2$s."
 msgstr "Ti scaleremo %1$s. Hai %2$s."
 
-#: src/Blocks/redemption-store/render.php:405
+#: src/Blocks/redemption-store/render.php:414
 msgid "Redeemed! Your code:"
 msgstr "Riscattato! Il tuo codice:"
 
@@ -11920,12 +11927,6 @@ msgid_plural "points"
 msgstr[0] "punto"
 msgstr[1] "punti"
 
-#. translators: 1: an amount, e.g. "+10" or "250", 2: the site's name for points, e.g. "Points" or "Karma".
-#: src/Services/PointTypeService.php:162
-#, php-format
-msgid "%1$s %2$s"
-msgstr "%1$s %2$s"
-
 #: src/Services/SettingsService.php:53
 msgid "Points history and expiry"
 msgstr ""
@@ -13772,6 +13773,10 @@ msgstr "bilancio"
 msgctxt "block keyword"
 msgid "summary"
 msgstr "riepilogo"
+
+#, php-format
+#~ msgid "Balance: %1$s %2$s"
+#~ msgstr "Saldo: %1$s %2$s"
 
 #~ msgid ""
 #~ "Awarded each time a member creates a post. Daily cap prevents farming."

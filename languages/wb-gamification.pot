@@ -9,7 +9,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-24T19:08:14+00:00\n"
+"POT-Creation-Date: 2026-12-24T19:12:27+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: wb-gamification\n"
@@ -1900,7 +1900,7 @@ msgstr ""
 #: src/Admin/ApiKeysPage.php:177
 #: src/Admin/SettingsPage.php:1467
 #: src/Admin/WebhooksAdminPage.php:189
-#: src/Blocks/redemption-store/render.php:393
+#: src/Blocks/redemption-store/render.php:402
 #: src/Engine/NotificationBridge.php:1459
 #: assets/js/toast-core.js:604
 msgid "Dismiss"
@@ -2530,7 +2530,7 @@ msgstr ""
 #: src/Admin/SettingsPage.php:75
 #: src/Admin/StreaksPage.php:116
 #: src/Blocks/hub/render.php:676
-#: src/Blocks/redemption-store/render.php:368
+#: src/Blocks/redemption-store/render.php:377
 msgid "Cancel"
 msgstr ""
 
@@ -4288,7 +4288,7 @@ msgstr ""
 #: src/Admin/SettingsPage.php:76
 #: src/Admin/StreaksPage.php:122
 #: src/Blocks/hub/render.php:629
-#: src/Blocks/redemption-store/render.php:349
+#: src/Blocks/redemption-store/render.php:358
 msgid "Close"
 msgstr ""
 
@@ -4301,7 +4301,7 @@ msgid "Request timed out. Please try again."
 msgstr ""
 
 #: src/Admin/SettingsPage.php:80
-#: src/Blocks/redemption-store/render.php:173
+#: src/Blocks/redemption-store/render.php:185
 #: src/Engine/ShortcodeHandler.php:442
 msgid "Network error. Please try again."
 msgstr ""
@@ -7778,7 +7778,7 @@ msgid "No %1$s activity yet - earn your first %2$s by participating in the commu
 msgstr ""
 
 #: src/Blocks/redemption-store/render.php:60
-#: src/Blocks/redemption-store/render.php:375
+#: src/Blocks/redemption-store/render.php:384
 msgid "Redeem"
 msgstr ""
 
@@ -7786,77 +7786,84 @@ msgstr ""
 msgid "No rewards available yet. Check back soon!"
 msgstr ""
 
-#: src/Blocks/redemption-store/render.php:168
+#. translators: 1: an amount, e.g. "+10" or "250", 2: the site's name for points, e.g. "Points" or "Karma".
+#: src/Blocks/redemption-store/render.php:108
+#: src/Services/PointTypeService.php:162
+#, php-format
+msgid "%1$s %2$s"
+msgstr ""
+
+#: src/Blocks/redemption-store/render.php:180
 msgid "Redemption failed."
 msgstr ""
 
-#: src/Blocks/redemption-store/render.php:171
+#: src/Blocks/redemption-store/render.php:183
 msgid "Redeemed! Check your email or your account for next steps."
 msgstr ""
 
-#: src/Blocks/redemption-store/render.php:172
+#: src/Blocks/redemption-store/render.php:184
 msgid "Redeemed! The site team will arrange your reward."
 msgstr ""
 
-#: src/Blocks/redemption-store/render.php:174
+#: src/Blocks/redemption-store/render.php:186
 msgid "Redemption endpoint is unavailable."
 msgstr ""
 
-#: src/Blocks/redemption-store/render.php:204
+#: src/Blocks/redemption-store/render.php:216
 #: src/Blocks/redemption-store/edit.js:317
 msgid "Redemption Store"
 msgstr ""
 
-#. translators: 1: the balance amount, 2: the site's name for points.
-#: src/Blocks/redemption-store/render.php:213
+#. translators: %s: the member's balance, e.g. "297 Points".
+#: src/Blocks/redemption-store/render.php:223
 #, php-format
-msgid "Balance: %1$s %2$s"
+msgid "Balance: %s"
 msgstr ""
 
-#: src/Blocks/redemption-store/render.php:275
-#: src/Blocks/redemption-store/render.php:292
+#: src/Blocks/redemption-store/render.php:284
+#: src/Blocks/redemption-store/render.php:301
 msgid "Out of stock"
 msgstr ""
 
 #. translators: %d: remaining stock
-#: src/Blocks/redemption-store/render.php:278
+#: src/Blocks/redemption-store/render.php:287
 #, php-format
 msgid "%d left"
 msgstr ""
 
-#: src/Blocks/redemption-store/render.php:288
+#: src/Blocks/redemption-store/render.php:297
 msgid "Log in to redeem"
 msgstr ""
 
 #. translators: %s: the amount still needed, e.g. "5 Points".
-#: src/Blocks/redemption-store/render.php:299
+#: src/Blocks/redemption-store/render.php:308
 #, php-format
 msgid "Need %s more"
 msgstr ""
 
 #. translators: 1: reward name, 2: its cost, e.g. "50 Points".
-#: src/Blocks/redemption-store/render.php:313
+#: src/Blocks/redemption-store/render.php:322
 #, php-format
 msgid "Redeem %1$s for %2$s"
 msgstr ""
 
-#: src/Blocks/redemption-store/render.php:316
+#: src/Blocks/redemption-store/render.php:325
 msgid "Redeemed"
 msgstr ""
 
 #. translators: %s: the reward name.
-#: src/Blocks/redemption-store/render.php:344
+#: src/Blocks/redemption-store/render.php:353
 #, php-format
 msgid "Redeem %s?"
 msgstr ""
 
 #. translators: 1: the cost, e.g. "50 Points". 2: the member's balance, e.g. "297 Points".
-#: src/Blocks/redemption-store/render.php:357
+#: src/Blocks/redemption-store/render.php:366
 #, php-format
 msgid "%1$s will be deducted. You have %2$s."
 msgstr ""
 
-#: src/Blocks/redemption-store/render.php:405
+#: src/Blocks/redemption-store/render.php:414
 msgid "Redeemed! Your code:"
 msgstr ""
 
@@ -10733,12 +10740,6 @@ msgid "point"
 msgid_plural "points"
 msgstr[0] ""
 msgstr[1] ""
-
-#. translators: 1: an amount, e.g. "+10" or "250", 2: the site's name for points, e.g. "Points" or "Karma".
-#: src/Services/PointTypeService.php:162
-#, php-format
-msgid "%1$s %2$s"
-msgstr ""
 
 #: src/Services/SettingsService.php:53
 msgid "Points history and expiry"
