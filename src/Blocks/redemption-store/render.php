@@ -87,6 +87,18 @@ $wb_gam_balance_pts = $wb_gam_user_id ? (int) PointsEngine::get_total( $wb_gam_u
 // type so a "Coins" reward says "100 Coins" not "100 pts".
 $wb_gam_pt_service = new \WBGam\Services\PointTypeService();
 
+// The member's balance in every currency a reward here is priced in, the block's own first.
+$wb_gam_balances = array();
+if ( $wb_gam_user_id ) {
+	$wb_gam_types = array_column( $wb_gam_items, 'point_type' );
+	if ( '' !== $wb_gam_point_type || ! $wb_gam_types ) {
+		array_unshift( $wb_gam_types, $wb_gam_point_type );
+	}
+	foreach ( array_unique( array_map( array( $wb_gam_pt_service, 'resolve' ), $wb_gam_types ) ) as $wb_gam_type ) {
+		$wb_gam_balances[ $wb_gam_type ] = (int) PointsEngine::get_total( $wb_gam_user_id, $wb_gam_type );
+	}
+}
+
 WB_Gam_Block_CSS::add( $wb_gam_unique, $wb_gam_attrs );
 
 $wb_gam_visibility = WB_Gam_Block_CSS::get_visibility_classes( $wb_gam_attrs );
@@ -191,18 +203,20 @@ BlockHooks::before(
 	<div class="wb-gam-redemption__header">
 		<h3 class="wb-gam-redemption__title"><?php esc_html_e( 'Redemption Store', 'wb-gamification' ); ?></h3>
 		<?php if ( $wb_gam_balance && $wb_gam_user_id ) : ?>
-			<span class="wb-gam-redemption__balance" data-wb-gam-balance>
+			<?php foreach ( $wb_gam_balances as $wb_gam_type => $wb_gam_amount ) : ?>
+			<span class="wb-gam-redemption__balance" data-wb-gam-balance="<?php echo esc_attr( $wb_gam_type ); ?>" data-amount="<?php echo esc_attr( (string) $wb_gam_amount ); ?>">
 				<?php
 				// The number is live (view.js lowers it after a redeem); the name beside it follows the
 				// amount, from the two forms passed on the element.
 				printf(
 					/* translators: 1: the balance amount, 2: the site's name for points. */
 					esc_html__( 'Balance: %1$s %2$s', 'wb-gamification' ),
-					'<span data-wb-gam-balance-text>' . esc_html( number_format_i18n( $wb_gam_balance_pts ) ) . '</span>',
-					'<span data-wb-gam-balance-unit data-one="' . esc_attr( $wb_gam_pt_service->name_for( 1 ) ) . '" data-many="' . esc_attr( $wb_gam_pt_service->name_for( 2 ) ) . '">' . esc_html( $wb_gam_pt_service->name_for( $wb_gam_balance_pts ) ) . '</span>'
+					'<span data-wb-gam-balance-text>' . esc_html( number_format_i18n( $wb_gam_amount ) ) . '</span>',
+					'<span data-wb-gam-balance-unit data-one="' . esc_attr( $wb_gam_pt_service->name_for( 1, $wb_gam_type ) ) . '" data-many="' . esc_attr( $wb_gam_pt_service->name_for( 2, $wb_gam_type ) ) . '">' . esc_html( $wb_gam_pt_service->name_for( $wb_gam_amount, $wb_gam_type ) ) . '</span>'
 				);
 				?>
 			</span>
+			<?php endforeach; ?>
 		<?php endif; ?>
 	</div>
 
@@ -221,14 +235,15 @@ BlockHooks::before(
 				// let a sold-out reward keep advertising itself as available.
 				$wb_gam_is_unlimited   = ( null === $wb_gam_stock );
 				$wb_gam_out_of_stock   = ( ! $wb_gam_is_unlimited && (int) $wb_gam_stock <= 0 );
-				$wb_gam_insufficient   = $wb_gam_user_id && $wb_gam_balance_pts < $wb_gam_cost;
-				$wb_gam_missing_points = max( 0, $wb_gam_cost - $wb_gam_balance_pts );
-				$wb_gam_item_type      = (string) ( $wb_gam_item['point_type'] ?? $wb_gam_pt_service->default_slug() );
+				$wb_gam_item_type      = $wb_gam_pt_service->resolve( (string) ( $wb_gam_item['point_type'] ?? '' ) );
+				$wb_gam_item_balance   = $wb_gam_balances[ $wb_gam_item_type ] ?? 0;
+				$wb_gam_insufficient   = $wb_gam_user_id && $wb_gam_item_balance < $wb_gam_cost;
+				$wb_gam_missing_points = max( 0, $wb_gam_cost - $wb_gam_item_balance );
 				$wb_gam_card_context   = wp_json_encode(
 					array(
 						'itemId'         => (int) ( $wb_gam_item['id'] ?? 0 ),
 						'cost'           => $wb_gam_cost,
-						'balance'        => $wb_gam_balance_pts,
+						'pointType'      => $wb_gam_item_type,
 						'confirming'     => false,
 						'loading'        => false,
 						'redeemed'       => false,

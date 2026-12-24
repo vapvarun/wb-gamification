@@ -240,6 +240,46 @@ class RedemptionStoreRenderTest extends TestCase {
 		$this->assertStringContainsString( 'padding: 32px 24px 32px 24px;', $styles['pilot04'] );
 	}
 
+	/**
+	 * A reward is compared with, and the header shows, the balance in the reward's own currency.
+	 *
+	 * @return void
+	 */
+	public function test_each_reward_uses_the_balance_of_its_own_currency(): void {
+		global $wpdb;
+		$wpdb = new class {
+			public string $prefix = 'wp_';
+			public function get_results( string $sql, $output_type = null ): array {
+				if ( str_contains( $sql, 'wb_gam_point_types' ) ) {
+					return array(
+						array( 'slug' => 'points', 'label' => 'Points', 'is_default' => 1, 'position' => 0 ),
+						array( 'slug' => 'coins', 'label' => 'Coins', 'is_default' => 0, 'position' => 1 ),
+					);
+				}
+				$item = array( 'description' => '', 'reward_type' => 'custom', 'reward_config' => '{}', 'stock' => null, 'is_active' => 1 );
+				return array(
+					array( 'id' => 1, 'title' => 'For coins', 'points_cost' => 500, 'point_type' => 'coins' ) + $item,
+					array( 'id' => 2, 'title' => 'For points', 'points_cost' => 50, 'point_type' => 'points' ) + $item,
+				);
+			}
+			public function get_var( string $sql ): int {
+				return str_contains( $sql, 'coins' ) ? 1200 : 45;
+			}
+			public function prepare( string $sql, ...$args ): string {
+				return $sql . ' ' . implode( ' ', $args );
+			}
+		};
+		$this->resetPointTypeCache();
+
+		$output = $this->render( array( 'uniqueId' => 'types01' ) );
+
+		$this->assertStringContainsString( 'aria-label="Redeem For coins for 500 Coins"', $output );
+		$this->assertStringNotContainsString( 'aria-label="Redeem For points', $output );
+		$this->assertSame( 1, substr_count( $output, 'Need ' ) );
+		$this->assertStringContainsString( 'data-wb-gam-balance="coins" data-amount="1200"', $output );
+		$this->assertStringContainsString( 'data-wb-gam-balance="points" data-amount="45"', $output );
+	}
+
 	public function test_logged_out_visitor_sees_login_cta_not_redeem_button(): void {
 		Functions\when( 'get_current_user_id' )->justReturn( 0 );
 

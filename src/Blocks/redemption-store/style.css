@@ -57,6 +57,7 @@
 
 .wb-gam-redemption__title {
 	margin: 0;
+	margin-inline-end: auto; /* One balance per currency: they stay together at the end. */
 	font-size: var( --wb-gam-font-2xl );
 	font-weight: var( --wb-gam-weight-bold, 700 );
 	line-height: 1.2;
