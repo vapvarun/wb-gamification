@@ -175,6 +175,7 @@ Since 1.6.4 a badge is private until the member shares it, so links published be
 * Fix      - A challenge without dates shows no dates on the Challenges screen, and editing it no longer fills in today and a week from now.
 * Fix      - Refunding a reward gives back exactly the points that were paid, to the balance they came from, even while a points multiplier runs or after the reward was changed or deleted.
 * Fix      - The Redemption Store compares each reward with the balance in its own currency, shows a balance for every currency its rewards use, and keeps it right after a second redeem.
+* Fix      - The points pop-up keeps currencies apart: "+1,000 Coins, +30 Points", not one sum.
 * Fix      - Two refunds of the same reward at the same moment pay the points back once.
 * Fix      - Points an administrator gives by hand, or with the WP-CLI command, and points from an import are no longer raised by a multiplier.
 * Fix      - Running the same import again no longer adds the points a second time, and imported points keep their point type.
