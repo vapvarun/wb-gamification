@@ -37,11 +37,11 @@ class PointsCommand {
 	 * --points=<n>
 	 * : Number of points to award (positive integer).
 	 *
-	 * [--action=<id>]
-	 * : Action ID to record in the ledger. Defaults to 'manual'.
+	 * [--action=<name>]
+	 * : Your own name for the reason. Saved in the note; the award always counts as given by hand.
 	 *
 	 * [--message=<msg>]
-	 * : Optional admin note stored in event metadata.
+	 * : Optional note, shown in the list of points given by hand.
 	 *
 	 * [--type=<slug>]
 	 * : Point-type slug to award against (e.g. 'points', 'coins'). Defaults
@@ -68,8 +68,8 @@ class PointsCommand {
 			\WP_CLI::error( '--points must be a positive integer.' );
 		}
 
-		$action_id = sanitize_key( $assoc_args['action'] ?? 'manual' ) ?: 'manual';
-		$message   = sanitize_text_field( $assoc_args['message'] ?? '' );
+		$reason  = sanitize_key( $assoc_args['action'] ?? '' );
+		$message = sanitize_text_field( $assoc_args['message'] ?? '' );
 
 		$type      = $this->resolve_type( $assoc_args['type'] ?? '' );
 		$type_data = ( new PointTypeService() )->get( $type );
@@ -80,14 +80,13 @@ class PointsCommand {
 		$awarded = Engine::process(
 			new Event(
 				array(
-					'action_id' => $action_id,
+					'action_id' => 'manual', // A real action would bring its own points, cooldown and exclusion.
 					'user_id'   => $user->ID,
 					'metadata'  => array(
 						'points'     => $points,
 						'manual'     => true,
 						'point_type' => $type,
-						'note'       => $message,
-						'_by_hand'   => true, // The number typed is the number given, whatever --action says.
+						'note'       => trim( $reason . ( '' !== $reason && '' !== $message ? ': ' : '' ) . $message ),
 					),
 				)
 			)

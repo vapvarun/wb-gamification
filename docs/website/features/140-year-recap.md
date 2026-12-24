@@ -37,7 +37,7 @@ The block's own "Share Your Year" button (shown only to the member viewing their
 ## Getting a Recap Outside the Block
 
 ```bash
-wp wb-gamification export user --user=42 > export.json
+wp wb-gamification export user 42 > export.json
 ```
 
 `export user` includes the member's full data, not a recap specifically. To read just the recap, call the REST endpoint directly:

@@ -124,8 +124,8 @@ return array(
 
 ```bash
 wp wb-gamification doctor --verbose
-wp wb-gamification points award --user=42 --points=100
-wp wb-gamification member status --user=42
+wp wb-gamification points award 42 --points=100
+wp wb-gamification member status 42
 wp wb-gamification actions list --format=table
 ```
 
