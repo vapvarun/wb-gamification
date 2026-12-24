@@ -86,7 +86,7 @@ For inspiration, look at the engine's own state tables: `wb_gam_streaks`, `wb_ga
 
 ```bash
 # CLI
-wp wb-gamification member status --user=42 | grep challenges
+wp wb-gamification member status 42 | grep challenges
 
 # REST
 curl http://your-site/wp-json/wb-gamification/v1/members/42 | jq '.challenges'

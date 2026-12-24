@@ -92,6 +92,8 @@ When BuddyPress is active:
 
 Admins can see all kudos activity in **Gamification > Overview > Analytics**. The kudos table shows the giver, receiver, message, date, and points awarded for each transaction.
 
+When an administrator sends a kudos in another member's name, the kudos moderation screen shows **Sent by** with the administrator's name under the giver. Members do not see it.
+
 ## Tips
 
 - Add the Kudos Feed block to your community homepage or sidebar to make recognition visible

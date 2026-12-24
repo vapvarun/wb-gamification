@@ -18,6 +18,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) 
 
 ### Fixed
 
+- A refunded reward pays back what was paid, to the balance it came from, and only once. Points given by hand and imported points are not multiplied, and a repeated import adds nothing.
+- `points award` always stores a manual award of the number typed; the `--action` name and the message become its note.
+- Community challenges with an emptied date get the default dates. A badge that would already have expired is refused. A webhook's signing secret can be replaced.
+- A kudos sent in another member's name records who sent it (`KudosEngine::send()` takes an optional fourth argument), shown in Kudos moderation.
 - A challenge without dates shows no dates on the Challenges screen, and editing it no longer fills in today and a week from now.
 - Unknown actions, an end before the start, and unknown roles or permissions are refused with a 400 and change nothing.
 - Editing a multiplier keeps its start, end and condition. A badge given for a past day expires counting from that day.

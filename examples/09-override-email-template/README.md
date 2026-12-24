@@ -94,7 +94,7 @@ add_filter( 'wb_gam_email_from_header', function ( $header, $name, $email ) {
 1. Drop the file into `your-theme/wb-gamification/emails/weekly-recap.php`.
 2. Trigger a weekly email manually:
    ```bash
-   wp wb-gamification doctor send-test-weekly --user=42
+   wp wb-gamification email-test 42 --event=weekly_recap
    # or fire the cron directly:
    wp cron event run wb_gam_weekly_email
    ```
