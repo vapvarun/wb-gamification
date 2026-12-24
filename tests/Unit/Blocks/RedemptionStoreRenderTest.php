@@ -88,6 +88,7 @@ class RedemptionStoreRenderTest extends TestCase {
 
 		// Bridge classes the render template touches.
 		Functions\when( 'get_current_user_id' )->justReturn( 7 );
+		Functions\when( 'get_option' )->alias( static fn ( $name, $fallback = false ) => $fallback );
 		Functions\when( 'wp_cache_get' )->justReturn( false );
 		Functions\when( 'wp_cache_set' )->justReturn( true );
 
@@ -173,6 +174,25 @@ class RedemptionStoreRenderTest extends TestCase {
 		$this->assertStringContainsString( 'data-rest-nonce="nonce-12345"', $output );
 		$this->assertStringContainsString( 'data-i18n-failed=', $output );
 		$this->assertStringContainsString( 'data-i18n-network=', $output );
+	}
+
+	/**
+	 * The redeemed message names email only when this member gets that email.
+	 *
+	 * @return void
+	 */
+	public function test_redeemed_message_mentions_email_only_when_it_is_sent(): void {
+		$enabled = false;
+		Functions\when( 'apply_filters' )->alias(
+			static function ( $hook, $value ) use ( &$enabled ) {
+				return 'wb_gam_email_enabled' === $hook ? $enabled : $value;
+			}
+		);
+
+		$this->assertStringContainsString( 'data-i18n-pending="Redeemed! The site team will arrange your reward."', $this->render( array( 'uniqueId' => 'mail01' ) ) );
+
+		$enabled = true;
+		$this->assertStringContainsString( 'data-i18n-pending="Redeemed! Check your email', $this->render( array( 'uniqueId' => 'mail02' ) ) );
 	}
 
 	/**

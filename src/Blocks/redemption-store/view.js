@@ -168,7 +168,7 @@ store( NS, {
 				} else {
 					ctx.successMessage =
 						root?.dataset?.i18nPending ||
-						'Redeemed! Check your email or your account for next steps.';
+						'Redeemed! The site team will arrange your reward.';
 				}
 
 				ctx.balance = Math.max( 0, Number( ctx.balance ) - Number( ctx.cost ) );

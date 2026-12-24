@@ -183,6 +183,7 @@ Since 1.6.4 a badge is private until the member shares it, so links published be
 * Fix      - A new signing secret sent for an existing webhook is saved, and one that is too short is refused.
 * Fix      - Resetting progress also removes the demo challenges.
 * Fix      - Kudos moderation shows who sent a kudos in another member's name.
+* Fix      - After redeeming a reward without a code, the message mentions email only when the redemption email is on. Otherwise it says the site team will arrange the reward.
 * Security - On a multisite network, a site admin can leave only members of that site out of leaderboards.
 * Dev      - A manifest can name its finished action with `done_label`; `wb_gam_get_action_label( $id, true )` returns it.
 

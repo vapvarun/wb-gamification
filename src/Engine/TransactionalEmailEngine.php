@@ -386,7 +386,7 @@ final class TransactionalEmailEngine {
 	 * @param int    $user_id Recipient user ID. `<= 0` always returns false.
 	 * @return bool
 	 */
-	private static function is_enabled( string $slug, int $user_id ): bool {
+	public static function is_enabled( string $slug, int $user_id ): bool {
 		if ( $user_id <= 0 ) {
 			return false;
 		}

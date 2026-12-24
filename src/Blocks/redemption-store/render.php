@@ -154,7 +154,10 @@ $wb_gam_wrapper_attrs = get_block_wrapper_attributes(
 		'data-redemption-endpoint'   => esc_url_raw( rest_url( 'wb-gamification/v1/redemptions' ) ),
 		'data-rest-nonce'            => $wb_gam_user_id ? wp_create_nonce( 'wp_rest' ) : '',
 		'data-i18n-failed'           => __( 'Redemption failed.', 'wb-gamification' ),
-		'data-i18n-pending'          => __( 'Redeemed! Check your email or your account for next steps.', 'wb-gamification' ),
+		// Email is named only when this member will get one.
+		'data-i18n-pending'          => \WBGam\Engine\TransactionalEmailEngine::is_enabled( 'redemption', $wb_gam_user_id )
+			? __( 'Redeemed! Check your email or your account for next steps.', 'wb-gamification' )
+			: __( 'Redeemed! The site team will arrange your reward.', 'wb-gamification' ),
 		'data-i18n-network'          => __( 'Network error. Please try again.', 'wb-gamification' ),
 		'data-i18n-missing-endpoint' => __( 'Redemption endpoint is unavailable.', 'wb-gamification' ),
 		'style'                      => '' !== $wb_gam_inline_overrides ? $wb_gam_inline_overrides : null,
