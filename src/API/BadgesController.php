@@ -782,6 +782,15 @@ class BadgesController extends WP_REST_Controller {
 		if ( null !== $earned_at && $earned_at > current_time( 'mysql', true ) ) {
 			return new WP_Error( 'rest_invalid_param', __( 'A badge cannot be earned in the future.', 'wb-gamification' ), array( 'status' => 400 ) );
 		}
+		$days = (int) ( $def['validity_days'] ?? 0 );
+		if ( null !== $earned_at && $days > 0 && strtotime( "{$earned_at} UTC +{$days} days" ) <= time() ) {
+			return new WP_Error(
+				'rest_invalid_param',
+				/* translators: %d: number of days. */
+				sprintf( _n( 'This badge lasts %d day, so with that date it has already expired.', 'This badge lasts %d days, so with that date it has already expired.', $days, 'wb-gamification' ), $days ),
+				array( 'status' => 400 )
+			);
+		}
 
 		$held    = BadgeEngine::has_badge( $user_id, $badge_id );
 		$awarded = BadgeEngine::award_badge( $user_id, $badge_id, $earned_at );

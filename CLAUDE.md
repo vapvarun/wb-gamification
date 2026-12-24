@@ -374,11 +374,11 @@ composer run test:unit
 # mcp__wpcs__wpcs_check_directory or wpcs_check_file
 
 # WP-CLI (from wp-cli root or via Local)
-wp wb-gamification points award --user=42 --points=100 --message="Great work"
-wp wb-gamification member status --user=42
+wp wb-gamification points award 42 --points=100 --message="Great work"
+wp wb-gamification member status 42
 wp wb-gamification actions list
 wp wb-gamification logs prune --before=6months --dry-run
-wp wb-gamification export user --user=42 > export.json
+wp wb-gamification export user 42 > export.json
 
 # Git log
 git -C /Users/varundubey/Local\ Sites/wb-gamification/app/public/wp-content/plugins/wb-gamification log --oneline -20

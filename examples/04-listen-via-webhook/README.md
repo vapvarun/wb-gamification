@@ -86,7 +86,7 @@ WB Gamification cares about the status code, not the body. Anything 2xx = succes
 1. Run `node express-server.js` with `PORT=3000`.
 2. Use `ngrok http 3000` to expose to the internet (or use a local-network IP if WB Gamification runs on the same LAN).
 3. Add the ngrok URL as a webhook in WP Admin → Gamification → Webhooks, subscribed to `points_awarded`.
-4. Trigger an event: `wp wb-gamification points award --user=42 --points=10`.
+4. Trigger an event: `wp wb-gamification points award 42 --points=10`.
 5. Watch the Express server log the inbound POST.
 
 ## What if you don't want PHP at all?

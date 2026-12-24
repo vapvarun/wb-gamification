@@ -15,29 +15,29 @@ Award points to a member. This is a direct admin award - it bypasses cooldown an
 ### Syntax
 
 ```
-wp wb-gamification points award --user=<id> --points=<n> [--action=<id>] [--message=<msg>]
+wp wb-gamification points award <user> --points=<n> [--action=<name>] [--message=<msg>]
 ```
 
 ### Options
 
 | Option | Required | Description |
 |--------|----------|-------------|
-| `--user=<id>` | Yes | User ID, login name, or email address |
+| `<user>` | Yes | User ID, login name, or email address |
 | `--points=<n>` | Yes | Number of points to award (positive integer) |
-| `--action=<id>` | No | Action ID to record in the ledger. Default: `manual` |
-| `--message=<msg>` | No | Optional admin note stored in event metadata |
+| `--action=<name>` | No | Your own name for the reason. It is saved in the note; the award always counts as given by hand, so the member gets exactly the number you type |
+| `--message=<msg>` | No | Optional note, shown in the list of points given by hand |
 
 ### Examples
 
 ```bash
 # Award 100 points to user ID 42.
-wp wb-gamification points award --user=42 --points=100
+wp wb-gamification points award 42 --points=100
 
-# Award 50 points with a custom action ID and note.
-wp wb-gamification points award --user=jane --points=50 --action=speaker_bonus --message="Community hero this month"
+# Award 50 points with a reason and a note.
+wp wb-gamification points award jane --points=50 --action=speaker_bonus --message="Community hero this month"
 
 # Award by email address.
-wp wb-gamification points award --user=jane@example.com --points=200
+wp wb-gamification points award jane@example.com --points=200
 ```
 
 ### Expected Output
@@ -56,20 +56,20 @@ Show a member's full gamification profile: points, level, progress to the next l
 ### Syntax
 
 ```
-wp wb-gamification member status --user=<id>
+wp wb-gamification member status <user>
 ```
 
 ### Options
 
 | Option | Required | Description |
 |--------|----------|-------------|
-| `--user=<id>` | Yes | User ID, login name, or email address |
+| `<user>` | Yes | User ID, login name, or email address |
 
 ### Examples
 
 ```bash
-wp wb-gamification member status --user=42
-wp wb-gamification member status --user=jane@example.com
+wp wb-gamification member status 42
+wp wb-gamification member status jane@example.com
 ```
 
 ### Expected Output
@@ -175,24 +175,24 @@ Export all gamification data for a member as JSON. Use for GDPR data portability
 ### Syntax
 
 ```
-wp wb-gamification export user --user=<id> [--format=<fmt>]
+wp wb-gamification export user <user> [--format=<fmt>]
 ```
 
 ### Options
 
 | Option | Required | Description |
 |--------|----------|-------------|
-| `--user=<id>` | Yes | User ID, login name, or email address |
+| `<user>` | Yes | User ID, login name, or email address |
 | `--format=<fmt>` | No | Only `json` is supported. Default: `json` |
 
 ### Examples
 
 ```bash
 # Print JSON to stdout.
-wp wb-gamification export user --user=42
+wp wb-gamification export user 42
 
 # Redirect to a file for delivery to the member.
-wp wb-gamification export user --user=jane@example.com > export.json
+wp wb-gamification export user jane@example.com > export.json
 ```
 
 ### Expected Output

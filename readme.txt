@@ -172,6 +172,16 @@ Since 1.6.4 a badge is private until the member shares it, so links published be
 * Fix      - A name, title or note with a < in it, such as "5 < 6", is shown as typed in apps, pop-up messages and email subjects.
 * Fix      - Updating the plugin on a busy site no longer writes "Duplicate key name" errors to the debug log.
 * Fix      - A challenge without dates shows no dates on the Challenges screen, and editing it no longer fills in today and a week from now.
+* Fix      - Refunding a reward gives back exactly the points that were paid, to the balance they came from, even while a points multiplier runs or after the reward was changed or deleted.
+* Fix      - Two refunds of the same reward at the same moment pay the points back once.
+* Fix      - Points an administrator gives by hand, or with the WP-CLI command, and points from an import are no longer raised by a multiplier.
+* Fix      - Running the same import again no longer adds the points a second time, and imported points keep their point type.
+* Fix      - The WP-CLI command points award gives the number typed, whatever name is sent with --action, and keeps the message as the note.
+* Fix      - Emptying a date of a community challenge gives it the default dates. Without dates it counted nothing.
+* Fix      - A badge given for a past day that would already have expired is refused with the reason.
+* Fix      - A new signing secret sent for an existing webhook is saved, and one that is too short is refused.
+* Fix      - Resetting progress also removes the demo challenges.
+* Fix      - Kudos moderation shows who sent a kudos in another member's name.
 * Security - On a multisite network, a site admin can leave only members of that site out of leaderboards.
 
 = 1.7.2 - December 2026 =

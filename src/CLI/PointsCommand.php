@@ -8,6 +8,8 @@
 
 namespace WBGam\CLI;
 
+use WBGam\Engine\Engine;
+use WBGam\Engine\Event;
 use WBGam\Engine\PointsEngine;
 use WBGam\Services\PointTypeService;
 
@@ -35,11 +37,11 @@ class PointsCommand {
 	 * --points=<n>
 	 * : Number of points to award (positive integer).
 	 *
-	 * [--action=<id>]
-	 * : Action ID to record in the ledger. Defaults to 'manual'.
+	 * [--action=<name>]
+	 * : Your own name for the reason. Saved in the note; the award always counts as given by hand.
 	 *
 	 * [--message=<msg>]
-	 * : Optional admin note stored in event metadata.
+	 * : Optional note, shown in the list of points given by hand.
 	 *
 	 * [--type=<slug>]
 	 * : Point-type slug to award against (e.g. 'points', 'coins'). Defaults
@@ -66,8 +68,8 @@ class PointsCommand {
 			\WP_CLI::error( '--points must be a positive integer.' );
 		}
 
-		$action_id = sanitize_key( $assoc_args['action'] ?? 'manual' ) ?: 'manual';
-		$message   = sanitize_text_field( $assoc_args['message'] ?? '' );
+		$reason  = sanitize_key( $assoc_args['action'] ?? '' );
+		$message = sanitize_text_field( $assoc_args['message'] ?? '' );
 
 		$type      = $this->resolve_type( $assoc_args['type'] ?? '' );
 		$type_data = ( new PointTypeService() )->get( $type );
@@ -75,7 +77,20 @@ class PointsCommand {
 
 		// CLI is operator-driven, so a manual award overrides earning exclusion
 		// (force = true) - same override semantics as the admin Award Points UI.
-		$awarded = PointsEngine::award( $user->ID, $action_id, $points, 0, $type, true );
+		$awarded = Engine::process(
+			new Event(
+				array(
+					'action_id' => 'manual', // A real action would bring its own points, cooldown and exclusion.
+					'user_id'   => $user->ID,
+					'metadata'  => array(
+						'points'     => $points,
+						'manual'     => true,
+						'point_type' => $type,
+						'note'       => trim( $reason . ( '' !== $reason && '' !== $message ? ': ' : '' ) . $message ),
+					),
+				)
+			)
+		);
 
 		if ( ! $awarded ) {
 			\WP_CLI::error( 'Award failed - check that the user is valid and points > 0.' );

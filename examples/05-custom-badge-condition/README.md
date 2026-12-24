@@ -57,7 +57,7 @@ The example file demonstrates this pattern.
 After registering the trigger, simulate the qualifying action and check:
 
 ```bash
-wp wb-gamification member status --user=42 | grep night_owl
+wp wb-gamification member status 42 | grep night_owl
 # Or via REST:
 curl http://your-site/wp-json/wb-gamification/v1/members/42/badges | jq '.badges[] | select(.id == "night_owl")'
 ```

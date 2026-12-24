@@ -36,7 +36,7 @@ Step 4 of [Setup](../getting-started/20-setup-wizard.md) also switches three ema
 The Emails screen shows a WP-CLI command that sends a sample to a member:
 
 ```bash
-wp wb-gamification email-test --user=1 --event=level_up
+wp wb-gamification email-test 1 --event=level_up
 ```
 
 ## Turn the Weekly Recap and the Nudge On or Off

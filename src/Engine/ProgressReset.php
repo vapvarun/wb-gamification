@@ -6,7 +6,7 @@
  * streaks, kudos, league membership, challenge logs, contributions,
  * redemptions, submissions, leaderboard cache) and the per-user progress meta,
  * so a community can start fresh. CONFIGURATION and DEFINITIONS are preserved:
- * badge defs, levels, rules, challenge defs, point types/conversions, reward
+ * badge defs, levels, rules, challenge defs (not the demo's), point types/conversions, reward
  * items, member privacy prefs, webhooks, API keys, and all settings survive.
  *
  * Destructive and irreversible - the REST layer requires an explicit confirm.
@@ -104,6 +104,9 @@ final class ProgressReset {
 	 */
 	public static function reset(): array {
 		global $wpdb;
+
+		// Demo challenges are only found through the events emptied below, and would stay active for real members.
+		\WBGam\Services\DemoService::remove_challenges();
 
 		$tables_cleared = 0;
 		foreach ( self::PROGRESS_TABLES as $suffix ) {

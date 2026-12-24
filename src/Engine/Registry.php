@@ -859,6 +859,7 @@ final class Registry {
 				'points_redeemed'                   => __( 'Redeemed a reward', 'wb-gamification' ),
 				'redemption_refund'                 => __( 'Reward refunded', 'wb-gamification' ),
 				'kudos_revoked'                     => __( 'Kudos withdrawn', 'wb-gamification' ),
+				'kudos_sent_for'                    => __( 'Kudos sent by an admin in this member\'s name', 'wb-gamification' ),
 				'manual_bulk_award'                 => __( 'Manual award', 'wb-gamification' ),
 				'manual_admin_reset'                => __( 'Points reset by an admin', 'wb-gamification' ),
 				'streak_adjusted'                   => __( 'Streak changed by an admin', 'wb-gamification' ),

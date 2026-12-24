@@ -83,4 +83,17 @@ class RuleEngineTest extends TestCase {
 
 		$this->assertNull( RuleEngine::window_timestamp( 'next tuesday-ish', true ), 'Unreadable dates are rejected, not guessed.' );
 	}
+
+	/**
+	 * A refund gives back what was paid and imported history keeps its amounts, whatever is running.
+	 */
+	#[Test]
+	public function refunds_and_imports_are_not_multiplied(): void {
+		Functions\when( 'wp_cache_get' )->justReturn( array( array( 'target_id' => '', 'rule_config' => '{"multiplier":2}' ) ) );
+		$points = static fn( array $metadata ): int => RuleEngine::apply_multipliers( 500, new Event( array( 'action_id' => 'any', 'user_id' => 1, 'metadata' => $metadata ) ) );
+
+		$this->assertSame( 500, $points( array( '_spend' => true ) ) );
+		$this->assertSame( 500, $points( array( '_import' => true ) ) );
+		$this->assertSame( 1000, $points( array() ) );
+	}
 }

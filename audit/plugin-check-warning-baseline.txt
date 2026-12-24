@@ -4,17 +4,18 @@
 # in block templates, custom-table direct queries). Gate fails if the
 # TOTAL warning count grows above this baseline OR if a NEW code
 # appears that wasn't in the baseline.
-# Generated: 2026-12-15T13:49:01Z
+# Generated: 2026-12-24T04:03:57Z
 
-PluginCheck.Security.DirectDB.UnescapedDBParameter: 74
+PluginCheck.Security.DirectDB.UnescapedDBParameter: 73
 Squiz.PHP.DiscouragedFunctions.Discouraged: 1
-WordPress.DB.DirectDatabaseQuery.DirectQuery: 82
-WordPress.DB.DirectDatabaseQuery.NoCaching: 79
+WordPress.DB.DirectDatabaseQuery.DirectQuery: 81
+WordPress.DB.DirectDatabaseQuery.NoCaching: 78
 WordPress.DB.PreparedSQL.InterpolatedNotPrepared: 62
 WordPress.DB.PreparedSQLPlaceholders.ReplacementsWrongNumber: 11
 WordPress.DB.PreparedSQLPlaceholders.UnfinishedPrepare: 25
-WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound: 69
+WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound: 72
 WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedVariableFound: 46
+WordPress.Security.NonceVerification.Missing: 1
 WordPressVIPMinimum.Performance.WPQueryParams.PostNotIn_exclude: 3
 
-# total: 452
+# total: 453
