@@ -822,7 +822,7 @@ final class KudosEngine {
 	 * @param int    $per_page Rows per page (1–200).
 	 * @param int    $offset   Row offset.
 	 * @param string $status   'all' | 'active' | 'revoked'.
-	 * @return array<int, array{ id:int, giver_id:int, giver_name:string, receiver_id:int, receiver_name:string, message:string|null, created_at:string, revoked:bool }>
+	 * @return array<int, array{ id:int, giver_id:int, giver_name:string, receiver_id:int, receiver_name:string, message:string|null, created_at:string, revoked:bool, sent_by:int }>
 	 */
 	public static function admin_list( int $per_page = 20, int $offset = 0, string $status = 'all', array $filters = array() ): array {
 		global $wpdb;
