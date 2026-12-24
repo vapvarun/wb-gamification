@@ -890,7 +890,7 @@ final class KudosEngine {
 		$marks  = static fn( array $list ): string => implode( ',', array_fill( 0, count( $list ), '%d' ) );
 
 		// user_id + action_id ride idx_user_action.
-		// phpcs:disable WordPress.DB.PreparedSQL.InterpolatedNotPrepared, WordPress.DB.PreparedSQLPlaceholders.UnfinishedPrepare -- placeholders built to match the lists.
+		// phpcs:disable WordPress.DB.PreparedSQL.InterpolatedNotPrepared, WordPress.DB.PreparedSQLPlaceholders.UnfinishedPrepare, PluginCheck.Security.DirectDB.UnescapedDBParameter -- placeholders built to match the lists.
 		$events = $wpdb->get_results(
 			$wpdb->prepare(
 				"SELECT object_id, metadata FROM {$wpdb->prefix}wb_gam_events
@@ -899,7 +899,7 @@ final class KudosEngine {
 			),
 			ARRAY_A
 		);
-		// phpcs:enable WordPress.DB.PreparedSQL.InterpolatedNotPrepared, WordPress.DB.PreparedSQLPlaceholders.UnfinishedPrepare
+		// phpcs:enable WordPress.DB.PreparedSQL.InterpolatedNotPrepared, WordPress.DB.PreparedSQLPlaceholders.UnfinishedPrepare, PluginCheck.Security.DirectDB.UnescapedDBParameter
 
 		$sent_by = array();
 		foreach ( (array) $events as $event ) {
