@@ -59,7 +59,7 @@ final class RuleEngine {
 	 * @return int          Adjusted points (never negative).
 	 */
 	public static function apply_multipliers( int $points, Event $event ): int {
-		if ( $points <= 0 || ! empty( $event->metadata['_spend'] ) || ! empty( $event->metadata['_import'] )
+		if ( $points <= 0 || ! empty( $event->metadata['_spend'] ) || ! empty( $event->metadata['_import'] ) || ! empty( $event->metadata['_by_hand'] )
 			|| in_array( $event->action_id, \WBGam\Admin\ManualAwardPage::ACTION_IDS, true ) ) {
 			return $points;
 		}

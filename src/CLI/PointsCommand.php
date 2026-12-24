@@ -8,6 +8,8 @@
 
 namespace WBGam\CLI;
 
+use WBGam\Engine\Engine;
+use WBGam\Engine\Event;
 use WBGam\Engine\PointsEngine;
 use WBGam\Services\PointTypeService;
 
@@ -75,7 +77,21 @@ class PointsCommand {
 
 		// CLI is operator-driven, so a manual award overrides earning exclusion
 		// (force = true) - same override semantics as the admin Award Points UI.
-		$awarded = PointsEngine::award( $user->ID, $action_id, $points, 0, $type, true );
+		$awarded = Engine::process(
+			new Event(
+				array(
+					'action_id' => $action_id,
+					'user_id'   => $user->ID,
+					'metadata'  => array(
+						'points'     => $points,
+						'manual'     => true,
+						'point_type' => $type,
+						'note'       => $message,
+						'_by_hand'   => true, // The number typed is the number given, whatever --action says.
+					),
+				)
+			)
+		);
 
 		if ( ! $awarded ) {
 			\WP_CLI::error( 'Award failed - check that the user is valid and points > 0.' );

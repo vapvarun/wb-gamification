@@ -167,6 +167,8 @@ $row = static fn( string $action ): int => (int) $wpdb->get_var( $wpdb->prepare(
 $rule( 2 );
 $call( 'POST', '/points/award', array( 'user_id' => $who, 'points' => 100 ) );
 $is( 100, $row( 'manual_award' ), 'an admin gives 100 while points are doubled: 100 arrive' );
+( new \WBGam\CLI\PointsCommand() )->award( array( (string) $who ), array( 'points' => 100, 'action' => 'my_campaign' ) );
+$is( 100, $row( 'my_campaign' ), 'the points award command gives the number typed, also under its own action name' );
 PointsEngine::award( $who, 'wb_gam_test_bonus', 10, 0, null, true );
 $is( 20, $row( 'wb_gam_test_bonus' ), 'a bonus of 10 is still doubled' );
 $rule( 1 );
