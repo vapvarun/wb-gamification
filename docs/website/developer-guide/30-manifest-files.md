@@ -56,7 +56,7 @@ return [
 |-------|------|----------|-------------|
 | `id` | string | Yes | Unique action identifier. Use `plugin_name_action` format to avoid collisions |
 | `label` | string or closure | Yes | What the member does, as an imperative ("Create a post", "Get a listing approved"), shown in the earning guide, challenges and the admin actions list. A manifest loads before `init`, so pass `static fn(): string => __( 'Create a post', 'your-domain' )` and it is translated when read; a plain string works too |
-| `done_label` | string or closure | No | The same action once done ("Created a post"), shown in points history, toasts and the year recap. Without it they show `label`. Since 1.7.4 |
+| `done_label` | string or closure | No | The same action once done ("Created a post"), shown in points history, toasts and the year recap. Without it they show `label`. Since 1.7.3 |
 | `description` | string or closure | No | Longer description shown in tooltips. Same rule as `label` |
 | `hook` | string | Yes | WordPress action hook name to listen on |
 | `user_callback` | callable | Yes | Receives the hook arguments. Must return the WordPress user ID to award points to |

@@ -147,11 +147,6 @@ Since 1.6.4 a badge is private until the member shares it, so links published be
 
 == Changelog ==
 
-= 1.7.4 - January 2027 =
-
-* Improve  - Points history, toasts and the year recap say what the member did ("Published a blog post"), and the earning guide keeps saying what to do.
-* Dev      - A manifest can name its finished action with `done_label`; `wb_gam_get_action_label( $id, true )` returns it.
-
 = 1.7.3 - December 2026 =
 
 * New      - AI assistants can set up, configure and fill the plugin with demo content for an administrator, through WordPress abilities.
@@ -161,6 +156,7 @@ Since 1.6.4 a badge is private until the member shares it, so links published be
 * Improve  - The Members screen can be opened with a search, by adding s= to its address.
 * Improve  - Abilities are for administrators only.
 * Improve  - Every input an AI tool can fill in says what it means.
+* Improve  - Points history, toasts and the year recap say what the member did ("Published a blog post"), and the earning guide keeps saying what to do.
 * Fix      - AI tools could not read past the first 100 submissions.
 * Fix      - A mistyped role or permission sent to the staff permissions API is refused and changes nothing; it used to take the role's other permissions away.
 * Fix      - Challenges and point multipliers for an unknown action, or that end before they start, are refused instead of saved.
@@ -188,6 +184,7 @@ Since 1.6.4 a badge is private until the member shares it, so links published be
 * Fix      - Resetting progress also removes the demo challenges.
 * Fix      - Kudos moderation shows who sent a kudos in another member's name.
 * Security - On a multisite network, a site admin can leave only members of that site out of leaderboards.
+* Dev      - A manifest can name its finished action with `done_label`; `wb_gam_get_action_label( $id, true )` returns it.
 
 = 1.7.2 - December 2026 =
 

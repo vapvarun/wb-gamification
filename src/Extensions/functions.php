@@ -478,7 +478,7 @@ function wb_gam_get_actions(): array {
  * @since 1.6.5
  *
  * @param string $action_id Action identifier from the points ledger.
- * @param bool   $done      True where it already happened ("Published a blog post"). Since 1.7.4.
+ * @param bool   $done      True where it already happened ("Published a blog post"). Since 1.7.3.
  * @return string Translated label; '' only for an empty id.
  */
 function wb_gam_get_action_label( string $action_id, bool $done = false ): string {
