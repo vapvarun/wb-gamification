@@ -62,9 +62,10 @@ final class KudosEngine {
 	 * @param int    $giver_id    User giving the kudos.
 	 * @param int    $receiver_id User receiving the kudos.
 	 * @param string $message     Optional short message (max 255 chars).
+	 * @param int    $admin_id    Who sends it in the giver's name (0 = the giver).
 	 * @return true|WP_Error      True on success; WP_Error describing the rejection.
 	 */
-	public static function send( int $giver_id, int $receiver_id, string $message = '' ): bool|WP_Error {
+	public static function send( int $giver_id, int $receiver_id, string $message = '', int $admin_id = 0 ): bool|WP_Error {
 		// Off means off for every caller: BuddyNext and other partners call this engine directly,
 		// not through the REST routes the Modules switch guards.
 		if ( ! ModuleToggles::enabled( 'kudos' ) ) {
@@ -114,13 +115,13 @@ final class KudosEngine {
 		// member does not reach this.
 		return Lock::run(
 			sprintf( 'kudos_giver_%d', $giver_id ),
-			function () use ( $giver_id, $receiver_id, $message ) {
+			function () use ( $giver_id, $receiver_id, $message, $admin_id ) {
 				// Decide inside the lock: only one of this giver's sends is in here at a time.
 				if ( ! self::can_send( $giver_id ) ) {
 					return self::ceiling_error();
 				}
 
-				return self::record_kudos( $giver_id, $receiver_id, $message, self::earns_points( $giver_id, $receiver_id ) );
+				return self::record_kudos( $giver_id, $receiver_id, $message, self::earns_points( $giver_id, $receiver_id ), $admin_id );
 			},
 			new WP_Error(
 				'wb_gam_kudos_busy',
@@ -271,9 +272,10 @@ final class KudosEngine {
 	 * @param int    $receiver_id User receiving kudos.
 	 * @param string $message     Optional kudos message.
 	 * @param bool   $earn_points Whether this kudos awards points (see earns_points()).
+	 * @param int    $admin_id    Who sent it in the giver's name (0 = the giver).
 	 * @return true|WP_Error True on success, WP_Error if a gate rejected it or the write failed.
 	 */
-	private static function record_kudos( int $giver_id, int $receiver_id, string $message, bool $earn_points = true ) {
+	private static function record_kudos( int $giver_id, int $receiver_id, string $message, bool $earn_points = true, int $admin_id = 0 ) {
 		/**
 		 * Filter whether kudos should be allowed.
 		 *
@@ -312,6 +314,23 @@ final class KudosEngine {
 		}
 
 		$kudos_id = (int) $wpdb->insert_id;
+
+		if ( $admin_id > 0 ) {
+			// Its own points-free row: a kudos past the points limit has no points event to carry this.
+			Engine::persist_event(
+				new Event(
+					array(
+						'action_id' => 'kudos_sent_for',
+						'user_id'   => $giver_id,
+						'object_id' => $kudos_id,
+						'metadata'  => array(
+							'admin_id' => $admin_id,
+							'_site_id' => (string) get_current_blog_id(),
+						),
+					)
+				)
+			);
+		}
 
 		// Award points to receiver and giver via full Engine pipeline -- unless this kudos is
 		// past the daily points limit or a repeat inside the cooldown. The kudos itself, and
@@ -838,8 +857,10 @@ final class KudosEngine {
 			return array();
 		}
 
+		$sent_by = self::sent_by( $rows );
+
 		return array_map(
-			static function ( array $row ): array {
+			static function ( array $row ) use ( $sent_by ): array {
 				return array(
 					'id'            => (int) $row['id'],
 					'giver_id'      => (int) $row['giver_id'],
@@ -849,9 +870,43 @@ final class KudosEngine {
 					'message'       => $row['message'] ?: null,
 					'created_at'    => $row['created_at'],
 					'revoked'       => ! empty( $row['revoked_at'] ),
+					'sent_by'       => $sent_by[ (int) $row['id'] ] ?? 0,
 				);
 			},
 			$rows
 		);
+	}
+
+	/**
+	 * Who really sent the kudos on this page that were sent in someone else's name.
+	 *
+	 * @param array<int,array<string,mixed>> $rows Kudos rows with id and giver_id.
+	 * @return array<int,int> Kudos id => acting user id.
+	 */
+	private static function sent_by( array $rows ): array {
+		global $wpdb;
+		$givers = array_values( array_unique( array_map( 'intval', array_column( $rows, 'giver_id' ) ) ) );
+		$ids    = array_map( 'intval', array_column( $rows, 'id' ) );
+		$marks  = static fn( array $list ): string => implode( ',', array_fill( 0, count( $list ), '%d' ) );
+
+		// user_id + action_id ride idx_user_action.
+		// phpcs:disable WordPress.DB.PreparedSQL.InterpolatedNotPrepared, WordPress.DB.PreparedSQLPlaceholders.UnfinishedPrepare -- placeholders built to match the lists.
+		$events = $wpdb->get_results(
+			$wpdb->prepare(
+				"SELECT object_id, metadata FROM {$wpdb->prefix}wb_gam_events
+				  WHERE user_id IN ({$marks( $givers )}) AND action_id = 'kudos_sent_for' AND object_id IN ({$marks( $ids )})",
+				array_merge( $givers, $ids )
+			),
+			ARRAY_A
+		);
+		// phpcs:enable WordPress.DB.PreparedSQL.InterpolatedNotPrepared, WordPress.DB.PreparedSQLPlaceholders.UnfinishedPrepare
+
+		$sent_by = array();
+		foreach ( (array) $events as $event ) {
+			$meta                                 = json_decode( (string) $event['metadata'], true );
+			$sent_by[ (int) $event['object_id'] ] = (int) ( $meta['admin_id'] ?? 0 );
+		}
+		cache_users( array_filter( array_unique( $sent_by ) ) );
+		return $sent_by;
 	}
 }

@@ -356,7 +356,11 @@ final class KudosModerationPage {
 										$flagged  = ( ( $abuse[ $pair_key ] ?? 0 ) >= $threshold );
 										?>
 										<tr data-kudos-id="<?php echo esc_attr( (string) $row['id'] ); ?>"<?php echo $flagged ? ' class="wb-gam-kudos-table__flagged"' : ''; ?>>
-											<td><?php echo esc_html( $row['giver_name'] ? $row['giver_name'] : sprintf( /* translators: %d: user ID */ __( 'User #%d', 'wb-gamification' ), $row['giver_id'] ) ); ?></td>
+											<td><?php echo esc_html( $row['giver_name'] ? $row['giver_name'] : sprintf( /* translators: %d: user ID */ __( 'User #%d', 'wb-gamification' ), $row['giver_id'] ) ); ?>
+												<?php if ( $row['sent_by'] ) : ?>
+													<br><span class="wb-gam-kudos-table__muted"><?php echo esc_html( sprintf( /* translators: %s: name of the person who sent the kudos in the giver's name */ __( 'Sent by %s', 'wb-gamification' ), self::member_name( $row['sent_by'] ) ) ); ?></span>
+												<?php endif; ?>
+											</td>
 											<td><?php echo esc_html( $row['receiver_name'] ? $row['receiver_name'] : sprintf( /* translators: %d: user ID */ __( 'User #%d', 'wb-gamification' ), $row['receiver_id'] ) ); ?></td>
 											<td class="wb-gam-kudos-table__message"><?php echo esc_html( $row['message'] ? $row['message'] : '-' ); ?></td>
 											<td class="wb-gam-kudos-table__date"><?php echo esc_html( \WBGam\Engine\Clock::date_label( (string) $row['created_at'], '-' ) ); ?></td>

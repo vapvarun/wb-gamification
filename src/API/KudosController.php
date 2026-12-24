@@ -288,7 +288,7 @@ class KudosController extends WP_REST_Controller {
 			return new WP_Error( 'rest_user_invalid', __( 'User not found.', 'wb-gamification' ), array( 'status' => 404 ) );
 		}
 
-		$result = KudosEngine::send( $giver_id, $receiver_id, $message );
+		$result = KudosEngine::send( $giver_id, $receiver_id, $message, get_current_user_id() === $giver_id ? 0 : get_current_user_id() );
 
 		if ( is_wp_error( $result ) ) {
 			$code = $result->get_error_code();

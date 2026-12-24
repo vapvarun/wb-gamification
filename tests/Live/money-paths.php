@@ -161,5 +161,17 @@ $gone   = 99999999;
 $answer = \WBGam\Services\SettingsService::update( array( 'wb_gam_excluded_users' => array( $who, $gone ) ) );
 $is( array( true, false ), is_wp_error( $answer ) ? array( str_contains( $answer->get_error_message(), (string) $gone ), str_contains( $answer->get_error_message(), ": {$who}" ) ) : array(), 'the message names the missing member only' );
 
+// A kudos sent in a member's name keeps who sent it, also past the points limit; a member's own names nobody.
+$giver = $member();
+$other = $member();
+$sends = static fn( int $as, array $body ): int => array( wp_set_current_user( $as ), $call( 'POST', '/kudos', $body )->get_status() )[1];
+$last  = static fn(): array => \WBGam\Engine\KudosEngine::admin_list( 1 )[0];
+$is( array( 201, 0 ), array( $sends( $giver, array( 'receiver_id' => $other ) ), $last()['sent_by'] ), 'a member sends their own kudos: nobody else is named' );
+$wpdb->query( "UPDATE {$wpdb->prefix}wb_gam_kudos SET created_at = created_at - INTERVAL 1 MINUTE" );
+$is( array( 201, 1, $giver ), array( $sends( 1, array( 'user_id' => $giver, 'receiver_id' => $other ) ), $last()['sent_by'], $last()['giver_id'] ), 'an admin sends one in their name, a repeat that earns no points: the admin is named' );
+$is( 403, $sends( $other, array( 'user_id' => $giver, 'receiver_id' => 1 ) ), 'a member cannot send in another name' );
+wp_set_current_user( 1 );
+$is( false, str_contains( (string) wp_json_encode( $call( 'GET', '/kudos' )->get_data() ), 'sent_by' ), 'the public kudos list does not tell' );
+
 WP_CLI::log( $fail ? "{$fail} failed" : 'All passed' );
 exit( $fail ? 1 : 0 );
