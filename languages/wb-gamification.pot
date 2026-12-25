@@ -9,7 +9,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-25T06:53:09+00:00\n"
+"POT-Creation-Date: 2026-12-25T14:33:17+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: wb-gamification\n"
@@ -1524,7 +1524,7 @@ msgstr ""
 #: src/Admin/AnalyticsDashboard.php:746
 #: src/Admin/AnalyticsDashboard.php:903
 #: src/Admin/MembersPage.php:92
-#: src/Admin/RedemptionStorePage.php:536
+#: src/Admin/RedemptionStorePage.php:546
 #: src/Admin/StreaksPage.php:192
 #: src/Admin/SubmissionsPage.php:156
 #: src/CLI/EmailCommand.php:84
@@ -1667,7 +1667,7 @@ msgstr ""
 #: src/Admin/MultipliersPage.php:233
 #: src/Admin/RedemptionStorePage.php:372
 #: src/Admin/RedemptionStorePage.php:416
-#: src/Admin/RedemptionStorePage.php:540
+#: src/Admin/RedemptionStorePage.php:550
 #: src/Admin/SettingsPage.php:2616
 #: src/Engine/Privacy.php:552
 msgid "Status"
@@ -1687,7 +1687,7 @@ msgstr ""
 #: src/Admin/PointTypeConversionsPage.php:164
 #: src/Admin/PointTypesPage.php:132
 #: src/Admin/RedemptionStorePage.php:417
-#: src/Admin/RedemptionStorePage.php:541
+#: src/Admin/RedemptionStorePage.php:551
 #: src/Admin/StreaksPage.php:199
 #: src/Admin/WebhooksAdminPage.php:281
 #: src/Blocks/year-recap/render.php:195
@@ -3129,7 +3129,7 @@ msgid "Activated"
 msgstr ""
 
 #: src/Admin/IntegrationsTab.php:62
-#: src/Admin/RedemptionStorePage.php:553
+#: src/Admin/RedemptionStorePage.php:563
 #: src/Engine/ShortcodeHandler.php:657
 msgid "Failed"
 msgstr ""
@@ -4068,7 +4068,7 @@ msgid "Reward Type"
 msgstr ""
 
 #: src/Admin/RedemptionStorePage.php:292
-msgid "Custom Reward (fulfilled via hook)"
+msgid "Custom Reward (you hand it over)"
 msgstr ""
 
 #: src/Admin/RedemptionStorePage.php:296
@@ -4092,7 +4092,7 @@ msgid "Wbcom Credits - Top up balance"
 msgstr ""
 
 #: src/Admin/RedemptionStorePage.php:315
-msgid "Custom rewards fire wb_gam_points_redeemed for your code to listen on. WooCommerce rewards auto-generate a coupon. Wbcom Credits adds to a registered SDK ledger."
+msgid "You hand a custom reward over yourself, then mark it fulfilled under Recent Redemptions; a developer can automate that with the wb_gam_points_redeemed hook. WooCommerce rewards auto-generate a coupon. Wbcom Credits adds to a registered SDK ledger."
 msgstr ""
 
 #: src/Admin/RedemptionStorePage.php:317
@@ -4213,71 +4213,71 @@ msgstr ""
 msgid "Create your first reward above to open the redemption store for your members."
 msgstr ""
 
-#: src/Admin/RedemptionStorePage.php:526
+#: src/Admin/RedemptionStorePage.php:536
 msgid "Recent Redemptions"
 msgstr ""
 
-#: src/Admin/RedemptionStorePage.php:527
-msgid "The last 50 redemptions across all members. Use this log to verify coupon delivery, fulfilment status, and overall store activity."
+#: src/Admin/RedemptionStorePage.php:537
+msgid "Rewards waiting for you to hand over come first, then the last 50 redemptions across all members. Use this log to verify coupon delivery, fulfilment status, and overall store activity."
 msgstr ""
 
-#: src/Admin/RedemptionStorePage.php:535
+#: src/Admin/RedemptionStorePage.php:545
 msgid "When"
 msgstr ""
 
-#: src/Admin/RedemptionStorePage.php:537
+#: src/Admin/RedemptionStorePage.php:547
 msgid "Reward"
 msgstr ""
 
-#: src/Admin/RedemptionStorePage.php:538
+#: src/Admin/RedemptionStorePage.php:548
 msgid "Points spent"
 msgstr ""
 
-#: src/Admin/RedemptionStorePage.php:539
+#: src/Admin/RedemptionStorePage.php:549
 msgid "Coupon"
 msgstr ""
 
-#: src/Admin/RedemptionStorePage.php:550
+#: src/Admin/RedemptionStorePage.php:560
 #: src/Engine/ShortcodeHandler.php:654
 msgid "Pending"
 msgstr ""
 
-#: src/Admin/RedemptionStorePage.php:551
+#: src/Admin/RedemptionStorePage.php:561
 #: src/Engine/ShortcodeHandler.php:655
 msgid "Awaiting fulfilment"
 msgstr ""
 
-#: src/Admin/RedemptionStorePage.php:552
+#: src/Admin/RedemptionStorePage.php:562
 #: src/Engine/ShortcodeHandler.php:656
 msgid "Fulfilled"
 msgstr ""
 
-#: src/Admin/RedemptionStorePage.php:554
+#: src/Admin/RedemptionStorePage.php:564
 #: src/Engine/ShortcodeHandler.php:658
 msgid "Refunded"
 msgstr ""
 
-#: src/Admin/RedemptionStorePage.php:599
+#: src/Admin/RedemptionStorePage.php:609
 msgid "Redemption marked fulfilled."
 msgstr ""
 
-#: src/Admin/RedemptionStorePage.php:600
+#: src/Admin/RedemptionStorePage.php:610
 msgid "Mark fulfilled"
 msgstr ""
 
-#: src/Admin/RedemptionStorePage.php:610
+#: src/Admin/RedemptionStorePage.php:620
 msgid "Refund this redemption? Points are credited back and stock restored."
 msgstr ""
 
-#: src/Admin/RedemptionStorePage.php:612
+#: src/Admin/RedemptionStorePage.php:622
 msgid "Redemption refunded."
 msgstr ""
 
-#: src/Admin/RedemptionStorePage.php:613
+#: src/Admin/RedemptionStorePage.php:623
 msgid "Refund"
 msgstr ""
 
-#: src/Admin/RedemptionStorePage.php:628
+#: src/Admin/RedemptionStorePage.php:638
 msgid "No redemptions yet - when members spend points, their transactions appear here."
 msgstr ""
 
@@ -10714,46 +10714,46 @@ msgid "Earned points"
 msgstr ""
 
 #. translators: 1: kind asked for, 2: comma-separated kinds.
-#: src/Services/DemoService.php:173
+#: src/Services/DemoService.php:202
 #, php-format
 msgid "There is no demo kind called %1$s. Kinds: %2$s."
 msgstr ""
 
 #. translators: %d: user id.
-#: src/Services/DemoService.php:181
+#: src/Services/DemoService.php:210
 #, php-format
 msgid "There is no user %d."
 msgstr ""
 
-#: src/Services/DemoService.php:187
+#: src/Services/DemoService.php:216
 msgid "start_date must be a past day, such as 2026-10-01."
 msgstr ""
 
-#: src/Services/DemoService.php:214
+#: src/Services/DemoService.php:243
 msgid "Gamification is not live yet, so visitors see none of this until you launch it."
 msgstr ""
 
-#: src/Services/DemoService.php:236
+#: src/Services/DemoService.php:265
 msgid "The demo is being loaded already. Try again in a moment."
 msgstr ""
 
-#: src/Services/DemoService.php:245
+#: src/Services/DemoService.php:274
 msgid "Already loaded. Nothing was added."
 msgstr ""
 
-#: src/Services/DemoService.php:247
+#: src/Services/DemoService.php:276
 msgid "Members can complete a demo challenge; points they earned from it stay when the demo is removed."
 msgstr ""
 
-#: src/Services/DemoService.php:463
+#: src/Services/DemoService.php:492
 msgid "Part of the demo could not be removed. Try again."
 msgstr ""
 
-#: src/Services/DemoService.php:537
+#: src/Services/DemoService.php:566
 msgid "There is nobody to give points to. Ask for members, or send people."
 msgstr ""
 
-#: src/Services/DemoService.php:547
+#: src/Services/DemoService.php:576
 msgid "Nothing was added."
 msgstr ""
 
@@ -11205,7 +11205,7 @@ msgstr ""
 #. translators: %s: recipient display name
 #: templates/emails/badge-earned.php:40
 #: templates/emails/challenge-completed.php:38
-#: templates/emails/leaderboard-nudge.php:40
+#: templates/emails/leaderboard-nudge.php:41
 #: templates/emails/level-up.php:40
 #, php-format
 msgid "Hey %s,"
@@ -11224,7 +11224,7 @@ msgstr ""
 #. translators: %s: site name
 #: templates/emails/badge-earned.php:71
 #: templates/emails/challenge-completed.php:72
-#: templates/emails/leaderboard-nudge.php:57
+#: templates/emails/leaderboard-nudge.php:58
 #: templates/emails/level-up.php:79
 #, php-format
 msgid "%s gamification"
@@ -11245,7 +11245,7 @@ msgstr ""
 msgid "View your dashboard →"
 msgstr ""
 
-#: templates/emails/leaderboard-nudge.php:48
+#: templates/emails/leaderboard-nudge.php:49
 msgid "View leaderboard →"
 msgstr ""
 
@@ -11398,20 +11398,20 @@ msgstr ""
 msgid "WB Gamification: the bundled licensing and update SDK is incomplete, so automatic updates are turned off. Reinstall the plugin from a complete package to restore them. Every other feature works normally."
 msgstr ""
 
-#: wb-gamification.php:490
-#: wb-gamification.php:493
+#: wb-gamification.php:492
+#: wb-gamification.php:495
 msgid "You are unsubscribed"
 msgstr ""
 
-#: wb-gamification.php:491
+#: wb-gamification.php:493
 msgid "You will no longer get gamification emails, including the weekly recap."
 msgstr ""
 
-#: wb-gamification.php:492
+#: wb-gamification.php:494
 msgid "To turn them back on, open your profile and change your gamification choices."
 msgstr ""
 
-#: wb-gamification.php:497
+#: wb-gamification.php:499
 msgid "Back to the site"
 msgstr ""
 

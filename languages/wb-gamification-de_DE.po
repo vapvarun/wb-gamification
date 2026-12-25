@@ -4600,8 +4600,8 @@ msgid "Reward Type"
 msgstr "Belohnungstyp"
 
 #: src/Admin/RedemptionStorePage.php:292
-msgid "Custom Reward (fulfilled via hook)"
-msgstr "Benutzerdefinierte Belohnung (erfüllt über Hook)"
+msgid "Custom Reward (you hand it over)"
+msgstr "Benutzerdefinierte Belohnung (du übergibst sie selbst)"
 
 #: src/Admin/RedemptionStorePage.php:296
 msgid "WooCommerce - Percentage Discount"
@@ -4624,14 +4624,8 @@ msgid "Wbcom Credits - Top up balance"
 msgstr "Wbcom Credits – Guthaben aufladen"
 
 #: src/Admin/RedemptionStorePage.php:315
-msgid ""
-"Custom rewards fire wb_gam_points_redeemed for your code to listen on. "
-"WooCommerce rewards auto-generate a coupon. Wbcom Credits adds to a "
-"registered SDK ledger."
-msgstr ""
-"Benutzerdefinierte Belohnungen feuern wb_gam_points_redeemed ab, damit dein "
-"Code darauf hören kann. WooCommerce-Belohnungen generieren automatisch einen "
-"Coupon. Wbcom Credits fügt ein registriertes SDK-Ledger hinzu."
+msgid "You hand a custom reward over yourself, then mark it fulfilled under Recent Redemptions; a developer can automate that with the wb_gam_points_redeemed hook. WooCommerce rewards auto-generate a coupon. Wbcom Credits adds to a registered SDK ledger."
+msgstr "Eine benutzerdefinierte Belohnung übergibst du selbst und markierst sie dann unter „Aktuelle Einlösungen“ als erledigt; ein Entwickler kann das mit dem Hook wb_gam_points_redeemed automatisieren. WooCommerce-Belohnungen generieren automatisch einen Coupon. Wbcom Credits bucht den Betrag in ein registriertes SDK-Ledger."
 
 #: src/Admin/RedemptionStorePage.php:317
 msgid "WooCommerce is not active - coupon-based rewards are hidden."
@@ -4777,13 +4771,8 @@ msgid "Recent Redemptions"
 msgstr "Aktuelle Einlösungen"
 
 #: src/Admin/RedemptionStorePage.php:527
-msgid ""
-"The last 50 redemptions across all members. Use this log to verify coupon "
-"delivery, fulfilment status, and overall store activity."
-msgstr ""
-"Die letzten 50 Einlösungen über alle Mitglieder hinweg. Verwende dieses "
-"Protokoll, um Coupon-Lieferung, Erfüllungsstatus und allgemeine Laden-"
-"Aktivität zu überprüfen."
+msgid "Rewards waiting for you to hand over come first, then the last 50 redemptions across all members. Use this log to verify coupon delivery, fulfilment status, and overall store activity."
+msgstr "Zuerst stehen die Belohnungen, die du noch übergeben musst, danach die letzten 50 Einlösungen über alle Mitglieder hinweg. Verwende dieses Protokoll, um Coupon-Lieferung, Erfüllungsstatus und allgemeine Laden-Aktivität zu überprüfen."
 
 #: src/Admin/RedemptionStorePage.php:535
 msgid "When"

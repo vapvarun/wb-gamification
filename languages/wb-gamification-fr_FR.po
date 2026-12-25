@@ -4558,8 +4558,8 @@ msgid "Reward Type"
 msgstr "Type de récompense"
 
 #: src/Admin/RedemptionStorePage.php:292
-msgid "Custom Reward (fulfilled via hook)"
-msgstr "Récompense personnalisée (traitée via un crochet)"
+msgid "Custom Reward (you hand it over)"
+msgstr "Récompense personnalisée (vous la remettez vous-même)"
 
 #: src/Admin/RedemptionStorePage.php:296
 msgid "WooCommerce - Percentage Discount"
@@ -4582,15 +4582,8 @@ msgid "Wbcom Credits - Top up balance"
 msgstr "Wbcom Credits - Recharge du solde"
 
 #: src/Admin/RedemptionStorePage.php:315
-msgid ""
-"Custom rewards fire wb_gam_points_redeemed for your code to listen on. "
-"WooCommerce rewards auto-generate a coupon. Wbcom Credits adds to a "
-"registered SDK ledger."
-msgstr ""
-"Les récompenses personnalisées déclenchent l’action wb_gam_points_redeemed, "
-"à laquelle votre code peut se brancher. Les récompenses WooCommerce génèrent "
-"automatiquement un code promo. Wbcom Credits ajoute le montant à un registre "
-"enregistré dans le SDK."
+msgid "You hand a custom reward over yourself, then mark it fulfilled under Recent Redemptions; a developer can automate that with the wb_gam_points_redeemed hook. WooCommerce rewards auto-generate a coupon. Wbcom Credits adds to a registered SDK ledger."
+msgstr "Vous remettez vous-même une récompense personnalisée, puis vous la marquez comme honorée dans Échanges récents ; un développeur peut automatiser cela avec le crochet wb_gam_points_redeemed. Les récompenses WooCommerce génèrent automatiquement un code promo. Wbcom Credits ajoute le montant à un registre enregistré dans le SDK."
 
 #: src/Admin/RedemptionStorePage.php:317
 msgid "WooCommerce is not active - coupon-based rewards are hidden."
@@ -4737,13 +4730,8 @@ msgid "Recent Redemptions"
 msgstr "Échanges récents"
 
 #: src/Admin/RedemptionStorePage.php:527
-msgid ""
-"The last 50 redemptions across all members. Use this log to verify coupon "
-"delivery, fulfilment status, and overall store activity."
-msgstr ""
-"Les 50 derniers échanges de l’ensemble des membres. Utilisez ce journal pour "
-"vérifier l’envoi des codes promo, l’état de traitement et l’activité globale "
-"de la boutique d’échange."
+msgid "Rewards waiting for you to hand over come first, then the last 50 redemptions across all members. Use this log to verify coupon delivery, fulfilment status, and overall store activity."
+msgstr "Les récompenses que vous devez encore remettre viennent en premier, puis les 50 derniers échanges de l’ensemble des membres. Utilisez ce journal pour vérifier l’envoi des codes promo, l’état de traitement et l’activité globale de la boutique d’échange."
 
 #: src/Admin/RedemptionStorePage.php:535
 msgid "When"

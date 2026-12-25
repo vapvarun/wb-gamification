@@ -289,7 +289,7 @@ final class RedemptionStorePage {
 								<td>
 									<select name="reward_type" id="wb-gam-reward-type" class="wbgam-select">
 										<option value="custom" <?php selected( $edit_data['reward_type'] ?? 'custom', 'custom' ); ?>>
-											<?php esc_html_e( 'Custom Reward (fulfilled via hook)', 'wb-gamification' ); ?>
+											<?php esc_html_e( 'Custom Reward (you hand it over)', 'wb-gamification' ); ?>
 										</option>
 										<?php if ( $woo_active ) : ?>
 											<option value="discount_pct" <?php selected( $edit_data['reward_type'] ?? '', 'discount_pct' ); ?>>
@@ -312,7 +312,7 @@ final class RedemptionStorePage {
 										<?php endif; ?>
 									</select>
 									<p class="description">
-										<?php esc_html_e( 'Custom rewards fire wb_gam_points_redeemed for your code to listen on. WooCommerce rewards auto-generate a coupon. Wbcom Credits adds to a registered SDK ledger.', 'wb-gamification' ); ?>
+										<?php esc_html_e( 'You hand a custom reward over yourself, then mark it fulfilled under Recent Redemptions; a developer can automate that with the wb_gam_points_redeemed hook. WooCommerce rewards auto-generate a coupon. Wbcom Credits adds to a registered SDK ledger.', 'wb-gamification' ); ?>
 										<?php if ( ! $woo_active ) : ?>
 											<br><em><?php esc_html_e( 'WooCommerce is not active - coupon-based rewards are hidden.', 'wb-gamification' ); ?></em>
 										<?php endif; ?>
@@ -519,12 +519,22 @@ final class RedemptionStorePage {
 			// but the table was only readable via direct DB query. This
 			// surfaces the last 50 redemptions inline so support staff can
 			// trace coupon codes and fulfilment status without WP-CLI.
-			$transactions = \WBGam\Engine\RedemptionEngine::list_redemptions( '', 1, 50 )['items'];
+			// Those waiting to be handed over come first, however old they are.
+			$transactions = array_values(
+				array_column(
+					array_merge(
+						\WBGam\Engine\RedemptionEngine::list_redemptions( 'pending_fulfillment', 1, 50 )['items'],
+						\WBGam\Engine\RedemptionEngine::list_redemptions( '', 1, 50 )['items']
+					),
+					null,
+					'id'
+				)
+			);
 			?>
-			<div class="wbgam-card wbgam-stack-block">
+			<div class="wbgam-card wbgam-stack-block" id="wb-gam-redemptions">
 				<div class="wbgam-card-header">
 					<h3 class="wbgam-card-title"><?php esc_html_e( 'Recent Redemptions', 'wb-gamification' ); ?></h3>
-					<p class="wbgam-card-desc"><?php esc_html_e( 'The last 50 redemptions across all members. Use this log to verify coupon delivery, fulfilment status, and overall store activity.', 'wb-gamification' ); ?></p>
+					<p class="wbgam-card-desc"><?php esc_html_e( 'Rewards waiting for you to hand over come first, then the last 50 redemptions across all members. Use this log to verify coupon delivery, fulfilment status, and overall store activity.', 'wb-gamification' ); ?></p>
 				</div>
 				<?php if ( ! empty( $transactions ) ) : ?>
 				<div class="wbgam-card-body wbgam-card-body--flush">
