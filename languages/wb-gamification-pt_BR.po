@@ -4,7 +4,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: WB Gamification 1.7.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/wb-gamification\n"
-"POT-Creation-Date: 2026-12-24T19:12:27+00:00\n"
+"POT-Creation-Date: 2026-12-25T06:53:09+00:00\n"
 "PO-Revision-Date: 2026-11-18T07:34:55+00:00\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: none\n"
@@ -1486,7 +1486,7 @@ msgstr "Configuração"
 
 #: src/Admin/AdminNav.php:520 src/Admin/SettingsPage.php:97
 #: src/API/AbilitiesRegistration.php:164 src/Engine/Installer.php:750
-#: src/Services/SettingsService.php:317
+#: src/Services/SettingsService.php:318
 msgid "Gamification"
 msgstr "Gamificação"
 
@@ -1809,7 +1809,7 @@ msgstr "Tentativas"
 #: src/Admin/KudosModerationPage.php:348 src/Admin/MembersPage.php:99
 #: src/Admin/MultipliersPage.php:233 src/Admin/RedemptionStorePage.php:372
 #: src/Admin/RedemptionStorePage.php:416 src/Admin/RedemptionStorePage.php:540
-#: src/Admin/SettingsPage.php:2608 src/Engine/Privacy.php:552
+#: src/Admin/SettingsPage.php:2616 src/Engine/Privacy.php:552
 msgid "Status"
 msgstr "Status"
 
@@ -1891,7 +1891,7 @@ msgstr "pico %s"
 #: src/Admin/ChallengeManagerPage.php:366 src/Admin/KudosModerationPage.php:227
 #: src/Admin/KudosModerationPage.php:371 src/Admin/MultipliersPage.php:264
 #: src/Admin/RedemptionStorePage.php:376 src/Admin/RedemptionStorePage.php:469
-#: src/Admin/SettingsPage.php:2618 src/Admin/WebhooksAdminPage.php:279
+#: src/Admin/SettingsPage.php:2626 src/Admin/WebhooksAdminPage.php:279
 #: src/Admin/WebhooksAdminPage.php:298
 msgid "Active"
 msgstr "Ativo"
@@ -2073,7 +2073,7 @@ msgstr "Copiar"
 
 #: src/Admin/ApiKeysPage.php:177 src/Admin/SettingsPage.php:1467
 #: src/Admin/WebhooksAdminPage.php:189
-#: src/Blocks/redemption-store/render.php:402
+#: src/Blocks/redemption-store/render.php:404
 #: src/Engine/NotificationBridge.php:1459 assets/js/toast-core.js:604
 msgid "Dismiss"
 msgstr "Dispensar"
@@ -2312,7 +2312,7 @@ msgstr "Nome exibido aos membros quando conquistam este emblema."
 #: src/Admin/BadgeAdminPage.php:453 src/Admin/CommunityChallengesPage.php:246
 #: src/Admin/PointTypesPage.php:129 src/Admin/PointTypesPage.php:194
 #: src/Admin/PointTypesPage.php:261 src/Admin/RedemptionStorePage.php:234
-#: src/Admin/SettingsPage.php:2609 src/Engine/Privacy.php:372
+#: src/Admin/SettingsPage.php:2617 src/Engine/Privacy.php:372
 msgid "Description"
 msgstr "Descrição"
 
@@ -2745,7 +2745,7 @@ msgstr "Atualizar desafio"
 #: src/Admin/KudosModerationPage.php:140 src/Admin/MultipliersPage.php:199
 #: src/Admin/RedemptionStorePage.php:393 src/Admin/SettingsPage.php:75
 #: src/Admin/StreaksPage.php:116 src/Blocks/hub/render.php:676
-#: src/Blocks/redemption-store/render.php:377
+#: src/Blocks/redemption-store/render.php:379
 msgid "Cancel"
 msgstr "Cancelar"
 
@@ -2791,7 +2791,7 @@ msgstr "Crie o primeiro desafio acima para envolver a sua comunidade."
 
 #: src/Admin/ChallengeManagerPage.php:367 src/Admin/MultipliersPage.php:264
 #: src/Admin/RedemptionStorePage.php:379 src/Admin/RedemptionStorePage.php:469
-#: src/Admin/SettingsPage.php:2620
+#: src/Admin/SettingsPage.php:2628
 msgid "Inactive"
 msgstr "Inativo"
 
@@ -5362,7 +5362,7 @@ msgstr "Retirar pontos"
 msgid "Has a limit"
 msgstr "Com limite"
 
-#: src/Admin/SettingsPage.php:1129 src/Admin/SettingsPage.php:2607
+#: src/Admin/SettingsPage.php:1129 src/Admin/SettingsPage.php:2615
 msgid "Plugin"
 msgstr "Plugin"
 
@@ -6347,65 +6347,79 @@ msgstr ""
 "Enviado quando um membro resgata uma recompensa - inclui os pontos gastos, o "
 "saldo restante e o código do cupom gerado (se houver)."
 
+#: src/Admin/SettingsPage.php:2519
+msgid "Reward to hand over (to you)"
+msgstr "Recompensa para entregar (para você)"
+
+#. translators: %s: the site's administration email address.
 #: src/Admin/SettingsPage.php:2522
+#, php-format
+msgid ""
+"Sent to %s when a member redeems a reward you hand over yourself. Rewards "
+"with a coupon or credits need no email."
+msgstr ""
+"Enviado para %s quando um membro resgata uma recompensa que você mesmo "
+"entrega. Recompensas com cupom ou créditos não precisam de e-mail."
+
+#: src/Admin/SettingsPage.php:2530
 msgid "Transactional emails"
 msgstr "E-mails transacionais"
 
-#: src/Admin/SettingsPage.php:2523
+#: src/Admin/SettingsPage.php:2531
 msgid ""
-"Toggle which gamification events trigger an email to the member. All emails "
-"respect each member's notification preference."
+"Toggle which gamification events trigger an email. Emails to members respect "
+"each member's notification preference."
 msgstr ""
-"Escolha quais eventos de gamificação disparam um e-mail para o membro. Todos "
-"os e-mails respeitam a preferência de notificação de cada membro."
+"Escolha quais eventos de gamificação enviam um e-mail. Os e-mails para "
+"membros respeitam a preferência de notificação de cada um."
 
-#: src/Admin/SettingsPage.php:2529
+#: src/Admin/SettingsPage.php:2537
 msgid "Email settings saved."
 msgstr "Configurações de e-mail salvas."
 
-#: src/Admin/SettingsPage.php:2530
+#: src/Admin/SettingsPage.php:2538
 msgid "Could not save email settings."
 msgstr "Não foi possível salvar as configurações de e-mail."
 
 #. translators: %s: email notification name
-#: src/Admin/SettingsPage.php:2540
+#: src/Admin/SettingsPage.php:2548
 #, php-format
 msgid "Enable %s email"
 msgstr "Ativar e-mail: %s"
 
-#: src/Admin/SettingsPage.php:2552
+#: src/Admin/SettingsPage.php:2560
 msgid "Save email settings"
 msgstr "Salvar configurações de e-mail"
 
-#: src/Admin/SettingsPage.php:2574
+#: src/Admin/SettingsPage.php:2582
 msgid ""
 "Social points, badge notifications, profile display, and activity triggers."
 msgstr ""
 "Pontos sociais, notificações de emblemas, exibição no perfil e ações de "
 "atividade."
 
-#: src/Admin/SettingsPage.php:2579
+#: src/Admin/SettingsPage.php:2587
 msgid "Points for purchases, reviews, and product interactions."
 msgstr "Pontos por compras, avaliações e interações com produtos."
 
-#: src/Admin/SettingsPage.php:2584
+#: src/Admin/SettingsPage.php:2592
 msgid "Points for course completion, lesson progress, and quiz scores."
 msgstr ""
 "Pontos por conclusão de cursos, progresso nas aulas e notas de questionários."
 
-#: src/Admin/SettingsPage.php:2589
+#: src/Admin/SettingsPage.php:2597
 msgid "Points for forum topics, replies, and helpful answers."
 msgstr "Pontos por tópicos do fórum, respostas e respostas úteis."
 
-#: src/Admin/SettingsPage.php:2594
+#: src/Admin/SettingsPage.php:2602
 msgid "Gamification widgets for Elementor page builder."
 msgstr "Widgets de gamificação para o construtor de páginas Elementor."
 
-#: src/Admin/SettingsPage.php:2600
+#: src/Admin/SettingsPage.php:2608
 msgid "Integration status"
 msgstr "Status da integração"
 
-#: src/Admin/SettingsPage.php:2601
+#: src/Admin/SettingsPage.php:2609
 msgid ""
 "Integrations are auto-detected. Install and activate a plugin to enable its "
 "triggers."
@@ -8840,7 +8854,7 @@ msgstr ""
 "comunidade."
 
 #: src/Blocks/redemption-store/render.php:60
-#: src/Blocks/redemption-store/render.php:384
+#: src/Blocks/redemption-store/render.php:386
 msgid "Redeem"
 msgstr "Resgatar"
 
@@ -8920,12 +8934,12 @@ msgid "Redeem %s?"
 msgstr "Resgatar %s?"
 
 #. translators: 1: the cost, e.g. "50 Points". 2: the member's balance, e.g. "297 Points".
-#: src/Blocks/redemption-store/render.php:366
+#: src/Blocks/redemption-store/render.php:367
 #, php-format
 msgid "%1$s will be deducted. You have %2$s."
 msgstr "Descontaremos %1$s. Você tem %2$s."
 
-#: src/Blocks/redemption-store/render.php:414
+#: src/Blocks/redemption-store/render.php:416
 msgid "Redeemed! Your code:"
 msgstr "Resgatado! Seu código:"
 
@@ -9292,7 +9306,7 @@ msgstr "Um desafio de exemplo para teste de e-mail."
 msgid "[TEST] Challenge completed: Sample Challenge"
 msgstr "[TESTE] Desafio concluído: Desafio de exemplo"
 
-#: src/CLI/EmailCommand.php:121
+#: src/CLI/EmailCommand.php:121 src/CLI/EmailCommand.php:138
 msgid "Sample Reward"
 msgstr "Recompensa de exemplo"
 
@@ -9300,18 +9314,22 @@ msgstr "Recompensa de exemplo"
 msgid "[TEST] Your redemption: Sample Reward"
 msgstr "[TESTE] Seu resgate: Recompensa de exemplo"
 
+#: src/CLI/EmailCommand.php:142
+msgid "[TEST] A member redeemed Sample Reward"
+msgstr "[TESTE] Um membro resgatou uma recompensa de exemplo"
+
 #. translators: %s: site name
-#: src/CLI/EmailCommand.php:148
+#: src/CLI/EmailCommand.php:163
 #, php-format
 msgid "[TEST] Your week in %s"
 msgstr "[TESTE] Sua semana em %s"
 
-#: src/CLI/EmailCommand.php:156
+#: src/CLI/EmailCommand.php:171
 msgid "You're #3 this week with 240 points."
 msgstr "Você está em 3º lugar esta semana, com 240 pontos."
 
 #. translators: %s: site name
-#: src/CLI/EmailCommand.php:162
+#: src/CLI/EmailCommand.php:177
 #, php-format
 msgid "[TEST] Your weekly community ranking at %s"
 msgstr "[TESTE] Sua classificação semanal na comunidade em %s"
@@ -10230,7 +10248,7 @@ msgstr "Novo emblema"
 
 #. translators: %s: new level name.
 #: src/Engine/NotificationBridge.php:554
-#: src/Engine/TransactionalEmailEngine.php:197
+#: src/Engine/TransactionalEmailEngine.php:205
 #, php-format
 msgid "You reached %s!"
 msgstr "Você alcançou %s!"
@@ -10854,12 +10872,12 @@ msgid "This reward is not currently active."
 msgstr "Esta recompensa não está ativa no momento."
 
 #. translators: %s: reward title.
-#: src/Engine/RedemptionEngine.php:621
+#: src/Engine/RedemptionEngine.php:632
 #, php-format
 msgid "Redeemed via WB Gamification - %s"
 msgstr "Resgatado via WB Gamification - %s"
 
-#: src/Engine/RedemptionEngine.php:715 src/Engine/RedemptionEngine.php:757
+#: src/Engine/RedemptionEngine.php:726 src/Engine/RedemptionEngine.php:768
 msgid "Removed reward"
 msgstr "Recompensa removida"
 
@@ -11667,30 +11685,37 @@ msgid "Earn %1$s more points this week to reach %2$s!"
 msgstr "Ganhe mais %1$s pontos nesta semana para chegar a %2$s!"
 
 #. translators: %s: badge name
-#: src/Engine/TransactionalEmailEngine.php:247
+#: src/Engine/TransactionalEmailEngine.php:255
 #, php-format
 msgid "You earned the %s badge!"
 msgstr "Você ganhou o emblema %s!"
 
 #. translators: %s: challenge title
-#: src/Engine/TransactionalEmailEngine.php:297
+#: src/Engine/TransactionalEmailEngine.php:305
 #, php-format
 msgid "Challenge completed: %s"
 msgstr "Desafio concluído: %s"
 
-#: src/Engine/TransactionalEmailEngine.php:342
+#: src/Engine/TransactionalEmailEngine.php:350
 msgid "Your reward"
 msgstr "Sua recompensa"
 
 #. translators: %s: reward title.
-#: src/Engine/TransactionalEmailEngine.php:359
+#: src/Engine/TransactionalEmailEngine.php:367
 #, php-format
 msgid "Your redemption: %s"
 msgstr "Seu resgate: %s"
 
-#: src/Engine/TransactionalEmailEngine.php:360
+#: src/Engine/TransactionalEmailEngine.php:368
+#: src/Engine/TransactionalEmailEngine.php:393
 msgid "reward"
 msgstr "recompensa"
+
+#. translators: 1: member name, 2: reward title.
+#: src/Engine/TransactionalEmailEngine.php:417
+#, php-format
+msgid "%1$s redeemed %2$s"
+msgstr "%1$s resgatou %2$s"
 
 #. translators: %s: the weekly recap email subject.
 #: src/Engine/WeeklyEmailEngine.php:551
@@ -12004,118 +12029,123 @@ msgstr ""
 msgid "Email a member who redeems a reward"
 msgstr ""
 
-#: src/Services/SettingsService.php:303
+#: src/Services/SettingsService.php:287
+msgid "Email the site admin about a reward to hand over"
+msgstr ""
+"Avisar o administrador do site por e-mail sobre uma recompensa para entregar"
+
+#: src/Services/SettingsService.php:304
 #: src/shared/components/StandardInspectorPanels.js:196
 msgid "Accent colour"
 msgstr "Cor de destaque"
 
-#: src/Services/SettingsService.php:304
+#: src/Services/SettingsService.php:305
 msgid "For example #0f766e. Empty follows the theme."
 msgstr ""
 
-#: src/Services/SettingsService.php:312
+#: src/Services/SettingsService.php:313
 msgid "Whose leaderboard members see"
 msgstr ""
 
-#: src/Services/SettingsService.php:313
+#: src/Services/SettingsService.php:314
 msgid "Only matters when Jetonomy is active."
 msgstr ""
 
-#: src/Services/SettingsService.php:323
+#: src/Services/SettingsService.php:324
 msgid "How live updates reach members"
 msgstr ""
 
-#: src/Services/SettingsService.php:327
+#: src/Services/SettingsService.php:328
 msgid "Heartbeat, works on every host"
 msgstr ""
 
-#: src/Services/SettingsService.php:328
+#: src/Services/SettingsService.php:329
 msgid "Live connection (SSE)"
 msgstr ""
 
-#: src/Services/SettingsService.php:329
+#: src/Services/SettingsService.php:330
 msgid "Live connection, with Heartbeat when it fails"
 msgstr ""
 
-#: src/Services/SettingsService.php:334
+#: src/Services/SettingsService.php:335
 msgid "Where reward messages appear"
 msgstr ""
 
 #. translators: %d: league number, 1 is the lowest.
-#: src/Services/SettingsService.php:375
+#: src/Services/SettingsService.php:376
 #, php-format
 msgid "Name of league %d"
 msgstr ""
 
-#: src/Services/SettingsService.php:385
+#: src/Services/SettingsService.php:386
 msgid "Members moving up each round (percent)"
 msgstr ""
 
-#: src/Services/SettingsService.php:394
+#: src/Services/SettingsService.php:395
 msgid "Members moving down each round (percent)"
 msgstr ""
 
-#: src/Services/SettingsService.php:403
+#: src/Services/SettingsService.php:404
 msgid "Length of a league round"
 msgstr ""
 
-#: src/Services/SettingsService.php:407
+#: src/Services/SettingsService.php:408
 msgid "Weekly"
 msgstr "Semanal"
 
-#: src/Services/SettingsService.php:408
+#: src/Services/SettingsService.php:409
 msgid "Monthly"
 msgstr "Mensal"
 
-#: src/Services/SettingsService.php:414
+#: src/Services/SettingsService.php:415
 msgid "What happens when a member reaches a level"
 msgstr ""
 
-#: src/Services/SettingsService.php:415
+#: src/Services/SettingsService.php:416
 msgid ""
 "The whole list, each { trigger_level_id, action_type } plus role "
 "(change_wp_role), group_id (add_bp_group), or sender_id, subject and content "
 "(send_bp_message). Rules left out are removed."
 msgstr ""
 
-#: src/Services/SettingsService.php:426
+#: src/Services/SettingsService.php:427
 msgid "Roles that do not earn"
 msgstr ""
 
-#: src/Services/SettingsService.php:427
+#: src/Services/SettingsService.php:428
 msgid "The whole list: a role left out earns again."
 msgstr ""
 
-#: src/Services/SettingsService.php:438
+#: src/Services/SettingsService.php:439
 msgid "People who do not earn"
 msgstr ""
 
-#: src/Services/SettingsService.php:439
+#: src/Services/SettingsService.php:440
 msgid "The whole list of user ids: a person left out earns again."
 msgstr ""
 
-#: src/Services/SettingsService.php:523
+#: src/Services/SettingsService.php:524
 msgid "Name at least one setting to change."
 msgstr ""
 
 #. translators: %s: setting id.
-#: src/Services/SettingsService.php:529
+#: src/Services/SettingsService.php:530
 #, php-format
 msgid "There is no setting called %s. Use get-settings to find its id."
 msgstr ""
 
 #. translators: %s: setting name.
-#: src/Services/SettingsService.php:542
+#: src/Services/SettingsService.php:543
 #, php-format
 msgid "\"%s\" cannot be changed here."
 msgstr ""
 
-#: src/Services/SettingsService.php:563
+#: src/Services/SettingsService.php:564
 msgid "Needs confirm: true."
 msgstr ""
 
 #. translators: %s: comma-separated setting names.
-#: src/Services/SettingsService.php:565
+#: src/Services/SettingsService.php:566
 #, php-format
 msgid ""
 "Ask the site owner first, then send confirm: true. These delete history, "
@@ -12123,37 +12153,37 @@ msgid ""
 msgstr ""
 
 #. translators: %s: setting name.
-#: src/Services/SettingsService.php:705
+#: src/Services/SettingsService.php:706
 #, php-format
 msgid "\"%s\" is a switch: use true or false."
 msgstr ""
 
 #. translators: 1: setting name, 2: lowest number, 3: highest number.
-#: src/Services/SettingsService.php:711
+#: src/Services/SettingsService.php:712
 #, php-format
 msgid "\"%1$s\" must be a whole number from %2$d to %3$d."
 msgstr ""
 
 #. translators: 1: setting name, 2: comma-separated values.
-#: src/Services/SettingsService.php:717
+#: src/Services/SettingsService.php:718
 #, php-format
 msgid "\"%1$s\" must be one of: %2$s."
 msgstr ""
 
 #. translators: 1: setting name, 2: comma-separated values.
-#: src/Services/SettingsService.php:723
+#: src/Services/SettingsService.php:724
 #, php-format
 msgid "\"%1$s\" takes a list of: %2$s."
 msgstr ""
 
 #. translators: %s: setting name.
-#: src/Services/SettingsService.php:729
+#: src/Services/SettingsService.php:730
 #, php-format
 msgid "\"%s\" takes a list of user ids of this site."
 msgstr ""
 
 #. translators: 1: setting name, 2: comma-separated user ids.
-#: src/Services/SettingsService.php:734
+#: src/Services/SettingsService.php:735
 #, php-format
 msgid ""
 "\"%1$s\" names users this site does not have: %2$s. Leave them out and save "
@@ -12161,25 +12191,25 @@ msgid ""
 msgstr ""
 
 #. translators: %s: setting name.
-#: src/Services/SettingsService.php:744
+#: src/Services/SettingsService.php:745
 #, php-format
 msgid "\"%s\" must be text."
 msgstr ""
 
 #. translators: %s: setting name.
-#: src/Services/SettingsService.php:758
+#: src/Services/SettingsService.php:759
 #, php-format
 msgid "\"%s\" takes one day:points per line, each day once, for example 7:50."
 msgstr ""
 
 #. translators: 1: value, 2: setting name.
-#: src/Services/SettingsService.php:764
+#: src/Services/SettingsService.php:765
 #, php-format
 msgid "\"%1$s\" is not a valid value for \"%2$s\"."
 msgstr ""
 
 #. translators: %s: comma-separated roles.
-#: src/Services/SettingsService.php:788
+#: src/Services/SettingsService.php:789
 #, php-format
 msgid ""
 "Each rank rule needs trigger_level_id (see read-levels), action_type and its "
@@ -12187,7 +12217,7 @@ msgid ""
 msgstr ""
 
 #. translators: 1: plugin asked for, 2: comma-separated plugins found on this site.
-#: src/Services/SettingsService.php:897 src/Services/SetupService.php:100
+#: src/Services/SettingsService.php:898 src/Services/SetupService.php:100
 #: src/Services/SetupService.php:104
 msgid "Nothing was changed."
 msgstr "Nada foi alterado."
@@ -12370,6 +12400,40 @@ msgstr "Saldo atual"
 msgid "Keep going →"
 msgstr "Continue assim →"
 
+#: templates/emails/redemption-admin.php:37
+msgid "A reward is waiting for you to hand over"
+msgstr "Uma recompensa está esperando você entregar"
+
+#. translators: 1: member name, 2: reward title
+#: templates/emails/redemption-admin.php:43
+#, php-format
+msgid "%1$s redeemed %2$s. Hand it over, then mark it as fulfilled."
+msgstr ""
+"%1$s resgatou %2$s. Entregue a recompensa e depois marque como concluída."
+
+#. translators: 1: points spent, 2: localised label
+#: templates/emails/redemption-admin.php:55
+#, php-format
+msgid "Paid: %1$s %2$s"
+msgstr "Pago: %1$s %2$s"
+
+#. translators: %s: member email address
+#: templates/emails/redemption-admin.php:64
+#, php-format
+msgid "Member email: %s"
+msgstr "E-mail do membro: %s"
+
+#: templates/emails/redemption-admin.php:71
+msgid "Open the Redemption store"
+msgstr "Abrir a loja de resgate"
+
+#. translators: 1: site name, 2: redemption id
+#: templates/emails/redemption-admin.php:78
+#: templates/emails/redemption-confirmed.php:102
+#, php-format
+msgid "%1$s gamification · ref #%2$d"
+msgstr "%1$s: gamificação · ref. nº %2$d"
+
 #. translators: %s: recipient display name
 #: templates/emails/redemption-confirmed.php:42
 #, php-format
@@ -12405,12 +12469,6 @@ msgstr "Use este código na finalização da compra"
 #: templates/emails/redemption-confirmed.php:89
 msgid "Our team will follow up with fulfilment details shortly."
 msgstr "Nossa equipe enviará os detalhes da entrega em breve."
-
-#. translators: 1: site name, 2: redemption id
-#: templates/emails/redemption-confirmed.php:102
-#, php-format
-msgid "%1$s gamification · ref #%2$d"
-msgstr "%1$s: gamificação · ref. nº %2$d"
 
 #. translators: 1: amount this week, 2: lower-cased currency label, 3: total amount, 4: lower-cased currency label
 #: templates/emails/weekly-recap.php:33
@@ -13683,6 +13741,13 @@ msgstr "balanço"
 msgctxt "block keyword"
 msgid "summary"
 msgstr "resumo"
+
+#~ msgid ""
+#~ "Toggle which gamification events trigger an email to the member. All "
+#~ "emails respect each member's notification preference."
+#~ msgstr ""
+#~ "Escolha quais eventos de gamificação disparam um e-mail para o membro. "
+#~ "Todos os e-mails respeitam a preferência de notificação de cada membro."
 
 #, php-format
 #~ msgid "Balance: %1$s %2$s"
