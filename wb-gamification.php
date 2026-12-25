@@ -386,6 +386,8 @@ final class WB_Gamification {
 		// doesn't run its own setInterval poll loop.
 		add_action( 'plugins_loaded', array( HeartbeatChannel::class, 'init' ), 10 );
 
+		add_filter( 'pre_get_avatar_data', array( \WBGam\Services\DemoService::class, 'picture' ), 10, 2 );
+
 		// WP Abilities API registration + fallback REST endpoint for AI agent discovery.
 		add_action( 'plugins_loaded', array( AbilitiesRegistration::class, 'init' ), 10 );
 
