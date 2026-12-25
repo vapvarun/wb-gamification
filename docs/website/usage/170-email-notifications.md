@@ -2,7 +2,7 @@
 
 Go to **Gamification > Experience > Emails** in your admin menu.
 
-WB Gamification can email members when they earn something, and once a week with a recap. This page lists every email, shows where you switch each one on or off, and explains how a member opts out. Reward emails are off until you turn them on, so an update never floods your members.
+WB Gamification can email members when they earn something, and once a week with a recap. This page lists every email, shows where you switch each one on or off, and explains how a member opts out. Reward emails to members are off until you turn them on, so an update never floods them. One email goes to you: a member redeemed a reward that you hand over yourself.
 
 For how toasts and BuddyPress notifications work, see [Notifications](../features/160-notifications.md). For the recap in detail, see [Weekly Recap Emails](../features/170-weekly-emails.md).
 
@@ -14,20 +14,23 @@ For how toasts and BuddyPress notifications work, see [Notifications](../feature
 | Badge earned | You earned the *badge name* badge! | A member earns a badge. | Off | **Emails** |
 | Challenge completed | Challenge completed: *title* | A member finishes a challenge. | Off | **Emails** |
 | Redemption confirmation | Your redemption: *reward* | A member redeems a reward. | Off | **Emails** |
-| Weekly recap | Your week in *site name* | Every Monday at 08:30, site time. | On | **Habits & Profiles** |
-| Leaderboard nudge | Your weekly community ranking at *site name* | Once a week, when a member is close to overtaking someone. | Off | **Habits & Profiles** |
+| Reward to hand over (to you) | *member* redeemed *reward* | A member redeems a reward without a coupon or credits, so you hand it over yourself. | On | **Emails** |
+| Weekly recap | Your week in *site name* | Every Monday at 08:30, site time. | On | **Profiles and habits** |
+| Leaderboard nudge | Your weekly community ranking at *site name* | Once a week, when a member is close to overtaking someone. | Off | **Profiles and habits** |
 
 A level drop (for example after points expire) never sends an email. Only a climb does.
 
 ## Turn the Reward Emails On or Off
 
-The four reward emails are called transactional emails: each one answers one thing a member just did.
+The reward emails are called transactional emails: each one answers one thing a member just did.
 
-1. Go to **WB Gamification** and click **Emails** in the left menu, under **Automation**.
-2. Under **Transactional emails**, switch on the emails you want: **Level up**, **Badge earned**, **Challenge completed** and **Redemption confirmation**.
+1. Go to **WB Gamification** and click **Emails** in the left menu, under **Experience**.
+2. Under **Transactional emails**, switch on the emails you want: **Level up**, **Badge earned**, **Challenge completed**, **Redemption confirmation** and **Reward to hand over (to you)**.
 3. Click **Save email settings**.
 
 The change applies at once. The **Redemption confirmation** email includes the points spent, the remaining balance and the coupon code, if the reward made one.
+
+The **Reward to hand over (to you)** email goes to the **Administration Email Address** in **Settings > General**. It names the member, the reward and the points paid, and opens the Redemption store, where you click **Mark fulfilled**. A developer can send it to someone else with the `wb_gam_email_recipients` filter.
 
 Step 4 of [Setup](../getting-started/20-setup-wizard.md) also switches three emails: **Level-up email** and **Badge email** (off by default) and **Weekly recap** (on by default). Setup saves them only when you click **Launch gamification**.
 
@@ -43,7 +46,7 @@ wp wb-gamification email-test 1 --event=level_up
 
 These two live on a different screen.
 
-1. Go to **WB Gamification** and click **Habits & Profiles** in the left menu.
+1. Go to **WB Gamification** and click **Profiles and habits** in the left menu.
 2. For the recap, tick or untick **Send the weekly recap email**. Edit the **Subject line** if you want your own.
 3. For the nudge, tick **Also send the nudge by email**.
 4. Click **Save Engagement Settings** at the bottom of the screen.
@@ -84,6 +87,7 @@ What the choice stops:
 | Email | Stopped by the opt out |
 |---|---|
 | Level up, Badge earned, Challenge completed, Redemption confirmation | Yes |
+| Reward to hand over (to you) | No, it goes to you |
 | Weekly recap | Yes |
 | Leaderboard nudge | Yes |
 
@@ -94,7 +98,7 @@ Toasts and BuddyPress notifications on your site are not emails and are not affe
 ## Good to Know
 
 - Reward emails are queued and sent in the background, so the page a member is on does not wait for the mail server.
-- One member receives at most 5 emails of the same type in 5 minutes. A bulk award does not flood an inbox.
+- One member receives at most 5 emails of the same type in 5 minutes. A bulk award does not flood an inbox. The email to you about a reward to hand over has no such limit.
 
 ## Change How the Emails Look
 
@@ -102,7 +106,7 @@ The look of each email comes from a template you can replace in your theme. Deve
 
 ## Who Can Change Email Settings
 
-Administrators only on this screen. Staff with the **Manage emails** permission can change the four reward email switches through the REST API, but not on the screen. See [Staff Permissions](140-staff-permissions.md).
+Administrators only on this screen. Staff with the **Manage emails** permission can change the reward email switches through the REST API, but not on the screen. See [Staff Permissions](140-staff-permissions.md).
 
 ## See Also
 

@@ -38,7 +38,7 @@ class EmailCommand {
 	 *   a reserved WP-CLI global flag.
 	 *
 	 * --event=<slug>
-	 * : Email type. One of: level_up | badge_earned | challenge_completed | redemption | weekly_recap | leaderboard_nudge.
+	 * : Email type. One of: level_up | badge_earned | challenge_completed | redemption | redemption_admin | weekly_recap | leaderboard_nudge.
 	 *
 	 * ## EXAMPLES
 	 *
@@ -55,8 +55,8 @@ class EmailCommand {
 		if ( ! $user ) {
 			\WP_CLI::error( 'User not found.' );
 		}
-		if ( ! in_array( $event, array( 'level_up', 'badge_earned', 'challenge_completed', 'redemption', 'weekly_recap', 'leaderboard_nudge' ), true ) ) {
-			\WP_CLI::error( 'Unknown --event. Use one of: level_up, badge_earned, challenge_completed, redemption, weekly_recap, leaderboard_nudge.' );
+		if ( ! in_array( $event, array( 'level_up', 'badge_earned', 'challenge_completed', 'redemption', 'redemption_admin', 'weekly_recap', 'leaderboard_nudge' ), true ) ) {
+			\WP_CLI::error( 'Unknown --event. Use one of: level_up, badge_earned, challenge_completed, redemption, redemption_admin, weekly_recap, leaderboard_nudge.' );
 		}
 
 		$pt_service   = new PointTypeService();
@@ -125,6 +125,21 @@ class EmailCommand {
 					'remaining'     => (int) PointsEngine::get_total( $user->ID ),
 				);
 				$subject  = __( '[TEST] Your redemption: Sample Reward', 'wb-gamification' );
+				break;
+
+			case 'redemption_admin':
+				$template = 'redemption-admin';
+				$vars     = array_merge(
+					$vars,
+					array(
+						'name'          => (string) $user->display_name,
+						'admin_url'     => admin_url( 'admin.php?page=wb-gam-redemption' ),
+						'redemption_id' => 0,
+						'reward_title'  => __( 'Sample Reward', 'wb-gamification' ),
+						'points_spent'  => 100,
+					)
+				);
+				$subject  = __( '[TEST] A member redeemed Sample Reward', 'wb-gamification' );
 				break;
 
 			case 'weekly_recap':

@@ -152,6 +152,7 @@ Since 1.6.4 a badge is private until the member shares it, so links published be
 * New      - AI assistants can set up, configure and fill the plugin with demo content for an administrator, through WordPress abilities.
 * New      - AI assistants can do for an administrator what the Gamification admin screens do, such as levels, currencies, rewards, submissions, members and webhooks.
 * New      - Demo content: sample members, points, badges, levels, kudos and challenges, added and removed with one ability.
+* New      - The site admin gets an email when a member redeems a reward that is handed over by hand. It is on by default and can be switched off under Emails.
 * Improve  - AI tools get short lists: 10 rows at a time, only the main fields, and the address of the admin screen with the whole list.
 * Improve  - The Members screen can be opened with a search, by adding s= to its address.
 * Improve  - Abilities are for administrators only.

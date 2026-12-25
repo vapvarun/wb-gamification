@@ -33,6 +33,6 @@ If emails are not sending, check:
 
 1. WordPress cron is running (`wp cron event list`).
 2. Your hosting environment allows `wp_mail()` outbound connections.
-3. **Send the weekly recap email** is still ticked under **Habits & Profiles**.
+3. **Send the weekly recap email** is still ticked under **Profiles and habits**.
 
 For reliable delivery on high-volume sites, use a transactional email service (SendGrid, Mailgun, Postmark) connected via a WordPress SMTP plugin.

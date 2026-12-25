@@ -284,13 +284,14 @@ final class SettingsService {
 			'badge_earned'        => __( 'Email a member who earns a badge', 'wb-gamification' ),
 			'challenge_completed' => __( 'Email a member who completes a challenge', 'wb-gamification' ),
 			'redemption'          => __( 'Email a member who redeems a reward', 'wb-gamification' ),
+			'redemption_admin'    => __( 'Email the site admin about a reward to hand over', 'wb-gamification' ),
 		);
 		foreach ( $emails as $slug => $label ) {
 			$rows[ 'wb_gam_email_' . $slug ] = array(
 				'section' => 'emails',
 				'label'   => $label,
 				'type'    => 'boolean',
-				'default' => false,
+				'default' => \WBGam\Engine\TransactionalEmailEngine::ADMIN_SLUG === $slug,
 				'set'     => static function ( $value ) use ( $slug ): void {
 					update_option( 'wb_gam_email_' . $slug, $value ? '1' : '0' );
 				},

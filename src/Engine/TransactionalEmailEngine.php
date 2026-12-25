@@ -8,10 +8,11 @@
  *   wb_gam_badge_awarded       → templates/emails/badge-earned.php
  *   wb_gam_challenge_completed → templates/emails/challenge-completed.php
  *   wb_gam_points_redeemed     → templates/emails/redemption-confirmed.php
+ *                              → templates/emails/redemption-admin.php (site admin, reward handed over by hand)
  *
  * Each event:
- *   1. Checks the matching enable option (`wb_gam_email_<event>` - default off
- *      so existing sites don't get a flood of email after upgrade).
+ *   1. Checks the matching enable option (`wb_gam_email_<event>` - member emails
+ *      default off so existing sites don't get a flood of email after upgrade).
  *   2. Renders the template via `Email::render()` (theme override path).
  *   3. Sends via wp_mail with HTML headers + From header from settings.
  *
@@ -72,6 +73,11 @@ final class TransactionalEmailEngine {
 	private const AS_GROUP = SchedulingContext::GROUP;
 
 	/**
+	 * Email to the site admin about a reward they hand over themselves.
+	 */
+	public const ADMIN_SLUG = 'redemption_admin';
+
+	/**
 	 * Boot - bind one listener per event hook. Each listener is gated on
 	 * an admin option so site owners can disable individual email types
 	 * without touching code.
@@ -81,6 +87,8 @@ final class TransactionalEmailEngine {
 		add_action( 'wb_gam_badge_awarded', \WBGam\Engine\RecipientLocale::user( array( __CLASS__, 'on_badge_earned' ) ), 10, 3 );
 		add_action( 'wb_gam_challenge_completed', \WBGam\Engine\RecipientLocale::user( array( __CLASS__, 'on_challenge_completed' ) ), 10, 2 );
 		add_action( 'wb_gam_points_redeemed', \WBGam\Engine\RecipientLocale::user( array( __CLASS__, 'on_redemption' ), 1 ), 10, 4 );
+		// After 10, so an extension that hands the reward over by itself has already marked it fulfilled.
+		add_action( 'wb_gam_points_redeemed', \WBGam\Engine\RecipientLocale::site( array( __CLASS__, 'on_manual_redemption' ) ), 20, 3 );
 		add_action( self::AS_HOOK, array( __CLASS__, 'send_async' ), 10, 1 );
 	}
 
@@ -366,24 +374,88 @@ final class TransactionalEmailEngine {
 	}
 
 	/**
+	 * Tell the site admin about a redeemed reward they have to hand over.
+	 *
+	 * @param int   $redemption_id Row id in `wb_gam_redemptions`.
+	 * @param int   $user_id       Member who redeemed.
+	 * @param array $item          Reward item row.
+	 */
+	public static function on_manual_redemption( int $redemption_id, int $user_id, array $item ): void {
+		if ( ! self::is_enabled( self::ADMIN_SLUG, $user_id ) || ! RedemptionEngine::awaits_fulfillment( $redemption_id ) ) {
+			return;
+		}
+
+		$user = get_userdata( $user_id );
+		if ( ! $user ) {
+			return;
+		}
+
+		$reward_title = (string) ( $item['title'] ?? __( 'reward', 'wb-gamification' ) );
+		$body         = Email::render(
+			'redemption-admin',
+			array(
+				'user'          => $user,
+				'name'          => (string) $user->display_name,
+				'site_name'     => (string) get_bloginfo( 'name' ),
+				'site_url'      => home_url( '/' ),
+				'admin_url'     => admin_url( 'admin.php?page=wb-gam-redemption' ),
+				'redemption_id' => $redemption_id,
+				'reward_title'  => $reward_title,
+				'points_spent'  => (int) ( $item['points_cost'] ?? 0 ),
+				'points_label'  => ( new PointTypeService() )->name_for( 2, (string) ( $item['point_type'] ?? '' ) ),
+			)
+		);
+
+		if ( '' === $body ) {
+			return;
+		}
+
+		self::send(
+			(string) get_option( 'admin_email' ),
+			sprintf(
+				/* translators: 1: member name, 2: reward title. */
+				__( '%1$s redeemed %2$s', 'wb-gamification' ),
+				$user->display_name,
+				$reward_title
+			),
+			$body,
+			self::ADMIN_SLUG,
+			$user_id
+		);
+	}
+
+	/**
+	 * Whether the site owner has an email type switched on.
+	 *
+	 * Member emails start off. The admin email starts on: without it nobody
+	 * learns that a member is waiting for a reward.
+	 *
+	 * @param string $slug Email slug.
+	 * @return bool
+	 */
+	public static function is_switched_on( string $slug ): bool {
+		return (bool) get_option( 'wb_gam_email_' . $slug, self::ADMIN_SLUG === $slug );
+	}
+
+	/**
 	 * Whether a given email type is enabled for a given user.
 	 *
 	 * Three gates - ALL must pass:
-	 *   1. Admin option `wb_gam_email_{$slug}` is on. Default OFF so an
-	 *      upgrade doesn't suddenly start emailing the whole member base.
+	 *   1. Admin option `wb_gam_email_{$slug}` is on, see is_switched_on().
 	 *   2. The user's `wb_gam_member_prefs.notification_mode` is NOT 'none'.
 	 *      Members who hit the unsubscribe link in WeeklyEmailEngine's
 	 *      footer MUST also stop receiving transactional emails - that's
 	 *      the CAN-SPAM / GDPR contract the unsubscribe link implies.
 	 *      Pre-1.4.1 this engine bypassed the member-pref entirely
 	 *      (caught by the 2026-05-27 data-flow audit).
+	 *      Not for the admin email: a member's choice covers their own inbox.
 	 *   3. The `wb_gam_email_enabled` filter is not vetoing.
 	 *
 	 * @since 1.0.0
 	 * @since 1.4.1 Second `$user_id` parameter added + member-pref gate.
 	 *
-	 * @param string $slug    'level_up' | 'badge_earned' | 'challenge_completed' | 'redemption'.
-	 * @param int    $user_id Recipient user ID. `<= 0` always returns false.
+	 * @param string $slug    'level_up' | 'badge_earned' | 'challenge_completed' | 'redemption' | 'redemption_admin'.
+	 * @param int    $user_id Member the email is about. `<= 0` always returns false.
 	 * @return bool
 	 */
 	public static function is_enabled( string $slug, int $user_id ): bool {
@@ -391,11 +463,11 @@ final class TransactionalEmailEngine {
 			return false;
 		}
 
-		$enabled = (bool) get_option( 'wb_gam_email_' . $slug, false );
+		$enabled = self::is_switched_on( $slug );
 
 		// Step 2 - opt-out gate. Skip the DB read when step 1 already
 		// disabled the email type - no point checking prefs we won't honour.
-		if ( $enabled ) {
+		if ( $enabled && self::ADMIN_SLUG !== $slug ) {
 			$enabled = 'none' !== MemberPrefs::get( $user_id )['notification_mode'];
 		}
 
@@ -585,14 +657,15 @@ final class TransactionalEmailEngine {
 		 * (user, slug). Set to 0 to disable rate-limiting for a slug;
 		 * set high (e.g. 100) for transactional categories where every
 		 * delivery matters (e.g. redemption confirmations carrying a
-		 * coupon code the user is waiting on).
+		 * coupon code the user is waiting on). The admin email about a
+		 * reward to hand over has no cap: a dropped one leaves a member waiting.
 		 *
 		 * @since 1.4.1
 		 *
-		 * @param int    $cap  Default cap (5).
+		 * @param int    $cap  Default cap (5, or 0 for 'redemption_admin').
 		 * @param string $slug Email-type slug.
 		 */
-		$cap = (int) apply_filters( 'wb_gam_email_burst_cap', 5, $slug );
+		$cap = (int) apply_filters( 'wb_gam_email_burst_cap', self::ADMIN_SLUG === $slug ? 0 : 5, $slug );
 
 		return $cap > 0 && $current > $cap;
 	}
