@@ -391,6 +391,17 @@ final class RedemptionEngine {
 	}
 
 	/**
+	 * Whether a redemption still waits for the owner to hand the reward over.
+	 *
+	 * @param int $redemption_id Redemption record ID.
+	 * @return bool
+	 */
+	public static function awaits_fulfillment( int $redemption_id ): bool {
+		global $wpdb;
+		return 'pending_fulfillment' === $wpdb->get_var( $wpdb->prepare( "SELECT status FROM {$wpdb->prefix}wb_gam_redemptions WHERE id = %d", $redemption_id ) );
+	}
+
+	/**
 	 * Refund a redemption: credit the points back, restore stock, mark it
 	 * 'refunded'. Idempotent - a redemption already refunded is a no-op success.
 	 *

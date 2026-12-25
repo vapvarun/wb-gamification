@@ -2493,8 +2493,8 @@ final class SettingsPage {
 	/**
 	 * Render the Emails section - per-event toggles for transactional emails.
 	 *
-	 * Each email type has a wb_gam_email_<slug> option. Default OFF so
-	 * existing sites don't get a flood of email after upgrade. Saves via
+	 * Each email type has a wb_gam_email_<slug> option. Member emails default
+	 * OFF so existing sites don't get a flood of email after upgrade. Saves via
 	 * the generic admin REST form driver (Tier-0 pattern), no admin_post.
 	 */
 	private static function render_emails_section(): void {
@@ -2515,12 +2515,20 @@ final class SettingsPage {
 				'label'       => __( 'Redemption confirmation', 'wb-gamification' ),
 				'description' => __( 'Sent when a member redeems a reward - includes the points spent, remaining balance, and the generated coupon code (if any).', 'wb-gamification' ),
 			),
+			'redemption_admin'    => array(
+				'label'       => __( 'Reward to hand over (to you)', 'wb-gamification' ),
+				'description' => sprintf(
+					/* translators: %s: the site's administration email address. */
+					__( 'Sent to %s when a member redeems a reward you hand over yourself. Rewards with a coupon or credits need no email.', 'wb-gamification' ),
+					(string) get_option( 'admin_email' )
+				),
+			),
 		);
 		?>
 		<div class="wbgam-card">
 			<div class="wbgam-card-header">
 				<h2 class="wbgam-card-title"><?php esc_html_e( 'Transactional emails', 'wb-gamification' ); ?></h2>
-				<p class="wbgam-card-desc"><?php esc_html_e( 'Toggle which gamification events trigger an email to the member. All emails respect each member\'s notification preference.', 'wb-gamification' ); ?></p>
+				<p class="wbgam-card-desc"><?php esc_html_e( 'Toggle which gamification events trigger an email. Emails to members respect each member\'s notification preference.', 'wb-gamification' ); ?></p>
 			</div>
 			<div class="wbgam-card-body">
 				<form method="post" data-wb-gam-rest-form="wbGamSettings"
@@ -2529,7 +2537,7 @@ final class SettingsPage {
 					data-wb-gam-rest-success-toast="<?php esc_attr_e( 'Email settings saved.', 'wb-gamification' ); ?>"
 					data-wb-gam-rest-error-toast="<?php esc_attr_e( 'Could not save email settings.', 'wb-gamification' ); ?>">
 					<?php foreach ( $events as $slug => $meta ) : ?>
-						<?php $enabled = (bool) get_option( 'wb_gam_email_' . $slug, false ); ?>
+						<?php $enabled = \WBGam\Engine\TransactionalEmailEngine::is_switched_on( $slug ); ?>
 						<div class="wbgam-toggle-row">
 							<label class="wbgam-switch" for="wb_gam_email_<?php echo esc_attr( $slug ); ?>">
 								<input

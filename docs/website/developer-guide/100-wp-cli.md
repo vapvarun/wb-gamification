@@ -313,7 +313,7 @@ Sharing is each member's own choice. Run `grandfather` only if you must keep lin
 ## Developer tools
 
 ```bash
-wp wb-gamification email-test jane@example.com --event=level_up   # level_up, badge_earned, challenge_completed, redemption, weekly_recap, leaderboard_nudge
+wp wb-gamification email-test jane@example.com --event=level_up   # level_up, badge_earned, challenge_completed, redemption, redemption_admin, weekly_recap, leaderboard_nudge
 wp wb-gamification openapi export            # Write the OpenAPI 3.0.3 spec (default audit/openapi.json).
 wp wb-gamification openapi export --check    # Fail if the committed spec is out of date.
 wp wb-gamification qa seed_pages             # Create test pages for blocks (qa remove_pages undoes it).

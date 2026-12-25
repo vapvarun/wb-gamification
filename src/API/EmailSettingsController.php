@@ -6,8 +6,8 @@
  * POST /wb-gamification/v1/settings/emails   Save per-event email toggles.
  *
  * Backs the Settings → Emails section. Each known event gets its own
- * `wb_gam_email_<slug>` option (default false - opt-in per event so
- * existing sites don't suddenly start emailing every member).
+ * `wb_gam_email_<slug>` option. Member emails are off by default so existing
+ * sites don't suddenly start emailing every member; the admin email is on.
  *
  * @package WB_Gamification
  * @since   1.0.0
@@ -15,6 +15,7 @@
 
 namespace WBGam\API;
 
+use WBGam\Engine\TransactionalEmailEngine;
 use WP_Error;
 use WP_REST_Controller;
 use WP_REST_Response;
@@ -38,7 +39,7 @@ final class EmailSettingsController extends WP_REST_Controller {
 	 * redeemed a reward got the coupon on-screen but no email receipt
 	 * (Basecamp #9927383947). Adding it here restores the full pipeline.
 	 */
-	private const EVENTS = array( 'level_up', 'badge_earned', 'challenge_completed', 'redemption' );
+	private const EVENTS = array( 'level_up', 'badge_earned', 'challenge_completed', 'redemption', TransactionalEmailEngine::ADMIN_SLUG );
 
 	/**
 	 * REST namespace.
@@ -92,7 +93,7 @@ final class EmailSettingsController extends WP_REST_Controller {
 	public function handle_get( WP_REST_Request $request ): WP_REST_Response {
 		$out = array();
 		foreach ( self::EVENTS as $slug ) {
-			$out[ $slug ] = (bool) get_option( 'wb_gam_email_' . $slug, false );
+			$out[ $slug ] = TransactionalEmailEngine::is_switched_on( $slug );
 		}
 		return rest_ensure_response( $out );
 	}
@@ -123,7 +124,7 @@ final class EmailSettingsController extends WP_REST_Controller {
 			// Only write the slug if the request explicitly carries it.
 			// Missing keys are NOT auto-toggled OFF (PATCH semantics).
 			if ( ! in_array( $slug, $incoming_keys, true ) ) {
-				$updated[ $slug ] = (bool) get_option( 'wb_gam_email_' . $slug, false );
+				$updated[ $slug ] = TransactionalEmailEngine::is_switched_on( $slug );
 				continue;
 			}
 			$incoming = $request->get_param( $slug );

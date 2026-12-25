@@ -5430,6 +5430,30 @@
         "argsConfidence": "low"
       },
       {
+        "file": "templates/emails/redemption-admin.php",
+        "overridePath": "theme/wb-gamification/emails/redemption-admin.php",
+        "hooksInTemplate": [
+          "wb_gam_email_footer"
+        ],
+        "varsUsed": [
+          "user",
+          "name",
+          "site_name",
+          "site_url",
+          "admin_url",
+          "redemption_id",
+          "reward_title",
+          "points_spent",
+          "points_label",
+          "d",
+          "s",
+          "wb_gam_email_slug",
+          "wb_gam_email_vars"
+        ],
+        "loaderArgs": [],
+        "argsConfidence": "low"
+      },
+      {
         "file": "templates/emails/redemption-confirmed.php",
         "overridePath": "theme/wb-gamification/emails/redemption-confirmed.php",
         "hooksInTemplate": [
@@ -7588,6 +7612,12 @@
           "type": "action",
           "hookName": "wb_gam_email_footer",
           "file": "templates/emails/level-up.php",
+          "line": 94
+        },
+        {
+          "type": "action",
+          "hookName": "wb_gam_email_footer",
+          "file": "templates/emails/redemption-admin.php",
           "line": 94
         },
         {
