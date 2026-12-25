@@ -4547,8 +4547,8 @@ msgid "Reward Type"
 msgstr "Tipo di ricompensa"
 
 #: src/Admin/RedemptionStorePage.php:292
-msgid "Custom Reward (fulfilled via hook)"
-msgstr "Ricompensa personalizzata (gestita tramite hook)"
+msgid "Custom Reward (you hand it over)"
+msgstr "Ricompensa personalizzata (la consegni tu)"
 
 #: src/Admin/RedemptionStorePage.php:296
 msgid "WooCommerce - Percentage Discount"
@@ -4571,14 +4571,8 @@ msgid "Wbcom Credits - Top up balance"
 msgstr "Wbcom Credits - Ricarica del saldo"
 
 #: src/Admin/RedemptionStorePage.php:315
-msgid ""
-"Custom rewards fire wb_gam_points_redeemed for your code to listen on. "
-"WooCommerce rewards auto-generate a coupon. Wbcom Credits adds to a "
-"registered SDK ledger."
-msgstr ""
-"Le ricompense personalizzate attivano wb_gam_points_redeemed, a cui il tuo "
-"codice può agganciarsi. Le ricompense WooCommerce generano automaticamente "
-"un coupon. Wbcom Credits accredita importi su un registro SDK registrato."
+msgid "You hand a custom reward over yourself, then mark it fulfilled under Recent Redemptions; a developer can automate that with the wb_gam_points_redeemed hook. WooCommerce rewards auto-generate a coupon. Wbcom Credits adds to a registered SDK ledger."
+msgstr "Una ricompensa personalizzata la consegni tu, poi la segni come evasa in Riscatti recenti; uno sviluppatore può automatizzarlo con l'hook wb_gam_points_redeemed. Le ricompense WooCommerce generano automaticamente un coupon. Wbcom Credits accredita importi su un registro SDK registrato."
 
 #: src/Admin/RedemptionStorePage.php:317
 msgid "WooCommerce is not active - coupon-based rewards are hidden."
@@ -4725,13 +4719,8 @@ msgid "Recent Redemptions"
 msgstr "Riscatti recenti"
 
 #: src/Admin/RedemptionStorePage.php:527
-msgid ""
-"The last 50 redemptions across all members. Use this log to verify coupon "
-"delivery, fulfilment status, and overall store activity."
-msgstr ""
-"Gli ultimi 50 riscatti di tutti i membri. Usa questo registro per verificare "
-"la consegna dei coupon, lo stato di evasione e l'attività generale del "
-"negozio di riscatto."
+msgid "Rewards waiting for you to hand over come first, then the last 50 redemptions across all members. Use this log to verify coupon delivery, fulfilment status, and overall store activity."
+msgstr "Prima vengono le ricompense che devi ancora consegnare, poi gli ultimi 50 riscatti di tutti i membri. Usa questo registro per verificare la consegna dei coupon, lo stato di evasione e l'attività generale del negozio di riscatto."
 
 #: src/Admin/RedemptionStorePage.php:535
 msgid "When"

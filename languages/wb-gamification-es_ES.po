@@ -4528,8 +4528,8 @@ msgid "Reward Type"
 msgstr "Tipo de recompensa"
 
 #: src/Admin/RedemptionStorePage.php:292
-msgid "Custom Reward (fulfilled via hook)"
-msgstr "Recompensa personalizada (se entrega mediante un gancho)"
+msgid "Custom Reward (you hand it over)"
+msgstr "Recompensa personalizada (la entregas tú)"
 
 #: src/Admin/RedemptionStorePage.php:296
 msgid "WooCommerce - Percentage Discount"
@@ -4552,15 +4552,8 @@ msgid "Wbcom Credits - Top up balance"
 msgstr "Wbcom Credits - Recargar saldo"
 
 #: src/Admin/RedemptionStorePage.php:315
-msgid ""
-"Custom rewards fire wb_gam_points_redeemed for your code to listen on. "
-"WooCommerce rewards auto-generate a coupon. Wbcom Credits adds to a "
-"registered SDK ledger."
-msgstr ""
-"Las recompensas personalizadas lanzan wb_gam_points_redeemed para que tu "
-"código lo reciba. Las recompensas de WooCommerce generan un cupón "
-"automáticamente. Wbcom Credits añade el importe a un libro de saldos "
-"registrado en el SDK."
+msgid "You hand a custom reward over yourself, then mark it fulfilled under Recent Redemptions; a developer can automate that with the wb_gam_points_redeemed hook. WooCommerce rewards auto-generate a coupon. Wbcom Credits adds to a registered SDK ledger."
+msgstr "Las recompensas personalizadas las entregas tú y luego las marcas como tramitadas en Canjes recientes; un desarrollador puede automatizarlo con el gancho wb_gam_points_redeemed. Las recompensas de WooCommerce generan un cupón automáticamente. Wbcom Credits añade el importe a un libro de saldos registrado en el SDK."
 
 #: src/Admin/RedemptionStorePage.php:317
 msgid "WooCommerce is not active - coupon-based rewards are hidden."
@@ -4705,13 +4698,8 @@ msgid "Recent Redemptions"
 msgstr "Canjes recientes"
 
 #: src/Admin/RedemptionStorePage.php:527
-msgid ""
-"The last 50 redemptions across all members. Use this log to verify coupon "
-"delivery, fulfilment status, and overall store activity."
-msgstr ""
-"Los últimos 50 canjes de todos los miembros. Usa este registro para "
-"comprobar la entrega de cupones, el estado de tramitación y la actividad "
-"general de la tienda de canje."
+msgid "Rewards waiting for you to hand over come first, then the last 50 redemptions across all members. Use this log to verify coupon delivery, fulfilment status, and overall store activity."
+msgstr "Primero aparecen las recompensas que tienes pendientes de entregar y después los últimos 50 canjes de todos los miembros. Usa este registro para comprobar la entrega de cupones, el estado de tramitación y la actividad general de la tienda de canje."
 
 #: src/Admin/RedemptionStorePage.php:535
 msgid "When"
