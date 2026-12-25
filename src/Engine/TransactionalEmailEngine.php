@@ -398,7 +398,7 @@ final class TransactionalEmailEngine {
 				'name'          => (string) $user->display_name,
 				'site_name'     => (string) get_bloginfo( 'name' ),
 				'site_url'      => home_url( '/' ),
-				'admin_url'     => admin_url( 'admin.php?page=wb-gam-redemption' ),
+				'admin_url'     => admin_url( 'admin.php?page=wb-gam-redemption#wb-gam-redemptions' ),
 				'redemption_id' => $redemption_id,
 				'reward_title'  => $reward_title,
 				'points_spent'  => (int) ( $item['points_cost'] ?? 0 ),

@@ -188,6 +188,9 @@ Since 1.6.4 a badge is private until the member shares it, so links published be
 * Fix      - Kudos moderation shows who sent a kudos in another member's name.
 * Fix      - After redeeming a reward without a code, the message mentions email only when the redemption email is on. Otherwise it says the site team will arrange the reward.
 * Fix      - Members in the demo have a picture.
+* Fix      - The email about a reward to hand over opens the list of redemptions, and rewards still waiting are at the top of it.
+* Fix      - A custom reward is described as one you hand over and mark as fulfilled yourself.
+* Fix      - Emails fit the width of a phone.
 * Security - On a multisite network, a site admin can leave only members of that site out of leaderboards.
 * Dev      - A manifest can name its finished action with `done_label`; `wb_gam_get_action_label( $id, true )` returns it.
 

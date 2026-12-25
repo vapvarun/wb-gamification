@@ -31,7 +31,7 @@ defined( 'ABSPATH' ) || exit;
 <body style="margin:0;padding:0;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;background:#f4f4f5;color:#111827;">
 	<table cellpadding="0" cellspacing="0" border="0" width="100%" style="background:#f4f4f5;padding:24px 0;">
 		<tr><td align="center">
-			<table cellpadding="0" cellspacing="0" border="0" width="600" style="background:#fff;border-radius:8px;overflow:hidden;box-shadow:0 2px 8px rgba(0,0,0,0.06);">
+			<table cellpadding="0" cellspacing="0" border="0" width="600" style="width:100%;max-width:600px;background:#fff;border-radius:8px;overflow:hidden;box-shadow:0 2px 8px rgba(0,0,0,0.06);">
 				<tr><td style="padding:32px 40px;">
 					<h1 style="margin:0 0 16px;font-size:22px;color:#0f172a;">
 						<?php esc_html_e( 'A reward is waiting for you to hand over', 'wb-gamification' ); ?>
