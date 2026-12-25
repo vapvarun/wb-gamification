@@ -101,6 +101,35 @@ final class DemoService {
 	}
 
 	/**
+	 * The bundled portrait of a demo member, numbered as in their made-up address.
+	 *
+	 * Hooked to `pre_get_avatar_data`; a picture somebody already gave stays.
+	 *
+	 * @param array $args        Avatar arguments.
+	 * @param mixed $id_or_email User id, address, WP_User, WP_Post or WP_Comment.
+	 * @return array
+	 */
+	public static function picture( $args, $id_or_email ) {
+		if ( ! empty( $args['url'] ) ) {
+			return $args;
+		}
+		if ( $id_or_email instanceof \WP_Comment ) {
+			$id_or_email = $id_or_email->user_id ? $id_or_email->user_id : $id_or_email->comment_author_email;
+		} elseif ( $id_or_email instanceof \WP_Post ) {
+			$id_or_email = $id_or_email->post_author;
+		}
+		if ( is_numeric( $id_or_email ) ) {
+			$id_or_email = get_userdata( (int) $id_or_email );
+		}
+		$email = $id_or_email instanceof \WP_User ? $id_or_email->user_email : ( is_string( $id_or_email ) ? $id_or_email : '' );
+		if ( preg_match( '/^wbgam-demo-(?:\d+-)?(\d+)@demo\.invalid$/D', $email, $m ) && is_readable( WB_GAM_PATH . 'assets/demo-people/' . $m[1] . '.webp' ) ) {
+			$args['url']          = WB_GAM_URL . 'assets/demo-people/' . $m[1] . '.webp';
+			$args['found_avatar'] = true;
+		}
+		return $args;
+	}
+
+	/**
 	 * How much of each kind is on the site.
 	 *
 	 * @return array<string, int>
