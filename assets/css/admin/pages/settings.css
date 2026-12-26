@@ -951,6 +951,11 @@ details.wbgam-settings-nav-group .wbgam-settings-nav-item {
 	gap: var(--wbgam-gap-2xs);
 }
 
+/* Empty until the test runs: no gap beside the button. */
+.wbgam-test-event-status:empty {
+	display: none;
+}
+
 .wbgam-test-event-status--success {
 	color: var(--wbgam-success-darker);
 }

@@ -1030,6 +1030,11 @@
 	max-width: 100%;
 }
 
+/* The longest choice stops before the arrow. */
+.wbgam-wrap .wbgam-card select:not([multiple]) {
+	padding-inline-end: 32px;
+}
+
 /* A footer directly in a card lines up with the card body. */
 .wbgam-wrap .wbgam-card > .wbgam-card-footer {
 	margin: 0;
