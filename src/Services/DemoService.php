@@ -57,7 +57,7 @@ final class DemoService {
 	 */
 	private static function kind_rows(): array {
 		return array(
-			'members'    => array( __( 'Members', 'wb-gamification' ), 8, 12 ),
+			'members'    => array( __( 'Members with a points history', 'wb-gamification' ), 8, 12 ),
 			'activity'   => array( __( 'Earned points', 'wb-gamification' ), 90, 300 ),
 			'badges'     => array( __( 'Badges', 'wb-gamification' ), 4, 4 ),
 			'kudos'      => array( __( 'Kudos', 'wb-gamification' ), 10, 10 ),
