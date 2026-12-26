@@ -97,7 +97,7 @@ class TranslationReadinessTest extends TestCase {
 			'src/Admin/ApiKeysPage.php'         => "esc_attr__( 'e.g. MediaVerse Production', 'wb-gamification' )",
 			'src/Admin/BadgeAdminPage.php'      => "esc_attr__( 'e.g. first_post', 'wb-gamification' )",
 			'src/Admin/AnalyticsDashboard.php'  => "__( '%1\$s: %2\$s pts', 'wb-gamification' )",
-			'src/Admin/IntegrationsTab.php'     => "__( 'Installing...', 'wb-gamification' )",
+			'src/Admin/IntegrationsTab.php'     => "esc_html__( 'The plugin is active.', 'wb-gamification' )",
 			'src/Blocks/streak/render.php'      => "_x( 'M j', 'short date format: month and day', 'wb-gamification' )",
 			'src/Engine/Installer.php'          => "__( 'Newcomer', 'wb-gamification' )",
 		);

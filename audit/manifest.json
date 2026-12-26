@@ -7756,12 +7756,6 @@
   "wiring": {
     "jsAjaxCalls": [
       {
-        "action": "wbcom_family_install",
-        "nonceKey": "btn.dataset",
-        "file": "assets/admin/family.js",
-        "line": 8
-      },
-      {
         "action": "edd_sl_sdk_update_tracking_",
         "nonceKey": "nonce",
         "file": "libs/easy-digital-downloads/edd-sl-sdk/assets/src/js/data.js",
@@ -7769,12 +7763,6 @@
       }
     ],
     "jsEventHandlers": [
-      {
-        "selector": "document",
-        "event": "click",
-        "file": "assets/admin/family.js",
-        "line": 1
-      },
       {
         "selector": "document",
         "event": "keydown",
@@ -8467,15 +8455,6 @@
         "line": 81
       },
       {
-        "handle": "wbcom-family",
-        "objectName": "wbcomFamily",
-        "data": {
-          "ajax": "admin-ajax.php"
-        },
-        "file": "src/Admin/IntegrationsTab.php",
-        "line": 35
-      },
-      {
         "handle": "wb-gam-admin-user-picker",
         "objectName": "wbGamUserPicker",
         "data": {
@@ -8640,15 +8619,6 @@
       {
         "type": "broken-ajax",
         "severity": "critical",
-        "source": "assets/admin/family.js:8",
-        "target": "wp_ajax_wbcom_family_install",
-        "details": "JS calls action \"wbcom_family_install\" but no wp_ajax_wbcom_family_install handler exists",
-        "file": "assets/admin/family.js",
-        "line": 8
-      },
-      {
-        "type": "broken-ajax",
-        "severity": "critical",
         "source": "libs/easy-digital-downloads/edd-sl-sdk/assets/src/js/data.js:39",
         "target": "wp_ajax_edd_sl_sdk_update_tracking_",
         "details": "JS calls action \"edd_sl_sdk_update_tracking_\" but no wp_ajax_edd_sl_sdk_update_tracking_ handler exists",
@@ -8672,15 +8642,6 @@
         "details": "Template has data-action=\"delete\" but no JS handler listens for it",
         "file": "libs/easy-digital-downloads/edd-sl-sdk/src/Licensing/License.php",
         "line": 105
-      },
-      {
-        "type": "orphaned-selector",
-        "severity": "high",
-        "source": "libs/wbcom-family/class-page.php:95",
-        "target": "[data-action=\"soon\"]",
-        "details": "Template has data-action=\"soon\" but no JS handler listens for it",
-        "file": "libs/wbcom-family/class-page.php",
-        "line": 95
       }
     ]
   },

@@ -44,9 +44,8 @@ class AdminCssContractTest extends TestCase {
 	}
 
 	#[Test]
-	public function family_heading_gap_uses_the_spacing_token(): void {
+	public function addons_sheet_uses_the_spacing_tokens(): void {
 		$css = $this->css( 'assets/admin/family.css' );
-		$this->assertMatchesRegularExpression( '/\.wbcom-family__brandtext h2\s*\{[^}]*margin:\s*0 0 var\(--wbgam-gap-2xs, 4px\)/', $css );
 		$this->assertDoesNotMatchRegularExpression( '/\b(?:margin|padding|gap)[^;}]*:\s*[^;}]*\b(?:2|4|8|12|16|24|32)px/', preg_replace( '/var\([^)]*\)/', '', $css ), 'every spacing value that has a token uses it' );
 	}
 }

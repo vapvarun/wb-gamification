@@ -399,7 +399,6 @@ final class SettingsPage {
 			<div class="wbgam-card wbgam-stack-block">
 				<div class="wbgam-card-header">
 					<h2 class="wbgam-card-title">
-						<span class="icon-trophy" aria-hidden="true"></span>
 						<?php esc_html_e( 'Leaderboard', 'wb-gamification' ); ?>
 					</h2>
 				</div>
@@ -415,7 +414,6 @@ final class SettingsPage {
 			<div class="wbgam-card wbgam-stack-block">
 				<div class="wbgam-card-header">
 					<h2 class="wbgam-card-title">
-						<span class="icon-gift" aria-hidden="true"></span>
 						<?php esc_html_e( 'Daily Login Bonus', 'wb-gamification' ); ?>
 					</h2>
 					<p class="wbgam-card-desc"><?php esc_html_e( 'Reward members for logging in on consecutive days. The tier ladder lists day thresholds and the points awarded when a member reaches each one.', 'wb-gamification' ); ?></p>
@@ -436,7 +434,6 @@ final class SettingsPage {
 			<div class="wbgam-card wbgam-stack-block">
 				<div class="wbgam-card-header">
 					<h2 class="wbgam-card-title">
-						<span class="icon-flame" aria-hidden="true"></span>
 						<?php esc_html_e( 'Streaks', 'wb-gamification' ); ?>
 					</h2>
 					<p class="wbgam-card-desc"><?php esc_html_e( 'Tune how forgiving streaks are and what a milestone is worth.', 'wb-gamification' ); ?></p>
@@ -458,7 +455,6 @@ final class SettingsPage {
 			<div class="wbgam-card wbgam-stack-block">
 				<div class="wbgam-card-header">
 					<h2 class="wbgam-card-title">
-						<span class="icon-mail" aria-hidden="true"></span>
 						<?php esc_html_e( 'Weekly Recap Email', 'wb-gamification' ); ?>
 					</h2>
 					<p class="wbgam-card-desc"><?php esc_html_e( 'An automated weekly summary of each member\'s points, badges, and streak. Members can opt out individually.', 'wb-gamification' ); ?></p>
@@ -482,7 +478,6 @@ final class SettingsPage {
 			<div class="wbgam-card wbgam-stack-block">
 				<div class="wbgam-card-header">
 					<h2 class="wbgam-card-title">
-						<span class="icon-trending-up" aria-hidden="true"></span>
 						<?php esc_html_e( 'Leaderboard Nudge', 'wb-gamification' ); ?>
 					</h2>
 					<p class="wbgam-card-desc"><?php esc_html_e( 'When a member is close to overtaking a rival on the leaderboard, nudge them once a week. With BuddyPress active they get an in-app notification; turn on email to reach members on any other setup.', 'wb-gamification' ); ?></p>
@@ -499,7 +494,6 @@ final class SettingsPage {
 			<div class="wbgam-card wbgam-stack-block">
 				<div class="wbgam-card-header">
 					<h2 class="wbgam-card-title">
-						<span class="icon-activity" aria-hidden="true"></span>
 						<?php esc_html_e( 'BuddyPress', 'wb-gamification' ); ?>
 					</h2>
 					<p class="wbgam-card-desc"><?php esc_html_e( 'Choose which gamification events post to the BuddyPress activity feed, and what shows on member profiles.', 'wb-gamification' ); ?></p>
@@ -523,7 +517,6 @@ final class SettingsPage {
 			<div class="wbgam-card wbgam-stack-block">
 				<div class="wbgam-card-header">
 					<h2 class="wbgam-card-title">
-						<span class="icon-user" aria-hidden="true"></span>
 						<?php esc_html_e( 'Public Profiles', 'wb-gamification' ); ?>
 					</h2>
 					<p class="wbgam-card-desc"><?php esc_html_e( 'Who can see a member\'s points, badges and rank, and where their public profile lives.', 'wb-gamification' ); ?></p>
@@ -1361,7 +1354,6 @@ final class SettingsPage {
 			<div class="wbgam-settings-card wbgam-stack-block wbgam-card--success">
 				<div class="wbgam-card-header">
 					<h3 class="wbgam-card-title">
-						<span class="icon-circle-check" aria-hidden="true"></span>
 						<?php esc_html_e( 'Setup complete - your Gamification Hub is ready', 'wb-gamification' ); ?>
 					</h3>
 				</div>
@@ -1403,7 +1395,6 @@ final class SettingsPage {
 			<div class="wbgam-settings-card wbgam-stack-block wbgam-card--accent">
 				<div class="wbgam-card-header">
 					<h3 class="wbgam-card-title">
-						<span class="icon-rocket" aria-hidden="true"></span>
 						<?php esc_html_e( 'Not live yet', 'wb-gamification' ); ?>
 					</h3>
 				</div>
@@ -1569,7 +1560,6 @@ final class SettingsPage {
 			<div class="wbgam-card">
 				<div class="wbgam-card-header">
 					<h3 class="wbgam-card-title">
-						<span class="icon-zap" aria-hidden="true"></span>
 						<?php esc_html_e( 'Top actions, 30 days', 'wb-gamification' ); ?>
 					</h3>
 					<a class="wbgam-card-link" href="<?php echo esc_url( admin_url( 'admin.php?page=wb-gamification#points' ) ); ?>">
@@ -1602,7 +1592,6 @@ final class SettingsPage {
 			<div class="wbgam-card">
 				<div class="wbgam-card-header">
 					<h3 class="wbgam-card-title">
-						<span class="icon-trophy" aria-hidden="true"></span>
 						<?php esc_html_e( 'Top members, 30 days', 'wb-gamification' ); ?>
 					</h3>
 					<?php if ( $hub_url ) : ?>
@@ -1972,7 +1961,6 @@ final class SettingsPage {
 			<div class="wbgam-card wbgam-stack-block">
 				<div class="wbgam-card-header">
 					<h2 class="wbgam-card-title">
-						<span class="icon-user-x" aria-hidden="true"></span>
 						<?php esc_html_e( 'Exclude from earning', 'wb-gamification' ); ?>
 					</h2>
 					<p class="wbgam-card-desc">
@@ -1981,8 +1969,9 @@ final class SettingsPage {
 				</div>
 				<div class="wbgam-card-body">
 					<label class="wbgam-field-label"><?php esc_html_e( 'Excluded roles', 'wb-gamification' ); ?></label>
+					<div class="wbgam-checkbox-grid">
 					<?php foreach ( $all_roles as $slug => $name ) : ?>
-						<label class="wbgam-checkbox-option wbgam-stack-block">
+						<label class="wbgam-checkbox-option">
 							<input type="checkbox"
 								name="wb_gam_excluded_roles[]"
 								value="<?php echo esc_attr( $slug ); ?>"
@@ -1991,6 +1980,7 @@ final class SettingsPage {
 							<span><?php echo esc_html( translate_user_role( $name ) ); ?></span>
 						</label>
 					<?php endforeach; ?>
+					</div>
 					<p class="description wbgam-stack-block">
 						<?php esc_html_e( 'Most communities exclude Administrator and any staff role so internal testing does not skew the leaderboard.', 'wb-gamification' ); ?>
 					</p>
@@ -2000,7 +1990,6 @@ final class SettingsPage {
 			<div class="wbgam-card wbgam-stack-block">
 				<div class="wbgam-card-header">
 					<h2 class="wbgam-card-title">
-						<span class="icon-ban" aria-hidden="true"></span>
 						<?php esc_html_e( 'Excluded accounts', 'wb-gamification' ); ?>
 					</h2>
 					<p class="wbgam-card-desc">
@@ -2047,7 +2036,6 @@ final class SettingsPage {
 		<div class="wbgam-card wbgam-stack-block">
 			<div class="wbgam-card-header">
 				<h2 class="wbgam-card-title">
-					<span class="icon-shield-check" aria-hidden="true"></span>
 					<?php esc_html_e( 'Staff permissions', 'wb-gamification' ); ?>
 				</h2>
 				<p class="wbgam-card-desc">
@@ -2127,7 +2115,6 @@ final class SettingsPage {
 			<div class="wbgam-card wbgam-stack-block">
 				<div class="wbgam-card-header">
 					<h2 class="wbgam-card-title">
-						<span class="icon-sliders-horizontal" aria-hidden="true"></span>
 						<?php esc_html_e( 'Optional modules', 'wb-gamification' ); ?>
 					</h2>
 					<p class="wbgam-card-desc">
@@ -2151,7 +2138,6 @@ final class SettingsPage {
 			<div class="wbgam-card wbgam-stack-block">
 				<div class="wbgam-card-header">
 					<h2 class="wbgam-card-title">
-						<span class="icon-sliders-horizontal" aria-hidden="true"></span>
 						<?php esc_html_e( 'Background features', 'wb-gamification' ); ?>
 					</h2>
 					<p class="wbgam-card-desc">
@@ -2222,7 +2208,6 @@ final class SettingsPage {
 		<div class="wbgam-card wbgam-stack-block">
 			<div class="wbgam-card-header">
 				<h2 class="wbgam-card-title">
-					<span class="icon-download" aria-hidden="true"></span>
 					<?php esc_html_e( 'Export settings', 'wb-gamification' ); ?>
 				</h2>
 				<p class="wbgam-card-desc">
@@ -2237,7 +2222,6 @@ final class SettingsPage {
 		<div class="wbgam-card wbgam-stack-block">
 			<div class="wbgam-card-header">
 				<h2 class="wbgam-card-title">
-					<span class="icon-upload" aria-hidden="true"></span>
 					<?php esc_html_e( 'Import settings', 'wb-gamification' ); ?>
 				</h2>
 				<p class="wbgam-card-desc">
@@ -2256,7 +2240,6 @@ final class SettingsPage {
 		<div class="wbgam-card wbgam-stack-block">
 			<div class="wbgam-card-header">
 				<h2 class="wbgam-card-title">
-					<span class="icon-refresh-cw" aria-hidden="true"></span>
 					<?php esc_html_e( 'Maintenance', 'wb-gamification' ); ?>
 				</h2>
 				<p class="wbgam-card-desc">
@@ -2271,7 +2254,6 @@ final class SettingsPage {
 		<div class="wbgam-card wbgam-stack-block wb-gam-danger-zone">
 			<div class="wbgam-card-header">
 				<h2 class="wbgam-card-title">
-					<span class="icon-triangle-alert" aria-hidden="true"></span>
 					<?php esc_html_e( 'Reset member progress', 'wb-gamification' ); ?>
 				</h2>
 				<p class="wbgam-card-desc">
@@ -2306,7 +2288,6 @@ final class SettingsPage {
 			<div class="wbgam-card wbgam-stack-block">
 				<div class="wbgam-card-header">
 					<h2 class="wbgam-card-title">
-						<span class="icon-palette" aria-hidden="true"></span>
 						<?php esc_html_e( 'Accent Color', 'wb-gamification' ); ?>
 					</h2>
 					<p class="wbgam-card-desc">
@@ -2361,7 +2342,6 @@ final class SettingsPage {
 			<div class="wbgam-card wbgam-stack-block">
 				<div class="wbgam-card-header">
 					<h2 class="wbgam-card-title">
-						<span class="icon-trophy" aria-hidden="true"></span>
 						<?php esc_html_e( 'Community Leaderboard', 'wb-gamification' ); ?>
 					</h2>
 					<p class="wbgam-card-desc">
@@ -2423,7 +2403,6 @@ final class SettingsPage {
 			<div class="wbgam-card wbgam-stack-block">
 				<div class="wbgam-card-header">
 					<h2 class="wbgam-card-title">
-						<span class="icon-zap" aria-hidden="true"></span>
 						<?php esc_html_e( 'Realtime Transport', 'wb-gamification' ); ?>
 					</h2>
 					<p class="wbgam-card-desc">
@@ -2460,7 +2439,6 @@ final class SettingsPage {
 			<div class="wbgam-card wbgam-stack-block">
 				<div class="wbgam-card-header">
 					<h2 class="wbgam-card-title">
-						<span class="icon-bell" aria-hidden="true"></span>
 						<?php esc_html_e( 'Notification placement', 'wb-gamification' ); ?>
 					</h2>
 					<p class="wbgam-card-desc">
@@ -2566,69 +2544,44 @@ final class SettingsPage {
 	}
 
 	/**
-	 * Render the Integrations status section (card layout).
+	 * The Add-ons page, then the other plugins that already have triggers.
 	 *
 	 * @param bool $bp_active Whether BuddyPress is active.
 	 */
 	private static function render_integrations_section( bool $bp_active ): void {
-		// Family Kit guide: install/activate Wbcom suite plugins from one place.
-		// phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Kit::render() returns pre-escaped HTML.
-		echo \WBGam\Admin\IntegrationsTab::render();
+		IntegrationsTab::render();
 
 		$integrations = array(
-			array(
-				'name'   => 'BuddyPress',
-				'active' => $bp_active,
-				'desc'   => __( 'Social points, badge notifications, profile display, and activity triggers.', 'wb-gamification' ),
-			),
-			array(
-				'name'   => 'WooCommerce',
-				'active' => class_exists( 'WooCommerce' ),
-				'desc'   => __( 'Points for purchases, reviews, and product interactions.', 'wb-gamification' ),
-			),
-			array(
-				'name'   => 'LearnDash',
-				'active' => defined( 'LEARNDASH_VERSION' ),
-				'desc'   => __( 'Points for course completion, lesson progress, and quiz scores.', 'wb-gamification' ),
-			),
-			array(
-				'name'   => 'bbPress',
-				'active' => class_exists( 'bbPress' ),
-				'desc'   => __( 'Points for forum topics, replies, and helpful answers.', 'wb-gamification' ),
-			),
-			array(
-				'name'   => 'Elementor',
-				'active' => defined( 'ELEMENTOR_VERSION' ),
-				'desc'   => __( 'Gamification widgets for Elementor page builder.', 'wb-gamification' ),
-			),
+			array( 'BuddyPress', $bp_active, __( 'Points for activity posts, friendships and groups.', 'wb-gamification' ), self_admin_url( 'plugin-install.php?tab=search&type=term&s=BuddyPress' ) ),
+			array( 'WooCommerce', class_exists( 'WooCommerce' ), __( 'Points for purchases and product reviews.', 'wb-gamification' ), self_admin_url( 'plugin-install.php?tab=search&type=term&s=WooCommerce' ) ),
+			array( 'LearnDash', defined( 'LEARNDASH_VERSION' ), __( 'Points for finished lessons, courses and quizzes.', 'wb-gamification' ), 'https://www.learndash.com/' ),
+			array( 'Tutor LMS', defined( 'TUTOR_VERSION' ), __( 'Points for finished lessons, courses and quizzes.', 'wb-gamification' ), self_admin_url( 'plugin-install.php?tab=search&type=term&s=Tutor+LMS' ) ),
+			array( 'bbPress', class_exists( 'bbPress' ), __( 'Points for forum topics and replies.', 'wb-gamification' ), self_admin_url( 'plugin-install.php?tab=search&type=term&s=bbPress' ) ),
 		);
 		?>
-		<div class="wbgam-settings-card">
-			<div class="wbgam-settings-card__head">
-				<p class="wbgam-settings-card__title"><?php esc_html_e( 'Integration status', 'wb-gamification' ); ?></p>
-				<p class="wbgam-settings-card__desc"><?php esc_html_e( 'Integrations are auto-detected. Install and activate a plugin to enable its triggers.', 'wb-gamification' ); ?></p>
-			</div>
-			<div class="wbgam-settings-card__body">
-				<table class="wbgam-table wbgam-table-reset">
+		<div class="wbgam-pages">
+			<h2 class="wbgam-pages__group"><?php esc_html_e( 'Other plugins it works with', 'wb-gamification' ); ?></h2>
+			<div class="wbgam-pages__panel">
+				<table class="wbgam-pages__table">
 					<thead>
 						<tr>
-							<th><?php esc_html_e( 'Plugin', 'wb-gamification' ); ?></th>
-							<th><?php esc_html_e( 'Status', 'wb-gamification' ); ?></th>
-							<th><?php esc_html_e( 'Description', 'wb-gamification' ); ?></th>
+							<th scope="col"><?php esc_html_e( 'Plugin', 'wb-gamification' ); ?></th>
+							<th scope="col"><?php esc_html_e( 'Status', 'wb-gamification' ); ?></th>
+							<th scope="col"><span class="screen-reader-text"><?php esc_html_e( 'Next step', 'wb-gamification' ); ?></span></th>
 						</tr>
 					</thead>
 					<tbody>
-						<?php foreach ( $integrations as $int ) : ?>
+						<?php foreach ( $integrations as list( $name, $active, $desc, $url ) ) : ?>
 							<tr>
-								<td><strong><?php echo esc_html( $int['name'] ); ?></strong></td>
-								<td>
-									<?php if ( $int['active'] ) : ?>
-										<span class="wbgam-pill wbgam-pill--active"><span class="wbgam-pill-dot"></span><?php esc_html_e( 'Active', 'wb-gamification' ); ?></span>
+								<th scope="row"><strong><?php echo esc_html( $name ); ?></strong><span class="wbgam-pages__desc"><?php echo esc_html( $desc ); ?></span></th>
+								<td><span class="wbgam-pages__badge <?php echo $active ? 'is-active' : 'is-not_installed'; ?>"><?php echo $active ? esc_html__( 'Connected', 'wb-gamification' ) : esc_html__( 'Not active', 'wb-gamification' ); ?></span></td>
+								<td class="wbgam-pages__link">
+									<?php if ( $active ) : ?>
+										<a href="<?php echo esc_url( admin_url( 'admin.php?page=wb-gamification#points' ) ); ?>"><?php esc_html_e( 'Set points', 'wb-gamification' ); ?></a>
 									<?php else : ?>
-										<span class="wbgam-pill wbgam-pill--neutral"><span class="wbgam-pill-dot"></span><?php esc_html_e( 'Inactive', 'wb-gamification' ); ?></span>
+										<a href="<?php echo esc_url( $url ); ?>"<?php echo str_contains( $url, 'learndash.com' ) ? ' target="_blank" rel="noopener noreferrer"' : ''; ?>><?php esc_html_e( 'Get it', 'wb-gamification' ); ?><span class="screen-reader-text"> <?php echo esc_html( $name ); ?></span></a>
 									<?php endif; ?>
 								</td>
-								<td class="wb-gam-action-desc"><?php echo esc_html( $int['desc'] ); ?></td>
 							</tr>
 						<?php endforeach; ?>
 					</tbody>

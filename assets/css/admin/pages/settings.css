@@ -39,11 +39,18 @@
 
 /* Sidebar */
 .wbgam-settings-sidebar {
-	width: 260px;
+	width: 240px;
 	flex-shrink: 0;
 	background: var(--wbgam-card-bg);
-	border-right: 1px solid var(--wbgam-border-light);
-	padding: 24px 0;
+	padding: 8px 0;
+	border: 1px solid var(--wbgam-border-light);
+	border-radius: 8px;
+	box-shadow: var(--wbgam-card-shadow);
+	position: sticky;
+	top: 52px;
+	max-height: calc(100vh - 72px);
+	overflow-y: auto;
+	box-sizing: border-box;
 }
 
 .wbgam-settings-sidebar__brand {
@@ -110,7 +117,8 @@ summary.wbgam-settings-nav-group__label {
 	display: flex;
 	align-items: center;
 	gap: 8px;
-	min-height: 32px;
+	box-sizing: border-box;
+	min-height: 40px;
 	cursor: pointer;
 	list-style: none;
 	color: var(--wbgam-wp-text);
@@ -143,7 +151,7 @@ summary.wbgam-settings-nav-group__label:focus-visible {
 }
 
 details.wbgam-settings-nav-group .wbgam-settings-nav-item {
-	padding-inline-start: 44px;
+	padding-inline-start: 34px;
 }
 
 /* The same side menu on every other plugin screen (AdminNav wraps each page). The Settings
@@ -153,9 +161,8 @@ details.wbgam-settings-nav-group .wbgam-settings-nav-item {
 	margin-block: 20px 0;
 	margin-inline: 2px 20px;
 	min-height: 0;
-	border: 1px solid var(--wbgam-border-light);
-	border-radius: 12px;
-	overflow: hidden;
+	gap: 20px;
+	align-items: flex-start;
 }
 
 .wbgam-shell > .wbgam-settings-content > .wrap {
@@ -179,15 +186,18 @@ details.wbgam-settings-nav-group .wbgam-settings-nav-item {
 .wbgam-settings-nav-item {
 	display: flex;
 	align-items: center;
-	gap: 10px;
-	padding: 6px 18px;
-	min-height: 32px;
+	gap: 8px;
+	padding: 8px 10px;
+	box-sizing: border-box;
+	min-height: 34px;
 	color: var(--wbgam-wp-text);
 	text-decoration: none;
-	font-size: var(--wbgam-fs-base);
-	line-height: 1.3;
-	border-left: 3px solid transparent;
+	font-size: 13px;
+	line-height: 1.4;
 	transition: background 0.15s, color 0.15s;
+	border-radius: 6px;
+	font-weight: 500;
+	margin: 0 8px 1px;
 }
 
 .wbgam-settings-nav-item:hover {
@@ -199,7 +209,6 @@ details.wbgam-settings-nav-group .wbgam-settings-nav-item {
 .wbgam-settings-nav-item.is-active {
 	color: var(--wbgam-primary);
 	background: var(--wbgam-primary-light);
-	border-left-color: var(--wbgam-primary);
 	font-weight: 600;
 }
 
@@ -218,11 +227,18 @@ details.wbgam-settings-nav-group .wbgam-settings-nav-item {
 	opacity: 1;
 }
 
+/* Touch screens keep a full-size target. */
+@media (max-width: 782px) {
+
+	.wbgam-settings-nav-item {
+		min-height: 40px;
+	}
+}
+
 /* Content area */
 .wbgam-settings-content {
 	flex: 1;
-	background: var(--wbgam-wp-bg);
-	padding: 10px 32px 24px;
+	padding: 0;
 	min-width: 0;
 }
 
@@ -238,7 +254,7 @@ details.wbgam-settings-nav-group .wbgam-settings-nav-item {
 	border: 1px solid var(--wbgam-slate-200);
 	border-radius: var(--wbgam-card-radius);
 	box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06);
-	margin-bottom: 16px;
+	margin-bottom: 20px;
 	overflow: hidden;
 }
 
@@ -249,10 +265,8 @@ details.wbgam-settings-nav-group .wbgam-settings-nav-item {
 }
 
 .wbgam-settings-card__title {
-	font-size: var(--wbgam-fs-sm);
+	font-size: 15px;
 	font-weight: 600;
-	text-transform: uppercase;
-	letter-spacing: 0.04em;
 	color: var(--wbgam-text);
 	margin: 0 0 2px;
 }
@@ -291,11 +305,7 @@ details.wbgam-settings-nav-group .wbgam-settings-nav-item {
 
 /* Footer with save button */
 .wbgam-settings-section__footer {
-	padding: 16px 20px;
-	background: var(--wbgam-card-bg);
-	border: 1px solid var(--wbgam-slate-200);
-	border-radius: var(--wbgam-card-radius);
-	margin-top: 8px;
+	margin-block-start: 20px;
 }
 
 .wbgam-settings-section__footer--flat,
@@ -351,14 +361,14 @@ details.wbgam-settings-nav-group .wbgam-settings-nav-item {
 	}
 
 	.wbgam-settings-sidebar {
+		position: static;
 		width: 100%;
-		border-right: none;
-		border-bottom: 1px solid var(--wbgam-border-light);
+		max-height: none;
 		padding: 16px 0;
 	}
 
 	.wbgam-settings-content {
-		padding: 16px;
+		width: 100%;
 	}
 
 	.wbgam-settings-card .form-table th {
@@ -941,6 +951,11 @@ details.wbgam-settings-nav-group .wbgam-settings-nav-item {
 	gap: var(--wbgam-gap-2xs);
 }
 
+/* Empty until the test runs: no gap beside the button. */
+.wbgam-test-event-status:empty {
+	display: none;
+}
+
 .wbgam-test-event-status--success {
 	color: var(--wbgam-success-darker);
 }
@@ -1256,7 +1271,7 @@ details.wbgam-settings-nav-group .wbgam-settings-nav-item {
 	position: absolute;
 	z-index: 5;
 	inset-block-start: calc(100% + 4px);
-	inset-inline-start: 0;
+	inset-inline-end: 0;
 	display: grid;
 	gap: var(--wbgam-gap-xs);
 	width: 290px;
@@ -1341,4 +1356,118 @@ details.wbgam-settings-nav-group .wbgam-settings-nav-item {
 .wbgam-wrap .wbgam-earn-group__tools :is(.wbgam-btn, .button) {
 	max-width: 100%;
 	white-space: normal;
+}
+
+/* ── Same rows, fields and buttons as every Wbcom settings screen ─────────── */
+.wbgam-checkbox-grid {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+	gap: 8px;
+}
+
+.wbgam-card-body .wbgam-checkbox-option + .wbgam-checkbox-option {
+	margin-block-start: 0;
+}
+
+.wbgam-card-body > .wbgam-checkbox-option {
+	margin-block-end: 8px;
+}
+
+.wbgam-checkbox-option input[type="checkbox"] {
+	margin-block: 0;
+}
+
+.wbgam-wrap .wb-gam-caps-matrix tbody th[scope="row"] {
+	background: none;
+	letter-spacing: 0;
+	text-transform: none;
+}
+
+.wbgam-wrap .wb-gam-caps-matrix .wb-gam-caps-matrix__label {
+	color: var(--wbgam-text);
+	font-size: 14px;
+	font-weight: 600;
+}
+
+.wbgam-wrap .wb-gam-caps-matrix .wb-gam-caps-matrix__desc {
+	font-size: 13px;
+	font-weight: 400;
+}
+
+.wp-admin :is(.wbgam-card, .wbgam-settings-card) :is(input[type="text"], input[type="email"], input[type="url"], input[type="number"], input[type="search"], input[type="password"], input[type="date"], input[type="datetime-local"], select, textarea) {
+	border-radius: 6px;
+}
+
+.wp-admin :is(.wbgam-card, .wbgam-settings-card) input[type="color"] {
+	width: 64px;
+	height: 40px;
+	padding: 4px;
+	border-radius: 6px;
+}
+
+.wp-admin .wbgam-wrap :is(.wbgam-btn, .button) {
+	border-radius: 6px;
+}
+
+.wbgam-wrap :is(.wbgam-card, .wbgam-settings-card) .form-table td p.description {
+	font-size: 13px;
+}
+
+/* A line between rows, edge to edge, as in every settings card. */
+@media (min-width: 783px) {
+	.wbgam-wrap .wbgam-card .wbgam-card-body > .form-table,
+	.wbgam-wrap .wbgam-card .wbgam-card-body > form > .form-table {
+		width: calc(100% + 40px);
+		margin: -20px -20px 0;
+	}
+
+	.wbgam-card-body .form-table th {
+		padding-inline-start: 20px;
+	}
+
+	:is(.wbgam-card-body, .wbgam-settings-card) .form-table tr:not([hidden]) ~ tr:not([hidden]) > :is(th, td) {
+		border-block-start: 1px solid var(--wbgam-border);
+	}
+}
+
+.wbgam-wrap .wbgam-settings-card .form-table {
+	margin-block-start: 0;
+}
+
+.wp-admin .wbgam-wrap > .notice {
+	margin-inline-end: 20px;
+}
+
+.wbgam-checkbox-option {
+	font-size: 14px;
+}
+
+.wbgam-checkbox-grid + .description {
+	margin-block-start: 8px;
+}
+
+.wbgam-settings-card__body .description,
+.wbgam-card-body .description {
+	color: var(--wbgam-text-muted, #646970);
+}
+
+.wbgam-settings-card__body > :first-child,
+.wbgam-card-body > :first-child {
+	margin-block-start: 0;
+}
+
+.wbgam-settings-section__footer {
+	border: 0;
+	padding: 0;
+}
+
+/* A footer inside a card keeps the card's own inset. */
+.wbgam-settings-section__footer.wbgam-section__footer--flat {
+	padding: 16px 20px;
+}
+
+/* The button under an edge-to-edge form table keeps the card's inset. */
+.wb-gam-webhook-form > .submit {
+	margin: 0;
+	padding: 16px 20px;
 }
