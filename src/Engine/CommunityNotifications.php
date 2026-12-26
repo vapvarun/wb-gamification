@@ -101,7 +101,7 @@ final class CommunityNotifications {
 			$level_id,
 			'' !== $level_name
 				/* translators: %s: new level name, e.g. "Contributor". */
-				? sprintf( __( 'You reached %s.', 'wb-gamification' ), $level_name )
+				? sprintf( __( 'You reached a new level: %s.', 'wb-gamification' ), $level_name )
 				: __( 'You levelled up.', 'wb-gamification' ),
 			self::notification_url( $user_id ),
 			'level_up_' . $level_id

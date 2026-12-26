@@ -78,7 +78,7 @@ Points follow the content that earned them. When a member's post, comment, forum
 - **Deleting a member:** their content goes with them and their points history is removed, so nothing extra is recorded.
 - **Older content:** points earned before version 1.6.8 are not linked to the content, so removing that content leaves those points alone.
 
-Points history shows each change with the action name, for example "Publish a blog post (content removed)" and "Publish a blog post (content restored)".
+Points history shows each change with the action name, for example "Publish a blog post (content removed)" and "Publish a blog post (content restored)". Where no content was removed it says what happened, for example "Registration cancelled" or "Bookmark removed".
 
 Photo uploads earn points for up to 20 uploads per member per day. To change it, edit the **Daily cap** for "Upload a photo" under **Gamification > Earning > Actions and points**.
 

@@ -551,7 +551,7 @@ final class NotificationBridge {
 		$level_name = (string) ( $new_level['name'] ?? '' );
 		$message    = '' !== $level_name
 			/* translators: %s: new level name. */
-			? sprintf( __( 'You reached %s!', 'wb-gamification' ), $level_name )
+			? sprintf( __( 'You reached a new level: %s', 'wb-gamification' ), $level_name )
 			: __( 'You leveled up!', 'wb-gamification' );
 
 		// The ring on the card shows the level's image when it has one, otherwise its place on the

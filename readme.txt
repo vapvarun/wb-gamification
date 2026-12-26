@@ -147,6 +147,11 @@ Since 1.6.4 a badge is private until the member shares it, so links published be
 
 == Changelog ==
 
+= 1.7.4 - December 2026 =
+
+* Improve  - The level message names the new level: "You reached a new level: Member".
+* Fix      - Points history says what happened when points are taken back, such as "Registration cancelled" or "Bookmark removed", in place of "(content removed)" where no content was removed.
+
 = 1.7.3 - December 2026 =
 
 * New      - AI assistants can set up, configure and fill the plugin with demo content for an administrator, through WordPress abilities.

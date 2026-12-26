@@ -87,7 +87,7 @@ class EmailCommand {
 				);
 				$subject  = sprintf(
 					/* translators: %s: level name */
-					__( '[TEST] You reached %s!', 'wb-gamification' ),
+					__( '[TEST] You reached a new level: %s', 'wb-gamification' ),
 					$vars['new_level_name']
 				);
 				break;

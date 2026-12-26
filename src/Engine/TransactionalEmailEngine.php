@@ -202,7 +202,7 @@ final class TransactionalEmailEngine {
 			$user->user_email,
 			sprintf(
 				/* translators: %s: new level name. */
-				__( 'You reached %s!', 'wb-gamification' ),
+				__( 'You reached a new level: %s', 'wb-gamification' ),
 				$new_level['name']
 			),
 			$body,
