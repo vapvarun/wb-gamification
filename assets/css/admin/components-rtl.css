@@ -73,11 +73,8 @@
 	justify-content: space-between;
 	gap: 1.5rem;
 	flex-wrap: wrap;
-	background: var(--wbgam-card-bg);
-	border: 1px solid var(--wb-gam-border, var(--wbgam-border));
-	border-radius: var(--wb-gam-radius, 8px);
-	padding: 1.25rem 1.5rem;
-	margin-block-end: 1.5rem;
+	padding: 0;
+	margin-block-end: 16px;
 }
 
 .wbgam-page-header__main {
@@ -96,7 +93,7 @@
 .wbgam-page-header__desc {
 	margin: 0.375rem 0 0;
 	color: var(--wb-gam-text-muted, var(--wbgam-text-secondary));
-	font-size: var(--wbgam-fs-base);
+	font-size: var(--wbgam-fs-sm);
 	line-height: 1.5;
 }
 
@@ -110,7 +107,7 @@
 @media (max-width: 640px) {
 
 	.wbgam-page-header {
-		padding: 1rem;
+		padding: 0;
 	}
 }
 
@@ -168,7 +165,7 @@
 
 .wbgam-card-title {
 	margin: 0;
-	font-size: var(--wbgam-fs-base);
+	font-size: 15px;
 	font-weight: 600;
 	color: var(--wb-gam-text);
 	line-height: 1.4;

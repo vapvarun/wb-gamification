@@ -1,6 +1,6 @@
 <?php
 /**
- * One admin menu for the plugin, in six groups.
+ * One admin menu for the plugin, in seven groups.
  *
  * Before 1.7.0 an owner met two menus: the WordPress submenu (every page registered itself, so the
  * order was load order) and a second hand-written sidebar inside Settings, with six screens in
@@ -54,7 +54,7 @@ final class AdminNav {
 	}
 
 	/**
-	 * The six groups and their items, in the order an owner works through them.
+	 * The seven groups and their items, in the order an owner works through them.
 	 *
 	 * @return array<string, array{label:string, icon:string, items:array<int, array<string, string>>}>
 	 */
@@ -222,12 +222,6 @@ final class AdminNav {
 				'icon'  => 'icon-wrench',
 				'items' => array(
 					array(
-						'key'     => 'integrations',
-						'label'   => __( 'Integrations', 'wb-gamification' ),
-						'page'    => self::PARENT,
-						'section' => 'integrations',
-					),
-					array(
 						'key'     => 'modules',
 						'label'   => __( 'Modules', 'wb-gamification' ),
 						'page'    => self::PARENT,
@@ -259,6 +253,18 @@ final class AdminNav {
 						'key'   => 'setup',
 						'label' => __( 'Setup', 'wb-gamification' ),
 						'page'  => SetupWizard::PAGE_SLUG,
+					),
+				),
+			),
+			'addons'     => array(
+				'label' => __( 'Add-ons', 'wb-gamification' ),
+				'icon'  => 'icon-puzzle',
+				'items' => array(
+					array(
+						'key'     => 'integrations',
+						'label'   => __( 'Add-ons', 'wb-gamification' ),
+						'page'    => self::PARENT,
+						'section' => 'integrations',
 					),
 				),
 			),
@@ -388,7 +394,7 @@ final class AdminNav {
 	}
 
 	/**
-	 * On admin_head (after the access check, before the menu prints): list the six groups.
+	 * On admin_head (after the access check, before the menu prints): list the seven groups.
 	 * Hidden pages stay registered, so every old address still opens its screen.
 	 */
 	public static function relist(): void {
