@@ -114,12 +114,15 @@ final class CompanionRegistry {
 					'store_url' => 'https://wbcomdesigns.com/downloads/wp-career-board/',
 					'unlocks'   => __( 'Points for posting a job, applying and getting hired.', 'wb-gamification' ),
 				),
-				// No store key yet, so the page links to the free download instead of a one-click install.
 				'wbcom-demo-installer' => array(
 					'label'     => 'Wbcom Assistant',
 					'why'       => __( 'Sets up your site and fills it with sample people and content, then removes the samples in one click.', 'wb-gamification' ),
 					'detect'    => static fn(): bool => defined( 'WBCOM_DEMO_DIR' ),
-					'free'      => array( 'basename' => 'wbcom-demo-installer/wbcom-demo-installer.php' ),
+					'free'      => array(
+						'item_id'  => 1635604,
+						'key'      => 'wbcomassistantfree9f2c8a4e7d1b6c3f0a5e8d2b4c7f1a69',
+						'basename' => 'wbcom-demo-installer/wbcom-demo-installer.php',
+					),
 					'store_url' => 'https://wbcomdesigns.com/downloads/wbcom-demo-installer/',
 					'screen'    => 'wbcom-demo',
 					'logo'      => 'wbcom',

@@ -1031,7 +1031,7 @@
 }
 
 /* The longest choice stops before the arrow. */
-.wbgam-wrap .wbgam-card select:not([multiple]) {
+.wbgam-wrap :is(.wbgam-card, .wbgam-settings-card) select:not([multiple]) {
 	padding-inline-end: 32px;
 }
 

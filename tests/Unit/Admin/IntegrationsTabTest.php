@@ -36,9 +36,6 @@ class IntegrationsTabTest extends TestCase {
 		foreach ( $all as $slug => $item ) {
 			$this->assertSame( "$slug/$slug.php", $item['free']['basename'] );
 			$this->assertStringStartsWith( 'https://wbcomdesigns.com/downloads/', $item['store_url'] );
-			if ( 'wbcom-demo-installer' === $slug ) {
-				continue; // No store download yet: its card links to the product page.
-			}
 			$this->assertGreaterThan( 0, $item['free']['item_id'] );
 			$this->assertNotSame( '', $item['free']['key'] );
 		}
