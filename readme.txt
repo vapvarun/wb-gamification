@@ -149,6 +149,7 @@ Since 1.6.4 a badge is private until the member shares it, so links published be
 
 = 1.7.4 - December 2026 =
 
+* Improve  - A visitor who opens a link to the leaderboard sees the top ten members; the page showed three.
 * Improve  - The level message names the new level: "You reached a new level: Member".
 * Fix      - Points history says what happened when points are taken back, such as "Registration cancelled" or "Bookmark removed", in place of "(content removed)" where no content was removed.
 

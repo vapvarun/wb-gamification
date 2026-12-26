@@ -90,7 +90,7 @@ if ( 0 === $wb_gam_user_id ) {
 		)
 	);
 
-	// A top-3 leaderboard preview for anonymous visitors -- social proof that turns "log in to climb
+	// A top-3 leaderboard preview for anonymous visitors (top 10 when the link asks for the leaderboard) -- social proof that turns "log in to climb
 	// the leaderboard" from a claim into something they can see. get_leaderboard() already applies the
 	// eligibility rules (existence, opt-out, owner-excluded, positive balance), so a member who opted
 	// out never appears here; the preview cannot leak anyone who chose to be hidden.
@@ -109,7 +109,7 @@ if ( 0 === $wb_gam_user_id ) {
 	 */
 	$wb_gam_show_anon_board = (bool) apply_filters( 'wb_gam_hub_anon_leaderboard', $wb_gam_show_anon_board );
 
-	$wb_gam_anon_top = $wb_gam_show_anon_board ? LeaderboardEngine::get_leaderboard( 'all', 3 ) : array();
+	$wb_gam_anon_top = $wb_gam_show_anon_board ? LeaderboardEngine::get_leaderboard( 'all', 'leaderboard' === $wb_gam_pre_open ? 10 : 3 ) : array();
 	?>
 	<div <?php echo $wb_gam_wrapper; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>>
 		<div class="gam-nudge">
