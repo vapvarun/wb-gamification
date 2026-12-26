@@ -915,7 +915,7 @@ final class Registry {
 				'jetonomy_pro_dm_received'               => __( 'Receive a Jetonomy private message', 'wb-gamification' ),
 				'jetonomy_pro_message_sent'              => __( 'Send a Jetonomy private message', 'wb-gamification' ),
 				'learnomy_instructor_application'        => __( 'Apply to teach', 'wb-gamification' ),
-				'listora_favorite_added'                 => __( 'Favourite a listing', 'wb-gamification' ),
+				'listora_favorite_added'                 => __( 'Favorite a listing', 'wb-gamification' ),
 				'mvs_bookmark_photo'                     => __( 'Bookmark a photo', 'wb-gamification' ),
 				'mvs_give_follow'                        => __( 'Follow another member', 'wb-gamification' ),
 				'wpss_review_approved'                   => __( 'Review approved by a moderator', 'wb-gamification' ),
