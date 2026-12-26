@@ -158,6 +158,8 @@ Since 1.6.4 a badge is private until the member shares it, so links published be
 * Improve  - Abilities are for administrators only.
 * Improve  - Every input an AI tool can fill in says what it means.
 * Improve  - Points history, toasts and the year recap say what the member did ("Published a blog post"), and the earning guide keeps saying what to do.
+* Improve  - The Add-ons page lists the plugins on your site, what you can add, our themes and the Wbcom Collection, and installs a free plugin, the Wbcom Assistant included, in one click.
+* Improve  - Every settings screen has the same clear layout, with larger fields and buttons and a menu that fits a phone.
 * Fix      - AI tools could not read past the first 100 submissions.
 * Fix      - A mistyped role or permission sent to the staff permissions API is refused and changes nothing; it used to take the role's other permissions away.
 * Fix      - Challenges and point multipliers for an unknown action, or that end before they start, are refused instead of saved.

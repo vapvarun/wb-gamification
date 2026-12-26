@@ -499,7 +499,7 @@ check_blocks_have_empty_state() {
 # so a slow or dead host can never freeze the UI. The two shared wrappers
 # (admin-rest-utils.js apiFetch, sdk client) and every raw frontend fetch use
 # AbortSignal.timeout(); this gate keeps a NEW fetch from shipping without one.
-# Scans plugin-authored JS only (skips minified + the bundled wbcom-family lib).
+# Scans plugin-authored JS only (skips minified).
 check_fetch_has_timeout() {
     local missing="" f
     while IFS= read -r f; do

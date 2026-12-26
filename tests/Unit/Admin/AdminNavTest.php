@@ -1,6 +1,6 @@
 <?php
 /**
- * AdminNav: one menu in six groups, built from what WordPress registered for this user.
+ * AdminNav: one menu in seven groups, built from what WordPress registered for this user.
  *
  * Replaces MenuOrderTest (1.6.5 MENU_ORDER sort), which this class supersedes.
  *
@@ -40,14 +40,14 @@ class AdminNavTest extends TestCase {
 		return AdminNav::visible( AdminNav::groups(), $registered, $can ?? static fn() => true, $module_on ?? static fn() => true );
 	}
 
-	public function test_the_wordpress_menu_is_six_groups_whatever_order_pages_registered_in(): void {
+	public function test_the_wordpress_menu_is_seven_groups_whatever_order_pages_registered_in(): void {
 		$rows = array();
 		foreach ( $this->registered() as $slug => $cap ) {
 			$rows[] = array( $slug . ' title', $cap, $slug );
 		}
 		$menu = AdminNav::build_submenu( $rows, $this->visible( $this->registered() ) );
 
-		$this->assertSame( array( 'Overview', 'Earning', 'Rewards', 'Members', 'Experience', 'Tools' ), array_column( $menu, 0 ) );
+		$this->assertSame( array( 'Overview', 'Earning', 'Rewards', 'Members', 'Experience', 'Tools', 'Add-ons' ), array_column( $menu, 0 ) );
 		$this->assertSame( 'wb-gamification', $menu[0][2] );
 		$this->assertSame( 'admin.php?page=wb-gamification#points', $menu[1][2], 'Earning opens Actions and points' );
 		$this->assertSame( 'wb-gam-levels', $menu[2][2] );
