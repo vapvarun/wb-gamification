@@ -6,7 +6,7 @@ The Add-ons page shows the Wbcom plugins and themes that work next to WB Gamific
 
 Go to **Gamification > Add-ons**. Only an administrator who may change these settings can open it, and only one who may install plugins sees the install buttons.
 
-The page has three groups:
+The page has up to three groups. A group with nothing in it is not shown:
 
 - **On this site**: the plugins you already have, with a button that opens each one.
 - **Add to your site**: the plugins you do not have yet.
