@@ -32,12 +32,15 @@ class IntegrationsTabTest extends TestCase {
 	public function every_plugin_can_be_installed_and_links_to_its_store_page(): void {
 		$all = CompanionRegistry::all();
 		$this->assertArrayNotHasKey( 'wb-gamification', $all, 'It never offers itself.' );
-		$this->assertCount( 7, $all );
+		$this->assertCount( 8, $all );
 		foreach ( $all as $slug => $item ) {
 			$this->assertSame( "$slug/$slug.php", $item['free']['basename'] );
+			$this->assertStringStartsWith( 'https://wbcomdesigns.com/downloads/', $item['store_url'] );
+			if ( 'wbcom-demo-installer' === $slug ) {
+				continue; // No store download yet: its card links to the product page.
+			}
 			$this->assertGreaterThan( 0, $item['free']['item_id'] );
 			$this->assertNotSame( '', $item['free']['key'] );
-			$this->assertStringStartsWith( 'https://wbcomdesigns.com/downloads/', $item['store_url'] );
 		}
 	}
 
