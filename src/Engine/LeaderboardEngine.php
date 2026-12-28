@@ -1091,6 +1091,11 @@ final class LeaderboardEngine {
 				// table is what makes ON DUPLICATE KEY UPDATE work; it was
 				// added by DbUpgrader::ensure_leaderboard_cache_unique_key.
 				// updated_at is $started (UTC), the same value the straggler DELETE prunes against.
+				//
+				// prev_rank is the rank the member had when the site's previous day ended, so a rank arrow
+				// lasts the whole day however often this runs. MySQL applies the assignments in order, so
+				// `rank` and updated_at are still the last rebuild's values there. A row last written before
+				// this period began holds another week's (or month's) rank: 0, as for a new row.
 				// phpcs:disable WordPress.DB.PreparedSQL.InterpolatedNotPrepared
 				// The existence check belongs HERE, in the WRITER -- and this is the default path.
 				//
@@ -1124,14 +1129,16 @@ final class LeaderboardEngine {
 					  ORDER BY total_points DESC, p.user_id DESC
 					  LIMIT %d
 					ON DUPLICATE KEY UPDATE
-					   prev_rank    = `rank`,
+					   prev_rank    = CASE WHEN updated_at < %s THEN 0 WHEN updated_at < %s THEN `rank` ELSE prev_rank END,
 					   total_points = VALUES(total_points),
 					   `rank`       = VALUES(`rank`),
 					   updated_at   = VALUES(updated_at)",
 						$period_key,
 						$slug,
 						$started,
-						self::SNAPSHOT_DEPTH
+						self::SNAPSHOT_DEPTH,
+						$period_start,
+						$periods['day']
 					)
 				);
 				// phpcs:enable
@@ -1369,7 +1376,7 @@ final class LeaderboardEngine {
 
 			// Rank-change trend: only the snapshot path carries the stored current +
 			// previous rank; the live-query fallback has no history, so both stay 0
-			// (no arrow). prev_rank 0 = brand-new to the board this snapshot.
+			// (no arrow). prev_rank 0 = came onto this board today (site day).
 			$snapshot_rank = isset( $row['snapshot_rank'] ) ? (int) $row['snapshot_rank'] : 0;
 			$prev_rank     = isset( $row['prev_rank'] ) ? (int) $row['prev_rank'] : 0;
 			$rank_change   = ( $snapshot_rank > 0 && $prev_rank > 0 ) ? ( $prev_rank - $snapshot_rank ) : 0;

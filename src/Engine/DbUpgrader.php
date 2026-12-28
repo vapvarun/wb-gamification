@@ -1400,7 +1400,7 @@ final class DbUpgrader {
 
 	/**
 	 * Add the `prev_rank` column so the leaderboard can show real rank-change
-	 * trend arrows. The snapshot writer captures the previous tick's rank here on
+	 * trend arrows. The snapshot writer captures the previous day's rank here on
 	 * every UPSERT; without the column every row would report a flat 0 delta.
 	 * Idempotent - guarded by a SHOW COLUMNS check and a one-time flag.
 	 *
