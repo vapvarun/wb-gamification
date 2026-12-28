@@ -61,6 +61,11 @@ class NudgeEngineTest extends TestCase {
 		}
 
 		Monkey\setUp();
+		Functions\stubTranslationFunctions();
+		Functions\when( 'determine_locale' )->justReturn( 'de_DE' );
+		Functions\when( 'number_format_i18n' )->returnArg();
+		Functions\when( 'current_time' )->alias( static fn( $f ) => gmdate( 'mysql' === $f ? 'Y-m-d H:i:s' : $f ) );
+		Functions\when( 'wp_timezone' )->justReturn( new \DateTimeZone( 'UTC' ) );
 	}
 
 	protected function tearDown(): void {
@@ -114,7 +119,7 @@ class NudgeEngineTest extends TestCase {
 
 		Functions\expect( 'get_transient' )
 			->once()
-			->with( 'wb_gam_nudge_42' )
+			->with( 'wb_gam_nudge_42_de_DE' ) // Per language: the saved message is a finished text.
 			->andReturn( $cached_nudge );
 
 		// set_transient should NOT be called when cache hit.

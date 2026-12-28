@@ -50,7 +50,7 @@ final class NudgeEngine {
 	 * @return array{ message: string, panel: string, icon: string }
 	 */
 	public static function get_nudge( int $user_id ): array {
-		$transient_key = 'wb_gam_nudge_' . $user_id;
+		$transient_key = 'wb_gam_nudge_' . $user_id . '_' . determine_locale(); // The saved message is a finished text.
 		$cached        = get_transient( $transient_key );
 
 		if ( false !== $cached && is_array( $cached ) ) {

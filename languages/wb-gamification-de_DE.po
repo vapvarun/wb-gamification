@@ -5711,8 +5711,8 @@ msgstr ""
 "Verlaufseinträge täglich gelöscht, sodass die Punkteverlauf-Liste, der "
 "Jahresrückblick und die 365-Tage-Heatmap nur diesen Zeitraum zeigen. "
 "Belohnungen, die nur einmal verdient werden können, und Aktionen, die ein "
-"Badge zählt, bleiben immer erhalten, damit Mitglieder nie doppelt bezahlt "
-"werden und keinen Badge-Fortschritt verlieren."
+"Abzeichen zählt, bleiben immer erhalten, damit Mitglieder nie doppelt bezahlt "
+"werden und keinen Abzeichen-Fortschritt verlieren."
 
 #: src/Admin/SettingsPage.php:1278
 msgid "Keep event log for"
@@ -7980,7 +7980,7 @@ msgstr "Du hast keine Berechtigung, badges zu vergeben."
 #: src/API/BadgeShareController.php:320 src/API/BadgeShareController.php:355
 #: src/API/CredentialController.php:243 src/API/CredentialController.php:261
 msgid "Badge not found."
-msgstr "Badge nicht gefunden."
+msgstr "Abzeichen nicht gefunden."
 
 #: src/API/BadgesController.php:530
 msgid "A badge id is required."
@@ -8001,24 +8001,24 @@ msgid ""
 "Badge created but its award condition could not be saved. Edit the badge and "
 "re-save its condition."
 msgstr ""
-"Badge erstellt, aber seine Gewinnbedingung konnte nicht gespeichert werden. "
+"Abzeichen erstellt, aber seine Gewinnbedingung konnte nicht gespeichert werden. "
 "Bearbeite das badge und speichere seine Bedingung erneut."
 
 #: src/API/BadgesController.php:645
 msgid "Could not update badge."
-msgstr "Badge konnte nicht aktualisiert werden."
+msgstr "Abzeichen konnte nicht aktualisiert werden."
 
 #: src/API/BadgesController.php:653
 msgid ""
 "Badge updated but its award condition could not be saved. Re-save the "
 "condition."
 msgstr ""
-"Badge aktualisiert, aber seine Gewinnbedingung konnte nicht gespeichert "
+"Abzeichen aktualisiert, aber seine Gewinnbedingung konnte nicht gespeichert "
 "werden. Speichere die Bedingung erneut."
 
 #: src/API/BadgesController.php:724
 msgid "Could not delete badge."
-msgstr "Badge konnte nicht gelöscht werden."
+msgstr "Abzeichen konnte nicht gelöscht werden."
 
 #: src/API/BadgesController.php:776 src/API/KudosController.php:288
 msgid "User not found."
@@ -8053,7 +8053,7 @@ msgstr ""
 #: src/API/BadgesController.php:813
 #, php-format
 msgid "Badge \"%s\" awarded successfully."
-msgstr "Badge \"%s\" erfolgreich vergeben."
+msgstr "Abzeichen \"%s\" erfolgreich vergeben."
 
 #. translators: %s: badge name
 #: src/API/BadgesController.php:815
@@ -8079,7 +8079,7 @@ msgstr "Mitglied nicht gefunden."
 
 #: src/API/BadgeShareController.php:345
 msgid "Badge sharing is disabled on this site."
-msgstr "Badge-Sharing ist auf dieser Site deaktiviert."
+msgstr "Das Teilen von Abzeichen ist auf dieser Site deaktiviert."
 
 #: src/API/BadgeShareController.php:375 src/API/CredentialController.php:276
 msgid "This member has not earned this badge."
@@ -8963,7 +8963,7 @@ msgstr "badges verdient"
 
 #: src/Blocks/badge-showcase/render.php:261
 msgid "Filter badges"
-msgstr "Badges filtern"
+msgstr "Abzeichen filtern"
 
 #: src/Blocks/badge-showcase/render.php:269
 msgid "Earned"
@@ -9241,7 +9241,7 @@ msgstr "Neuankömmling"
 
 #: src/Blocks/hub/render.php:251
 msgid "My Badges"
-msgstr "Meine Badges"
+msgstr "Meine Abzeichen"
 
 #. translators: 1: earned badge count, 2: locked badge count
 #: src/Blocks/hub/render.php:254
@@ -9367,7 +9367,7 @@ msgstr[1] "Beste: %s Tage"
 #: src/Blocks/hub/render.php:562
 #, php-format
 msgid "View %s"
-msgstr "Sehe %s"
+msgstr "Ansehen %s"
 
 #: src/Blocks/hub/render.php:609
 msgid "Close panel"
