@@ -675,7 +675,8 @@ final class RedemptionEngine {
 			return false;
 		}
 
-		$note   = sprintf( 'WB Gamification redemption - %s', $item['title'] );
+		/* translators: %s: reward name. */
+		$note   = sprintf( __( 'WB Gamification redemption - %s', 'wb-gamification' ), $item['title'] );
 		$result = \Wbcom\Credits\Credits::topup( $slug, $user_id, $amount, $note );
 
 		if ( false === $result ) {

@@ -22,6 +22,7 @@ class AbilitiesDefinitionTest extends TestCase {
 	protected function setUp(): void {
 		parent::setUp();
 		Monkey\setUp();
+		Monkey\Functions\stubTranslationFunctions();
 		Monkey\Functions\when( 'rest_url' )->alias( static fn( $p = '' ) => 'https://example.test/wp-json/' . ltrim( (string) $p, '/' ) );
 	}
 

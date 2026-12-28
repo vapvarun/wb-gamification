@@ -2,10 +2,10 @@
 # This file is distributed under the GPL-2.0+.
 msgid ""
 msgstr ""
-"Project-Id-Version: WB Gamification 1.7.0\n"
+"Project-Id-Version: WB Gamification 1.7.4\n"
 "Report-Msgid-Bugs-To: https://wbcomdesigns.com/support/#submit-ticket-"
 "section\n"
-"POT-Creation-Date: 2026-12-26T09:07:00+00:00\n"
+"POT-Creation-Date: 2026-12-28T06:27:52+00:00\n"
 "PO-Revision-Date: 2026-11-18T07:34:55+00:00\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: none\n"
@@ -70,7 +70,7 @@ msgstr "Avoir un sujet clôturé"
 msgid "Awarded to the topic author when their topic is closed (resolved)."
 msgstr "Attribué à l’auteur du sujet lorsque celui-ci est clôturé (résolu)."
 
-#: integrations/buddynext.php:43 src/Engine/Registry.php:890
+#: integrations/buddynext.php:43 src/Engine/Registry.php:924
 msgid "Create a post"
 msgstr "Créer une publication"
 
@@ -86,7 +86,7 @@ msgstr "Partager une publication"
 msgid "Awarded when a member shares an existing post."
 msgstr "Attribué lorsqu’un membre partage une publication existante."
 
-#: integrations/buddynext.php:112 src/Engine/Registry.php:891
+#: integrations/buddynext.php:112 src/Engine/Registry.php:925
 msgid "Write a comment"
 msgstr "Écrire un commentaire"
 
@@ -94,7 +94,7 @@ msgstr "Écrire un commentaire"
 msgid "Awarded when a member comments on a post."
 msgstr "Attribué lorsqu’un membre commente une publication."
 
-#: integrations/buddynext.php:154 src/Engine/Registry.php:892
+#: integrations/buddynext.php:154 src/Engine/Registry.php:926
 msgid "Receive a reaction on your content"
 msgstr "Recevoir une réaction sur votre contenu"
 
@@ -141,7 +141,7 @@ msgstr ""
 "Attribué une seule fois lorsqu’un membre suit quelqu’un pour la première "
 "fois."
 
-#: integrations/buddynext.php:297 src/Engine/Registry.php:893
+#: integrations/buddynext.php:297 src/Engine/Registry.php:927
 msgid "Have a connection request accepted"
 msgstr "Avoir une demande de connexion acceptée"
 
@@ -153,7 +153,7 @@ msgstr ""
 "acceptée."
 
 #: integrations/buddynext.php:329 integrations/jetonomy.php:237
-#: src/Engine/Registry.php:894
+#: src/Engine/Registry.php:928
 msgid "Join a space"
 msgstr "Rejoindre un espace"
 
@@ -169,7 +169,7 @@ msgstr "Créer un espace"
 msgid "Awarded when a member creates a new community space."
 msgstr "Attribué lorsqu’un membre crée un nouvel espace."
 
-#: integrations/buddynext.php:386 src/Engine/Registry.php:895
+#: integrations/buddynext.php:386 src/Engine/Registry.php:929
 msgid "Complete your profile"
 msgstr "Compléter votre profil"
 
@@ -191,7 +191,7 @@ msgstr ""
 "Attribué une seule fois lorsqu’un membre termine l’assistant d’intégration "
 "BuddyNext."
 
-#: integrations/buddypress.php:47 src/Engine/Registry.php:896
+#: integrations/buddypress.php:47 src/Engine/Registry.php:930
 msgid "Post an activity update"
 msgstr "Publier une activité"
 
@@ -199,7 +199,7 @@ msgstr "Publier une activité"
 msgid "Awarded when a member posts an activity update."
 msgstr "Attribué lorsqu’un membre publie une mise à jour d’activité."
 
-#: integrations/buddypress.php:72 src/Engine/Registry.php:897
+#: integrations/buddypress.php:72 src/Engine/Registry.php:931
 msgid "Comment on an activity"
 msgstr "Commenter une activité"
 
@@ -207,7 +207,7 @@ msgstr "Commenter une activité"
 msgid "Awarded when a member comments on an activity update."
 msgstr "Attribué lorsqu’un membre commente une mise à jour d’activité."
 
-#: integrations/buddypress.php:106 src/Engine/Registry.php:898
+#: integrations/buddypress.php:106 src/Engine/Registry.php:932
 msgid "Accept a friendship"
 msgstr "Accepter une demande d'amitié"
 
@@ -215,7 +215,7 @@ msgstr "Accepter une demande d'amitié"
 msgid "Awarded to the member who accepts a friendship request."
 msgstr "Décerné au membre qui accepte une demande d'amitié."
 
-#: integrations/buddypress.php:128 src/Engine/Registry.php:899
+#: integrations/buddypress.php:128 src/Engine/Registry.php:933
 msgid "Join a group"
 msgstr "Rejoindre un groupe"
 
@@ -223,7 +223,7 @@ msgstr "Rejoindre un groupe"
 msgid "Awarded when a member joins a BuddyPress group."
 msgstr "Décerné lorsqu'un membre rejoint un groupe BuddyPress."
 
-#: integrations/buddypress.php:149 src/Engine/Registry.php:900
+#: integrations/buddypress.php:149 src/Engine/Registry.php:934
 msgid "Create a group"
 msgstr "Créer un groupe"
 
@@ -231,7 +231,7 @@ msgstr "Créer un groupe"
 msgid "Awarded when a member creates a new BuddyPress group."
 msgstr "Décerné lorsqu'un membre crée un nouveau groupe BuddyPress."
 
-#: integrations/buddypress.php:170 src/Engine/Registry.php:901
+#: integrations/buddypress.php:170 src/Engine/Registry.php:935
 msgid "Complete extended profile"
 msgstr "Compléter le profil étendu"
 
@@ -241,7 +241,7 @@ msgstr ""
 "Décerné une seule fois lorsqu'un membre enregistre son profil étendu "
 "BuddyPress."
 
-#: integrations/buddypress.php:184 src/Engine/Registry.php:902
+#: integrations/buddypress.php:184 src/Engine/Registry.php:936
 msgid "Receive a reaction"
 msgstr "Recevoir une réaction"
 
@@ -250,7 +250,7 @@ msgid "Awarded when another member reacts to their content."
 msgstr "Décerné lorsqu’un autre membre réagit au contenu du membre."
 
 #: integrations/buddypress.php:218 integrations/jetonomy-pro.php:48
-#: src/Engine/Registry.php:903
+#: src/Engine/Registry.php:937
 msgid "Create a poll"
 msgstr "Créer un sondage"
 
@@ -821,7 +821,7 @@ msgid "Awarded when a member redeems a gifted course or membership code."
 msgstr ""
 "Attribué lorsqu’un membre échange un cours offert ou un code d’adhésion."
 
-#: integrations/learnomy.php:39 src/Engine/Registry.php:904
+#: integrations/learnomy.php:39 src/Engine/Registry.php:938
 msgid "Complete a lesson"
 msgstr "Terminer une leçon"
 
@@ -841,7 +841,7 @@ msgstr ""
 "Attribué une fois par quiz lorsqu’un membre le réussit. Les échecs et les "
 "reprises n’attribuent rien."
 
-#: integrations/learnomy.php:88 src/Engine/Registry.php:905
+#: integrations/learnomy.php:88 src/Engine/Registry.php:939
 msgid "Complete a course"
 msgstr "Terminer un cours"
 
@@ -851,7 +851,7 @@ msgstr ""
 "Attribué lorsqu’un membre termine toutes les leçons et tous les quiz d’un "
 "cours."
 
-#: integrations/learnomy.php:111 src/Engine/Registry.php:906
+#: integrations/learnomy.php:111 src/Engine/Registry.php:940
 msgid "Enrol in a course"
 msgstr "S’inscrire à un cours"
 
@@ -859,7 +859,7 @@ msgstr "S’inscrire à un cours"
 msgid "Awarded when a member enrols in a course."
 msgstr "Attribué lorsqu’un membre s’inscrit à un cours."
 
-#: integrations/learnomy.php:141 src/Engine/Registry.php:907
+#: integrations/learnomy.php:141 src/Engine/Registry.php:941
 msgid "Earn a certificate"
 msgstr "Obtenir un certificat"
 
@@ -1323,7 +1323,7 @@ msgstr "Remporter un tournoi"
 msgid "Awarded to the grand champion of a photo tournament."
 msgstr "Attribué au grand vainqueur d'un tournoi photo."
 
-#: integrations/wpmediaverse.php:473 src/Engine/Registry.php:1021
+#: integrations/wpmediaverse.php:473 src/Engine/Registry.php:1055
 msgid "Hit an upload streak milestone"
 msgstr "Atteindre un palier de série de téléversements"
 
@@ -1422,7 +1422,7 @@ msgstr "Boutique d’échange"
 
 #: src/Admin/AdminNav.php:152 src/Admin/AdminNav.php:157
 #: src/Admin/MembersPage.php:43 src/Admin/MembersPage.php:44
-#: src/Admin/MembersPage.php:139 src/Services/DemoService.php:60
+#: src/Admin/MembersPage.php:139
 msgid "Members"
 msgstr "Membres"
 
@@ -1482,6 +1482,7 @@ msgid "Modules"
 msgstr "Modules"
 
 #: src/Admin/AdminNav.php:232 src/Admin/ImportPage.php:171
+#: src/API/OwnerAbilities.php:550
 msgid "Import from another plugin"
 msgstr "Importer d’une extension"
 
@@ -6218,6 +6219,7 @@ msgstr ""
 "similaires"
 
 #: src/Admin/SettingsPage.php:2211 src/Admin/SettingsPage.php:2218
+#: src/API/AbilitiesRegistration.php:1088
 msgid "Export settings"
 msgstr "Exporter les réglages"
 
@@ -6237,6 +6239,7 @@ msgstr ""
 "importé ailleurs sans risque."
 
 #: src/Admin/SettingsPage.php:2225 src/Admin/SettingsPage.php:2236
+#: src/API/AbilitiesRegistration.php:1090
 msgid "Import settings"
 msgstr "Importer les réglages"
 
@@ -7670,6 +7673,194 @@ msgstr ""
 "La méthode %1$s n’est pas prise en charge par cette capacité. Méthodes "
 "autorisées : %2$s."
 
+#: src/API/AbilitiesRegistration.php:621
+msgid "Read gamification leaderboard"
+msgstr "Lire le classement de gamification"
+
+#: src/API/AbilitiesRegistration.php:652
+msgid "Read member gamification profile"
+msgstr "Lire le profil de gamification d’un membre"
+
+#: src/API/AbilitiesRegistration.php:666
+msgid "List badge definitions"
+msgstr "Lister les badges disponibles"
+
+#: src/API/AbilitiesRegistration.php:673
+msgid "List active challenges"
+msgstr "Lister les défis actifs"
+
+#: src/API/AbilitiesRegistration.php:680
+msgid "List registered gamification actions"
+msgstr "Lister les actions de gamification enregistrées"
+
+#: src/API/AbilitiesRegistration.php:687
+msgid "Get member earned badges"
+msgstr "Obtenir les badges gagnés par un membre"
+
+#: src/API/AbilitiesRegistration.php:695
+msgid "Get member streak data"
+msgstr "Obtenir les données de série d’un membre"
+
+#: src/API/AbilitiesRegistration.php:705
+msgid "Submit a gamification event"
+msgstr "Envoyer un événement de gamification"
+
+#: src/API/AbilitiesRegistration.php:733
+msgid "Manually award points"
+msgstr "Attribuer des points manuellement"
+
+#: src/API/AbilitiesRegistration.php:761
+msgid "Give kudos to another member"
+msgstr "Donner des kudos à un autre membre"
+
+#: src/API/AbilitiesRegistration.php:785
+msgid "Get member points"
+msgstr "Obtenir les points d’un membre"
+
+#: src/API/AbilitiesRegistration.php:803
+msgid "Get member level and next level"
+msgstr "Obtenir le niveau actuel et le suivant d’un membre"
+
+#: src/API/AbilitiesRegistration.php:811
+msgid "Get member points history"
+msgstr "Obtenir l’historique des points d’un membre"
+
+#: src/API/AbilitiesRegistration.php:836
+msgid "Get my leaderboard rank"
+msgstr "Obtenir mon rang au classement"
+
+#: src/API/AbilitiesRegistration.php:850
+msgid "Get my kudos"
+msgstr "Obtenir mes kudos"
+
+#: src/API/AbilitiesRegistration.php:856
+msgid "Read my visibility choices"
+msgstr "Lire mes choix de visibilité"
+
+#: src/API/AbilitiesRegistration.php:858
+msgid "Change my visibility choices"
+msgstr "Modifier mes choix de visibilité"
+
+#: src/API/AbilitiesRegistration.php:866
+msgid "Read or change my visibility choices"
+msgstr "Lire ou modifier mes choix de visibilité"
+
+#: src/API/AbilitiesRegistration.php:875
+msgid "List rewards in the store"
+msgstr "Lister les récompenses de la boutique"
+
+#: src/API/AbilitiesRegistration.php:882
+msgid "Redeem a reward"
+msgstr "Échanger une récompense"
+
+#: src/API/AbilitiesRegistration.php:896
+msgid "Get my redemptions"
+msgstr "Obtenir mes échanges"
+
+#: src/API/AbilitiesRegistration.php:903
+msgid "List levels"
+msgstr "Lister les niveaux"
+
+#: src/API/AbilitiesRegistration.php:912
+msgid "Create a badge"
+msgstr "Créer un badge"
+
+#: src/API/AbilitiesRegistration.php:924
+msgid "Update a badge"
+msgstr "Mettre à jour un badge"
+
+#: src/API/AbilitiesRegistration.php:925
+msgid "Delete a badge"
+msgstr "Supprimer un badge"
+
+#: src/API/AbilitiesRegistration.php:927
+msgid "Manage badge definitions"
+msgstr "Gérer les badges"
+
+#: src/API/AbilitiesRegistration.php:934
+msgid "List API keys"
+msgstr "Lister les clés API"
+
+#: src/API/AbilitiesRegistration.php:936
+msgid "Create an API key"
+msgstr "Créer une clé API"
+
+#: src/API/AbilitiesRegistration.php:948
+msgid "Revoke an API key"
+msgstr "Révoquer une clé API"
+
+#: src/API/AbilitiesRegistration.php:949
+msgid "Delete an API key"
+msgstr "Supprimer une clé API"
+
+#: src/API/AbilitiesRegistration.php:951
+msgid "Manage API keys"
+msgstr "Gérer les clés API"
+
+#: src/API/AbilitiesRegistration.php:962
+msgid "Change how an action pays"
+msgstr "Modifier ce que rapporte une action"
+
+#: src/API/AbilitiesRegistration.php:963
+msgid "Restore how an action pays"
+msgstr "Rétablir ce que rapporte une action"
+
+#: src/API/AbilitiesRegistration.php:965
+msgid "Change or restore how an action pays"
+msgstr "Modifier ou rétablir ce que rapporte une action"
+
+#: src/API/AbilitiesRegistration.php:973
+msgid "Deduct points from a member"
+msgstr "Retirer des points à un membre"
+
+#: src/API/AbilitiesRegistration.php:1002
+msgid "Award a badge to a member"
+msgstr "Attribuer un badge à un membre"
+
+#: src/API/AbilitiesRegistration.php:1021
+msgid "Create a challenge"
+msgstr "Créer un défi"
+
+#: src/API/AbilitiesRegistration.php:1048
+msgid "Delete a challenge"
+msgstr "Supprimer un défi"
+
+#: src/API/AbilitiesRegistration.php:1063
+msgid "Describe WB Gamification"
+msgstr "Décrire WB Gamification"
+
+#: src/API/AbilitiesRegistration.php:1064
+msgid "Find settings"
+msgstr "Trouver des réglages"
+
+#: src/API/AbilitiesRegistration.php:1065
+msgid "Change settings"
+msgstr "Modifier des réglages"
+
+#: src/API/AbilitiesRegistration.php:1066
+msgid "Get the setup state"
+msgstr "Obtenir l’état de la configuration"
+
+#: src/API/AbilitiesRegistration.php:1067
+msgid "Finish the setup"
+msgstr "Terminer la configuration"
+
+#: src/API/AbilitiesRegistration.php:1068
+msgid "Get the demo state"
+msgstr "Obtenir l’état de la démo"
+
+#: src/API/AbilitiesRegistration.php:1069
+msgid "Load the demo"
+msgstr "Charger la démo"
+
+#: src/API/AbilitiesRegistration.php:1070
+msgid "Remove the demo"
+msgstr "Retirer la démo"
+
+#: src/API/AbilitiesRegistration.php:1072
+msgid "Open or close gamification"
+msgstr "Ouvrir ou fermer la gamification"
+
 #: src/API/ActionsController.php:165
 msgid "You do not have permission to edit action settings."
 msgstr "Vous n’avez pas l’autorisation de modifier les réglages des actions."
@@ -7692,6 +7883,8 @@ msgid ""
 "Points, badges, levels, leaderboards, challenges, kudos and streaks for the "
 "things members already do on your site."
 msgstr ""
+"Points, badges, niveaux, classements, défis, kudos et séries pour ce que les "
+"membres font déjà sur votre site."
 
 #: src/API/ApiKeyAuth.php:119
 msgid "This API key can only be used with the WB Gamification API."
@@ -7806,7 +7999,7 @@ msgstr "Utilisateur introuvable."
 
 #: src/API/BadgesController.php:783
 msgid "A badge cannot be earned in the future."
-msgstr ""
+msgstr "Un badge ne peut pas être gagné dans le futur."
 
 #. translators: %d: number of days.
 #: src/API/BadgesController.php:790
@@ -7824,6 +8017,8 @@ msgid ""
 "Badge \"%s\" was not awarded: it is closed, or as many members as allowed "
 "already hold it."
 msgstr ""
+"Le badge « %s » n’a pas été attribué : il est clos, ou le nombre maximal de "
+"membres autorisé le détient déjà."
 
 #. translators: %s: badge name
 #: src/API/BadgesController.php:813
@@ -7881,7 +8076,7 @@ msgstr "Vous n’avez pas l’autorisation de gérer les droits du personnel."
 #: src/API/CapabilitiesController.php:245
 #, php-format
 msgid "Nothing was changed. No such role or permission: %s"
-msgstr ""
+msgstr "Rien n’a été modifié. Ce rôle ou cette autorisation n’existe pas : %s"
 
 #: src/API/ChallengesController.php:227
 msgid "You do not have permission to manage challenges."
@@ -8030,7 +8225,7 @@ msgstr "Vous devez être connecté pour donner des kudos."
 
 #: src/API/KudosController.php:209
 msgid "You can only give kudos as yourself."
-msgstr ""
+msgstr "Vous ne pouvez donner des kudos qu’en votre propre nom."
 
 #: src/API/KudosController.php:224 src/API/MembersController.php:977
 msgid "You must be logged in."
@@ -8162,6 +8357,222 @@ msgid "%d-day streak!"
 msgid_plural "%d-day streak!"
 msgstr[0] "Série de %d jour !"
 msgstr[1] "Série de %d jours !"
+
+#: src/API/OwnerAbilities.php:267
+msgid "Create a level"
+msgstr "Créer un niveau"
+
+#: src/API/OwnerAbilities.php:268
+msgid "Change a level"
+msgstr "Modifier un niveau"
+
+#: src/API/OwnerAbilities.php:269
+msgid "Delete a level"
+msgstr "Supprimer un niveau"
+
+#: src/API/OwnerAbilities.php:271
+msgid "List rules"
+msgstr "Lister les règles"
+
+#: src/API/OwnerAbilities.php:272
+msgid "Create a rule"
+msgstr "Créer une règle"
+
+#: src/API/OwnerAbilities.php:273
+msgid "Change a rule"
+msgstr "Modifier une règle"
+
+#: src/API/OwnerAbilities.php:274
+msgid "Delete a rule"
+msgstr "Supprimer une règle"
+
+#: src/API/OwnerAbilities.php:276
+msgid "List currencies"
+msgstr "Lister les devises"
+
+#: src/API/OwnerAbilities.php:277
+msgid "Create a currency"
+msgstr "Créer une devise"
+
+#: src/API/OwnerAbilities.php:278
+msgid "Change a currency"
+msgstr "Modifier une devise"
+
+#: src/API/OwnerAbilities.php:279
+msgid "Delete a currency"
+msgstr "Supprimer une devise"
+
+#: src/API/OwnerAbilities.php:281
+msgid "List conversion rates"
+msgstr "Lister les taux de conversion"
+
+#: src/API/OwnerAbilities.php:282
+msgid "Create a conversion rate"
+msgstr "Créer un taux de conversion"
+
+#: src/API/OwnerAbilities.php:284
+msgid "Change a conversion rate"
+msgstr "Modifier un taux de conversion"
+
+#: src/API/OwnerAbilities.php:298
+msgid "Delete a conversion rate"
+msgstr "Supprimer un taux de conversion"
+
+#: src/API/OwnerAbilities.php:300
+msgid "List webhooks"
+msgstr "Lister les webhooks"
+
+#: src/API/OwnerAbilities.php:301
+msgid "Create a webhook"
+msgstr "Créer un webhook"
+
+#: src/API/OwnerAbilities.php:302
+msgid "Change a webhook"
+msgstr "Modifier un webhook"
+
+#: src/API/OwnerAbilities.php:303
+msgid "Delete a webhook"
+msgstr "Supprimer un webhook"
+
+#: src/API/OwnerAbilities.php:305
+msgid "Read a webhook's delivery log"
+msgstr "Lire le journal d’envoi d’un webhook"
+
+#: src/API/OwnerAbilities.php:329
+msgid "Clear a webhook's delivery log"
+msgstr "Vider le journal d’envoi d’un webhook"
+
+#: src/API/OwnerAbilities.php:332
+msgid "List submissions"
+msgstr "Lister les soumissions"
+
+#: src/API/OwnerAbilities.php:362
+msgid "Approve a submission"
+msgstr "Approuver une soumission"
+
+#: src/API/OwnerAbilities.php:363
+msgid "Reject a submission"
+msgstr "Refuser une soumission"
+
+#: src/API/OwnerAbilities.php:364
+msgid "Delete a submission"
+msgstr "Supprimer une soumission"
+
+#: src/API/OwnerAbilities.php:366
+msgid "Change a challenge"
+msgstr "Modifier un défi"
+
+#: src/API/OwnerAbilities.php:367
+msgid "List community challenges"
+msgstr "Lister les défis communautaires"
+
+#: src/API/OwnerAbilities.php:368
+msgid "Create a community challenge"
+msgstr "Créer un défi communautaire"
+
+#: src/API/OwnerAbilities.php:369
+msgid "Change a community challenge"
+msgstr "Modifier un défi communautaire"
+
+#: src/API/OwnerAbilities.php:370
+msgid "Delete a community challenge"
+msgstr "Supprimer un défi communautaire"
+
+#: src/API/OwnerAbilities.php:372
+msgid "Create a reward"
+msgstr "Créer une récompense"
+
+#: src/API/OwnerAbilities.php:373
+msgid "Change a reward"
+msgstr "Modifier une récompense"
+
+#: src/API/OwnerAbilities.php:374
+msgid "Delete a reward"
+msgstr "Supprimer une récompense"
+
+#: src/API/OwnerAbilities.php:376
+msgid "List reward orders"
+msgstr "Lister les commandes de récompenses"
+
+#: src/API/OwnerAbilities.php:399
+msgid "Mark a reward order as done"
+msgstr "Marquer une commande de récompense comme traitée"
+
+#: src/API/OwnerAbilities.php:400
+msgid "Refund a reward order"
+msgstr "Rembourser une commande de récompense"
+
+#: src/API/OwnerAbilities.php:403
+msgid "List members"
+msgstr "Lister les membres"
+
+#: src/API/OwnerAbilities.php:426
+msgid "Exclude or include a member"
+msgstr "Exclure ou inclure un membre"
+
+#: src/API/OwnerAbilities.php:441
+msgid "Reset a member's points"
+msgstr "Réinitialiser les points d’un membre"
+
+#: src/API/OwnerAbilities.php:456
+msgid "Correct a member's streak"
+msgstr "Corriger la série d’un membre"
+
+#: src/API/OwnerAbilities.php:468
+msgid "Reset a member's streak"
+msgstr "Réinitialiser la série d’un membre"
+
+#: src/API/OwnerAbilities.php:469
+msgid "Remove a points entry"
+msgstr "Retirer une entrée de points"
+
+#: src/API/OwnerAbilities.php:471
+msgid "Award points to many members"
+msgstr "Attribuer des points à plusieurs membres"
+
+#: src/API/OwnerAbilities.php:492
+msgid "List kudos"
+msgstr "Lister les kudos"
+
+#: src/API/OwnerAbilities.php:519
+msgid "Delete kudos"
+msgstr "Supprimer des kudos"
+
+#: src/API/OwnerAbilities.php:531
+msgid "See who may manage gamification"
+msgstr "Voir qui peut gérer la gamification"
+
+#: src/API/OwnerAbilities.php:533
+msgid "Change who may manage gamification"
+msgstr "Modifier qui peut gérer la gamification"
+
+#: src/API/OwnerAbilities.php:549
+msgid "List import sources"
+msgstr "Lister les sources d’importation"
+
+#: src/API/OwnerAbilities.php:551
+msgid "See how an import is going"
+msgstr "Voir l’avancement d’une importation"
+
+#: src/API/OwnerAbilities.php:552
+msgid "Continue a stopped import"
+msgstr "Reprendre une importation arrêtée"
+
+#: src/API/OwnerAbilities.php:553
+msgid "Undo an import"
+msgstr "Annuler une importation"
+
+#: src/API/OwnerAbilities.php:555
+msgid "Rebuild the leaderboard"
+msgstr "Reconstruire le classement"
+
+#: src/API/OwnerAbilities.php:556
+msgid "Reset every member's progress"
+msgstr "Réinitialiser la progression de tous les membres"
+
+#: src/API/OwnerAbilities.php:558
+msgid "Retry a failed background task"
+msgstr "Relancer une tâche d’arrière-plan échouée"
 
 #: src/API/PointsController.php:235
 msgid "Points must be non-zero (positive to award, negative to debit)."
@@ -8392,6 +8803,9 @@ msgid ""
 "have \"starts_at\", \"ends_at\" and \"condition\". To limit it to one "
 "action, send that action as \"target_id\"."
 msgstr ""
+"Un multiplicateur de points nécessite « multiplier », un nombre tel que 2 ou "
+"1.5, et peut comporter « starts_at », « ends_at » et « condition ». Pour le "
+"limiter à une action, envoyez cette action dans « target_id »."
 
 #. translators: %s: starts_at or ends_at.
 #: src/API/RulesController.php:456
@@ -9104,7 +9518,7 @@ msgstr "Échangé ! Consultez votre e-mail ou votre compte pour la suite."
 
 #: src/Blocks/redemption-store/render.php:184
 msgid "Redeemed! The site team will arrange your reward."
-msgstr ""
+msgstr "Échange effectué ! L’équipe du site s’occupe de votre récompense."
 
 #: src/Blocks/redemption-store/render.php:186
 msgid "Redemption endpoint is unavailable."
@@ -9506,8 +9920,8 @@ msgstr "Un nouveau jalon a été atteint."
 #. translators: %s: level name
 #: src/CLI/EmailCommand.php:90
 #, php-format
-msgid "[TEST] You reached %s!"
-msgstr "[TEST] Vous avez atteint %s !"
+msgid "[TEST] You reached a new level: %s"
+msgstr "[TEST] Vous avez atteint un nouveau niveau : %s"
 
 #: src/CLI/EmailCommand.php:99
 msgid "Sample Badge"
@@ -9756,13 +10170,13 @@ msgstr "Consulter le tableau de bord des statistiques."
 
 #: src/Engine/Clock.php:127
 msgid "The end must be after the start."
-msgstr ""
+msgstr "La fin doit être postérieure au début."
 
 #. translators: %s: field name.
 #: src/Engine/Clock.php:235
 #, php-format
 msgid "%s must be a date such as 2026-10-01 09:30 (UTC)."
-msgstr ""
+msgstr "%s doit être une date telle que 2026-10-01 09:30 (UTC)."
 
 #. translators: %s: badge name.
 #: src/Engine/CommunityNotifications.php:74
@@ -9778,8 +10192,8 @@ msgstr "Vous avez obtenu un nouveau badge."
 #. translators: %s: new level name, e.g. "Contributor".
 #: src/Engine/CommunityNotifications.php:104
 #, php-format
-msgid "You reached %s."
-msgstr "Vous avez atteint %s."
+msgid "You reached a new level: %s."
+msgstr "Vous avez atteint un nouveau niveau : %s."
 
 #: src/Engine/CommunityNotifications.php:105
 msgid "You levelled up."
@@ -10357,7 +10771,7 @@ msgstr "Les récompenses ne sont pas encore ouvertes. Revenez bientôt."
 msgid "Rewards are not open yet."
 msgstr "Les récompenses ne sont pas encore ouvertes."
 
-#: src/Engine/LeaderboardEngine.php:1853
+#: src/Engine/LeaderboardEngine.php:1860
 msgid ""
 "The fragment must start with \" AND \" and have one value for each "
 "placeholder. It was ignored."
@@ -10483,8 +10897,8 @@ msgstr "Nouveau badge"
 #: src/Engine/NotificationBridge.php:554
 #: src/Engine/TransactionalEmailEngine.php:205
 #, php-format
-msgid "You reached %s!"
-msgstr "Vous avez atteint %s !"
+msgid "You reached a new level: %s"
+msgstr "Vous avez atteint un nouveau niveau : %s"
 
 #: src/Engine/NotificationBridge.php:555 src/Engine/NotificationBridge.php:579
 msgid "You leveled up!"
@@ -11119,7 +11533,13 @@ msgstr "Cette récompense n'est pas active pour le moment."
 msgid "Redeemed via WB Gamification - %s"
 msgstr "Échangé via WB Gamification - %s"
 
-#: src/Engine/RedemptionEngine.php:726 src/Engine/RedemptionEngine.php:768
+#. translators: %s: reward name.
+#: src/Engine/RedemptionEngine.php:679
+#, php-format
+msgid "WB Gamification redemption - %s"
+msgstr "Échange WB Gamification - %s"
+
+#: src/Engine/RedemptionEngine.php:727 src/Engine/RedemptionEngine.php:769
 msgid "Removed reward"
 msgstr "Récompense retirée"
 
@@ -11186,6 +11606,8 @@ msgid ""
 "No plugin on this site has the action \"%s\". The action list shows the ones "
 "you can use."
 msgstr ""
+"Aucune extension de ce site ne propose l’action « %s ». La liste des actions "
+"indique celles que vous pouvez utiliser."
 
 #: src/Engine/Registry.php:844 src/Engine/Registry.php:845
 #: src/Engine/Registry.php:846 src/Engine/Registry.php:865
@@ -11245,608 +11667,697 @@ msgid "Points expired"
 msgstr "Points expirés"
 
 #: src/Engine/Registry.php:870 src/Engine/Registry.php:871
+#: src/Engine/Registry.php:879
 msgid "Order refunded"
 msgstr "Commande remboursée"
 
+#: src/Engine/Registry.php:873
+msgid "Registration cancelled"
+msgstr "Inscription annulée"
+
 #: src/Engine/Registry.php:874
+msgid "Event check-in undone"
+msgstr "Enregistrement à l’événement annulé"
+
+#: src/Engine/Registry.php:875
+msgid "Unfollowed an event or organizer"
+msgstr "Événement ou organisateur plus suivi"
+
+#: src/Engine/Registry.php:876 src/Engine/Registry.php:877
+#: src/Engine/Registry.php:878
+msgid "Order cancelled or refunded"
+msgstr "Commande annulée ou remboursée"
+
+#: src/Engine/Registry.php:880
+msgid "Wishlist item removed"
+msgstr "Article retiré de la liste de souhaits"
+
+#: src/Engine/Registry.php:881 src/Engine/Registry.php:882
+#: src/Engine/Registry.php:883 src/Engine/Registry.php:884
+msgid "Reaction removed"
+msgstr "Réaction retirée"
+
+#: src/Engine/Registry.php:885 src/Engine/Registry.php:886
+msgid "Poll vote removed"
+msgstr "Vote au sondage retiré"
+
+#: src/Engine/Registry.php:887
+msgid "Bookmark removed"
+msgstr "Favori retiré"
+
+#: src/Engine/Registry.php:888
+msgid "Favorite removed"
+msgstr "Favori retiré"
+
+#: src/Engine/Registry.php:889 src/Engine/Registry.php:890
+msgid "Lost a follower"
+msgstr "Abonné perdu"
+
+#: src/Engine/Registry.php:891
+msgid "Unfollowed a member"
+msgstr "Membre plus suivi"
+
+#: src/Engine/Registry.php:892
+msgid "Connection removed"
+msgstr "Connexion supprimée"
+
+#: src/Engine/Registry.php:893
+msgid "Friendship removed"
+msgstr "Amitié supprimée"
+
+#: src/Engine/Registry.php:894 src/Engine/Registry.php:895
+#: src/Engine/Registry.php:896
+msgid "No longer a member of a space"
+msgstr "N’est plus membre d’un espace"
+
+#: src/Engine/Registry.php:897
+msgid "No longer a member of a group"
+msgstr "N’est plus membre d’un groupe"
+
+#: src/Engine/Registry.php:898
+msgid "Membership ended"
+msgstr "Adhésion terminée"
+
+#: src/Engine/Registry.php:899 src/Engine/Registry.php:900
+#: src/Engine/Registry.php:901
+msgid "Enrollment ended"
+msgstr "Inscription terminée"
+
+#: src/Engine/Registry.php:902
+msgid "No longer a member of a cohort"
+msgstr "N’est plus membre d’une cohorte"
+
+#: src/Engine/Registry.php:903
+msgid "Certificate withdrawn"
+msgstr "Certificat retiré"
+
+#: src/Engine/Registry.php:904
+msgid "Application withdrawn or deleted"
+msgstr "Candidature retirée ou supprimée"
+
+#: src/Engine/Registry.php:905
+msgid "Hire undone"
+msgstr "Embauche annulée"
+
+#: src/Engine/Registry.php:908
 msgid "Send a connection request"
 msgstr "Envoyer une demande de connexion"
 
-#: src/Engine/Registry.php:875
+#: src/Engine/Registry.php:909
 msgid "Send a direct message"
 msgstr "Envoyer un message privé"
 
-#: src/Engine/Registry.php:876
+#: src/Engine/Registry.php:910
 msgid "Update your profile"
 msgstr "Mettre à jour votre profil"
 
-#: src/Engine/Registry.php:877
+#: src/Engine/Registry.php:911
 msgid "Upload media"
 msgstr "Téléverser un média"
 
-#: src/Engine/Registry.php:878
+#: src/Engine/Registry.php:912
 msgid "Publish a member blog post"
 msgstr "Publier un article sur le blog des membres"
 
-#: src/Engine/Registry.php:879
+#: src/Engine/Registry.php:913
 msgid "Make a recurring donation payment"
 msgstr "Effectuer le paiement d'un don récurrent"
 
-#: src/Engine/Registry.php:880
+#: src/Engine/Registry.php:914
 msgid "Start a Jetonomy conversation"
 msgstr "Démarrer une conversation Jetonomy"
 
-#: src/Engine/Registry.php:881
+#: src/Engine/Registry.php:915
 msgid "Receive a Jetonomy private message"
 msgstr "Recevoir un message privé Jetonomy"
 
-#: src/Engine/Registry.php:882
+#: src/Engine/Registry.php:916
 msgid "Send a Jetonomy private message"
 msgstr "Envoyer un message privé Jetonomy"
 
-#: src/Engine/Registry.php:883
+#: src/Engine/Registry.php:917
 msgid "Apply to teach"
 msgstr "Postuler pour enseigner"
 
-#: src/Engine/Registry.php:884
-msgid "Favourite a listing"
-msgstr "Mettre une annonce en favori"
+#: src/Engine/Registry.php:918
+msgid "Favorite a listing"
+msgstr "Ajouter une annonce aux favoris"
 
-#: src/Engine/Registry.php:885
+#: src/Engine/Registry.php:919
 msgid "Bookmark a photo"
 msgstr "Ajouter une photo aux signets"
 
-#: src/Engine/Registry.php:886
+#: src/Engine/Registry.php:920
 msgid "Follow another member"
 msgstr "Suivre un autre membre"
 
-#: src/Engine/Registry.php:887
+#: src/Engine/Registry.php:921
 msgid "Review approved by a moderator"
 msgstr "Avis approuvé par un modérateur"
 
 #. translators: %s: the action that earned the points, e.g. "Publish a blog post".
-#: src/Engine/Registry.php:915
+#: src/Engine/Registry.php:949
 #, php-format
 msgid "%s (content removed)"
 msgstr "%s (contenu supprimé)"
 
 #. translators: %s: the action that earned the points, e.g. "Publish a blog post".
-#: src/Engine/Registry.php:916
+#: src/Engine/Registry.php:950
 #, php-format
 msgid "%s (content restored)"
 msgstr "%s (contenu restauré)"
 
-#: src/Engine/Registry.php:958
-msgid "Published a blog post"
-msgstr ""
-
-#: src/Engine/Registry.php:959
-msgid "Published your first post"
-msgstr ""
-
-#: src/Engine/Registry.php:960
-msgid "Left a comment"
-msgstr ""
-
-#: src/Engine/Registry.php:961
-msgid "Had a comment approved"
-msgstr ""
-
-#: src/Engine/Registry.php:962
-msgid "Received a comment on a post"
-msgstr ""
-
-#: src/Engine/Registry.php:963
-msgid "Joined the site"
-msgstr ""
-
-#: src/Engine/Registry.php:964
-msgid "Logged in for the first time"
-msgstr ""
-
-#: src/Engine/Registry.php:965
-msgid "Completed WordPress profile"
-msgstr ""
-
-#: src/Engine/Registry.php:966
-msgid "Created a post"
-msgstr ""
-
-#: src/Engine/Registry.php:967
-msgid "Shared a post"
-msgstr ""
-
-#: src/Engine/Registry.php:968
-msgid "Wrote a comment"
-msgstr ""
-
-#: src/Engine/Registry.php:969
-msgid "Received a reaction on your content"
-msgstr ""
-
-#: src/Engine/Registry.php:970 src/Engine/Registry.php:1004
-msgid "Voted on a poll"
-msgstr ""
-
-#: src/Engine/Registry.php:971
-msgid "Bookmarked a post"
-msgstr ""
-
-#: src/Engine/Registry.php:972
-msgid "Gained a follower"
-msgstr ""
-
-#: src/Engine/Registry.php:973
-msgid "Followed a member for the first time"
-msgstr ""
-
-#: src/Engine/Registry.php:974
-msgid "Had a connection request accepted"
-msgstr ""
-
-#: src/Engine/Registry.php:975
-msgid "Sent a connection request"
-msgstr ""
-
-#: src/Engine/Registry.php:976 src/Engine/Registry.php:999
-msgid "Joined a space"
-msgstr ""
-
-#: src/Engine/Registry.php:977
-msgid "Created a space"
-msgstr ""
-
-#: src/Engine/Registry.php:978
-msgid "Completed your profile"
-msgstr ""
-
-#: src/Engine/Registry.php:979
-msgid "Updated your profile"
-msgstr ""
-
-#: src/Engine/Registry.php:980
-msgid "Completed onboarding"
-msgstr ""
-
-#: src/Engine/Registry.php:981
-msgid "Sent a direct message"
-msgstr ""
-
-#: src/Engine/Registry.php:982
-msgid "Posted an activity update"
-msgstr ""
-
-#: src/Engine/Registry.php:983
-msgid "Commented on an activity"
-msgstr ""
-
-#: src/Engine/Registry.php:984
-msgid "Accepted a friendship"
-msgstr ""
-
-#: src/Engine/Registry.php:985
-msgid "Joined a group"
-msgstr ""
-
-#: src/Engine/Registry.php:986
-msgid "Created a group"
-msgstr ""
-
-#: src/Engine/Registry.php:987
-msgid "Completed extended profile"
-msgstr ""
-
-#: src/Engine/Registry.php:988
-msgid "Received a reaction"
-msgstr ""
-
-#: src/Engine/Registry.php:989 src/Engine/Registry.php:1003
-msgid "Created a poll"
-msgstr ""
-
-#: src/Engine/Registry.php:990
-msgid "Uploaded a profile photo"
-msgstr ""
-
-#: src/Engine/Registry.php:991
-msgid "Uploaded a cover photo"
-msgstr ""
-
 #: src/Engine/Registry.php:992
-msgid "Uploaded a group cover photo"
-msgstr ""
+msgid "Published a blog post"
+msgstr "Article de blog publié"
 
 #: src/Engine/Registry.php:993
-msgid "Sent a private message"
-msgstr ""
+msgid "Published your first post"
+msgstr "Premier article publié"
 
 #: src/Engine/Registry.php:994
-msgid "Uploaded media"
-msgstr ""
+msgid "Left a comment"
+msgstr "Commentaire laissé"
 
 #: src/Engine/Registry.php:995
-msgid "Published a member blog post"
-msgstr ""
+msgid "Had a comment approved"
+msgstr "Commentaire approuvé"
 
 #: src/Engine/Registry.php:996
-msgid "Created a forum topic"
-msgstr ""
+msgid "Received a comment on a post"
+msgstr "Commentaire reçu sur un article"
 
 #: src/Engine/Registry.php:997
-msgid "Posted a forum reply"
-msgstr ""
+msgid "Joined the site"
+msgstr "Inscription sur le site"
 
 #: src/Engine/Registry.php:998
-msgid "Had a forum topic closed"
-msgstr ""
+msgid "Logged in for the first time"
+msgstr "Première connexion"
+
+#: src/Engine/Registry.php:999
+msgid "Completed WordPress profile"
+msgstr "Profil WordPress complété"
 
 #: src/Engine/Registry.php:1000
-msgid "Got approved into a gated space"
-msgstr ""
+msgid "Created a post"
+msgstr "Publication créée"
 
 #: src/Engine/Registry.php:1001
-msgid "Got promoted to a higher trust level"
-msgstr ""
+msgid "Shared a post"
+msgstr "Publication partagée"
 
 #: src/Engine/Registry.php:1002
-msgid "Activated a membership"
-msgstr ""
+msgid "Wrote a comment"
+msgstr "Commentaire écrit"
+
+#: src/Engine/Registry.php:1003
+msgid "Received a reaction on your content"
+msgstr "Réaction reçue sur votre contenu"
+
+#: src/Engine/Registry.php:1004 src/Engine/Registry.php:1038
+msgid "Voted on a poll"
+msgstr "Vote dans un sondage effectué"
 
 #: src/Engine/Registry.php:1005
-msgid "Sent a reaction"
-msgstr ""
+msgid "Bookmarked a post"
+msgstr "Publication ajoutée aux favoris"
 
 #: src/Engine/Registry.php:1006
-msgid "Started a Jetonomy conversation"
-msgstr ""
+msgid "Gained a follower"
+msgstr "Abonné gagné"
 
 #: src/Engine/Registry.php:1007
-msgid "Received a Jetonomy private message"
-msgstr ""
+msgid "Followed a member for the first time"
+msgstr "Premier membre suivi"
 
 #: src/Engine/Registry.php:1008
-msgid "Sent a Jetonomy private message"
-msgstr ""
+msgid "Had a connection request accepted"
+msgstr "Demande de connexion acceptée"
 
 #: src/Engine/Registry.php:1009
-msgid "Uploaded a photo"
-msgstr ""
+msgid "Sent a connection request"
+msgstr "Demande de connexion envoyée"
 
-#: src/Engine/Registry.php:1010
-msgid "Added items to an album"
-msgstr ""
+#: src/Engine/Registry.php:1010 src/Engine/Registry.php:1033
+msgid "Joined a space"
+msgstr "Espace rejoint"
 
 #: src/Engine/Registry.php:1011
-msgid "Received a like on a photo"
-msgstr ""
+msgid "Created a space"
+msgstr "Espace créé"
 
 #: src/Engine/Registry.php:1012
-msgid "Received a comment on a photo"
-msgstr ""
+msgid "Completed your profile"
+msgstr "Profil complété"
 
 #: src/Engine/Registry.php:1013
-msgid "Gained a new follower"
-msgstr ""
+msgid "Updated your profile"
+msgstr "Profil mis à jour"
 
 #: src/Engine/Registry.php:1014
-msgid "Had a photo bookmarked"
-msgstr ""
+msgid "Completed onboarding"
+msgstr "Intégration terminée"
 
 #: src/Engine/Registry.php:1015
-msgid "Wrote a meaningful comment"
-msgstr ""
+msgid "Sent a direct message"
+msgstr "Message direct envoyé"
 
 #: src/Engine/Registry.php:1016
-msgid "Won a photo battle"
-msgstr ""
+msgid "Posted an activity update"
+msgstr "Activité publiée"
 
 #: src/Engine/Registry.php:1017
-msgid "Entered a photo challenge"
-msgstr ""
+msgid "Commented on an activity"
+msgstr "Activité commentée"
 
 #: src/Engine/Registry.php:1018
-msgid "Placed in a photo challenge"
-msgstr ""
+msgid "Accepted a friendship"
+msgstr "Demande d’amitié acceptée"
 
 #: src/Engine/Registry.php:1019
-msgid "Won a tournament round"
-msgstr ""
+msgid "Joined a group"
+msgstr "Groupe rejoint"
 
 #: src/Engine/Registry.php:1020
-msgid "Won a tournament"
-msgstr ""
+msgid "Created a group"
+msgstr "Groupe créé"
+
+#: src/Engine/Registry.php:1021
+msgid "Completed extended profile"
+msgstr "Profil étendu complété"
 
 #: src/Engine/Registry.php:1022
-msgid "Bookmarked a photo"
-msgstr ""
+msgid "Received a reaction"
+msgstr "Réaction reçue"
 
-#: src/Engine/Registry.php:1023
-msgid "Followed another member"
-msgstr ""
+#: src/Engine/Registry.php:1023 src/Engine/Registry.php:1037
+msgid "Created a poll"
+msgstr "Sondage créé"
 
 #: src/Engine/Registry.php:1024
-msgid "Completed a lesson"
-msgstr ""
+msgid "Uploaded a profile photo"
+msgstr "Photo de profil téléversée"
 
 #: src/Engine/Registry.php:1025
-msgid "Passed a quiz"
-msgstr ""
+msgid "Uploaded a cover photo"
+msgstr "Photo de couverture téléversée"
 
 #: src/Engine/Registry.php:1026
-msgid "Completed a course"
-msgstr ""
+msgid "Uploaded a group cover photo"
+msgstr "Photo de couverture du groupe téléversée"
 
 #: src/Engine/Registry.php:1027
-msgid "Enrolled in a course"
-msgstr ""
+msgid "Sent a private message"
+msgstr "Message privé envoyé"
 
 #: src/Engine/Registry.php:1028
-msgid "Earned a certificate"
-msgstr ""
+msgid "Uploaded media"
+msgstr "Média téléversé"
 
 #: src/Engine/Registry.php:1029
-msgid "Reviewed a course"
-msgstr ""
+msgid "Published a member blog post"
+msgstr "Article du blog des membres publié"
 
 #: src/Engine/Registry.php:1030
-msgid "Applied to teach"
-msgstr ""
+msgid "Created a forum topic"
+msgstr "Sujet de forum créé"
 
 #: src/Engine/Registry.php:1031
-msgid "Completed a learning path"
-msgstr ""
+msgid "Posted a forum reply"
+msgstr "Réponse de forum publiée"
 
 #: src/Engine/Registry.php:1032
-msgid "Enrolled in a learning path"
-msgstr ""
-
-#: src/Engine/Registry.php:1033
-msgid "Submitted an assignment"
-msgstr ""
+msgid "Had a forum topic closed"
+msgstr "Sujet de forum clôturé"
 
 #: src/Engine/Registry.php:1034
-msgid "Joined a cohort"
-msgstr ""
+msgid "Got approved into a gated space"
+msgstr "Demande d’accès à un espace restreint acceptée"
 
 #: src/Engine/Registry.php:1035
-msgid "Redeemed a course gift"
-msgstr ""
+msgid "Got promoted to a higher trust level"
+msgstr "Passage à un niveau de confiance supérieur"
 
 #: src/Engine/Registry.php:1036
-msgid "Completed a LearnDash course"
-msgstr ""
-
-#: src/Engine/Registry.php:1037
-msgid "Completed a LearnDash lesson"
-msgstr ""
-
-#: src/Engine/Registry.php:1038
-msgid "Completed a LearnDash topic"
-msgstr ""
+msgid "Activated a membership"
+msgstr "Adhésion activée"
 
 #: src/Engine/Registry.php:1039
-msgid "Passed a LearnDash quiz"
-msgstr ""
+msgid "Sent a reaction"
+msgstr "Réaction envoyée"
 
 #: src/Engine/Registry.php:1040
-msgid "Had an assignment approved"
-msgstr ""
+msgid "Started a Jetonomy conversation"
+msgstr "Conversation Jetonomy commencée"
 
 #: src/Engine/Registry.php:1041
-msgid "Enrolled in a LearnDash course"
-msgstr ""
+msgid "Received a Jetonomy private message"
+msgstr "Message privé Jetonomy reçu"
 
 #: src/Engine/Registry.php:1042
-msgid "Submitted a LearnDash assignment"
-msgstr ""
+msgid "Sent a Jetonomy private message"
+msgstr "Message privé Jetonomy envoyé"
 
 #: src/Engine/Registry.php:1043
-msgid "Completed a LearnDash group"
-msgstr ""
+msgid "Uploaded a photo"
+msgstr "Photo téléversée"
 
 #: src/Engine/Registry.php:1044
-msgid "Completed a Tutor LMS course"
-msgstr ""
+msgid "Added items to an album"
+msgstr "Médias ajoutés à un album"
 
 #: src/Engine/Registry.php:1045
-msgid "Completed a Tutor LMS lesson"
-msgstr ""
+msgid "Received a like on a photo"
+msgstr "J’aime reçu sur une photo"
 
 #: src/Engine/Registry.php:1046
-msgid "Passed a Tutor LMS quiz"
-msgstr ""
+msgid "Received a comment on a photo"
+msgstr "Commentaire reçu sur une photo"
 
 #: src/Engine/Registry.php:1047
-msgid "Enrolled in a Tutor LMS course"
-msgstr ""
+msgid "Gained a new follower"
+msgstr "Nouvel abonné gagné"
 
 #: src/Engine/Registry.php:1048
-msgid "Reviewed a Tutor LMS course"
-msgstr ""
+msgid "Had a photo bookmarked"
+msgstr "Photo ajoutée aux favoris par un membre"
 
 #: src/Engine/Registry.php:1049
-msgid "Asked a question in a Tutor LMS course"
-msgstr ""
+msgid "Wrote a meaningful comment"
+msgstr "Commentaire étoffé rédigé"
 
 #: src/Engine/Registry.php:1050
-msgid "Completed a LifterLMS course"
-msgstr ""
+msgid "Won a photo battle"
+msgstr "Duel photo remporté"
 
 #: src/Engine/Registry.php:1051
-msgid "Completed a LifterLMS lesson"
-msgstr ""
+msgid "Entered a photo challenge"
+msgstr "Participation à un défi photo"
 
 #: src/Engine/Registry.php:1052
-msgid "Passed a LifterLMS quiz"
-msgstr ""
+msgid "Placed in a photo challenge"
+msgstr "Place obtenue dans un défi photo"
 
 #: src/Engine/Registry.php:1053
-msgid "Enrolled in a LifterLMS course"
-msgstr ""
+msgid "Won a tournament round"
+msgstr "Manche de tournoi remportée"
 
 #: src/Engine/Registry.php:1054
-msgid "Joined a LifterLMS membership"
-msgstr ""
-
-#: src/Engine/Registry.php:1055
-msgid "Earned a LifterLMS achievement"
-msgstr ""
+msgid "Won a tournament"
+msgstr "Tournoi remporté"
 
 #: src/Engine/Registry.php:1056
-msgid "Earned a LifterLMS certificate"
-msgstr ""
+msgid "Bookmarked a photo"
+msgstr "Photo ajoutée aux favoris"
 
 #: src/Engine/Registry.php:1057
-msgid "Reserved a place at an event"
-msgstr ""
+msgid "Followed another member"
+msgstr "Autre membre suivi"
 
 #: src/Engine/Registry.php:1058
-msgid "Submitted an event"
-msgstr ""
+msgid "Completed a lesson"
+msgstr "Leçon terminée"
 
 #: src/Engine/Registry.php:1059
-msgid "Completed a ticket order"
-msgstr ""
+msgid "Passed a quiz"
+msgstr "Quiz réussi"
 
 #: src/Engine/Registry.php:1060
-msgid "Paid for a ticket order after checkout"
-msgstr ""
+msgid "Completed a course"
+msgstr "Cours terminé"
 
 #: src/Engine/Registry.php:1061
-msgid "Attended an event"
-msgstr ""
+msgid "Enrolled in a course"
+msgstr "Inscription à un cours"
 
 #: src/Engine/Registry.php:1062
-msgid "Followed an event or organizer"
-msgstr ""
+msgid "Earned a certificate"
+msgstr "Certificat obtenu"
 
 #: src/Engine/Registry.php:1063
-msgid "Replied to an event"
-msgstr ""
+msgid "Reviewed a course"
+msgstr "Avis laissé sur un cours"
 
 #: src/Engine/Registry.php:1064
-msgid "Purchased an event ticket"
-msgstr ""
+msgid "Applied to teach"
+msgstr "Candidature pour enseigner envoyée"
 
 #: src/Engine/Registry.php:1065
-msgid "Checked in to an event"
-msgstr ""
+msgid "Completed a learning path"
+msgstr "Parcours d’apprentissage terminé"
 
 #: src/Engine/Registry.php:1066
-msgid "Submitted a listing"
-msgstr ""
+msgid "Enrolled in a learning path"
+msgstr "Inscription à un parcours d’apprentissage"
 
 #: src/Engine/Registry.php:1067
-msgid "Had a listing approved"
-msgstr ""
+msgid "Submitted an assignment"
+msgstr "Devoir soumis"
 
 #: src/Engine/Registry.php:1068
-msgid "Wrote a review"
-msgstr ""
+msgid "Joined a cohort"
+msgstr "Cohorte rejointe"
 
 #: src/Engine/Registry.php:1069
-msgid "Claimed a listing"
-msgstr ""
+msgid "Redeemed a course gift"
+msgstr "Cours offert échangé"
 
 #: src/Engine/Registry.php:1070
-msgid "Renewed a listing"
-msgstr ""
+msgid "Completed a LearnDash course"
+msgstr "Cours LearnDash terminé"
 
 #: src/Engine/Registry.php:1071
-msgid "Saved a listing"
-msgstr ""
+msgid "Completed a LearnDash lesson"
+msgstr "Leçon LearnDash terminée"
 
 #: src/Engine/Registry.php:1072
-msgid "Posted a need"
-msgstr ""
+msgid "Completed a LearnDash topic"
+msgstr "Sujet LearnDash terminé"
 
 #: src/Engine/Registry.php:1073
-msgid "Had a need approved"
-msgstr ""
+msgid "Passed a LearnDash quiz"
+msgstr "Quiz LearnDash réussi"
 
 #: src/Engine/Registry.php:1074
-msgid "Responded to a need"
-msgstr ""
+msgid "Had an assignment approved"
+msgstr "Devoir approuvé"
 
 #: src/Engine/Registry.php:1075
-msgid "Posted a job"
-msgstr ""
+msgid "Enrolled in a LearnDash course"
+msgstr "Inscription à un cours LearnDash"
 
 #: src/Engine/Registry.php:1076
-msgid "Had a job approved"
-msgstr ""
+msgid "Submitted a LearnDash assignment"
+msgstr "Devoir LearnDash soumis"
 
 #: src/Engine/Registry.php:1077
-msgid "Applied to a job"
-msgstr ""
+msgid "Completed a LearnDash group"
+msgstr "Groupe LearnDash terminé"
 
 #: src/Engine/Registry.php:1078
-msgid "Got hired"
-msgstr ""
+msgid "Completed a Tutor LMS course"
+msgstr "Cours Tutor LMS terminé"
 
 #: src/Engine/Registry.php:1079
-msgid "Joined as a candidate"
-msgstr ""
+msgid "Completed a Tutor LMS lesson"
+msgstr "Leçon Tutor LMS terminée"
 
 #: src/Engine/Registry.php:1080
-msgid "Joined as an employer"
-msgstr ""
+msgid "Passed a Tutor LMS quiz"
+msgstr "Quiz Tutor LMS réussi"
 
 #: src/Engine/Registry.php:1081
-msgid "Published your resume"
-msgstr ""
+msgid "Enrolled in a Tutor LMS course"
+msgstr "Inscription à un cours Tutor LMS"
 
 #: src/Engine/Registry.php:1082
-msgid "Paid for an order"
-msgstr ""
+msgid "Reviewed a Tutor LMS course"
+msgstr "Avis laissé sur un cours Tutor LMS"
 
 #: src/Engine/Registry.php:1083
-msgid "Made your first purchase"
-msgstr ""
+msgid "Asked a question in a Tutor LMS course"
+msgstr "Question posée dans un cours Tutor LMS"
 
 #: src/Engine/Registry.php:1084
-msgid "Left a product review"
-msgstr ""
+msgid "Completed a LifterLMS course"
+msgstr "Cours LifterLMS terminé"
 
 #: src/Engine/Registry.php:1085
-msgid "Added a product to wishlist (YITH)"
-msgstr ""
+msgid "Completed a LifterLMS lesson"
+msgstr "Leçon LifterLMS terminée"
 
 #: src/Engine/Registry.php:1086
-msgid "Added a product to cart"
-msgstr ""
+msgid "Passed a LifterLMS quiz"
+msgstr "Quiz LifterLMS réussi"
 
 #: src/Engine/Registry.php:1087
-msgid "Completed a service order"
-msgstr ""
+msgid "Enrolled in a LifterLMS course"
+msgstr "Inscription à un cours LifterLMS"
 
 #: src/Engine/Registry.php:1088
-msgid "Reviewed a service"
-msgstr ""
+msgid "Joined a LifterLMS membership"
+msgstr "Adhésion LifterLMS souscrite"
 
 #: src/Engine/Registry.php:1089
-msgid "Completed a donation"
-msgstr ""
+msgid "Earned a LifterLMS achievement"
+msgstr "Succès LifterLMS obtenu"
 
 #: src/Engine/Registry.php:1090
-msgid "Made your first donation"
-msgstr ""
+msgid "Earned a LifterLMS certificate"
+msgstr "Certificat LifterLMS obtenu"
 
 #: src/Engine/Registry.php:1091
-msgid "Made a recurring donation payment"
-msgstr ""
+msgid "Reserved a place at an event"
+msgstr "Place réservée à un événement"
 
 #: src/Engine/Registry.php:1092
-msgid "Activated a MemberPress membership"
-msgstr ""
+msgid "Submitted an event"
+msgstr "Événement soumis"
 
 #: src/Engine/Registry.php:1093
-msgid "Renewed a MemberPress membership"
-msgstr ""
+msgid "Completed a ticket order"
+msgstr "Commande de billets finalisée"
 
 #: src/Engine/Registry.php:1094
+msgid "Paid for a ticket order after checkout"
+msgstr "Commande de billets payée après le passage en caisse"
+
+#: src/Engine/Registry.php:1095
+msgid "Attended an event"
+msgstr "Participation à un événement"
+
+#: src/Engine/Registry.php:1096
+msgid "Followed an event or organizer"
+msgstr "Événement ou organisateur suivi"
+
+#: src/Engine/Registry.php:1097
+msgid "Replied to an event"
+msgstr "Présence à un événement confirmée"
+
+#: src/Engine/Registry.php:1098
+msgid "Purchased an event ticket"
+msgstr "Billet d’événement acheté"
+
+#: src/Engine/Registry.php:1099
+msgid "Checked in to an event"
+msgstr "Arrivée à un événement enregistrée"
+
+#: src/Engine/Registry.php:1100
+msgid "Submitted a listing"
+msgstr "Annonce soumise"
+
+#: src/Engine/Registry.php:1101
+msgid "Had a listing approved"
+msgstr "Annonce approuvée"
+
+#: src/Engine/Registry.php:1102
+msgid "Wrote a review"
+msgstr "Avis rédigé"
+
+#: src/Engine/Registry.php:1103
+msgid "Claimed a listing"
+msgstr "Annonce revendiquée"
+
+#: src/Engine/Registry.php:1104
+msgid "Renewed a listing"
+msgstr "Annonce renouvelée"
+
+#: src/Engine/Registry.php:1105
+msgid "Saved a listing"
+msgstr "Annonce enregistrée"
+
+#: src/Engine/Registry.php:1106
+msgid "Posted a need"
+msgstr "Besoin publié"
+
+#: src/Engine/Registry.php:1107
+msgid "Had a need approved"
+msgstr "Besoin approuvé"
+
+#: src/Engine/Registry.php:1108
+msgid "Responded to a need"
+msgstr "Réponse à un besoin envoyée"
+
+#: src/Engine/Registry.php:1109
+msgid "Posted a job"
+msgstr "Offre déposée"
+
+#: src/Engine/Registry.php:1110
+msgid "Had a job approved"
+msgstr "Offre approuvée"
+
+#: src/Engine/Registry.php:1111
+msgid "Applied to a job"
+msgstr "Candidature à une offre envoyée"
+
+#: src/Engine/Registry.php:1112
+msgid "Got hired"
+msgstr "Embauche obtenue"
+
+#: src/Engine/Registry.php:1113
+msgid "Joined as a candidate"
+msgstr "Inscription comme candidat"
+
+#: src/Engine/Registry.php:1114
+msgid "Joined as an employer"
+msgstr "Inscription comme employeur"
+
+#: src/Engine/Registry.php:1115
+msgid "Published your resume"
+msgstr "CV publié"
+
+#: src/Engine/Registry.php:1116
+msgid "Paid for an order"
+msgstr "Commande payée"
+
+#: src/Engine/Registry.php:1117
+msgid "Made your first purchase"
+msgstr "Premier achat effectué"
+
+#: src/Engine/Registry.php:1118
+msgid "Left a product review"
+msgstr "Avis laissé sur un produit"
+
+#: src/Engine/Registry.php:1119
+msgid "Added a product to wishlist (YITH)"
+msgstr "Produit ajouté à la liste de souhaits (YITH)"
+
+#: src/Engine/Registry.php:1120
+msgid "Added a product to cart"
+msgstr "Produit ajouté au panier"
+
+#: src/Engine/Registry.php:1121
+msgid "Completed a service order"
+msgstr "Commande de service terminée"
+
+#: src/Engine/Registry.php:1122
+msgid "Reviewed a service"
+msgstr "Service évalué"
+
+#: src/Engine/Registry.php:1123
+msgid "Completed a donation"
+msgstr "Don effectué"
+
+#: src/Engine/Registry.php:1124
+msgid "Made your first donation"
+msgstr "Premier don effectué"
+
+#: src/Engine/Registry.php:1125
+msgid "Made a recurring donation payment"
+msgstr "Paiement de don récurrent effectué"
+
+#: src/Engine/Registry.php:1126
+msgid "Activated a MemberPress membership"
+msgstr "Adhésion MemberPress activée"
+
+#: src/Engine/Registry.php:1127
+msgid "Renewed a MemberPress membership"
+msgstr "Adhésion MemberPress renouvelée"
+
+#: src/Engine/Registry.php:1128
 msgid "Joined as a member for the first time"
-msgstr ""
+msgstr "Première adhésion comme membre"
 
 #: src/Engine/ShortcodeHandler.php:301
 msgid "Send Kudos"
@@ -12090,7 +12601,7 @@ msgid "Points for posting a job, applying and getting hired."
 msgstr ""
 "Points pour la publication d'une offre, une candidature ou une embauche."
 
-#: src/Integrations/Companions/CompanionRegistry.php:120
+#: src/Integrations/Companions/CompanionRegistry.php:119
 msgid ""
 "Sets up your site and fills it with sample people and content, then removes "
 "the samples in one click."
@@ -12141,57 +12652,67 @@ msgstr "%s (annulé)"
 msgid "My Achievements"
 msgstr "Mes réalisations"
 
+#: src/Services/DemoService.php:60
+msgid "Members with a points history"
+msgstr "Membres avec un historique de points"
+
 #: src/Services/DemoService.php:61
 msgid "Earned points"
-msgstr ""
+msgstr "Points gagnés"
 
 #. translators: 1: kind asked for, 2: comma-separated kinds.
 #: src/Services/DemoService.php:202
 #, php-format
 msgid "There is no demo kind called %1$s. Kinds: %2$s."
-msgstr ""
+msgstr "Il n’existe aucun type de démo nommé %1$s. Types : %2$s."
 
 #. translators: %d: user id.
 #: src/Services/DemoService.php:210
 #, php-format
 msgid "There is no user %d."
-msgstr ""
+msgstr "L’utilisateur %d n’existe pas."
 
 #: src/Services/DemoService.php:216
 msgid "start_date must be a past day, such as 2026-10-01."
-msgstr ""
+msgstr "start_date doit être un jour passé, par exemple 2026-10-01."
 
 #: src/Services/DemoService.php:243
 msgid ""
 "Gamification is not live yet, so visitors see none of this until you launch "
 "it."
 msgstr ""
+"La gamification n’est pas encore lancée : les visiteurs ne voient rien de "
+"tout cela tant que vous ne la lancez pas."
 
 #: src/Services/DemoService.php:265
 msgid "The demo is being loaded already. Try again in a moment."
-msgstr ""
+msgstr "La démo est déjà en cours de chargement. Réessayez dans un instant."
 
 #: src/Services/DemoService.php:274
 msgid "Already loaded. Nothing was added."
-msgstr ""
+msgstr "Déjà chargée. Rien n’a été ajouté."
 
 #: src/Services/DemoService.php:276
 msgid ""
 "Members can complete a demo challenge; points they earned from it stay when "
 "the demo is removed."
 msgstr ""
+"Les membres peuvent relever un défi de la démo ; les points ainsi gagnés "
+"sont conservés lorsque la démo est retirée."
 
 #: src/Services/DemoService.php:492
 msgid "Part of the demo could not be removed. Try again."
-msgstr ""
+msgstr "Une partie de la démo n’a pas pu être retirée. Réessayez."
 
 #: src/Services/DemoService.php:566
 msgid "There is nobody to give points to. Ask for members, or send people."
 msgstr ""
+"Il n’y a personne à qui donner des points. Demandez « members » ou envoyez "
+"« people »."
 
 #: src/Services/DemoService.php:576
 msgid "Nothing was added."
-msgstr ""
+msgstr "Rien n’a été ajouté."
 
 #: src/Services/PointTypeService.php:142
 msgid "point"
@@ -12201,169 +12722,182 @@ msgstr[1] "points"
 
 #: src/Services/SettingsService.php:53
 msgid "Points history and expiry"
-msgstr ""
+msgstr "Historique et expiration des points"
 
 #: src/Services/SettingsService.php:58
 msgid "Realtime"
-msgstr ""
+msgstr "Temps réel"
 
 #: src/Services/SettingsService.php:61
 msgid "Rank automation"
-msgstr ""
+msgstr "Automatisation des rangs"
 
 #: src/Services/SettingsService.php:83
 msgid "Keep points history for (months)"
-msgstr ""
+msgstr "Conserver l’historique des points (mois)"
 
 #: src/Services/SettingsService.php:84
 msgid ""
 "0 keeps everything. A shorter time deletes older history for good; balances "
 "stay."
 msgstr ""
+"0 conserve tout. Une durée plus courte supprime définitivement l’historique "
+"plus ancien ; les soldes restent."
 
 #: src/Services/SettingsService.php:93
 msgid "Keep the activity log for (months)"
-msgstr ""
+msgstr "Conserver le journal d’activité (mois)"
 
 #: src/Services/SettingsService.php:94
 msgid "A shorter time deletes older entries for good."
 msgstr ""
+"Une durée plus courte supprime définitivement les entrées plus anciennes."
 
 #: src/Services/SettingsService.php:103
 msgid "Points expire when a member is inactive"
-msgstr ""
+msgstr "Les points expirent lorsqu’un membre est inactif"
 
 #: src/Services/SettingsService.php:104
 msgid "Takes points away from members who stop taking part."
-msgstr ""
+msgstr "Retire des points aux membres qui cessent de participer."
 
 #: src/Services/SettingsService.php:111
 msgid "Points expire after (days inactive)"
-msgstr ""
+msgstr "Les points expirent après (jours d’inactivité)"
 
 #: src/Services/SettingsService.php:120
 msgid "How much of the balance expires (percent)"
-msgstr ""
+msgstr "Part du solde qui expire (pourcentage)"
 
 #: src/Services/SettingsService.php:129
 msgid "Kudos that earn points, per member and day"
-msgstr ""
+msgstr "Kudos rapportant des points, par membre et par jour"
 
 #: src/Services/SettingsService.php:130
 msgid "Members can send more; those earn no points."
 msgstr ""
+"Les membres peuvent en envoyer davantage ; ceux-là ne rapportent pas de "
+"points."
 
 #: src/Services/SettingsService.php:138
 msgid "Points for receiving kudos"
-msgstr ""
+msgstr "Points pour les kudos reçus"
 
 #: src/Services/SettingsService.php:146
 msgid "Points for giving kudos"
-msgstr ""
+msgstr "Points pour les kudos donnés"
 
 #: src/Services/SettingsService.php:155
 msgid "Members who opt out of the leaderboard never appear."
-msgstr ""
+msgstr "Les membres qui se retirent du classement n’y apparaissent jamais."
 
 #: src/Services/SettingsService.php:167
 msgid "Login bonus ladder"
-msgstr ""
+msgstr "Échelle du bonus de connexion"
 
 #: src/Services/SettingsService.php:168
 msgid ""
 "One step per line as day:points, for example 7:50. Empty restores the "
 "default ladder."
 msgstr ""
+"Une étape par ligne sous la forme jour:points, par exemple 7:50. Vide, "
+"l’échelle par défaut est rétablie."
 
 #: src/Services/SettingsService.php:189
 msgid "Days a member can miss before a streak breaks"
-msgstr ""
+msgstr "Jours qu’un membre peut manquer avant qu’une série ne s’interrompe"
 
 #: src/Services/SettingsService.php:197
 msgid "Streak milestone bonus points"
-msgstr ""
+msgstr "Points bonus pour les paliers de série"
 
 #: src/Services/SettingsService.php:198
 msgid "Awarded at 7, 30, 100 and 365 days."
-msgstr ""
+msgstr "Attribués à 7, 30, 100 et 365 jours."
 
 #: src/Services/SettingsService.php:209
 msgid "BuddyNext handles member emails on this site."
-msgstr ""
+msgstr "BuddyNext gère les e-mails aux membres sur ce site."
 
 #: src/Services/SettingsService.php:219
 msgid "Weekly recap subject line"
-msgstr ""
+msgstr "Objet du récapitulatif hebdomadaire"
 
 #: src/Services/SettingsService.php:220
 msgid "Empty restores the default subject."
-msgstr ""
+msgstr "Vide, l’objet par défaut est rétabli."
 
 #: src/Services/SettingsService.php:234
 msgid "Also send the leaderboard nudge by email"
-msgstr ""
+msgstr "Envoyer aussi le rappel du classement par e-mail"
 
 #: src/Services/SettingsService.php:235
 msgid "Once a week, to a member close to overtaking someone."
-msgstr ""
+msgstr "Une fois par semaine, à un membre sur le point d’en dépasser un autre."
 
 #: src/Services/SettingsService.php:242
 msgid "Post earned badges to the BuddyPress activity feed"
-msgstr ""
+msgstr "Publier les badges gagnés dans le flux d’activité BuddyPress"
 
 #: src/Services/SettingsService.php:243
 msgid "Post completed challenges to the BuddyPress activity feed"
-msgstr ""
+msgstr "Publier les défis terminés dans le flux d’activité BuddyPress"
 
 #: src/Services/SettingsService.php:244
 msgid "Post kudos to the BuddyPress activity feed"
-msgstr ""
+msgstr "Publier les kudos dans le flux d’activité BuddyPress"
 
 #: src/Services/SettingsService.php:245
 msgid "Post level changes to the BuddyPress activity feed"
-msgstr ""
+msgstr "Publier les changements de niveau dans le flux d’activité BuddyPress"
 
 #: src/Services/SettingsService.php:246
 msgid "Show level, points and progress in the BuddyPress profile header"
 msgstr ""
+"Afficher le niveau, les points et la progression dans l’en-tête du profil "
+"BuddyPress"
 
 #: src/Services/SettingsService.php:254
 msgid "Needs BuddyPress."
-msgstr ""
+msgstr "Nécessite BuddyPress."
 
 #: src/Services/SettingsService.php:262
 msgid "Each member can still hide their own."
-msgstr ""
+msgstr "Chaque membre peut toujours masquer les siens."
 
 #: src/Services/SettingsService.php:265
 msgid "Your community plugin's profile privacy decides this."
 msgstr ""
+"C’est la confidentialité des profils de votre extension de communauté qui en "
+"décide."
 
 #: src/Services/SettingsService.php:269
 msgid "Public profile address"
-msgstr ""
+msgstr "Adresse publique du profil"
 
 #: src/Services/SettingsService.php:270
 msgid ""
 "The word before the member name, for example u in /u/maya. Old profile links "
 "stop working."
 msgstr ""
+"Le mot placé avant le nom du membre, par exemple u dans /u/maya. Les anciens "
+"liens de profil cessent de fonctionner."
 
 #: src/Services/SettingsService.php:283
 msgid "Email a member who reaches a new level"
-msgstr ""
+msgstr "Envoyer un e-mail au membre qui atteint un nouveau niveau"
 
 #: src/Services/SettingsService.php:284
 msgid "Email a member who earns a badge"
-msgstr ""
+msgstr "Envoyer un e-mail au membre qui gagne un badge"
 
 #: src/Services/SettingsService.php:285
 msgid "Email a member who completes a challenge"
-msgstr ""
+msgstr "Envoyer un e-mail au membre qui termine un défi"
 
 #: src/Services/SettingsService.php:286
 msgid "Email a member who redeems a reward"
-msgstr ""
+msgstr "Envoyer un e-mail au membre qui échange une récompense"
 
 #: src/Services/SettingsService.php:287
 msgid "Email the site admin about a reward to hand over"
@@ -12377,53 +12911,53 @@ msgstr "Couleur d’accent"
 
 #: src/Services/SettingsService.php:305
 msgid "For example #0f766e. Empty follows the theme."
-msgstr ""
+msgstr "Par exemple #0f766e. Vide, la couleur du thème est utilisée."
 
 #: src/Services/SettingsService.php:313
 msgid "Whose leaderboard members see"
-msgstr ""
+msgstr "Classement affiché aux membres"
 
 #: src/Services/SettingsService.php:314
 msgid "Only matters when Jetonomy is active."
-msgstr ""
+msgstr "N’a d’effet que si Jetonomy est actif."
 
 #: src/Services/SettingsService.php:324
 msgid "How live updates reach members"
-msgstr ""
+msgstr "Mode de transmission des mises à jour en direct aux membres"
 
 #: src/Services/SettingsService.php:328
 msgid "Heartbeat, works on every host"
-msgstr ""
+msgstr "Heartbeat, fonctionne chez tous les hébergeurs"
 
 #: src/Services/SettingsService.php:329
 msgid "Live connection (SSE)"
-msgstr ""
+msgstr "Connexion en direct (SSE)"
 
 #: src/Services/SettingsService.php:330
 msgid "Live connection, with Heartbeat when it fails"
-msgstr ""
+msgstr "Connexion en direct, avec Heartbeat en cas d’échec"
 
 #: src/Services/SettingsService.php:335
 msgid "Where reward messages appear"
-msgstr ""
+msgstr "Emplacement des messages de récompense"
 
 #. translators: %d: league number, 1 is the lowest.
 #: src/Services/SettingsService.php:376
 #, php-format
 msgid "Name of league %d"
-msgstr ""
+msgstr "Nom de la ligue %d"
 
 #: src/Services/SettingsService.php:386
 msgid "Members moving up each round (percent)"
-msgstr ""
+msgstr "Membres promus à chaque manche (pourcentage)"
 
 #: src/Services/SettingsService.php:395
 msgid "Members moving down each round (percent)"
-msgstr ""
+msgstr "Membres relégués à chaque manche (pourcentage)"
 
 #: src/Services/SettingsService.php:404
 msgid "Length of a league round"
-msgstr ""
+msgstr "Durée d’une manche de ligue"
 
 #: src/Services/SettingsService.php:408
 msgid "Weekly"
@@ -12435,7 +12969,7 @@ msgstr "Mensuel"
 
 #: src/Services/SettingsService.php:415
 msgid "What happens when a member reaches a level"
-msgstr ""
+msgstr "Ce qui se passe lorsqu’un membre atteint un niveau"
 
 #: src/Services/SettingsService.php:416
 msgid ""
@@ -12443,42 +12977,48 @@ msgid ""
 "(change_wp_role), group_id (add_bp_group), or sender_id, subject and content "
 "(send_bp_message). Rules left out are removed."
 msgstr ""
+"La liste complète, chacune avec { trigger_level_id, action_type } plus role "
+"(change_wp_role), group_id (add_bp_group), ou sender_id, subject et content "
+"(send_bp_message). Les règles omises sont supprimées."
 
 #: src/Services/SettingsService.php:427
 msgid "Roles that do not earn"
-msgstr ""
+msgstr "Rôles qui ne gagnent pas de points"
 
 #: src/Services/SettingsService.php:428
 msgid "The whole list: a role left out earns again."
-msgstr ""
+msgstr "La liste complète : un rôle omis gagne de nouveau des points."
 
 #: src/Services/SettingsService.php:439
 msgid "People who do not earn"
-msgstr ""
+msgstr "Personnes qui ne gagnent pas de points"
 
 #: src/Services/SettingsService.php:440
 msgid "The whole list of user ids: a person left out earns again."
 msgstr ""
+"La liste complète des ID utilisateur : une personne omise gagne de nouveau "
+"des points."
 
 #: src/Services/SettingsService.php:524
 msgid "Name at least one setting to change."
-msgstr ""
+msgstr "Indiquez au moins un réglage à modifier."
 
 #. translators: %s: setting id.
 #: src/Services/SettingsService.php:530
 #, php-format
 msgid "There is no setting called %s. Use get-settings to find its id."
 msgstr ""
+"Aucun réglage ne se nomme %s. Utilisez get-settings pour trouver son ID."
 
 #. translators: %s: setting name.
 #: src/Services/SettingsService.php:543
 #, php-format
 msgid "\"%s\" cannot be changed here."
-msgstr ""
+msgstr "« %s » ne peut pas être modifié ici."
 
 #: src/Services/SettingsService.php:564
 msgid "Needs confirm: true."
-msgstr ""
+msgstr "Nécessite confirm: true."
 
 #. translators: %s: comma-separated setting names.
 #: src/Services/SettingsService.php:566
@@ -12487,36 +13027,39 @@ msgid ""
 "Ask the site owner first, then send confirm: true. These delete history, "
 "take points away or change people's roles: %s."
 msgstr ""
+"Demandez d’abord au propriétaire du site, puis envoyez confirm: true. Ces "
+"réglages suppriment l’historique, retirent des points ou modifient les rôles "
+"des personnes : %s."
 
 #. translators: %s: setting name.
 #: src/Services/SettingsService.php:706
 #, php-format
 msgid "\"%s\" is a switch: use true or false."
-msgstr ""
+msgstr "« %s » est un interrupteur : utilisez true ou false."
 
 #. translators: 1: setting name, 2: lowest number, 3: highest number.
 #: src/Services/SettingsService.php:712
 #, php-format
 msgid "\"%1$s\" must be a whole number from %2$d to %3$d."
-msgstr ""
+msgstr "« %1$s » doit être un nombre entier compris entre %2$d et %3$d."
 
 #. translators: 1: setting name, 2: comma-separated values.
 #: src/Services/SettingsService.php:718
 #, php-format
 msgid "\"%1$s\" must be one of: %2$s."
-msgstr ""
+msgstr "« %1$s » doit être l’une de ces valeurs : %2$s."
 
 #. translators: 1: setting name, 2: comma-separated values.
 #: src/Services/SettingsService.php:724
 #, php-format
 msgid "\"%1$s\" takes a list of: %2$s."
-msgstr ""
+msgstr "« %1$s » attend une liste de : %2$s."
 
 #. translators: %s: setting name.
 #: src/Services/SettingsService.php:730
 #, php-format
 msgid "\"%s\" takes a list of user ids of this site."
-msgstr ""
+msgstr "« %s » attend une liste d’ID utilisateur de ce site."
 
 #. translators: 1: setting name, 2: comma-separated user ids.
 #: src/Services/SettingsService.php:735
@@ -12525,24 +13068,28 @@ msgid ""
 "\"%1$s\" names users this site does not have: %2$s. Leave them out and save "
 "again."
 msgstr ""
+"« %1$s » mentionne des utilisateurs absents de ce site : %2$s. Retirez-les "
+"et enregistrez de nouveau."
 
 #. translators: %s: setting name.
 #: src/Services/SettingsService.php:745
 #, php-format
 msgid "\"%s\" must be text."
-msgstr ""
+msgstr "« %s » doit être du texte."
 
 #. translators: %s: setting name.
 #: src/Services/SettingsService.php:759
 #, php-format
 msgid "\"%s\" takes one day:points per line, each day once, for example 7:50."
 msgstr ""
+"« %s » attend un jour:points par ligne, chaque jour une seule fois, par "
+"exemple 7:50."
 
 #. translators: 1: value, 2: setting name.
 #: src/Services/SettingsService.php:765
 #, php-format
 msgid "\"%1$s\" is not a valid value for \"%2$s\"."
-msgstr ""
+msgstr "« %1$s » n’est pas une valeur valide pour « %2$s »."
 
 #. translators: %s: comma-separated roles.
 #: src/Services/SettingsService.php:789
@@ -12551,6 +13098,8 @@ msgid ""
 "Each rank rule needs trigger_level_id (see read-levels), action_type and its "
 "target. Roles a rule may give: %s."
 msgstr ""
+"Chaque règle de rang nécessite trigger_level_id (voir read-levels), "
+"action_type et sa cible. Rôles qu’une règle peut attribuer : %s."
 
 #. translators: 1: plugin asked for, 2: comma-separated plugins found on this site.
 #: src/Services/SettingsService.php:898 src/Services/SetupService.php:100
@@ -12560,47 +13109,51 @@ msgstr "Rien n’a été modifié."
 
 #: src/Services/SetupService.php:39
 msgid "Choose what members earn for"
-msgstr ""
+msgstr "Choisir ce qui rapporte des points aux membres"
 
 #: src/Services/SetupService.php:39
 msgid "Setup has not been answered or skipped."
-msgstr ""
+msgstr "La configuration n’a été ni renseignée ni ignorée."
 
 #: src/Services/SetupService.php:40
 msgid "Have a Gamification page"
-msgstr ""
+msgstr "Avoir une page Gamification"
 
 #: src/Services/SetupService.php:40
 msgid "The Gamification page is missing or not published."
-msgstr ""
+msgstr "La page Gamification est absente ou n’est pas publiée."
 
 #: src/Services/SetupService.php:41
 msgid "Open it to members"
-msgstr ""
+msgstr "L’ouvrir aux membres"
 
 #: src/Services/SetupService.php:41
 msgid "Members earn and see nothing until you launch."
 msgstr ""
+"Les membres ne gagnent et ne voient rien tant que vous n’avez pas lancé la "
+"gamification."
 
 #: src/Services/SetupService.php:42
 msgid "No menu links to the page."
-msgstr ""
+msgstr "Aucun menu ne mène à la page."
 
 #: src/Services/SetupService.php:47
 msgid "There is no challenge yet."
-msgstr ""
+msgstr "Il n’y a pas encore de défi."
 
 #. translators: 1: plugin asked for, 2: comma-separated plugins found on this site.
 #: src/Services/SetupService.php:100
 #, php-format
 msgid "%1$s is not on this site. Plugins to reward: %2$s."
-msgstr ""
+msgstr "%1$s n’est pas sur ce site. Extensions à récompenser : %2$s."
 
 #: src/Services/SetupService.php:104
 msgid ""
 "Launching opens gamification to every member and visitor. Ask the site owner "
 "first, then send confirm: true."
 msgstr ""
+"Le lancement ouvre la gamification à tous les membres et visiteurs. Demandez "
+"d’abord au propriétaire du site, puis envoyez confirm: true."
 
 #: src/Services/SubmissionService.php:61
 msgid "You must be logged in to submit."
@@ -14084,6 +14637,21 @@ msgstr "rétrospective"
 msgctxt "block keyword"
 msgid "summary"
 msgstr "résumé"
+
+#, php-format
+#~ msgid "[TEST] You reached %s!"
+#~ msgstr "[TEST] Vous avez atteint %s !"
+
+#, php-format
+#~ msgid "You reached %s."
+#~ msgstr "Vous avez atteint %s."
+
+#, php-format
+#~ msgid "You reached %s!"
+#~ msgstr "Vous avez atteint %s !"
+
+#~ msgid "Favourite a listing"
+#~ msgstr "Mettre une annonce en favori"
 
 #~ msgid "Integrations"
 #~ msgstr "Intégrations"

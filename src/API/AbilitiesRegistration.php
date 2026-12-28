@@ -618,7 +618,7 @@ final class AbilitiesRegistration {
 		$abilities = array(
 			// === Read abilities ===
 			'wb-gamification/read-leaderboard'     => array(
-				'label'       => 'Read gamification leaderboard',
+				'label'       => __( 'Read gamification leaderboard', 'wb-gamification' ),
 				'description' => 'Retrieve ranked member lists by points for any period (daily, weekly, monthly, all-time), one page at a time with a cursor and a total. Supports group scoping and currencies.',
 				'endpoint'    => $base . '/leaderboard',
 				'methods'     => array( 'GET' ),
@@ -649,7 +649,7 @@ final class AbilitiesRegistration {
 				'category'    => 'gamification',
 			),
 			'wb-gamification/read-member'          => array(
-				'label'       => 'Read member gamification profile',
+				'label'       => __( 'Read member gamification profile', 'wb-gamification' ),
 				'description' => 'Get a member\'s total points, current level, earned badges, active streak, and rank.',
 				'endpoint'    => $base . '/members/{id}',
 				'methods'     => array( 'GET' ),
@@ -663,28 +663,28 @@ final class AbilitiesRegistration {
 				'category'    => 'gamification',
 			),
 			'wb-gamification/read-badges'          => array(
-				'label'       => 'List badge definitions',
+				'label'       => __( 'List badge definitions', 'wb-gamification' ),
 				'description' => 'Get all available badges with their name, image, description, and auto-award criteria.',
 				'endpoint'    => $base . '/badges',
 				'methods'     => array( 'GET' ),
 				'category'    => 'gamification',
 			),
 			'wb-gamification/read-challenges'      => array(
-				'label'       => 'List active challenges',
+				'label'       => __( 'List active challenges', 'wb-gamification' ),
 				'description' => 'Get current challenges with target action, progress, deadline, and bonus points.',
 				'endpoint'    => $base . '/challenges',
 				'methods'     => array( 'GET' ),
 				'category'    => 'gamification',
 			),
 			'wb-gamification/read-actions'         => array(
-				'label'       => 'List registered gamification actions',
+				'label'       => __( 'List registered gamification actions', 'wb-gamification' ),
 				'description' => 'Enumerate all point-earning actions with their values, cooldowns, and categories.',
 				'endpoint'    => $base . '/actions',
 				'methods'     => array( 'GET' ),
 				'category'    => 'gamification',
 			),
 			'wb-gamification/read-member-badges'   => array(
-				'label'       => 'Get member earned badges',
+				'label'       => __( 'Get member earned badges', 'wb-gamification' ),
 				'description' => 'List all badges a specific member has earned with dates.',
 				'endpoint'    => $base . '/members/{id}/badges',
 				'methods'     => array( 'GET' ),
@@ -692,7 +692,7 @@ final class AbilitiesRegistration {
 				'category'    => 'gamification',
 			),
 			'wb-gamification/read-member-streak'   => array(
-				'label'       => 'Get member streak data',
+				'label'       => __( 'Get member streak data', 'wb-gamification' ),
 				'description' => 'Current streak count, longest streak, and contribution heatmap.',
 				'endpoint'    => $base . '/members/{id}/streak',
 				'methods'     => array( 'GET' ),
@@ -702,7 +702,7 @@ final class AbilitiesRegistration {
 
 			// === Write abilities ===
 			'wb-gamification/submit-event'         => array(
-				'label'       => 'Submit a gamification event',
+				'label'       => __( 'Submit a gamification event', 'wb-gamification' ),
 				'description' => 'Report a user action (e.g. post published, course completed) for point evaluation. The engine applies rules, cooldowns, and multipliers automatically.',
 				'endpoint'    => $base . '/events',
 				'methods'     => array( 'POST' ),
@@ -730,7 +730,7 @@ final class AbilitiesRegistration {
 				'category'    => 'gamification',
 			),
 			'wb-gamification/award-points'         => array(
-				'label'       => 'Manually award points',
+				'label'       => __( 'Manually award points', 'wb-gamification' ),
 				'description' => 'Give a member points by hand, with an optional note saying why. Recorded in their points history. Bypasses action rules.',
 				// The hand-award route, as deduct-points uses: POST /events only takes registered actions,
 				// so the 1.7.0 shape (action_id "manual") was refused with "Unknown action" (card 10550216563).
@@ -758,7 +758,7 @@ final class AbilitiesRegistration {
 				'category'    => 'gamification',
 			),
 			'wb-gamification/give-kudos'           => array(
-				'label'       => 'Give kudos to another member',
+				'label'       => __( 'Give kudos to another member', 'wb-gamification' ),
 				'description' => 'Thank a member with a message, as yourself or for another member (user_id). Past the daily number, kudos still send but earn no points.',
 				'endpoint'    => $base . '/kudos',
 				'methods'     => array( 'POST' ),
@@ -782,7 +782,7 @@ final class AbilitiesRegistration {
 
 			// === Member outcomes (1.7.1) ===
 			'wb-gamification/read-member-points'   => array(
-				'label'       => 'Get member points',
+				'label'       => __( 'Get member points', 'wb-gamification' ),
 				'description' => 'A member\'s balance in each point type, and their points history, newest first, one page at a time.',
 				'endpoint'    => $base . '/members/{id}/points',
 				'methods'     => array( 'GET' ),
@@ -800,7 +800,7 @@ final class AbilitiesRegistration {
 				'category'    => 'gamification',
 			),
 			'wb-gamification/read-member-level'    => array(
-				'label'       => 'Get member level and next level',
+				'label'       => __( 'Get member level and next level', 'wb-gamification' ),
 				'description' => 'Current level, the next level and the points still needed.',
 				'endpoint'    => $base . '/members/{id}/level',
 				'methods'     => array( 'GET' ),
@@ -808,7 +808,7 @@ final class AbilitiesRegistration {
 				'category'    => 'gamification',
 			),
 			'wb-gamification/read-member-history'  => array(
-				'label'       => 'Get member points history',
+				'label'       => __( 'Get member points history', 'wb-gamification' ),
 				'description' => 'What a member earned or lost and why, newest first, one page at a time. Members read their own; owners read anyone\'s.',
 				'endpoint'    => $base . '/members/{id}/events',
 				'methods'     => array( 'GET' ),
@@ -833,7 +833,7 @@ final class AbilitiesRegistration {
 				'category'    => 'gamification',
 			),
 			'wb-gamification/read-my-rank'         => array(
-				'label'       => 'Get my leaderboard rank',
+				'label'       => __( 'Get my leaderboard rank', 'wb-gamification' ),
 				'description' => 'The current member\'s rank and points on the leaderboard for a period.',
 				'endpoint'    => $base . '/leaderboard/me',
 				'methods'     => array( 'GET' ),
@@ -847,15 +847,15 @@ final class AbilitiesRegistration {
 				'category'    => 'gamification',
 			),
 			'wb-gamification/read-my-kudos'        => array(
-				'label'       => 'Get my kudos',
+				'label'       => __( 'Get my kudos', 'wb-gamification' ),
 				'description' => 'Kudos the current member gave and received, and how many they can still give today.',
 				'endpoint'    => $base . '/kudos/me',
 				'methods'     => array( 'GET' ),
 				'category'    => 'gamification',
 			),
-			'wb-gamification/read-my-visibility'   => $one( 'Read my visibility choices', 'Whether the member shows their level and points, stays off leaderboards, how they are notified and the zone times are shown in.', '/members/{id}/preferences', 'GET', array(), array( 'me_default' => true ) ),
+			'wb-gamification/read-my-visibility'   => $one( __( 'Read my visibility choices', 'wb-gamification' ), 'Whether the member shows their level and points, stays off leaderboards, how they are notified and the zone times are shown in.', '/members/{id}/preferences', 'GET', array(), array( 'me_default' => true ) ),
 			'wb-gamification/set-my-visibility'    => $one(
-				'Change my visibility choices',
+				__( 'Change my visibility choices', 'wb-gamification' ),
 				'Change any of the member\'s visibility, notification and time zone choices.',
 				'/members/{id}/preferences',
 				'POST',
@@ -863,7 +863,7 @@ final class AbilitiesRegistration {
 				array( 'me_default' => true )
 			),
 			'wb-gamification/manage-my-visibility' => array(
-				'label'       => 'Read or change my visibility choices',
+				'label'       => __( 'Read or change my visibility choices', 'wb-gamification' ),
 				'description' => 'Deprecated: use read-my-visibility and set-my-visibility. Read (input.method GET) or change (POST) the member\'s choices.',
 				'endpoint'    => $base . '/members/{id}/preferences',
 				'methods'     => array( 'GET', 'POST' ),
@@ -872,14 +872,14 @@ final class AbilitiesRegistration {
 				'category'    => 'gamification',
 			),
 			'wb-gamification/list-rewards'         => array(
-				'label'       => 'List rewards in the store',
+				'label'       => __( 'List rewards in the store', 'wb-gamification' ),
 				'description' => 'Rewards members can redeem, with their cost and point type.',
 				'endpoint'    => $base . '/redemptions/items',
 				'methods'     => array( 'GET' ),
 				'category'    => 'gamification',
 			),
 			'wb-gamification/redeem-reward'        => array(
-				'label'       => 'Redeem a reward',
+				'label'       => __( 'Redeem a reward', 'wb-gamification' ),
 				'description' => 'Spend the current member\'s points on one reward. Refused while the member is excluded or suspended, or short of points.',
 				'endpoint'    => $base . '/redemptions',
 				'methods'     => array( 'POST' ),
@@ -893,14 +893,14 @@ final class AbilitiesRegistration {
 				'category'    => 'gamification',
 			),
 			'wb-gamification/read-my-redemptions'  => array(
-				'label'       => 'Get my redemptions',
+				'label'       => __( 'Get my redemptions', 'wb-gamification' ),
 				'description' => 'The latest 20 rewards the current member redeemed and their status.',
 				'endpoint'    => $base . '/redemptions/me',
 				'methods'     => array( 'GET' ),
 				'category'    => 'gamification',
 			),
 			'wb-gamification/read-levels'          => array(
-				'label'       => 'List levels',
+				'label'       => __( 'List levels', 'wb-gamification' ),
 				'description' => 'Every level with the points it starts at.',
 				'endpoint'    => $base . '/levels',
 				'methods'     => array( 'GET' ),
@@ -909,7 +909,7 @@ final class AbilitiesRegistration {
 
 			// === Admin abilities ===
 			'wb-gamification/create-badge'         => $one(
-				'Create a badge',
+				__( 'Create a badge', 'wb-gamification' ),
 				'Add a badge definition, with an optional auto-award rule.',
 				'/badges',
 				'POST',
@@ -921,19 +921,19 @@ final class AbilitiesRegistration {
 					),
 				) + $badge_fields
 			),
-			'wb-gamification/update-badge'         => $one( 'Update a badge', 'Change the given fields of a badge definition.', '/badges/{id}', 'PUT', $badge_id + $badge_fields ),
-			'wb-gamification/delete-badge'         => $one( 'Delete a badge', 'Remove a badge definition.', '/badges/{id}', 'DELETE', $badge_id ),
+			'wb-gamification/update-badge'         => $one( __( 'Update a badge', 'wb-gamification' ), 'Change the given fields of a badge definition.', '/badges/{id}', 'PUT', $badge_id + $badge_fields ),
+			'wb-gamification/delete-badge'         => $one( __( 'Delete a badge', 'wb-gamification' ), 'Remove a badge definition.', '/badges/{id}', 'DELETE', $badge_id ),
 			'wb-gamification/manage-badges'        => array(
-				'label'       => 'Manage badge definitions',
+				'label'       => __( 'Manage badge definitions', 'wb-gamification' ),
 				'description' => 'Deprecated: use read-badges, create-badge, update-badge and delete-badge. List (input.method GET) or create (POST) badges.',
 				'endpoint'    => $base . '/badges',
 				'methods'     => array( 'GET', 'POST' ),
 				'parameters'  => $new_badge,
 				'category'    => 'gamification',
 			),
-			'wb-gamification/list-api-keys'        => $one( 'List API keys', 'Every API key with its label, site and last use. Secrets are never returned.', '/api-keys', 'GET' ),
+			'wb-gamification/list-api-keys'        => $one( __( 'List API keys', 'wb-gamification' ), 'Every API key with its label, site and last use. Secrets are never returned.', '/api-keys', 'GET' ),
 			'wb-gamification/create-api-key'       => $one(
-				'Create an API key',
+				__( 'Create an API key', 'wb-gamification' ),
 				'Create a key that acts as the current user. The secret is returned once.',
 				'/api-keys',
 				'POST',
@@ -945,10 +945,10 @@ final class AbilitiesRegistration {
 					'site_id' => array( 'type' => 'string' ),
 				)
 			),
-			'wb-gamification/revoke-api-key'       => $one( 'Revoke an API key', 'Stop a key from working and keep its record.', '/api-keys/{id}/revoke', 'POST', $key_id ),
-			'wb-gamification/delete-api-key'       => $one( 'Delete an API key', 'Remove a key and its record.', '/api-keys/{id}', 'DELETE', $key_id ),
+			'wb-gamification/revoke-api-key'       => $one( __( 'Revoke an API key', 'wb-gamification' ), 'Stop a key from working and keep its record.', '/api-keys/{id}/revoke', 'POST', $key_id ),
+			'wb-gamification/delete-api-key'       => $one( __( 'Delete an API key', 'wb-gamification' ), 'Remove a key and its record.', '/api-keys/{id}', 'DELETE', $key_id ),
 			'wb-gamification/manage-api-keys'      => array(
-				'label'       => 'Manage API keys',
+				'label'       => __( 'Manage API keys', 'wb-gamification' ),
 				'description' => 'Deprecated: use list-api-keys, create-api-key, revoke-api-key and delete-api-key. List (input.method GET) or create (POST) keys.',
 				'endpoint'    => $base . '/api-keys',
 				'methods'     => array( 'GET', 'POST' ),
@@ -959,10 +959,10 @@ final class AbilitiesRegistration {
 				'category'    => 'gamification',
 			),
 			// === Owner outcomes (1.7.1) ===
-			'wb-gamification/change-action'        => $one( 'Change how an action pays', 'Switch an earning action on or off and set its points, point type and limits. The response carries the settings before the change under "previous".', '/actions/{action_id}/overrides', 'POST', $action_pay ),
-			'wb-gamification/reset-action'         => $one( 'Restore how an action pays', 'Restore an earning action\'s default settings.', '/actions/{action_id}/overrides', 'DELETE', $action_id ),
+			'wb-gamification/change-action'        => $one( __( 'Change how an action pays', 'wb-gamification' ), 'Switch an earning action on or off and set its points, point type and limits. The response carries the settings before the change under "previous".', '/actions/{action_id}/overrides', 'POST', $action_pay ),
+			'wb-gamification/reset-action'         => $one( __( 'Restore how an action pays', 'wb-gamification' ), 'Restore an earning action\'s default settings.', '/actions/{action_id}/overrides', 'DELETE', $action_id ),
 			'wb-gamification/set-action'           => array(
-				'label'       => 'Change or restore how an action pays',
+				'label'       => __( 'Change or restore how an action pays', 'wb-gamification' ),
 				'description' => 'Deprecated: use change-action and reset-action. Run with DELETE; input.method POST (the default) changes the settings, DELETE restores the defaults.',
 				'endpoint'    => $base . '/actions/{action_id}/overrides',
 				'methods'     => array( 'POST', 'DELETE' ),
@@ -970,7 +970,7 @@ final class AbilitiesRegistration {
 				'category'    => 'gamification',
 			),
 			'wb-gamification/deduct-points'        => array(
-				'label'       => 'Deduct points from a member',
+				'label'       => __( 'Deduct points from a member', 'wb-gamification' ),
 				'description' => 'Take points from a member with a note saying why. Recorded in their points history; never below zero.',
 				'endpoint'    => $base . '/points/award',
 				'methods'     => array( 'POST' ),
@@ -999,7 +999,7 @@ final class AbilitiesRegistration {
 				'category'    => 'gamification',
 			),
 			'wb-gamification/award-badge'          => array(
-				'label'       => 'Award a badge to a member',
+				'label'       => __( 'Award a badge to a member', 'wb-gamification' ),
 				'description' => 'Give a member a badge by hand. A member who already holds it keeps one copy.',
 				'endpoint'    => $base . '/badges/{badge_id}/award',
 				'methods'     => array( 'POST' ),
@@ -1018,7 +1018,7 @@ final class AbilitiesRegistration {
 				'category'    => 'gamification',
 			),
 			'wb-gamification/create-challenge'     => array(
-				'label'       => 'Create a challenge',
+				'label'       => __( 'Create a challenge', 'wb-gamification' ),
 				'description' => 'Start a challenge: an action members repeat to a target for bonus points, with optional start and end.',
 				'endpoint'    => $base . '/challenges',
 				'methods'     => array( 'POST' ),
@@ -1045,7 +1045,7 @@ final class AbilitiesRegistration {
 				'category'    => 'gamification',
 			),
 			'wb-gamification/end-challenge'        => array(
-				'label'       => 'Delete a challenge',
+				'label'       => __( 'Delete a challenge', 'wb-gamification' ),
 				'description' => 'Remove a challenge. Points members already earned from it stay.',
 				'endpoint'    => $base . '/challenges/{id}',
 				'methods'     => array( 'DELETE' ),
@@ -1060,16 +1060,16 @@ final class AbilitiesRegistration {
 			),
 
 			// === Owner abilities every Wbcom plugin has, under the same names (1.7.3) ===
-			'wb-gamification/describe'             => $one( 'Describe WB Gamification', 'What the plugin is and does on this site: version, the kinds of demo content and the settings groups.', '/admin/describe', 'GET' ),
-			'wb-gamification/get-settings'         => $one( 'Find settings', 'Settings with their id, what they do, where they live in the admin, current value, default and choices. Search in plain words, or name one section. What each action pays is in read-actions.', '/admin/settings', 'GET', AdminController::find_args() ),
-			'wb-gamification/update-settings'      => $one( 'Change settings', 'Change one or more settings by id (find the ids with get-settings). All or nothing: when any value is wrong, nothing is changed and the answer says why. Returns the old and new value of each. With dry_run it only checks, and marks the changes that need confirm: true.', '/admin/settings', 'POST', AdminController::update_args() ),
-			'wb-gamification/get-setup-state'      => $one( 'Get the setup state', 'Whether members can use gamification, and each setup step with what is missing and where to fix it. Steps that are not required are advice.', '/admin/setup', 'GET' ),
-			'wb-gamification/run-setup'            => $one( 'Finish the setup', 'Creates the Gamification page when it is missing and saves the answers you send. A choice the owner already made is kept and listed in kept. launch opens it to members and needs confirm: true. With dry_run it only says what it would do.', '/admin/setup', 'POST', AdminController::setup_args() ),
-			'wb-gamification/get-demo-state'       => $one( 'Get the demo state', 'Whether demo content is on the site and how much of each kind.', '/admin/demo', 'GET' ),
-			'wb-gamification/seed-demo'            => $one( 'Load the demo', 'Adds sample members with points, badges, levels, kudos and challenges spread over the last months. No email is sent and no real member is notified. Loading twice adds nothing.', '/admin/demo', 'POST', AdminController::seed_args() ),
-			'wb-gamification/remove-demo'          => $one( 'Remove the demo', 'Deletes every member, badge, kudos and challenge the demo made, and the points it gave. The owner\'s own content and settings stay.', '/admin/demo', 'DELETE' ),
+			'wb-gamification/describe'             => $one( __( 'Describe WB Gamification', 'wb-gamification' ), 'What the plugin is and does on this site: version, the kinds of demo content and the settings groups.', '/admin/describe', 'GET' ),
+			'wb-gamification/get-settings'         => $one( __( 'Find settings', 'wb-gamification' ), 'Settings with their id, what they do, where they live in the admin, current value, default and choices. Search in plain words, or name one section. What each action pays is in read-actions.', '/admin/settings', 'GET', AdminController::find_args() ),
+			'wb-gamification/update-settings'      => $one( __( 'Change settings', 'wb-gamification' ), 'Change one or more settings by id (find the ids with get-settings). All or nothing: when any value is wrong, nothing is changed and the answer says why. Returns the old and new value of each. With dry_run it only checks, and marks the changes that need confirm: true.', '/admin/settings', 'POST', AdminController::update_args() ),
+			'wb-gamification/get-setup-state'      => $one( __( 'Get the setup state', 'wb-gamification' ), 'Whether members can use gamification, and each setup step with what is missing and where to fix it. Steps that are not required are advice.', '/admin/setup', 'GET' ),
+			'wb-gamification/run-setup'            => $one( __( 'Finish the setup', 'wb-gamification' ), 'Creates the Gamification page when it is missing and saves the answers you send. A choice the owner already made is kept and listed in kept. launch opens it to members and needs confirm: true. With dry_run it only says what it would do.', '/admin/setup', 'POST', AdminController::setup_args() ),
+			'wb-gamification/get-demo-state'       => $one( __( 'Get the demo state', 'wb-gamification' ), 'Whether demo content is on the site and how much of each kind.', '/admin/demo', 'GET' ),
+			'wb-gamification/seed-demo'            => $one( __( 'Load the demo', 'wb-gamification' ), 'Adds sample members with points, badges, levels, kudos and challenges spread over the last months. No email is sent and no real member is notified. Loading twice adds nothing.', '/admin/demo', 'POST', AdminController::seed_args() ),
+			'wb-gamification/remove-demo'          => $one( __( 'Remove the demo', 'wb-gamification' ), 'Deletes every member, badge, kudos and challenge the demo made, and the points it gave. The owner\'s own content and settings stay.', '/admin/demo', 'DELETE' ),
 			'wb-gamification/launch'               => $one(
-				'Open or close gamification',
+				__( 'Open or close gamification', 'wb-gamification' ),
 				'Open gamification to members and visitors, or close it again. With reset, all points and achievements earned so far are cleared first.',
 				'/tools/launch',
 				'POST',
@@ -1085,9 +1085,9 @@ final class AbilitiesRegistration {
 					),
 				)
 			),
-			'wb-gamification/export-settings'      => $one( 'Export settings', 'The current settings as a document import-settings can apply on another site. Keys and other secrets are left out.', '/tools/export-settings', 'GET' ),
+			'wb-gamification/export-settings'      => $one( __( 'Export settings', 'wb-gamification' ), 'The current settings as a document import-settings can apply on another site. Keys and other secrets are left out.', '/tools/export-settings', 'GET' ),
 			'wb-gamification/import-settings'      => $one(
-				'Import settings',
+				__( 'Import settings', 'wb-gamification' ),
 				'Replace the settings with those of a document from export-settings.',
 				'/tools/import-settings',
 				'POST',

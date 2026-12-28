@@ -264,24 +264,24 @@ final class OwnerAbilities {
 		$gone                                = AbilityOutputs::of( array( 'deleted' => $flag ), array( 'deleted' ) );
 
 		return array(
-			'create-level'               => self::row( 'Create a level', 'Add a level members reach at a number of points.', '/levels', 'POST', $needs( $level, array( 'name', 'min_points' ) ), self::CREATE, $level_out ),
-			'update-level'               => self::row( 'Change a level', 'Change a level. Fields left out stay as they are.', '/levels/{id}', 'POST', $id( 'Level id, from read-levels.' ) + $level, self::UPDATE, $level_out ),
-			'delete-level'               => self::row( 'Delete a level', 'Delete a level. Members drop to the level below it. The starting level cannot be deleted.', '/levels/{id}', 'DELETE', $id( 'Level id, from read-levels.' ), self::REMOVE, $gone ),
+			'create-level'               => self::row( __( 'Create a level', 'wb-gamification' ), 'Add a level members reach at a number of points.', '/levels', 'POST', $needs( $level, array( 'name', 'min_points' ) ), self::CREATE, $level_out ),
+			'update-level'               => self::row( __( 'Change a level', 'wb-gamification' ), 'Change a level. Fields left out stay as they are.', '/levels/{id}', 'POST', $id( 'Level id, from read-levels.' ) + $level, self::UPDATE, $level_out ),
+			'delete-level'               => self::row( __( 'Delete a level', 'wb-gamification' ), 'Delete a level. Members drop to the level below it. The starting level cannot be deleted.', '/levels/{id}', 'DELETE', $id( 'Level id, from read-levels.' ), self::REMOVE, $gone ),
 
-			'list-rules'                 => self::row( 'List rules', 'Badge conditions and point multipliers, paused ones included.', '/rules', 'GET', array_diff_key( $rule, array( 'rule_config' => 1 ) ), self::READ, AbilityOutputs::listing( $rule_out ) ),
-			'create-rule'                => self::row( 'Create a rule', 'Add a badge condition or a point multiplier.', '/rules', 'POST', $needs( $rule, array( 'rule_type', 'rule_config' ) ), self::CREATE, $rule_out ),
-			'update-rule'                => self::row( 'Change a rule', 'Change or pause a rule. Fields left out stay as they are.', '/rules/{id}', 'POST', $id( 'Rule id, from list-rules.' ) + $rule, self::UPDATE, $rule_out ),
-			'delete-rule'                => self::row( 'Delete a rule', 'Delete a rule. Badges and points already given stay.', '/rules/{id}', 'DELETE', $id( 'Rule id, from list-rules.' ), self::REMOVE, $gone ),
+			'list-rules'                 => self::row( __( 'List rules', 'wb-gamification' ), 'Badge conditions and point multipliers, paused ones included.', '/rules', 'GET', array_diff_key( $rule, array( 'rule_config' => 1 ) ), self::READ, AbilityOutputs::listing( $rule_out ) ),
+			'create-rule'                => self::row( __( 'Create a rule', 'wb-gamification' ), 'Add a badge condition or a point multiplier.', '/rules', 'POST', $needs( $rule, array( 'rule_type', 'rule_config' ) ), self::CREATE, $rule_out ),
+			'update-rule'                => self::row( __( 'Change a rule', 'wb-gamification' ), 'Change or pause a rule. Fields left out stay as they are.', '/rules/{id}', 'POST', $id( 'Rule id, from list-rules.' ) + $rule, self::UPDATE, $rule_out ),
+			'delete-rule'                => self::row( __( 'Delete a rule', 'wb-gamification' ), 'Delete a rule. Badges and points already given stay.', '/rules/{id}', 'DELETE', $id( 'Rule id, from list-rules.' ), self::REMOVE, $gone ),
 
-			'list-point-types'           => self::row( 'List currencies', 'The kinds of points on this site.', '/point-types', 'GET', array(), self::READ, AbilityOutputs::listing( $currency_out ) ),
-			'create-point-type'          => self::row( 'Create a currency', 'Add a kind of points.', '/point-types', 'POST', $slug + $needs( $currency, array( 'label' ) ), self::CREATE, $currency_out ),
-			'update-point-type'          => self::row( 'Change a currency', 'Rename a currency, move it, or make it the main one. Fields left out stay as they are.', '/point-types/{slug}', 'POST', $slug + $currency, self::UPDATE, $currency_out ),
-			'delete-point-type'          => self::row( 'Delete a currency', 'Delete a currency. The main one cannot be deleted.', '/point-types/{slug}', 'DELETE', $slug, self::REMOVE, $gone ),
+			'list-point-types'           => self::row( __( 'List currencies', 'wb-gamification' ), 'The kinds of points on this site.', '/point-types', 'GET', array(), self::READ, AbilityOutputs::listing( $currency_out ) ),
+			'create-point-type'          => self::row( __( 'Create a currency', 'wb-gamification' ), 'Add a kind of points.', '/point-types', 'POST', $slug + $needs( $currency, array( 'label' ) ), self::CREATE, $currency_out ),
+			'update-point-type'          => self::row( __( 'Change a currency', 'wb-gamification' ), 'Rename a currency, move it, or make it the main one. Fields left out stay as they are.', '/point-types/{slug}', 'POST', $slug + $currency, self::UPDATE, $currency_out ),
+			'delete-point-type'          => self::row( __( 'Delete a currency', 'wb-gamification' ), 'Delete a currency. The main one cannot be deleted.', '/point-types/{slug}', 'DELETE', $slug, self::REMOVE, $gone ),
 
-			'list-conversions'           => self::row( 'List conversion rates', 'Which currencies members can exchange, and at what rate.', '/point-type-conversions', 'GET', array(), self::READ, AbilityOutputs::listing( $conversion_out ) ),
-			'create-conversion'          => self::row( 'Create a conversion rate', 'Let members exchange one currency for another.', '/point-type-conversions', 'POST', $needs( $conversion, array( 'from_type', 'to_type', 'from_amount', 'to_amount' ) ), self::CREATE, AbilityOutputs::of( array( 'id' => $int ), array( 'id' ) ) ),
+			'list-conversions'           => self::row( __( 'List conversion rates', 'wb-gamification' ), 'Which currencies members can exchange, and at what rate.', '/point-type-conversions', 'GET', array(), self::READ, AbilityOutputs::listing( $conversion_out ) ),
+			'create-conversion'          => self::row( __( 'Create a conversion rate', 'wb-gamification' ), 'Let members exchange one currency for another.', '/point-type-conversions', 'POST', $needs( $conversion, array( 'from_type', 'to_type', 'from_amount', 'to_amount' ) ), self::CREATE, AbilityOutputs::of( array( 'id' => $int ), array( 'id' ) ) ),
 			'update-conversion'          => self::row(
-				'Change a conversion rate',
+				__( 'Change a conversion rate', 'wb-gamification' ),
 				'Change the amounts or limits of a rate. Fields left out stay as they are.',
 				'/point-type-conversions/{id}',
 				'POST',
@@ -295,14 +295,14 @@ final class OwnerAbilities {
 				self::UPDATE,
 				AbilityOutputs::of( array( 'updated' => $flag ), array( 'updated' ) )
 			),
-			'delete-conversion'          => self::row( 'Delete a conversion rate', 'Members can no longer make this exchange. Points already exchanged stay.', '/point-type-conversions/{id}', 'DELETE', $id( 'Conversion id, from list-conversions.' ), self::REMOVE, $gone ),
+			'delete-conversion'          => self::row( __( 'Delete a conversion rate', 'wb-gamification' ), 'Members can no longer make this exchange. Points already exchanged stay.', '/point-type-conversions/{id}', 'DELETE', $id( 'Conversion id, from list-conversions.' ), self::REMOVE, $gone ),
 
-			'list-webhooks'              => self::row( 'List webhooks', 'Outside addresses that receive gamification events. The signing key is not shown.', '/webhooks', 'GET', array(), self::READ, AbilityOutputs::listing( $webhook_out ) ),
-			'create-webhook'             => self::row( 'Create a webhook', 'Send gamification events, with member details, to an outside address.', '/webhooks', 'POST', $needs( $webhook, array( 'url', 'events' ) ), self::OUTSIDE, $webhook_out, array( 'ask' => true ) ),
-			'update-webhook'             => self::row( 'Change a webhook', 'Change the address, the events or the signing key, or pause it. Fields left out stay as they are.', '/webhooks/{id}', 'POST', $id( 'Webhook id, from list-webhooks.' ) + $webhook, self::NOTIFY, $webhook_out, array( 'ask' => true ) ),
-			'delete-webhook'             => self::row( 'Delete a webhook', 'Stop sending events to an address.', '/webhooks/{id}', 'DELETE', $id( 'Webhook id, from list-webhooks.' ), self::REMOVE, $gone ),
+			'list-webhooks'              => self::row( __( 'List webhooks', 'wb-gamification' ), 'Outside addresses that receive gamification events. The signing key is not shown.', '/webhooks', 'GET', array(), self::READ, AbilityOutputs::listing( $webhook_out ) ),
+			'create-webhook'             => self::row( __( 'Create a webhook', 'wb-gamification' ), 'Send gamification events, with member details, to an outside address.', '/webhooks', 'POST', $needs( $webhook, array( 'url', 'events' ) ), self::OUTSIDE, $webhook_out, array( 'ask' => true ) ),
+			'update-webhook'             => self::row( __( 'Change a webhook', 'wb-gamification' ), 'Change the address, the events or the signing key, or pause it. Fields left out stay as they are.', '/webhooks/{id}', 'POST', $id( 'Webhook id, from list-webhooks.' ) + $webhook, self::NOTIFY, $webhook_out, array( 'ask' => true ) ),
+			'delete-webhook'             => self::row( __( 'Delete a webhook', 'wb-gamification' ), 'Stop sending events to an address.', '/webhooks/{id}', 'DELETE', $id( 'Webhook id, from list-webhooks.' ), self::REMOVE, $gone ),
 			'read-webhook-log'           => self::row(
-				'Read a webhook\'s delivery log',
+				__( 'Read a webhook\'s delivery log', 'wb-gamification' ),
 				'The latest deliveries to one address and whether they arrived.',
 				'/webhooks/{id}/log',
 				'GET',
@@ -326,10 +326,10 @@ final class OwnerAbilities {
 					array( 'entries' )
 				)
 			),
-			'clear-webhook-log'          => self::row( 'Clear a webhook\'s delivery log', 'Empty the delivery log of one address.', '/webhooks/{id}/log', 'DELETE', $id( 'Webhook id, from list-webhooks.' ), self::REMOVE, AbilityOutputs::of( array( 'cleared' => $flag ), array( 'cleared' ) ) ),
+			'clear-webhook-log'          => self::row( __( 'Clear a webhook\'s delivery log', 'wb-gamification' ), 'Empty the delivery log of one address.', '/webhooks/{id}/log', 'DELETE', $id( 'Webhook id, from list-webhooks.' ), self::REMOVE, AbilityOutputs::of( array( 'cleared' => $flag ), array( 'cleared' ) ) ),
 
 			'list-submissions'           => self::row(
-				'List submissions',
+				__( 'List submissions', 'wb-gamification' ),
 				'What members sent in for review, newest first.',
 				'/submissions',
 				'GET',
@@ -359,21 +359,21 @@ final class OwnerAbilities {
 					array( 'rows', 'total' )
 				)
 			),
-			'approve-submission'         => self::row( 'Approve a submission', 'Accept what a member sent in and give the points.', '/submissions/{id}/approve', 'POST', $id( 'Submission id, from list-submissions.' ) + $notes, self::OUTSIDE, $review_out ),
-			'reject-submission'          => self::row( 'Reject a submission', 'Turn down what a member sent in. No points are given.', '/submissions/{id}/reject', 'POST', $id( 'Submission id, from list-submissions.' ) + $notes, self::OUTSIDE, $review_out ),
-			'delete-submission'          => self::row( 'Delete a submission', 'Delete a waiting or rejected submission.', '/submissions/{id}', 'DELETE', $id( 'Submission id, from list-submissions.' ), self::REMOVE, $gone ),
+			'approve-submission'         => self::row( __( 'Approve a submission', 'wb-gamification' ), 'Accept what a member sent in and give the points.', '/submissions/{id}/approve', 'POST', $id( 'Submission id, from list-submissions.' ) + $notes, self::OUTSIDE, $review_out ),
+			'reject-submission'          => self::row( __( 'Reject a submission', 'wb-gamification' ), 'Turn down what a member sent in. No points are given.', '/submissions/{id}/reject', 'POST', $id( 'Submission id, from list-submissions.' ) + $notes, self::OUTSIDE, $review_out ),
+			'delete-submission'          => self::row( __( 'Delete a submission', 'wb-gamification' ), 'Delete a waiting or rejected submission.', '/submissions/{id}', 'DELETE', $id( 'Submission id, from list-submissions.' ), self::REMOVE, $gone ),
 
-			'update-challenge'           => self::row( 'Change a challenge', 'Change or pause a challenge. Fields left out stay as they are.', '/challenges/{id}', 'POST', $id( 'Challenge id, from read-challenges.' ) + $solo, self::UPDATE, $solo_out ),
-			'list-community-challenges'  => self::row( 'List community challenges', 'Goals the whole community works on together.', '/community-challenges', 'GET', array( 'status' => $text + array( 'enum' => array( 'active', 'inactive', 'all' ) ) ), self::READ, AbilityOutputs::listing( $together_out ) ),
-			'create-community-challenge' => self::row( 'Create a community challenge', 'Add a goal the whole community works on together.', '/community-challenges', 'POST', $needs( $together, array( 'title', 'target_count' ) ), self::CREATE, $together_out ),
-			'update-community-challenge' => self::row( 'Change a community challenge', 'Change or pause a community challenge. Fields left out stay as they are.', '/community-challenges/{id}', 'POST', $id( 'Id, from list-community-challenges.' ) + $together, self::UPDATE, $together_out ),
-			'delete-community-challenge' => self::row( 'Delete a community challenge', 'Delete a community challenge and what each member added to it. Points already earned stay.', '/community-challenges/{id}', 'DELETE', $id( 'Id, from list-community-challenges.' ), self::REMOVE, $gone ),
+			'update-challenge'           => self::row( __( 'Change a challenge', 'wb-gamification' ), 'Change or pause a challenge. Fields left out stay as they are.', '/challenges/{id}', 'POST', $id( 'Challenge id, from read-challenges.' ) + $solo, self::UPDATE, $solo_out ),
+			'list-community-challenges'  => self::row( __( 'List community challenges', 'wb-gamification' ), 'Goals the whole community works on together.', '/community-challenges', 'GET', array( 'status' => $text + array( 'enum' => array( 'active', 'inactive', 'all' ) ) ), self::READ, AbilityOutputs::listing( $together_out ) ),
+			'create-community-challenge' => self::row( __( 'Create a community challenge', 'wb-gamification' ), 'Add a goal the whole community works on together.', '/community-challenges', 'POST', $needs( $together, array( 'title', 'target_count' ) ), self::CREATE, $together_out ),
+			'update-community-challenge' => self::row( __( 'Change a community challenge', 'wb-gamification' ), 'Change or pause a community challenge. Fields left out stay as they are.', '/community-challenges/{id}', 'POST', $id( 'Id, from list-community-challenges.' ) + $together, self::UPDATE, $together_out ),
+			'delete-community-challenge' => self::row( __( 'Delete a community challenge', 'wb-gamification' ), 'Delete a community challenge and what each member added to it. Points already earned stay.', '/community-challenges/{id}', 'DELETE', $id( 'Id, from list-community-challenges.' ), self::REMOVE, $gone ),
 
-			'create-reward'              => self::row( 'Create a reward', 'Add a reward members can spend points on.', '/redemptions/items', 'POST', $needs( $reward, array( 'title', 'points_cost', 'reward_type' ) ), self::CREATE, $reward_out ),
-			'update-reward'              => self::row( 'Change a reward', 'Change or hide a reward. Fields left out stay as they are.', '/redemptions/items/{id}', 'POST', $id( 'Reward id, from list-rewards.' ) + $reward, self::UPDATE, $reward_out ),
-			'delete-reward'              => self::row( 'Delete a reward', 'Delete a reward from the store.', '/redemptions/items/{id}', 'DELETE', $id( 'Reward id, from list-rewards.' ), self::REMOVE, $gone ),
+			'create-reward'              => self::row( __( 'Create a reward', 'wb-gamification' ), 'Add a reward members can spend points on.', '/redemptions/items', 'POST', $needs( $reward, array( 'title', 'points_cost', 'reward_type' ) ), self::CREATE, $reward_out ),
+			'update-reward'              => self::row( __( 'Change a reward', 'wb-gamification' ), 'Change or hide a reward. Fields left out stay as they are.', '/redemptions/items/{id}', 'POST', $id( 'Reward id, from list-rewards.' ) + $reward, self::UPDATE, $reward_out ),
+			'delete-reward'              => self::row( __( 'Delete a reward', 'wb-gamification' ), 'Delete a reward from the store.', '/redemptions/items/{id}', 'DELETE', $id( 'Reward id, from list-rewards.' ), self::REMOVE, $gone ),
 			'list-redemptions'           => self::row(
-				'List reward orders',
+				__( 'List reward orders', 'wb-gamification' ),
 				'Rewards members spent points on, and which still have to be handed over.',
 				'/redemptions',
 				'GET',
@@ -396,11 +396,11 @@ final class OwnerAbilities {
 					)
 				)
 			),
-			'fulfill-redemption'         => self::row( 'Mark a reward order as done', 'The member has received the reward.', '/redemptions/{id}/fulfill', 'POST', $id( 'Order id, from list-redemptions.' ), self::NOTIFY, $order_out ),
-			'refund-redemption'          => self::row( 'Refund a reward order', 'Give the points back and put the reward back in stock.', '/redemptions/{id}/refund', 'POST', $id( 'Order id, from list-redemptions.' ) + array( 'note' => $text ), array( false, true, false, true ), $order_out ),
+			'fulfill-redemption'         => self::row( __( 'Mark a reward order as done', 'wb-gamification' ), 'The member has received the reward.', '/redemptions/{id}/fulfill', 'POST', $id( 'Order id, from list-redemptions.' ), self::NOTIFY, $order_out ),
+			'refund-redemption'          => self::row( __( 'Refund a reward order', 'wb-gamification' ), 'Give the points back and put the reward back in stock.', '/redemptions/{id}/refund', 'POST', $id( 'Order id, from list-redemptions.' ) + array( 'note' => $text ), array( false, true, false, true ), $order_out ),
 
 			'list-members'               => self::row(
-				'List members',
+				__( 'List members', 'wb-gamification' ),
 				'Members with their points, level and badge count. Search by name.',
 				'/members',
 				'GET',
@@ -423,7 +423,7 @@ final class OwnerAbilities {
 				)
 			),
 			'exclude-member'             => self::row(
-				'Exclude or include a member',
+				__( 'Exclude or include a member', 'wb-gamification' ),
 				'An excluded member earns nothing and is not on the leaderboard. Points already earned stay.',
 				'/members/{id}/exclude',
 				'POST',
@@ -438,7 +438,7 @@ final class OwnerAbilities {
 				)
 			),
 			'reset-member-points'        => self::row(
-				'Reset a member\'s points',
+				__( 'Reset a member\'s points', 'wb-gamification' ),
 				'Set a member\'s points to 0, in every currency or in one.',
 				'/members/{id}/reset-points',
 				'POST',
@@ -453,7 +453,7 @@ final class OwnerAbilities {
 				)
 			),
 			'set-member-streak'          => self::row(
-				'Correct a member\'s streak',
+				__( 'Correct a member\'s streak', 'wb-gamification' ),
 				'Set the current or longest streak, for example after an outage.',
 				'/members/{id}/streak',
 				'POST',
@@ -465,10 +465,10 @@ final class OwnerAbilities {
 				self::UPDATE,
 				$streak_out
 			),
-			'reset-member-streak'        => self::row( 'Reset a member\'s streak', 'Set the current streak to 0. The longest streak stays.', '/members/{id}/streak', 'DELETE', $member + array( 'reason' => $text ), self::REMOVE, $streak_out ),
-			'remove-points-entry'        => self::row( 'Remove a points entry', 'Delete one line from a member\'s points history and take those points back.', '/points/{id}', 'DELETE', $id( 'Entry id, from the history in read-member-points.' ), self::REMOVE, $gone ),
+			'reset-member-streak'        => self::row( __( 'Reset a member\'s streak', 'wb-gamification' ), 'Set the current streak to 0. The longest streak stays.', '/members/{id}/streak', 'DELETE', $member + array( 'reason' => $text ), self::REMOVE, $streak_out ),
+			'remove-points-entry'        => self::row( __( 'Remove a points entry', 'wb-gamification' ), 'Delete one line from a member\'s points history and take those points back.', '/points/{id}', 'DELETE', $id( 'Entry id, from the history in read-member-points.' ), self::REMOVE, $gone ),
 			'award-points-bulk'          => self::row(
-				'Award points to many members',
+				__( 'Award points to many members', 'wb-gamification' ),
 				'Give the same points to every member, or to everyone with one role.',
 				'/points/bulk',
 				'POST',
@@ -489,7 +489,7 @@ final class OwnerAbilities {
 			),
 
 			'list-kudos'                 => self::row(
-				'List kudos',
+				__( 'List kudos', 'wb-gamification' ),
 				'The latest kudos members gave each other, with their message.',
 				'/kudos',
 				'GET',
@@ -516,7 +516,7 @@ final class OwnerAbilities {
 				)
 			),
 			'delete-kudos'               => self::row(
-				'Delete kudos',
+				__( 'Delete kudos', 'wb-gamification' ),
 				'Take back kudos and the points it gave.',
 				'/kudos/{id}',
 				'DELETE',
@@ -528,9 +528,9 @@ final class OwnerAbilities {
 				)
 			),
 
-			'get-role-permissions'       => self::row( 'See who may manage gamification', 'Which site roles hold which gamification permission.', '/settings/capabilities', 'GET', array(), self::READ, $roles_out ),
+			'get-role-permissions'       => self::row( __( 'See who may manage gamification', 'wb-gamification' ), 'Which site roles hold which gamification permission.', '/settings/capabilities', 'GET', array(), self::READ, $roles_out ),
 			'update-role-permissions'    => self::row(
-				'Change who may manage gamification',
+				__( 'Change who may manage gamification', 'wb-gamification' ),
 				'Set the gamification permissions of one or more site roles. Roles left out stay as they are.',
 				'/settings/capabilities',
 				'POST',
@@ -546,16 +546,16 @@ final class OwnerAbilities {
 				$roles_out
 			),
 
-			'list-import-sources'        => self::row( 'List import sources', 'Other points plugins whose data can be brought over.', '/import/sources', 'GET', array(), self::READ, AbilityOutputs::of( array( 'sources' => array( 'type' => 'array' ) ), array( 'sources' ) ) ),
-			'run-import'                 => self::row( 'Import from another plugin', 'Bring points, badges and levels over in the background. Only previews it unless dry_run is false.', '/import/{source}', 'POST', $source + array( 'dry_run' => $flag + array( 'description' => 'Default true: only say what would come over.' ) ), self::CREATE, $run_out ),
-			'get-import-progress'        => self::row( 'See how an import is going', 'Progress, counts and differences of the latest import.', '/import/{source}/progress', 'GET', $source, self::READ, $run_out ),
-			'resume-import'              => self::row( 'Continue a stopped import', 'Start a stalled import again where it stopped.', '/import/{source}/resume', 'POST', $source, self::UPDATE, $run_out ),
-			'undo-import'                => self::row( 'Undo an import', 'Take imported data out again. Only previews it unless dry_run is false.', '/import/{source}/undo', 'POST', $source + array( 'dry_run' => $flag + array( 'description' => 'Default true: only say what would go.' ) ), array( false, true, false, false ), $run_out, array( 'route_confirm' => true ) ),
+			'list-import-sources'        => self::row( __( 'List import sources', 'wb-gamification' ), 'Other points plugins whose data can be brought over.', '/import/sources', 'GET', array(), self::READ, AbilityOutputs::of( array( 'sources' => array( 'type' => 'array' ) ), array( 'sources' ) ) ),
+			'run-import'                 => self::row( __( 'Import from another plugin', 'wb-gamification' ), 'Bring points, badges and levels over in the background. Only previews it unless dry_run is false.', '/import/{source}', 'POST', $source + array( 'dry_run' => $flag + array( 'description' => 'Default true: only say what would come over.' ) ), self::CREATE, $run_out ),
+			'get-import-progress'        => self::row( __( 'See how an import is going', 'wb-gamification' ), 'Progress, counts and differences of the latest import.', '/import/{source}/progress', 'GET', $source, self::READ, $run_out ),
+			'resume-import'              => self::row( __( 'Continue a stopped import', 'wb-gamification' ), 'Start a stalled import again where it stopped.', '/import/{source}/resume', 'POST', $source, self::UPDATE, $run_out ),
+			'undo-import'                => self::row( __( 'Undo an import', 'wb-gamification' ), 'Take imported data out again. Only previews it unless dry_run is false.', '/import/{source}/undo', 'POST', $source + array( 'dry_run' => $flag + array( 'description' => 'Default true: only say what would go.' ) ), array( false, true, false, false ), $run_out, array( 'route_confirm' => true ) ),
 
-			'recompute-leaderboard'      => self::row( 'Rebuild the leaderboard', 'Count the leaderboard again from the points history.', '/tools/recompute-leaderboard', 'POST', array(), self::UPDATE, AbilityOutputs::of( array( 'ok' => $flag ), array( 'ok' ) ) ),
-			'reset-all-progress'         => self::row( 'Reset every member\'s progress', 'Delete all points, badges, streaks and kudos of every member. Settings, badges and levels themselves stay.', '/tools/reset-progress', 'POST', array(), array( false, true, false, false ), AbilityOutputs::of( array( 'ok' => $flag ), array( 'ok' ) ), array( 'route_confirm' => true ) ),
+			'recompute-leaderboard'      => self::row( __( 'Rebuild the leaderboard', 'wb-gamification' ), 'Count the leaderboard again from the points history.', '/tools/recompute-leaderboard', 'POST', array(), self::UPDATE, AbilityOutputs::of( array( 'ok' => $flag ), array( 'ok' ) ) ),
+			'reset-all-progress'         => self::row( __( 'Reset every member\'s progress', 'wb-gamification' ), 'Delete all points, badges, streaks and kudos of every member. Settings, badges and levels themselves stay.', '/tools/reset-progress', 'POST', array(), array( false, true, false, false ), AbilityOutputs::of( array( 'ok' => $flag ), array( 'ok' ) ), array( 'route_confirm' => true ) ),
 			'retry-failed-task'          => self::row(
-				'Retry a failed background task',
+				__( 'Retry a failed background task', 'wb-gamification' ),
 				'Run one failed background task again. The ids are on the Gamification dashboard.',
 				'/tools/retry-side-effect/{id}',
 				'POST',
