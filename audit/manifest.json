@@ -2,7 +2,7 @@
   "header": {
     "name": "WB Gamification",
     "slug": "wb-gamification",
-    "version": "1.7.3",
+    "version": "1.7.4",
     "textDomain": "wb-gamification",
     "domainPath": "/languages",
     "requiresWP": "6.5",
@@ -12353,7 +12353,7 @@
     }
   ],
   "plugin": {
-    "version": "1.7.3"
+    "version": "1.7.4"
   },
   "abilities": {
     "file": "src/API/AbilitiesRegistration.php",

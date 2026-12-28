@@ -4,7 +4,7 @@ Tags: gamification, points, badges, leaderboard, buddypress
 Requires at least: 6.5
 Tested up to: 7.2
 Requires PHP: 8.1
-Stable tag: 1.7.3
+Stable tag: 1.7.4
 License: GPL-2.0+
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -152,6 +152,10 @@ Since 1.6.4 a badge is private until the member shares it, so links published be
 * Improve  - A visitor who opens a link to the leaderboard sees the top ten members; the page showed three.
 * Improve  - The level message names the new level: "You reached a new level: Member".
 * Fix      - Points history says what happened when points are taken back, such as "Registration cancelled" or "Bookmark removed", in place of "(content removed)" where no content was removed.
+* Fix      - The rank arrows BuddyNext and apps show on the weekly and monthly leaderboard stay until the end of the day; they disappeared within five minutes.
+* Fix      - A new week or month starts without rank arrows, so nobody is compared with the week or month before.
+* Fix      - German, Spanish, French, Italian and Brazilian Portuguese are complete again, including the names of earning actions and the reward messages.
+* Fix      - The names of the actions offered to AI assistants, and the note on credits bought with points, can be translated.
 
 = 1.7.3 - December 2026 =
 
