@@ -156,6 +156,7 @@ Since 1.6.4 a badge is private until the member shares it, so links published be
 * Fix      - A new week or month starts without rank arrows, so nobody is compared with the week or month before.
 * Fix      - German, Spanish, French, Italian and Brazilian Portuguese are complete again, including the names of earning actions and the reward messages.
 * Fix      - The names of the actions offered to AI assistants, and the note on credits bought with points, can be translated.
+* Security - The license library no longer stores the license holder's name and email, and removes them where an older version stored them.
 
 = 1.7.3 - December 2026 =
 
