@@ -25,6 +25,7 @@
 #   25  static gates failed (composer ci:no-journeys)
 #   30  agent-smoke gate failed (missing/stale/mismatched/with from-failures)
 #   32  scale-benchmark gate failed (missing/unseeded/over-budget/version mismatch)
+#   33  translation gate failed (missing or fuzzy text in a shipped language)
 
 set -euo pipefail
 
@@ -307,6 +308,14 @@ if [ -f "${ROOT_DIR}/package.json" ] && command -v npm >/dev/null 2>&1; then
     else
         echo "  WARN: wp-cli not on PATH; using committed languages/wb-gamification.pot."
     fi
+fi
+
+# Every shipped language complete: one empty or fuzzy text blocks the zip. Runs here, on the .pot and
+# scripts just built, and is not part of --skip-static-gates.
+echo "→ Checking translations (100% in every shipped language) ..."
+if ! I18N_MIN_COVERAGE=100 I18N_ENFORCE_COVERAGE=1 bash "${ROOT_DIR}/bin/check-i18n.sh"; then
+    echo "ERROR: a shipped language has a missing or fuzzy text, or its files are out of step (see above)." >&2
+    exit 33
 fi
 
 # Stage the release. Excludes live in a heredoc-fed temp file so the

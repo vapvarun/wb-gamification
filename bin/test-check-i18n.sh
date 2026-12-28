@@ -14,7 +14,7 @@ work="$(mktemp -d)"
 trap 'rm -rf "$work"' EXIT
 
 BASE="${I18N_TEST_BASE:-languages}"   # the languages dir to break copies of
-run_gate() { I18N_LANG_DIR="$1" I18N_ENFORCE_COVERAGE="${ENFORCE:-0}" bash bin/check-i18n.sh 2>&1; }
+run_gate() { I18N_LANG_DIR="$1" I18N_ENFORCE_COVERAGE="${ENFORCE:-0}" I18N_MIN_COVERAGE="${MIN:-95}" bash bin/check-i18n.sh 2>&1; }
 
 failures=0
 expect_fail() {
@@ -68,12 +68,27 @@ else
   printf '  \033[31mFAIL\033[0m coverage below 95%% should warn and pass (exit %s)\n' "$rc"; failures=$((failures + 1))
 fi
 
+# 2b. The release setting (bin/build-release.sh): one empty text, or one long fuzzy one, is enough.
+for kind in empty fuzzy; do
+  fresh_copy c2
+  python3 - "$work/c2/$PO" "$kind" <<'EOF'
+import re, sys
+p, kind = sys.argv[1:]; s = open(p, encoding='utf-8').read()
+if kind == 'empty':
+    s = re.sub(r'(msgid "Daily limit reached"\nmsgstr )"[^"\n]*"', r'\1""', s, count=1)
+else:
+    i = s.index('msgid ""\n"', s.index('\n\n')); s = s[:i] + '#, fuzzy\n' + s[i:]
+open(p, 'w', encoding='utf-8').write(s)
+EOF
+  MIN=100 ENFORCE=1 expect_fail "one $kind text at release" "$work/c2" "below the 100% aim"
+done
+
 # 3. A placeholder that does not match the msgid.
 fresh_copy c3
 python3 - "$work/c3/$PO" <<'EOF'
 import re, sys
 p = sys.argv[1]; s = open(p, encoding='utf-8').read()
-s = re.sub(r'(msgid "You reached %s!"\nmsgstr )"[^"\n]*"', r'\1"Du hast es geschafft!"', s, count=1)
+s = re.sub(r'(msgid "You reached a new level: %s"\nmsgstr )"[^"\n]*"', r'\1"Neue Stufe erreicht"', s, count=1)
 open(p, 'w', encoding='utf-8').write(s)
 EOF
 expect_fail "placeholder dropped" "$work/c3" "placeholder"

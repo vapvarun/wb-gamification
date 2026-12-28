@@ -7,7 +7,8 @@
 #   translated (95 by default), and the .mo, .json and .l10n.php files WordPress actually loads are
 #   the ones built from those .po files. We are not language experts: 95% or more is the aim, not a
 #   hard rule, so a locale below it WARNS and does not stop the build. Anything that is broken, not
-#   merely incomplete, does stop it.
+#   merely incomplete, does stop it. A release is stricter: bin/build-release.sh asks for 100 percent
+#   and enforces it, so no zip ships with an empty or fuzzy text.
 #
 # WHAT IT CHECKS (each one fails the build)
 #
@@ -112,11 +113,12 @@ for po in "${pos[@]}"; do
   fi
 
   # 3. Coverage. msgattrib lists the (empty-msgid) header too when it is untranslated or fuzzy, so
-  #    count real entries only and take the header off.
+  #    count every entry and take the header off (a long msgid also starts with an empty first line).
   total="$(grep -c '^msgid ' "$POT" || true)"; total=$(( total > 0 ? total - 1 : 0 ))
   untr="$(msgattrib --untranslated --no-obsolete "$po" 2>/dev/null | grep -c '^msgid ' || true)"
   untr=$(( untr > 0 ? untr - 1 : 0 ))
-  fuzzy="$(msgattrib --only-fuzzy --no-obsolete "$po" 2>/dev/null | grep '^msgid ' | grep -vc '^msgid ""$' || true)"
+  fuzzy="$(msgattrib --only-fuzzy --no-obsolete "$po" 2>/dev/null | grep -c '^msgid ' || true)"
+  fuzzy=$(( fuzzy > 0 ? fuzzy - 1 : 0 ))
   gap=$(( untr + fuzzy ))
   pct10=$(( total > 0 ? (total - gap) * 1000 / total : 1000 ))   # tenths of a percent, no floats in bash
   pct="$(( pct10 / 10 )).$(( pct10 % 10 ))"
