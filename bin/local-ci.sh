@@ -346,11 +346,11 @@ if [ -x bin/check-motion-tokens.sh ]; then
   run_stage "2.16" "Motion tokens (no new raw durations/easings)" bash bin/check-motion-tokens.sh
 fi
 
-# 2.17 - Translations. Every msgid in the code is in the .pot, translated in every shipped locale
-# (no empty, no fuzzy, placeholders intact), and the .mo / .json / .l10n.php WordPress loads are the
+# 2.17 - Translations. Every msgid in the code is in the .pot (texts a locale lacks only warn),
+# placeholders are intact, and the .mo / .json / .l10n.php WordPress loads are the
 # ones built from those .po files. bin/test-check-i18n.sh proves each rule can fail.
 if [ -x bin/check-i18n.sh ]; then
-  run_stage "2.17" "Translations (every string translated, files in step)" bash bin/check-i18n.sh
+  run_stage "2.17" "Translations (.pot complete, files in step)" bash bin/check-i18n.sh
 fi
 
 # 2.18 No em-dash (U+2014) in shipped source: owner rule, plain hyphen only.
