@@ -160,6 +160,9 @@ Since 1.6.4 a badge is private until the member shares it, so links published be
 * Improve  - German, Spanish, French, Italian and Brazilian Portuguese: texts that showed in English, such as the names of earning actions and the reward messages, are translated.
 * Fix      - The suggestion "Try a challenge" appears only when a challenge is running; otherwise it leads to the ways to earn.
 * Fix      - The reward store shows the right stock and the new reward straight after redeeming, and sold-out rewards are not counted as rewards to get.
+* Fix      - After redeeming, the points and the number of rewards on the Gamification page behind the store are right too, and a lost connection is said in plain words.
+* Fix      - With Kudos or Streaks switched off, they are gone from the Gamification page, the status bar, the year recap, the weekly email and the BuddyPress profile too. They still showed.
+* Fix      - A member without points is invited to a running challenge; the message said "0 points so far".
 * Fix      - "No kudos given yet" disappears once a member has sent kudos.
 * Fix      - The documentation names the right shortcodes for the store and the community challenges.
 * Fix      - Points history says what happened when points are taken back, such as "Registration cancelled" or "Bookmark removed", in place of "(content removed)" where no content was removed.

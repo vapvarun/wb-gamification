@@ -9,10 +9,11 @@ Members find your reward store on the Gamification page, and the ready-made badg
 - On a new site, badges for blog posts say "blog post", and Blog Publisher is earned with 5 blog posts.
 - The notifications, points, rewards and point type screens use plain words. "Realtime Transport" is now **How fast rewards appear**, and Heartbeat is called **Normal**. See [Realtime Notifications](../usage/80-realtime-notifications.md).
 - Points history says why points were taken back, such as "Registration cancelled".
+- Switch **Kudos** or **Streaks** off and they are gone everywhere: the Gamification page, the status bar, the year recap, the weekly email and the BuddyPress profile.
 
 ## For members
 
-- The store shows the right stock and the new reward straight after redeeming.
+- The store shows the right stock and the new reward straight after redeeming, and the points on the Gamification page behind it are right too.
 - A visitor who opens a link to the leaderboard sees the top ten members.
 - The level message names the new level.
 - "Try a challenge" appears only while a challenge is running.

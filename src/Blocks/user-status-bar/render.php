@@ -27,6 +27,7 @@ use WBGam\Blocks\CSS as WB_Gam_Block_CSS;
 use WBGam\Engine\BadgeEngine;
 use WBGam\Engine\BlockHooks;
 use WBGam\Engine\LevelEngine;
+use WBGam\Engine\ModuleToggles;
 use WBGam\Engine\PointsEngine;
 use WBGam\Engine\StreakEngine;
 
@@ -50,7 +51,7 @@ $wb_gam_position     = in_array( $wb_gam_attrs['position'] ?? 'bottom-right', ar
 	: 'bottom-right';
 $wb_gam_show_level    = ! empty( $wb_gam_attrs['showLevel'] );
 $wb_gam_show_badges   = ! empty( $wb_gam_attrs['showBadges'] );
-$wb_gam_show_streak   = ! empty( $wb_gam_attrs['showStreak'] );
+$wb_gam_show_streak   = ! empty( $wb_gam_attrs['showStreak'] ) && ModuleToggles::enabled( 'streaks' );
 $wb_gam_show_progress = ! empty( $wb_gam_attrs['showProgress'] );
 $wb_gam_collapsible   = ! empty( $wb_gam_attrs['collapsible'] );
 

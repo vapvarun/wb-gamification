@@ -549,7 +549,7 @@ final class WeeklyEmailEngine {
 		if ( $data['is_best'] ) {
 			/* translators: %s: the weekly recap email subject. */
 			$template = sprintf( __( '%s - Personal best!', 'wb-gamification' ), $template );
-		} elseif ( $data['streak']['current_streak'] >= 7 ) {
+		} elseif ( $data['streak']['current_streak'] >= 7 && ModuleToggles::enabled( 'streaks' ) ) {
 			/* translators: %s: the weekly recap email subject. */
 			$template = sprintf( __( '%s - Streak active', 'wb-gamification' ), $template );
 		}

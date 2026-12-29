@@ -9,7 +9,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-29T01:47:38+00:00\n"
+"POT-Creation-Date: 2026-12-29T10:57:23+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: wb-gamification\n"
@@ -1143,7 +1143,7 @@ msgid "Awarded when a member hits 7, 30, 100, or 365 consecutive upload days."
 msgstr ""
 
 #: src/Admin/AdminNav.php:64
-#: src/BuddyPress/ProfileIntegration.php:75
+#: src/BuddyPress/ProfileIntegration.php:76
 msgid "Overview"
 msgstr ""
 
@@ -1213,8 +1213,8 @@ msgstr ""
 #: src/Admin/BadgeAdminPage.php:379
 #: src/Admin/MembersPage.php:98
 #: src/Admin/SetupWizard.php:856
-#: src/Blocks/year-recap/render.php:203
-#: src/BuddyPress/ProfileIntegration.php:76
+#: src/Blocks/year-recap/render.php:204
+#: src/BuddyPress/ProfileIntegration.php:77
 #: src/Services/DemoService.php:62
 #: src/Blocks/user-status-bar/edit.js:79
 msgid "Badges"
@@ -1226,7 +1226,7 @@ msgstr ""
 #: src/Admin/ChallengeManagerPage.php:162
 #: src/Admin/CommunityChallengesPage.php:196
 #: src/Blocks/hub/render.php:381
-#: src/Blocks/year-recap/render.php:199
+#: src/Blocks/year-recap/render.php:200
 #: src/Engine/ModuleToggles.php:98
 #: src/Services/DemoService.php:64
 msgid "Challenges"
@@ -1251,7 +1251,9 @@ msgstr ""
 #: src/Admin/RedemptionStorePage.php:116
 #: src/Admin/RedemptionStorePage.php:193
 #: src/Blocks/hub/render.php:408
+#: src/Blocks/redemption-store/render.php:216
 #: src/Engine/ModuleToggles.php:101
+#: src/Blocks/redemption-store/edit.js:317
 msgid "Redemption store"
 msgstr ""
 
@@ -1434,7 +1436,7 @@ msgid "%d total members"
 msgstr ""
 
 #: src/Admin/AnalyticsDashboard.php:236
-#: src/Blocks/hub/render.php:555
+#: src/Blocks/hub/render.php:559
 msgid "Badges Earned"
 msgstr ""
 
@@ -1511,7 +1513,7 @@ msgstr ""
 #: src/Admin/ImportPage.php:147
 #: src/Admin/SettingsPage.php:1045
 #: src/Admin/SetupWizard.php:810
-#: src/BuddyPress/ProfileIntegration.php:77
+#: src/BuddyPress/ProfileIntegration.php:78
 #: src/CLI/MemberCommand.php:67
 #: src/Engine/DbUpgrader.php:1543
 #: src/Engine/Installer.php:1230
@@ -1691,7 +1693,7 @@ msgstr ""
 #: src/Admin/RedemptionStorePage.php:551
 #: src/Admin/StreaksPage.php:199
 #: src/Admin/WebhooksAdminPage.php:281
-#: src/Blocks/year-recap/render.php:195
+#: src/Blocks/year-recap/render.php:196
 msgid "Actions"
 msgstr ""
 
@@ -2531,7 +2533,7 @@ msgstr ""
 #: src/Admin/RedemptionStorePage.php:393
 #: src/Admin/SettingsPage.php:75
 #: src/Admin/StreaksPage.php:116
-#: src/Blocks/hub/render.php:728
+#: src/Blocks/hub/render.php:734
 #: src/Blocks/redemption-store/render.php:380
 msgid "Cancel"
 msgstr ""
@@ -3777,7 +3779,7 @@ msgstr ""
 
 #. translators: 1: source amount, 2: source label, 3: destination amount, 4: destination label.
 #: src/Admin/PointTypeConversionsPage.php:179
-#: src/Blocks/hub/render.php:710
+#: src/Blocks/hub/render.php:716
 #, php-format
 msgid "%1$d %2$s = %3$d %4$s"
 msgstr ""
@@ -4389,7 +4391,7 @@ msgstr ""
 
 #: src/Admin/SettingsPage.php:76
 #: src/Admin/StreaksPage.php:122
-#: src/Blocks/hub/render.php:681
+#: src/Blocks/hub/render.php:687
 #: src/Blocks/redemption-store/render.php:359
 msgid "Close"
 msgstr ""
@@ -5162,7 +5164,7 @@ msgstr ""
 
 #: src/Admin/SettingsPage.php:1510
 #: src/Engine/CommunityNotifications.php:526
-#: templates/emails/weekly-recap.php:160
+#: templates/emails/weekly-recap.php:162
 msgid "Challenges completed"
 msgstr ""
 
@@ -8008,8 +8010,8 @@ msgid "Top members"
 msgstr ""
 
 #: src/Blocks/hub/render.php:248
-#: src/Blocks/user-status-bar/render.php:134
-#: src/BuddyPress/ProfileIntegration.php:169
+#: src/Blocks/user-status-bar/render.php:135
+#: src/BuddyPress/ProfileIntegration.php:173
 #: src/CLI/EmailCommand.php:83
 #: src/Engine/Installer.php:1180
 #: src/Engine/ProfilePage.php:236
@@ -8104,47 +8106,47 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %s: the site's name for points, starting the sentence (e.g. "Points", or a name the owner chose)
-#: src/Blocks/hub/render.php:471
+#: src/Blocks/hub/render.php:475
 #, php-format
 msgid "%s are not being recorded for your account. Contact the site team if you think this is a mistake."
 msgstr ""
 
-#: src/Blocks/hub/render.php:495
+#: src/Blocks/hub/render.php:499
 msgid "Suggested for you"
 msgstr ""
 
-#: src/Blocks/hub/render.php:502
+#: src/Blocks/hub/render.php:506
 msgid "Let's go"
 msgstr ""
 
 #. translators: %s: currency label being converted.
-#: src/Blocks/hub/render.php:526
+#: src/Blocks/hub/render.php:530
 #, php-format
 msgid "Convert %s"
 msgstr ""
 
-#: src/Blocks/hub/render.php:529
-#: src/Blocks/hub/render.php:729
+#: src/Blocks/hub/render.php:533
+#: src/Blocks/hub/render.php:735
 msgid "Convert"
 msgstr ""
 
-#: src/Blocks/hub/render.php:538
+#: src/Blocks/hub/render.php:542
 #: src/Blocks/level-progress/render.php:176
 msgid "Current Level"
 msgstr ""
 
 #. translators: %s: next level name
-#: src/Blocks/hub/render.php:546
+#: src/Blocks/hub/render.php:550
 #, php-format
 msgid "Next: %s"
 msgstr ""
 
-#: src/Blocks/hub/render.php:561
+#: src/Blocks/hub/render.php:566
 msgid "Day Streak"
 msgstr ""
 
 #. translators: %s: longest streak number
-#: src/Blocks/hub/render.php:565
+#: src/Blocks/hub/render.php:570
 #, php-format
 msgid "Best: %s day"
 msgid_plural "Best: %s days"
@@ -8152,34 +8154,34 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %s: HTML right-arrow entity displayed inline as the "view" affordance
-#: src/Blocks/hub/render.php:595
+#: src/Blocks/hub/render.php:601
 #, php-format
 msgid "View %s"
 msgstr ""
 
-#: src/Blocks/hub/render.php:638
+#: src/Blocks/hub/render.php:644
 msgid "Your rewards"
 msgstr ""
 
-#: src/Blocks/hub/render.php:661
+#: src/Blocks/hub/render.php:667
 msgid "Close panel"
 msgstr ""
 
-#: src/Blocks/hub/render.php:680
+#: src/Blocks/hub/render.php:686
 msgid "Convert balance"
 msgstr ""
 
 #. translators: 1: balance amount, 2: currency label
-#: src/Blocks/hub/render.php:688
+#: src/Blocks/hub/render.php:694
 #, php-format
 msgid "You have %1$s %2$s available."
 msgstr ""
 
-#: src/Blocks/hub/render.php:695
+#: src/Blocks/hub/render.php:701
 msgid "Convert to"
 msgstr ""
 
-#: src/Blocks/hub/render.php:722
+#: src/Blocks/hub/render.php:728
 msgid "Amount to spend"
 msgstr ""
 
@@ -8347,11 +8349,6 @@ msgstr ""
 
 #: src/Blocks/redemption-store/render.php:186
 msgid "Redemption endpoint is unavailable."
-msgstr ""
-
-#: src/Blocks/redemption-store/render.php:216
-#: src/Blocks/redemption-store/edit.js:317
-msgid "Redemption Store"
 msgstr ""
 
 #. translators: %s: the member's balance, e.g. "297 Points".
@@ -8524,78 +8521,78 @@ msgstr ""
 msgid "Badges: %s"
 msgstr ""
 
-#: src/Blocks/user-status-bar/render.php:99
+#: src/Blocks/user-status-bar/render.php:100
 msgid "Your gamification status"
 msgstr ""
 
-#: src/Blocks/user-status-bar/render.php:118
+#: src/Blocks/user-status-bar/render.php:119
 msgid "Collapse status bar"
 msgstr ""
 
-#: src/Blocks/year-recap/render.php:89
+#: src/Blocks/year-recap/render.php:90
 msgid "Log in to see your year in review."
 msgstr ""
 
 #. translators: 1: year, 2: the site's name for points, mid-sentence (e.g. "points", or a name the owner chose)
-#: src/Blocks/year-recap/render.php:131
+#: src/Blocks/year-recap/render.php:132
 #, php-format
 msgid "Nothing to recap for %1$d: no %2$s were earned that year."
 msgstr ""
 
 #. translators: %s: the site's name for points, mid-sentence (e.g. "points", or a name the owner chose)
-#: src/Blocks/year-recap/render.php:132
+#: src/Blocks/year-recap/render.php:133
 #, php-format
 msgid "Your year in review will appear here once you start earning %s."
 msgstr ""
 
 #. translators: 1: user display name, 2: year
-#: src/Blocks/year-recap/render.php:143
+#: src/Blocks/year-recap/render.php:144
 #, php-format
 msgid "%1$s - %2$d in Community"
 msgstr ""
 
 #. translators: %d = year
-#: src/Blocks/year-recap/render.php:178
+#: src/Blocks/year-recap/render.php:179
 #, php-format
 msgid "Your %d in Community"
 msgstr ""
 
 #. translators: %s: the site's name for points, as a label (e.g. "Points", or a name the owner chose)
-#: src/Blocks/year-recap/render.php:191
+#: src/Blocks/year-recap/render.php:192
 #, php-format
 msgid "%s Earned"
 msgstr ""
 
 #. translators: %d = percentile (0-100)
-#: src/Blocks/year-recap/render.php:210
+#: src/Blocks/year-recap/render.php:211
 #, php-format
 msgid "Top %d%%"
 msgstr ""
 
-#: src/Blocks/year-recap/render.php:213
+#: src/Blocks/year-recap/render.php:214
 msgid "Community Rank"
 msgstr ""
 
-#: src/Blocks/year-recap/render.php:219
+#: src/Blocks/year-recap/render.php:220
 msgid "Kudos Received"
 msgstr ""
 
-#: src/Blocks/year-recap/render.php:226
+#: src/Blocks/year-recap/render.php:227
 msgid "Peak Week"
 msgstr ""
 
 #. translators: %s: the date the week starts on, in the site's date format, e.g. "9 November 2026".
-#: src/Blocks/year-recap/render.php:233
+#: src/Blocks/year-recap/render.php:234
 #, php-format
 msgid "Week of %s"
 msgstr ""
 
-#: src/Blocks/year-recap/render.php:249
+#: src/Blocks/year-recap/render.php:250
 msgid "Most Active"
 msgstr ""
 
 #. translators: %d: number of times the action was performed
-#: src/Blocks/year-recap/render.php:259
+#: src/Blocks/year-recap/render.php:260
 #, php-format
 msgid "%d time"
 msgid_plural "%d times"
@@ -8603,18 +8600,18 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %d: number of badges earned
-#: src/Blocks/year-recap/render.php:276
+#: src/Blocks/year-recap/render.php:277
 #, php-format
 msgid "%d Badge Earned"
 msgid_plural "%d Badges Earned"
 msgstr[0] ""
 msgstr[1] ""
 
-#: src/Blocks/year-recap/render.php:295
+#: src/Blocks/year-recap/render.php:296
 msgid "Share Your Year"
 msgstr ""
 
-#: src/Blocks/year-recap/render.php:296
+#: src/Blocks/year-recap/render.php:297
 msgid "Link copied!"
 msgstr ""
 
@@ -8638,18 +8635,18 @@ msgstr ""
 msgid "Completed a challenge"
 msgstr ""
 
-#: src/BuddyPress/ProfileIntegration.php:65
+#: src/BuddyPress/ProfileIntegration.php:66
 #: src/Integrations/BuddyPressNotifications.php:247
 #: src/Integrations/WooCommerce/AccountIntegration.php:147
 msgid "Achievements"
 msgstr ""
 
-#: src/BuddyPress/ProfileIntegration.php:78
+#: src/BuddyPress/ProfileIntegration.php:79
 #: src/Blocks/user-status-bar/edit.js:84
 msgid "Streak"
 msgstr ""
 
-#: src/BuddyPress/ProfileIntegration.php:195
+#: src/BuddyPress/ProfileIntegration.php:199
 msgid "Progress to the next level"
 msgstr ""
 
@@ -9936,7 +9933,7 @@ msgid "You're %1$d points from %2$s - keep going!"
 msgstr ""
 
 #. translators: %d: current streak length in days.
-#: src/Engine/NudgeEngine.php:215
+#: src/Engine/NudgeEngine.php:219
 #, php-format
 msgid "Don't break your %d-day streak! Do any activity to keep it"
 msgid_plural "Don't break your %d-day streak! Do any activity to keep it"
@@ -9944,7 +9941,7 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %d: number of badges earned in the last 7 days.
-#: src/Engine/NudgeEngine.php:252
+#: src/Engine/NudgeEngine.php:256
 #, php-format
 msgid "You earned %d new badge! Check it out"
 msgid_plural "You earned %d new badges! Check them out"
@@ -9952,27 +9949,28 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: 1: challenge title, 2: percent complete, 3: progress still needed.
-#: src/Engine/NudgeEngine.php:291
+#: src/Engine/NudgeEngine.php:295
 #, php-format
 msgid "%1$s is %2$d%% done - %3$d more to complete it"
 msgstr ""
 
-#: src/Engine/NudgeEngine.php:292
+#: src/Engine/NudgeEngine.php:296
 msgid "Challenge"
 msgstr ""
 
-#: src/Engine/NudgeEngine.php:322
+#: src/Engine/NudgeEngine.php:326
+#: src/Engine/NudgeEngine.php:353
 msgid "Try a challenge to earn bonus points"
 msgstr ""
 
 #. translators: %s: the site's name for points, mid-sentence (e.g. "points", or a name the owner chose)
-#: src/Engine/NudgeEngine.php:329
+#: src/Engine/NudgeEngine.php:333
 #, php-format
 msgid "See how to earn %s"
 msgstr ""
 
 #. translators: %d: member's total points.
-#: src/Engine/NudgeEngine.php:349
+#: src/Engine/NudgeEngine.php:362
 #, php-format
 msgid "Keep going! You've earned %d points so far"
 msgstr ""
@@ -12118,35 +12116,35 @@ msgstr ""
 msgid "%s this week"
 msgstr ""
 
-#: templates/emails/weekly-recap.php:112
+#: templates/emails/weekly-recap.php:113
 msgid "Activity streak"
 msgstr ""
 
 #. translators: 1 = current streak, 2 = longest streak
-#: templates/emails/weekly-recap.php:118
+#: templates/emails/weekly-recap.php:119
 #, php-format
 msgid "%1$d-day streak (best: %2$d days)"
 msgstr ""
 
-#: templates/emails/weekly-recap.php:130
+#: templates/emails/weekly-recap.php:132
 msgid "Your leaderboard rank"
 msgstr ""
 
 #. translators: %d = rank number
-#: templates/emails/weekly-recap.php:136
+#: templates/emails/weekly-recap.php:138
 #, php-format
 msgid "#%d overall"
 msgstr ""
 
-#: templates/emails/weekly-recap.php:148
+#: templates/emails/weekly-recap.php:150
 msgid "Badges earned this week"
 msgstr ""
 
-#: templates/emails/weekly-recap.php:170
+#: templates/emails/weekly-recap.php:172
 msgid "Keep the momentum going →"
 msgstr ""
 
-#: templates/emails/weekly-recap.php:178
+#: templates/emails/weekly-recap.php:180
 msgid "Unsubscribe from weekly emails"
 msgstr ""
 

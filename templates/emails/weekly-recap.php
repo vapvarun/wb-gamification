@@ -107,6 +107,7 @@ hr { border:none; border-top:1px solid #f3f4f6; margin:1rem 0; }
 			<p class="stat-value"><?php echo wp_kses_post( $points_line ); ?></p>
 		</div>
 
+		<?php if ( \WBGam\Engine\ModuleToggles::enabled( 'streaks' ) ) : ?>
 		<!-- Streak -->
 		<div class="stat">
 			<p class="stat-label"><?php esc_html_e( 'Activity streak', 'wb-gamification' ); ?></p>
@@ -123,6 +124,7 @@ hr { border:none; border-top:1px solid #f3f4f6; margin:1rem 0; }
 				?>
 			</p>
 		</div>
+		<?php endif; ?>
 
 		<?php if ( null !== $rank ) : ?>
 		<!-- Rank -->

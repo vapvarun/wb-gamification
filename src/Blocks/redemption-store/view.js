@@ -87,6 +87,14 @@ async function refreshAfterRedeem( ctx ) {
 			ctx.soldOut = now.classList.contains( 'is-out' );
 		}
 
+		// The points and card texts on the Gamification page behind the store.
+		document.querySelectorAll( '[data-wb-gam-fresh]' ).forEach( ( el ) => {
+			const next = fresh.querySelector( `[data-wb-gam-fresh="${ el.dataset.wbGamFresh }"]` );
+			if ( next ) {
+				el.textContent = next.textContent.trim();
+			}
+		} );
+
 		// The Gamification page's "Your rewards", then the [wb_gam_my_rewards] shortcode.
 		[ '[data-wb-gam-past-rewards]', '.wb-gam-my-rewards' ].forEach( ( selector ) => {
 			const next = fresh.querySelectorAll( selector );
@@ -240,8 +248,8 @@ store( NS, {
 				yield refreshAfterRedeem( ctx );
 			} catch ( error ) {
 				ctx.loading = false;
+				// Only a lost connection or a timeout lands here; the browser's own words for it are not for members.
 				ctx.errorMessage =
-					( error && error.message ) ||
 					root?.dataset?.i18nNetwork ||
 					'Network error. Please try again.';
 			}

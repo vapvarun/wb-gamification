@@ -217,14 +217,14 @@
 	text-decoration: underline;
 }
 
-/* Accent left-border - used on Quick Links / featured callouts. */
+/* Accent border - used on Quick Links / featured callouts. */
 .wbgam-card--accent {
-	border-inline-start: 4px solid var(--wbgam-primary, var(--wbgam-primary));
+	border-color: var(--wbgam-primary);
 }
 
 /* Success card - used by post-Setup-Wizard banner + other "you're all set" callouts. */
 .wbgam-card--success {
-	border-inline-start: 4px solid var(--wbgam-success, var(--wbgam-success-strong));
+	border-color: var(--wbgam-success, var(--wbgam-success-strong));
 	background: var(--wbgam-success-soft, var(--wbgam-success-bg-soft));
 }
 
@@ -244,28 +244,27 @@
 	gap: 0.875rem;
 	background: var(--wbgam-card-bg);
 	border: 1px solid var(--wb-gam-border, var(--wbgam-border));
-	border-inline-start: 4px solid var(--wbgam-text-secondary);
 	border-radius: var(--wb-gam-radius, 8px);
 	padding: 1rem 1.25rem;
 }
 
 .wbgam-banner--success {
-	border-inline-start-color: var(--wbgam-success-strong);
+	border-color: var(--wbgam-success-strong);
 	background: var(--wbgam-success-bg-soft);
 }
 
 .wbgam-banner--info {
-	border-inline-start-color: var(--wbgam-primary);
+	border-color: var(--wbgam-primary);
 	background: var(--wbgam-primary-light);
 }
 
 .wbgam-banner--warning {
-	border-inline-start-color: var(--wbgam-warning);
+	border-color: var(--wbgam-warning);
 	background: var(--wbgam-warning-bg);
 }
 
 .wbgam-banner--error {
-	border-inline-start-color: var(--wbgam-danger);
+	border-color: var(--wbgam-danger);
 	background: var(--wbgam-danger-bg);
 }
 

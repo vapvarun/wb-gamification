@@ -142,7 +142,6 @@
 	padding-block: 10px;
 	padding-inline: 12px var(--wb-gam-space-md);
 	border: 1px solid var(--wb-gam-color-border);
-	border-inline-start: 3px solid var(--wb-gam-color-accent);
 	border-radius: var(--wb-gam-radius-md);
 	background: var(--wb-gam-color-surface);
 	color: var(--wb-gam-color-text);
@@ -365,7 +364,7 @@
 	padding: 2px 8px;
 	border-radius: 999px;
 	background: var(--wb-gam-color-info-bg, #eff6ff);
-	color: var(--wb-gam-primary, #1d4ed8);
+	color: var(--wb-gam-color-info, #1d4ed8);
 	white-space: nowrap;
 }
 .wb-gam-my-rewards__status--fulfilled { background: var(--wb-gam-color-success-bg); color: var(--wb-gam-color-success-strong); }

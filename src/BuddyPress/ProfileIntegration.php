@@ -13,6 +13,7 @@ namespace WBGam\BuddyPress;
 use WBGam\Engine\PointsEngine;
 use WBGam\Engine\MemberSurface;
 use WBGam\Engine\MemberPrefs;
+use WBGam\Engine\ModuleToggles;
 use WBGam\Engine\Privacy;
 
 defined( 'ABSPATH' ) || exit;
@@ -71,12 +72,15 @@ final class ProfileIntegration {
 			)
 		);
 
-		$subtabs  = array(
+		$subtabs = array(
 			'overview' => __( 'Overview', 'wb-gamification' ),
 			'badges'   => __( 'Badges', 'wb-gamification' ),
 			'points'   => __( 'Points', 'wb-gamification' ),
 			'streak'   => __( 'Streak', 'wb-gamification' ),
 		);
+		if ( ! ModuleToggles::enabled( 'streaks' ) ) {
+			unset( $subtabs['streak'] );
+		}
 		$position = 10;
 		foreach ( $subtabs as $slug => $name ) {
 			bp_core_new_subnav_item(

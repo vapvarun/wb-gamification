@@ -422,6 +422,10 @@ if ( $wb_gam_stocks ) {
 	);
 }
 
+if ( ! ModuleToggles::enabled( 'kudos' ) ) {
+	unset( $wb_gam_cards['kudos'] );
+}
+
 // A suggestion is only useful when the panel it opens is on this page.
 if ( ! empty( $wb_gam_nudge['panel'] ) && ! isset( $wb_gam_cards[ $wb_gam_nudge['panel'] ] ) ) {
 	$wb_gam_nudge = array();
@@ -509,7 +513,7 @@ BlockHooks::before( 'hub', $wb_gam_attrs );
 		<?php foreach ( $wb_gam_currencies as $wb_gam_currency ) : ?>
 			<div class="gam-stat gam-stat--currency" data-point-type="<?php echo esc_attr( $wb_gam_currency['slug'] ); ?>">
 				<span class="gam-stat__icon"><i class="icon-<?php echo esc_attr( $wb_gam_currency['icon'] ); ?>"></i></span>
-				<span class="gam-stat__value"><?php echo esc_html( number_format_i18n( $wb_gam_currency['balance'] ) ); ?></span>
+				<span class="gam-stat__value" data-wb-gam-fresh="<?php echo esc_attr( $wb_gam_currency['slug'] ); ?>"><?php echo esc_html( number_format_i18n( $wb_gam_currency['balance'] ) ); ?></span>
 				<span class="gam-stat__label">
 					<?php echo esc_html( $wb_gam_currency['label'] ); ?>
 				</span>
@@ -555,6 +559,7 @@ BlockHooks::before( 'hub', $wb_gam_attrs );
 			<span class="gam-stat__label"><?php esc_html_e( 'Badges Earned', 'wb-gamification' ); ?></span>
 		</div>
 
+		<?php if ( ModuleToggles::enabled( 'streaks' ) ) : ?>
 		<div class="gam-stat">
 			<span class="gam-stat__icon"><i class="icon-flame"></i></span>
 			<span class="gam-stat__value"><?php echo esc_html( number_format_i18n( $wb_gam_current_streak ) ); ?></span>
@@ -566,6 +571,7 @@ BlockHooks::before( 'hub', $wb_gam_attrs );
 				?>
 			</span>
 		</div>
+		<?php endif; ?>
 	</div>
 
 	<div class="gam-cards">
@@ -586,7 +592,7 @@ BlockHooks::before( 'hub', $wb_gam_attrs );
 						</span>
 					<?php endif; ?>
 				</div>
-				<p class="gam-card__desc"><?php echo esc_html( (string) $wb_gam_card['desc'] ); ?></p>
+				<p class="gam-card__desc" data-wb-gam-fresh="card-<?php echo esc_attr( (string) $wb_gam_key ); ?>"><?php echo esc_html( (string) $wb_gam_card['desc'] ); ?></p>
 				<span class="gam-card__link">
 					<?php
 					echo wp_kses_post(

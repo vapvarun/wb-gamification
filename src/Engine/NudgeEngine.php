@@ -191,6 +191,10 @@ final class NudgeEngine {
 	 * @return array{ message: string, panel: string, icon: string }|null
 	 */
 	private static function check_streak_at_risk( int $user_id ): ?array {
+		if ( ! ModuleToggles::enabled( 'streaks' ) ) {
+			return null;
+		}
+
 		$streak = StreakEngine::get_streak( $user_id );
 
 		if ( (int) $streak['current_streak'] <= 3 ) {
@@ -342,6 +346,15 @@ final class NudgeEngine {
 	 */
 	private static function fallback_nudge( int $user_id ): array {
 		$total = PointsEngine::get_total( $user_id );
+
+		// This rule runs only while a challenge is open (see check_no_challenges()).
+		if ( $total <= 0 ) {
+			return array(
+				'message' => __( 'Try a challenge to earn bonus points', 'wb-gamification' ),
+				'panel'   => 'challenges',
+				'icon'    => 'target',
+			);
+		}
 
 		return array(
 			'message' => sprintf(

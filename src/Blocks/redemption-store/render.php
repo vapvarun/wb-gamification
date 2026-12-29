@@ -213,7 +213,7 @@ BlockHooks::before(
 ?>
 <div <?php echo $wb_gam_wrapper_attrs; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- get_block_wrapper_attributes returns escaped output. ?>>
 	<div class="wb-gam-redemption__header">
-		<h3 class="wb-gam-redemption__title"><?php esc_html_e( 'Redemption Store', 'wb-gamification' ); ?></h3>
+		<h3 class="wb-gam-redemption__title"><?php esc_html_e( 'Redemption store', 'wb-gamification' ); ?></h3>
 		<?php if ( $wb_gam_balance && $wb_gam_user_id ) : ?>
 			<?php foreach ( array_keys( $wb_gam_balances ) as $wb_gam_type ) : ?>
 			<span class="wb-gam-redemption__balance">
