@@ -274,14 +274,14 @@ final class RedemptionStorePage {
 													data-wb-gam-stock-mode>
 												<?php esc_html_e( 'Limited to', 'wb-gamification' ); ?>
 											</label>
-											<input type="number" name="stock" id="wb-gam-reward-stock" class="small-text wbgam-input"
+											<input type="number" name="stock" id="wb-gam-reward-stock" class="small-text wbgam-input" aria-label="<?php esc_attr_e( 'How many are left', 'wb-gamification' ); ?>"
 												value="<?php echo esc_attr( $wb_gam_stock_limited ? (string) $wb_gam_stock_raw : '' ); ?>"
 												min="0" step="1"
 												<?php disabled( ! $wb_gam_stock_limited ); ?>>
 											<span><?php esc_html_e( 'remaining', 'wb-gamification' ); ?></span>
 										</div>
 									</fieldset>
-									<p class="description"><?php esc_html_e( 'Decremented atomically on each redemption. Set the quantity to 0 to mark a reward sold out and stop further redemptions.', 'wb-gamification' ); ?></p>
+									<p class="description"><?php esc_html_e( 'Goes down by one each time a member redeems it. Set 0 for sold out.', 'wb-gamification' ); ?></p>
 								</td>
 							</tr>
 							<tr>
@@ -312,12 +312,12 @@ final class RedemptionStorePage {
 										<?php endif; ?>
 									</select>
 									<p class="description">
-										<?php esc_html_e( 'You hand a custom reward over yourself, then mark it fulfilled under Recent Redemptions; a developer can automate that with the wb_gam_points_redeemed hook. WooCommerce rewards auto-generate a coupon. Wbcom Credits adds to a registered SDK ledger.', 'wb-gamification' ); ?>
+										<?php esc_html_e( 'You hand a custom reward over yourself, then mark it fulfilled under Recent Redemptions. A WooCommerce reward gives the member a coupon code. Wbcom Credits adds credits to the balance of the member.', 'wb-gamification' ); ?>
 										<?php if ( ! $woo_active ) : ?>
 											<br><em><?php esc_html_e( 'WooCommerce is not active - coupon-based rewards are hidden.', 'wb-gamification' ); ?></em>
 										<?php endif; ?>
 										<?php if ( ! $credits_active ) : ?>
-											<br><em><?php esc_html_e( 'Wbcom Credits SDK is not loaded by any active plugin - credit topup is hidden.', 'wb-gamification' ); ?></em>
+											<br><em><?php esc_html_e( 'No active plugin on this site uses Wbcom Credits, so that reward type is hidden.', 'wb-gamification' ); ?></em>
 										<?php endif; ?>
 									</p>
 								</td>
@@ -508,7 +508,7 @@ final class RedemptionStorePage {
 			<div class="wbgam-empty wbgam-stack-block">
 				<div class="wbgam-empty-icon"><span class="icon-shopping-cart wbgam-icon-xl"></span></div>
 				<div class="wbgam-empty-title"><?php esc_html_e( 'No rewards yet', 'wb-gamification' ); ?></div>
-				<p><?php esc_html_e( 'Create your first reward above to open the redemption store for your members.', 'wb-gamification' ); ?></p>
+				<p><?php esc_html_e( 'Create your first reward above. A Redemption store card then appears on your Gamification page, where members spend their points.', 'wb-gamification' ); ?></p>
 			</div>
 			<?php endif; ?>
 

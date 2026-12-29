@@ -36,8 +36,8 @@
 	--wbgam-gap-xs: 8px;
 	--wbgam-font: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
 	--wbgam-text: #1e1e1e;
-	--wbgam-text-secondary: #6b7280;
-	--wbgam-text-muted: #6b7280; /* 4.8:1 on white (AA); #9ca3af was 2.5:1, Basecamp 10555854583. */
+	--wbgam-text-secondary: #4b5563;
+	--wbgam-text-muted: #4b5563; /* 7.5:1 on white and above 4.5:1 on every tinted box; #6b7280 was 4.2:1 there. */
 	--wbgam-primary: #5b4cdb;
 	--wbgam-primary-hover: #4a3cc0;
 	--wbgam-primary-light: #f0eefc;
@@ -98,7 +98,7 @@
 	--wbgam-slate-600: #475569;
 	--wbgam-wp-text: #50575e;
 	--wbgam-wp-text-strong: #1d2327;
-	--wbgam-wp-text-light: #757575;
+	--wbgam-wp-text-light: #4b5563;
 	--wbgam-wp-gray: #646970;
 	--wbgam-text-alt: #555770;
 	--wbgam-navy: #1a1a2e;
@@ -195,7 +195,7 @@
 	--wb-gam-bronze:         #d97706;
 	--wb-gam-radius:         8px;
 	--wb-gam-border:         #e5e7eb;
-	--wb-gam-text-muted:     #6b7280;
+	--wb-gam-text-muted:     #4b5563;
 	--wb-gam-gap:            var(--wbgam-gap-sm);
 	--wb-gam-text:           #1d2939;
 }

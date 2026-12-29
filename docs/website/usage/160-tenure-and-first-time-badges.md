@@ -11,12 +11,14 @@ A fresh install includes these first-time badges. Each one awards when the membe
 | Badge | Awarded for | Action it counts |
 |---|---|---|
 | Welcome Aboard | Joining the community | **Join the site** |
-| First Post | Publishing a first post | **Publish a blog post** |
+| First Blog Post | Publishing a first blog post | **Publish a blog post** |
 | First Comment | Leaving a first comment | **Leave a comment** |
 | First Update | Posting a first activity update | **Post an activity update** (BuddyPress) |
 | First Connection | Making a first friend | **Accept a friendship** (BuddyPress) |
 
-The BuddyPress badges can only be earned while BuddyPress is active, because the action they count comes from BuddyPress.
+On a site that starts with BuddyNext, the last two count the first community post (the badge is called First Post) and the first connection.
+
+On other sites the BuddyPress badges can only be earned while BuddyPress is active, because the action they count comes from BuddyPress.
 
 ### What Makes Them Fire
 

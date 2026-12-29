@@ -46,8 +46,10 @@ use WBGam\Engine\CommunityChallengeEngine;
 use WBGam\Engine\KudosEngine;
 use WBGam\Engine\LeaderboardEngine;
 use WBGam\Engine\LevelEngine;
+use WBGam\Engine\ModuleToggles;
 use WBGam\Engine\NudgeEngine;
 use WBGam\Engine\PointsEngine;
+use WBGam\Engine\RedemptionEngine;
 use WBGam\Engine\Registry;
 use WBGam\Engine\StreakEngine;
 
@@ -227,8 +229,8 @@ $wb_gam_next_lvl   = LevelEngine::get_next_level( $wb_gam_user_id );
 $wb_gam_progress   = (int) LevelEngine::get_progress_percent( $wb_gam_user_id );
 $wb_gam_badges     = BadgeEngine::get_user_badges( $wb_gam_user_id );
 $wb_gam_streak     = StreakEngine::get_streak( $wb_gam_user_id );
-$wb_gam_challenges           = ChallengeEngine::get_active_challenges( $wb_gam_user_id );
-$wb_gam_community_challenges = CommunityChallengeEngine::get_visible();
+$wb_gam_challenges           = ModuleToggles::enabled( 'challenges' ) ? ChallengeEngine::get_active_challenges( $wb_gam_user_id ) : array();
+$wb_gam_community_challenges = ModuleToggles::enabled( 'community_challenges' ) ? CommunityChallengeEngine::get_visible() : array();
 $wb_gam_rank_data  = LeaderboardEngine::get_user_rank( $wb_gam_user_id, 'week' );
 $wb_gam_rank       = $wb_gam_can_earn ? (int) ( $wb_gam_rank_data['rank'] ?? 0 ) : 0;
 $wb_gam_kudos_recv = (int) KudosEngine::get_received_count( $wb_gam_user_id );
@@ -392,6 +394,34 @@ if ( $wb_gam_active_count > 0 ) {
 		array( 'challenges' => $wb_gam_challenges_card ),
 		array_slice( $wb_gam_cards, 1, null, true )
 	);
+}
+
+// The reward store, once the owner has a reward to offer. Its Redeem buttons are Interactivity
+// directives, which do nothing in cloned markup, so this panel is moved into the dialog ('live').
+$wb_gam_rewards = ModuleToggles::enabled( 'redemption' ) ? count( RedemptionEngine::get_items() ) : 0;
+if ( $wb_gam_rewards > 0 ) {
+	$wb_gam_cards['store'] = array(
+		'icon'        => 'shopping-cart',
+		'title'       => __( 'Redemption store', 'wb-gamification' ),
+		'desc'        => sprintf(
+			/* translators: 1: number of rewards, 2: the site's name for points, mid-sentence (e.g. "points", or a name the owner chose) */
+			_n( '%1$d reward to get with your %2$s', '%1$d rewards to get with your %2$s', $wb_gam_rewards, 'wb-gamification' ),
+			$wb_gam_rewards,
+			$wb_gam_pt_service->name_in_sentence( 2 )
+		),
+		'pill'        => null,
+		'block_slug'  => 'redemption-store',
+		'block_attrs' => array(
+			'columns'     => 1,
+			'showBalance' => true,
+		),
+		'live'        => true,
+	);
+}
+
+// A suggestion is only useful when the panel it opens is on this page.
+if ( ! empty( $wb_gam_nudge['panel'] ) && ! isset( $wb_gam_cards[ $wb_gam_nudge['panel'] ] ) ) {
+	$wb_gam_nudge = array();
 }
 
 $wb_gam_context = wp_json_encode( array( 'preOpen' => $wb_gam_pre_open ) );
@@ -592,6 +622,22 @@ BlockHooks::before( 'hub', $wb_gam_attrs );
 				)
 			);
 		}
+		if ( ! empty( $wb_gam_card['live'] ) ) :
+			// What the member already redeemed, so "Your reward is ready" opens on it.
+			$wb_gam_past = RedemptionEngine::get_user_redemptions( $wb_gam_user_id, 1 ) ? \WBGam\Engine\ShortcodeHandler::render_my_rewards() : '';
+			?>
+			<div id="gam-tpl-<?php echo esc_attr( (string) $wb_gam_key ); ?>" hidden>
+				<div>
+					<?php echo $wb_gam_block_markup; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Block output is already escaped by each block's render callback. ?>
+					<?php if ( '' !== $wb_gam_past ) : ?>
+						<h3 class="gam-panel__subtitle"><?php esc_html_e( 'Your rewards', 'wb-gamification' ); ?></h3>
+						<?php echo $wb_gam_past; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped in render_my_rewards(). ?>
+					<?php endif; ?>
+				</div>
+			</div>
+			<?php
+			continue;
+		endif;
 		?>
 		<template id="gam-tpl-<?php echo esc_attr( (string) $wb_gam_key ); ?>">
 			<?php echo $wb_gam_block_markup; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Block output is already escaped by each block's render callback. ?>

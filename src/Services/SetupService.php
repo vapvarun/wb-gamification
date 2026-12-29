@@ -159,6 +159,7 @@ final class SetupService {
 		return array(
 			'jetonomy'     => defined( 'JETONOMY_VERSION' ),
 			'host_privacy' => Privacy::host_decides(),
+			'host_emails'  => \WBGam\Engine\WeeklyEmailEngine::defers_to_host(),
 		);
 	}
 

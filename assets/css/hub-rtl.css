@@ -431,6 +431,12 @@
   font-weight: 600;
 }
 
+.gam-panel__body .gam-panel__subtitle {
+  margin-block: 24px 12px;
+  font-size: 16px;
+  font-weight: 600;
+}
+
 .gam-panel__body {
   flex: 1;
   padding: 20px;

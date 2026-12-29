@@ -804,11 +804,11 @@ final class Installer {
 
 			// ── WordPress ──────────────────────────────────────────────────────
 			array( 'welcome', __( 'Welcome Aboard', 'wb-gamification' ), __( 'Joined the community.', 'wb-gamification' ), 'wordpress', 0 ),
-			array( 'first_post', __( 'First Post', 'wb-gamification' ), __( 'Published your very first post.', 'wb-gamification' ), 'wordpress', 0 ),
-			array( 'prolific_writer', __( 'Prolific Writer', 'wb-gamification' ), __( 'Published 10 posts.', 'wb-gamification' ), 'wordpress', 0 ),
-			array( 'content_creator', __( 'Content Creator', 'wb-gamification' ), __( 'Published 25 posts - a committed contributor.', 'wb-gamification' ), 'wordpress', 0 ),
-			array( 'first_comment', __( 'First Comment', 'wb-gamification' ), __( 'Left your first comment.', 'wb-gamification' ), 'wordpress', 0 ),
-			array( 'engaged_reader', __( 'Engaged Reader', 'wb-gamification' ), __( 'Left 10 comments - always adding to the conversation.', 'wb-gamification' ), 'wordpress', 0 ),
+			array( 'first_post', __( 'First Blog Post', 'wb-gamification' ), __( 'Published your first blog post.', 'wb-gamification' ), 'wordpress', 0 ),
+			array( 'prolific_writer', __( 'Prolific Writer', 'wb-gamification' ), __( 'Published 10 blog posts.', 'wb-gamification' ), 'wordpress', 0 ),
+			array( 'content_creator', __( 'Content Creator', 'wb-gamification' ), __( 'Published 25 blog posts - a committed contributor.', 'wb-gamification' ), 'wordpress', 0 ),
+			array( 'first_comment', __( 'First Comment', 'wb-gamification' ), __( 'Left your first comment on a blog post.', 'wb-gamification' ), 'wordpress', 0 ),
+			array( 'engaged_reader', __( 'Engaged Reader', 'wb-gamification' ), __( 'Left 10 comments on blog posts - always adding to the conversation.', 'wb-gamification' ), 'wordpress', 0 ),
 
 			// ── BuddyPress ────────────────────────────────────────────────────
 			array( 'first_update', __( 'First Update', 'wb-gamification' ), __( 'Posted your first activity update.', 'wb-gamification' ), 'buddypress', 0 ),
@@ -822,7 +822,7 @@ final class Installer {
 			array( 'reaction_magnet', __( 'Reaction Magnet', 'wb-gamification' ), __( 'Received 10 reactions on your activity.', 'wb-gamification' ), 'buddypress', 0 ),
 			array( 'comment_champion', __( 'Comment Champion', 'wb-gamification' ), __( 'Commented on 20 activity updates.', 'wb-gamification' ), 'buddypress', 0 ),
 			array( 'poll_pioneer', __( 'Poll Pioneer', 'wb-gamification' ), __( 'Created your first poll.', 'wb-gamification' ), 'buddypress', 0 ),
-			array( 'blog_publisher', __( 'Blog Publisher', 'wb-gamification' ), __( 'Published your first member blog post.', 'wb-gamification' ), 'buddypress', 0 ),
+			array( 'blog_publisher', __( 'Blog Publisher', 'wb-gamification' ), __( 'Published 5 blog posts.', 'wb-gamification' ), 'buddypress', 0 ),
 
 			// ── Special / admin-awarded ────────────────────────────────────────
 			array( 'early_adopter', __( 'Early Adopter', 'wb-gamification' ), __( 'One of the first members of this community.', 'wb-gamification' ), 'special', 0 ),
@@ -978,11 +978,11 @@ final class Installer {
 			// integrations/wordpress.php supersedes + ManifestLoader::flush_buffer),
 			// so a BP member-blog post is logged as wp_publish_post. Pointing the
 			// condition at bp_publish_post would leave this badge un-earnable on
-			// BuddyPress sites after that supersession.
+			// BuddyPress sites after that supersession. Five, not one: one post already earns first_post.
 			'blog_publisher'       => array(
 				'condition_type' => 'action_count',
 				'action_id'      => 'wp_publish_post',
-				'count'          => 1,
+				'count'          => 5,
 			),
 
 			// Special / admin-awarded - no auto condition.
@@ -1027,7 +1027,14 @@ final class Installer {
 			),
 		);
 
+		// On a BuddyNext site the same badges count the BuddyNext action, in BuddyNext's words.
+		$buddynext = self::has_buddynext() ? self::buddynext_badges() : array();
+
 		foreach ( $badges as [ $id, $name, $description, $category, $is_credential ] ) {
+			if ( isset( $buddynext[ $id ] ) ) {
+				[ $conditions[ $id ]['action_id'], $name, $description ] = $buddynext[ $id ];
+				$category = 'special';
+			}
 			$wpdb->insert(
 				$defs_table,
 				array(
@@ -1068,6 +1075,36 @@ final class Installer {
 				array( '%s', '%s', '%s', '%d', '%s' )
 			);
 		}
+	}
+
+	/**
+	 * Is this a BuddyNext community?
+	 *
+	 * @return bool
+	 */
+	private static function has_buddynext(): bool {
+		return defined( 'BUDDYNEXT_VERSION' ) || class_exists( '\\BuddyNext\\Plugin' );
+	}
+
+	/**
+	 * The BuddyPress starter badges as a BuddyNext site counts and words them.
+	 *
+	 * @return array<string, array{string, string, string}> Badge id => action id, name, description.
+	 */
+	private static function buddynext_badges(): array {
+		return array(
+			'first_update'     => array( 'bn_post_created', __( 'First Post', 'wb-gamification' ), __( 'Shared your first post with the community.', 'wb-gamification' ) ),
+			'active_member'    => array( 'bn_post_created', __( 'Active Member', 'wb-gamification' ), __( 'Shared 10 posts with the community.', 'wb-gamification' ) ),
+			'community_voice'  => array( 'bn_post_created', __( 'Community Voice', 'wb-gamification' ), __( 'Shared 50 posts - your voice shapes this community.', 'wb-gamification' ) ),
+			'first_friend'     => array( 'bn_connected', __( 'First Connection', 'wb-gamification' ), __( 'Made your first connection.', 'wb-gamification' ) ),
+			'social_connector' => array( 'bn_connected', __( 'Social Connector', 'wb-gamification' ), __( 'Made 10 connections - growing the community network.', 'wb-gamification' ) ),
+			'group_creator'    => array( 'bn_space_created', __( 'Space Creator', 'wb-gamification' ), __( 'Created your first space.', 'wb-gamification' ) ),
+			'team_player'      => array( 'bn_space_joined', __( 'Team Player', 'wb-gamification' ), __( 'Joined 3 or more spaces.', 'wb-gamification' ) ),
+			'profile_pro'      => array( 'bn_profile_completed', __( 'Profile Pro', 'wb-gamification' ), __( 'Completed your profile.', 'wb-gamification' ) ),
+			'reaction_magnet'  => array( 'bn_reaction_received', __( 'Reaction Magnet', 'wb-gamification' ), __( 'Received 10 reactions on your posts.', 'wb-gamification' ) ),
+			'comment_champion' => array( 'bn_comment_created', __( 'Comment Champion', 'wb-gamification' ), __( 'Commented 20 times in the community.', 'wb-gamification' ) ),
+			'poll_pioneer'     => array( 'bn_poll_voted', __( 'Poll Pioneer', 'wb-gamification' ), __( 'Voted in your first poll.', 'wb-gamification' ) ),
+		);
 	}
 
 	/**

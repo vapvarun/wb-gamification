@@ -149,8 +149,17 @@ Since 1.6.4 a badge is private until the member shares it, so links published be
 
 = 1.7.4 - December 2026 =
 
+* New      - The Gamification page shows a Redemption store card as soon as one reward is active, with the member's balance and past rewards. "Your reward is ready" opens it.
+* Improve  - New BuddyNext sites: the ready-made badges count BuddyNext posts, connections, spaces, reactions and comments; 11 of them could not be earned.
+* Improve  - New sites: badges for blog posts say "blog post", and Blog Publisher is earned with 5 blog posts.
+* Improve  - Notifications, points, rewards and point type screens use plain words in place of technical terms.
+* Improve  - Setup shows an arrow on each plugin that opens, and leaves out the weekly recap where BuddyNext sends its own.
+* Improve  - Grey text and status labels are darker, and every field has a name for screen readers.
 * Improve  - A visitor who opens a link to the leaderboard sees the top ten members; the page showed three.
 * Improve  - The level message names the new level: "You reached a new level: Member".
+* Fix      - The suggestion "Try a challenge" appears only when a challenge is running; otherwise it leads to the ways to earn.
+* Fix      - "No kudos given yet" disappears once a member has sent kudos.
+* Fix      - The documentation names the right shortcodes for the store and the community challenges.
 * Fix      - Points history says what happened when points are taken back, such as "Registration cancelled" or "Bookmark removed", in place of "(content removed)" where no content was removed.
 * Fix      - The rank arrows BuddyNext and apps show on the weekly and monthly leaderboard stay until the end of the day; they disappeared within five minutes.
 * Fix      - The suggestion on the member page follows the member's language at once; it could stay in another language for five minutes.

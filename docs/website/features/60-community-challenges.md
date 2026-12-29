@@ -22,7 +22,7 @@ The `CommunityChallengeEngine` hooks into the event bus. Each time the chosen ac
 
 ## What Members See
 
-Members see the challenge title, description, current global progress, target, and time remaining. You can display this with the `[wb_gam_community_challenge]` shortcode or the **Challenges** Gutenberg block.
+Members see the challenge title, description, current global progress, target, and time remaining. You can display this with the `[wb_gam_community_challenges]` shortcode or the **Challenges** Gutenberg block.
 
 ## On Completion
 

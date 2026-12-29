@@ -184,6 +184,8 @@
 				.then( function ( result ) {
 					if ( result && result.ok ) {
 						status.textContent = i18n.success || '';
+						// "No kudos given yet" stopped being true.
+						form.closest( '.wb-gam-kudos-feed' )?.querySelector( '.wb-gam-kudos-feed__empty' )?.remove();
 						// That was the last kudos allowed today: keep the confirmation, drop the
 						// fields, so the next thing the member sees is not a refusal.
 						if ( result.data && false === result.data.can_send ) {

@@ -180,7 +180,7 @@ final class CommunityNotifications {
 	 * @param int $user_id       Member the reward belongs to.
 	 */
 	public static function on_redemption_fulfilled( int $redemption_id, int $user_id ): void {
-		$hub_url = MemberUrl::hub_url();
+		$hub_url = MemberUrl::hub_url( 'store' );
 		self::notify(
 			$user_id,
 			'reward_fulfilled',

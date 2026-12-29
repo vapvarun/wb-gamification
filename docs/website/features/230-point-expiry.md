@@ -12,7 +12,7 @@ Point expiry ships disabled. With it off, balances never decay and the daily job
 |---|---|---|
 | Enable point expiry | `wb_gam_points_decay_enabled` | `0` (off) |
 | Inactive for (days) | `wb_gam_points_decay_days` | `90` |
-| Decay amount (percent) | `wb_gam_points_decay_percent` | `100` |
+| Points to take away (percent) | `wb_gam_points_decay_percent` | `100` |
 
 ## How the Daily Decay Works
 

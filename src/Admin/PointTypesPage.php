@@ -103,7 +103,7 @@ final class PointTypesPage {
 			<header class="wbgam-page-header">
 				<div class="wbgam-page-header__main">
 					<h1 class="wbgam-page-header__title"><?php esc_html_e( 'Point types', 'wb-gamification' ); ?></h1>
-					<p class="wbgam-page-header__desc"><?php esc_html_e( 'Define the point currencies your site supports - e.g. Points for general activity, XP for learning, Coins for the redemption store. Each currency has its own ledger; balances stay isolated. The default currency is used when an action does not specify a type.', 'wb-gamification' ); ?></p>
+					<p class="wbgam-page-header__desc"><?php esc_html_e( 'Define the point currencies your site supports - e.g. Points for general activity, XP for learning, Coins for the redemption store. Each one is counted separately for every member. The default one is used for every action you have not given another.', 'wb-gamification' ); ?></p>
 				</div>
 			</header>
 
@@ -240,7 +240,7 @@ final class PointTypesPage {
 								<th><label for="wb-gam-pt-slug"><?php esc_html_e( 'Slug', 'wb-gamification' ); ?> <span class="required">*</span></label></th>
 								<td>
 									<input type="text" id="wb-gam-pt-slug" name="slug" class="wbgam-input regular-text" required pattern="[a-z0-9_-]+" maxlength="60" placeholder="xp">
-									<p class="description"><?php esc_html_e( 'Lowercase letters, numbers, dashes, underscores. Immutable after creation. Used as the API identifier.', 'wb-gamification' ); ?></p>
+									<p class="description"><?php esc_html_e( 'A short name for the system: small letters, numbers, dashes and underscores. You cannot change it later.', 'wb-gamification' ); ?></p>
 								</td>
 							</tr>
 							<tr>

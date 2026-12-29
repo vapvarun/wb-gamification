@@ -64,6 +64,8 @@ class NudgeEngineTest extends TestCase {
 		Functions\stubTranslationFunctions();
 		Functions\when( 'determine_locale' )->justReturn( 'de_DE' );
 		Functions\when( 'number_format_i18n' )->returnArg();
+		Functions\when( 'wp_parse_args' )->alias( static fn( $args, $defaults ) => array_merge( $defaults, (array) $args ) );
+		Functions\when( 'get_option' )->alias( static fn( $name, $fallback = false ) => $fallback );
 		Functions\when( 'current_time' )->alias( static fn( $f ) => gmdate( 'mysql' === $f ? 'Y-m-d H:i:s' : $f ) );
 		Functions\when( 'wp_timezone' )->justReturn( new \DateTimeZone( 'UTC' ) );
 	}
@@ -294,11 +296,19 @@ class NudgeEngineTest extends TestCase {
 			->once()
 			->andReturn( array() );
 
+		$community = Mockery::mock( 'alias:' . \WBGam\Engine\CommunityChallengeEngine::class );
+		$community->shouldReceive( 'get_visible' )->andReturn( array(), array( array( 'id' => 3 ) ) );
+		Mockery::mock( 'overload:' . \WBGam\Services\PointTypeService::class )
+			->shouldReceive( 'name_in_sentence' )->andReturn( 'coins' );
+
 		$nudge = NudgeEngine::get_nudge( 1 );
 
-		$this->assertSame( 'challenges', $nudge['panel'] );
-		$this->assertSame( 'target', $nudge['icon'] );
-		$this->assertStringContainsString( 'Try a challenge', $nudge['message'] );
+		// No challenge of any kind: the Challenges card is not on the page, so never suggest it.
+		$this->assertSame( 'earning', $nudge['panel'] );
+		$this->assertStringContainsString( 'coins', $nudge['message'] );
+
+		$check = new \ReflectionMethod( NudgeEngine::class, 'check_no_challenges' );
+		$this->assertSame( 'challenges', $check->invoke( null, array() )['panel'], 'A community challenge is running.' );
 	}
 
 	// ── Helpers ──────────────────────────────────────────────────────────────

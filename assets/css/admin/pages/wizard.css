@@ -156,12 +156,14 @@
 .wbgam-setup__group > summary {
 	display: flex;
 	flex-wrap: wrap;
-	align-items: baseline;
+	align-items: center;
 	gap: 4px 12px;
 	min-height: 44px;
 	padding: 10px var(--wbgam-gap);
 	cursor: pointer;
 }
+.wbgam-setup__group > summary::-webkit-details-marker { display: none; }
+.wbgam-setup__group[open] > summary .wbgam-accordion__chevron { transform: rotate(90deg); }
 .wbgam-setup__actions { width: 100%; border-collapse: collapse; font-size: var(--wbgam-fs-sm); }
 .wbgam-setup__actions th,
 .wbgam-setup__actions td {

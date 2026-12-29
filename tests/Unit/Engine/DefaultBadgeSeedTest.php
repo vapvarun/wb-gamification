@@ -78,6 +78,34 @@ class DefaultBadgeSeedTest extends TestCase {
 		$this->assertSame( array_keys( $this->db->defs ), array_keys( $this->db->rules ) );
 	}
 
+	#[\PHPUnit\Framework\Attributes\RunInSeparateProcess]
+	#[\PHPUnit\Framework\Attributes\PreserveGlobalState( false )]
+	public function test_no_two_badges_share_one_rule(): void {
+		$this->assertSame( array( 1, 5 ), array( $this->db->rules['first_post']['count'], $this->db->rules['blog_publisher']['count'] ) );
+		$this->assertSame( 'bp_activity_update', $this->db->rules['first_update']['action_id'], 'Without BuddyNext the BuddyPress action counts.' );
+	}
+
+	#[\PHPUnit\Framework\Attributes\RunInSeparateProcess]
+	#[\PHPUnit\Framework\Attributes\PreserveGlobalState( false )]
+	public function test_a_buddynext_site_gets_badges_its_members_can_earn(): void {
+		define( 'BUDDYNEXT_VERSION', '1.3.5' );
+		$this->db->defs = $this->db->rules = array();
+		( new \ReflectionMethod( Installer::class, 'seed_default_badges' ) )->invoke( null );
+
+		$this->assertCount( 37, $this->db->defs );
+		$this->assertSame( array( 'type' => 'action_count', 'action_id' => 'bn_post_created', 'count' => 1 ), $this->db->rules['first_update'] );
+		$this->assertSame( 'T:First Post', $this->db->defs['first_update']['name'] );
+
+		$known = file_get_contents( dirname( __DIR__, 3 ) . '/integrations/buddynext.php' );
+		foreach ( $this->db->rules as $id => $rule ) {
+			$action = $rule['action_id'] ?? '';
+			$this->assertStringStartsNotWith( 'bp_', $action, $id );
+			if ( str_starts_with( $action, 'bn_' ) ) {
+				$this->assertStringContainsString( "'" . $action . "'", $known, $id );
+			}
+		}
+	}
+
 	public function test_tenure_badges_have_their_day_counts_and_no_earner_limit(): void {
 		foreach ( array( 'tenure_1yr' => 365, 'tenure_2yr' => 730, 'tenure_5yr' => 1825, 'tenure_10yr' => 3650 ) as $id => $days ) {
 			$this->assertSame( array( 'type' => 'tenure_days', 'days' => $days ), $this->db->rules[ $id ] );
