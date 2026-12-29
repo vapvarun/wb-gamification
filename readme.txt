@@ -157,6 +157,7 @@ Since 1.6.4 a badge is private until the member shares it, so links published be
 * Improve  - Grey text and status labels are darker, and every field has a name for screen readers.
 * Improve  - A visitor who opens a link to the leaderboard sees the top ten members; the page showed three.
 * Improve  - The level message names the new level: "You reached a new level: Member".
+* Improve  - German, Spanish, French, Italian and Brazilian Portuguese: texts that showed in English, such as the names of earning actions and the reward messages, are translated.
 * Fix      - The suggestion "Try a challenge" appears only when a challenge is running; otherwise it leads to the ways to earn.
 * Fix      - The reward store shows the right stock and the new reward straight after redeeming, and sold-out rewards are not counted as rewards to get.
 * Fix      - "No kudos given yet" disappears once a member has sent kudos.
@@ -166,7 +167,6 @@ Since 1.6.4 a badge is private until the member shares it, so links published be
 * Fix      - The suggestion on the member page follows the member's language at once; it could stay in another language for five minutes.
 * Fix      - German: the link on the member page's cards reads "Ansehen", and badges are called "Abzeichen" everywhere.
 * Fix      - A new week or month starts without rank arrows, so nobody is compared with the week or month before.
-* Fix      - German, Spanish, French, Italian and Brazilian Portuguese are complete again, including the names of earning actions and the reward messages.
 * Fix      - The names of the actions offered to AI assistants, and the note on credits bought with points, can be translated.
 * Security - The license library no longer stores the license holder's name and email, and removes them where an older version stored them.
 

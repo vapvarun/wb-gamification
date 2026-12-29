@@ -68,7 +68,10 @@ function dialogFor( el ) {
  */
 async function refreshAfterRedeem( ctx ) {
 	try {
-		const response = await window.fetch( window.location.href, { cache: 'no-store' } );
+		const response = await window.fetch( window.location.href, {
+			cache: 'no-store',
+			signal: AbortSignal.timeout?.( 15000 ),
+		} );
 		if ( ! response.ok ) {
 			return;
 		}
