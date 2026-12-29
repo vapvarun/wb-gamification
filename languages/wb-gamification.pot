@@ -9,7 +9,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-29T01:33:29+00:00\n"
+"POT-Creation-Date: 2026-12-29T01:47:38+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: wb-gamification\n"
@@ -1250,7 +1250,7 @@ msgstr ""
 #: src/Admin/RedemptionStorePage.php:115
 #: src/Admin/RedemptionStorePage.php:116
 #: src/Admin/RedemptionStorePage.php:193
-#: src/Blocks/hub/render.php:405
+#: src/Blocks/hub/render.php:408
 #: src/Engine/ModuleToggles.php:101
 msgid "Redemption store"
 msgstr ""
@@ -1434,7 +1434,7 @@ msgid "%d total members"
 msgstr ""
 
 #: src/Admin/AnalyticsDashboard.php:236
-#: src/Blocks/hub/render.php:552
+#: src/Blocks/hub/render.php:555
 msgid "Badges Earned"
 msgstr ""
 
@@ -1902,7 +1902,7 @@ msgstr ""
 #: src/Admin/ApiKeysPage.php:177
 #: src/Admin/SettingsPage.php:1458
 #: src/Admin/WebhooksAdminPage.php:189
-#: src/Blocks/redemption-store/render.php:404
+#: src/Blocks/redemption-store/render.php:405
 #: src/Engine/NotificationBridge.php:1459
 #: assets/js/toast-core.js:604
 msgid "Dismiss"
@@ -2531,8 +2531,8 @@ msgstr ""
 #: src/Admin/RedemptionStorePage.php:393
 #: src/Admin/SettingsPage.php:75
 #: src/Admin/StreaksPage.php:116
-#: src/Blocks/hub/render.php:722
-#: src/Blocks/redemption-store/render.php:379
+#: src/Blocks/hub/render.php:728
+#: src/Blocks/redemption-store/render.php:380
 msgid "Cancel"
 msgstr ""
 
@@ -3777,7 +3777,7 @@ msgstr ""
 
 #. translators: 1: source amount, 2: source label, 3: destination amount, 4: destination label.
 #: src/Admin/PointTypeConversionsPage.php:179
-#: src/Blocks/hub/render.php:704
+#: src/Blocks/hub/render.php:710
 #, php-format
 msgid "%1$d %2$s = %3$d %4$s"
 msgstr ""
@@ -4241,7 +4241,7 @@ msgid "How many credits to deposit into the ledger when this reward is redeemed.
 msgstr ""
 
 #: src/Admin/RedemptionStorePage.php:382
-msgid "Inactive rewards are hidden from the store but preserved in the database."
+msgid "Members do not see inactive rewards. You can switch them on again."
 msgstr ""
 
 #: src/Admin/RedemptionStorePage.php:389
@@ -4389,8 +4389,8 @@ msgstr ""
 
 #: src/Admin/SettingsPage.php:76
 #: src/Admin/StreaksPage.php:122
-#: src/Blocks/hub/render.php:675
-#: src/Blocks/redemption-store/render.php:358
+#: src/Blocks/hub/render.php:681
+#: src/Blocks/redemption-store/render.php:359
 msgid "Close"
 msgstr ""
 
@@ -8091,8 +8091,12 @@ msgid_plural "%d active challenges"
 msgstr[0] ""
 msgstr[1] ""
 
+#: src/Blocks/hub/render.php:409
+msgid "All rewards are sold out right now"
+msgstr ""
+
 #. translators: 1: number of rewards, 2: the site's name for points, mid-sentence (e.g. "points", or a name the owner chose)
-#: src/Blocks/hub/render.php:408
+#: src/Blocks/hub/render.php:411
 #, php-format
 msgid "%1$d reward to get with your %2$s"
 msgid_plural "%1$d rewards to get with your %2$s"
@@ -8100,47 +8104,47 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %s: the site's name for points, starting the sentence (e.g. "Points", or a name the owner chose)
-#: src/Blocks/hub/render.php:468
+#: src/Blocks/hub/render.php:471
 #, php-format
 msgid "%s are not being recorded for your account. Contact the site team if you think this is a mistake."
 msgstr ""
 
-#: src/Blocks/hub/render.php:492
+#: src/Blocks/hub/render.php:495
 msgid "Suggested for you"
 msgstr ""
 
-#: src/Blocks/hub/render.php:499
+#: src/Blocks/hub/render.php:502
 msgid "Let's go"
 msgstr ""
 
 #. translators: %s: currency label being converted.
-#: src/Blocks/hub/render.php:523
+#: src/Blocks/hub/render.php:526
 #, php-format
 msgid "Convert %s"
 msgstr ""
 
-#: src/Blocks/hub/render.php:526
-#: src/Blocks/hub/render.php:723
+#: src/Blocks/hub/render.php:529
+#: src/Blocks/hub/render.php:729
 msgid "Convert"
 msgstr ""
 
-#: src/Blocks/hub/render.php:535
+#: src/Blocks/hub/render.php:538
 #: src/Blocks/level-progress/render.php:176
 msgid "Current Level"
 msgstr ""
 
 #. translators: %s: next level name
-#: src/Blocks/hub/render.php:543
+#: src/Blocks/hub/render.php:546
 #, php-format
 msgid "Next: %s"
 msgstr ""
 
-#: src/Blocks/hub/render.php:558
+#: src/Blocks/hub/render.php:561
 msgid "Day Streak"
 msgstr ""
 
 #. translators: %s: longest streak number
-#: src/Blocks/hub/render.php:562
+#: src/Blocks/hub/render.php:565
 #, php-format
 msgid "Best: %s day"
 msgid_plural "Best: %s days"
@@ -8148,34 +8152,34 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %s: HTML right-arrow entity displayed inline as the "view" affordance
-#: src/Blocks/hub/render.php:592
+#: src/Blocks/hub/render.php:595
 #, php-format
 msgid "View %s"
 msgstr ""
 
-#: src/Blocks/hub/render.php:633
+#: src/Blocks/hub/render.php:638
 msgid "Your rewards"
 msgstr ""
 
-#: src/Blocks/hub/render.php:655
+#: src/Blocks/hub/render.php:661
 msgid "Close panel"
 msgstr ""
 
-#: src/Blocks/hub/render.php:674
+#: src/Blocks/hub/render.php:680
 msgid "Convert balance"
 msgstr ""
 
 #. translators: 1: balance amount, 2: currency label
-#: src/Blocks/hub/render.php:682
+#: src/Blocks/hub/render.php:688
 #, php-format
 msgid "You have %1$s %2$s available."
 msgstr ""
 
-#: src/Blocks/hub/render.php:689
+#: src/Blocks/hub/render.php:695
 msgid "Convert to"
 msgstr ""
 
-#: src/Blocks/hub/render.php:716
+#: src/Blocks/hub/render.php:722
 msgid "Amount to spend"
 msgstr ""
 
@@ -8314,7 +8318,7 @@ msgid "No %1$s activity yet - earn your first %2$s by participating in the commu
 msgstr ""
 
 #: src/Blocks/redemption-store/render.php:60
-#: src/Blocks/redemption-store/render.php:386
+#: src/Blocks/redemption-store/render.php:387
 msgid "Redeem"
 msgstr ""
 
@@ -8356,50 +8360,50 @@ msgstr ""
 msgid "Balance: %s"
 msgstr ""
 
-#: src/Blocks/redemption-store/render.php:284
-#: src/Blocks/redemption-store/render.php:301
+#: src/Blocks/redemption-store/render.php:285
+#: src/Blocks/redemption-store/render.php:302
 msgid "Out of stock"
 msgstr ""
 
 #. translators: %d: remaining stock
-#: src/Blocks/redemption-store/render.php:287
+#: src/Blocks/redemption-store/render.php:288
 #, php-format
 msgid "%d left"
 msgstr ""
 
-#: src/Blocks/redemption-store/render.php:297
+#: src/Blocks/redemption-store/render.php:298
 msgid "Log in to redeem"
 msgstr ""
 
 #. translators: %s: the amount still needed, e.g. "5 Points".
-#: src/Blocks/redemption-store/render.php:308
+#: src/Blocks/redemption-store/render.php:309
 #, php-format
 msgid "Need %s more"
 msgstr ""
 
 #. translators: 1: reward name, 2: its cost, e.g. "50 Points".
-#: src/Blocks/redemption-store/render.php:322
+#: src/Blocks/redemption-store/render.php:323
 #, php-format
 msgid "Redeem %1$s for %2$s"
 msgstr ""
 
-#: src/Blocks/redemption-store/render.php:325
+#: src/Blocks/redemption-store/render.php:326
 msgid "Redeemed"
 msgstr ""
 
 #. translators: %s: the reward name.
-#: src/Blocks/redemption-store/render.php:353
+#: src/Blocks/redemption-store/render.php:354
 #, php-format
 msgid "Redeem %s?"
 msgstr ""
 
 #. translators: 1: the cost, e.g. "50 Points". 2: the member's balance, e.g. "297 Points".
-#: src/Blocks/redemption-store/render.php:367
+#: src/Blocks/redemption-store/render.php:368
 #, php-format
 msgid "%1$s will be deducted. You have %2$s."
 msgstr ""
 
-#: src/Blocks/redemption-store/render.php:416
+#: src/Blocks/redemption-store/render.php:417
 msgid "Redeemed! Your code:"
 msgstr ""
 

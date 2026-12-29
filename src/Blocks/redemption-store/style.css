@@ -154,7 +154,7 @@
 }
 
 .wb-gam-redemption__stock.is-out {
-	color: var( --wb-gam-color-danger );
+	color: var( --wb-gam-color-danger-strong );
 	font-weight: var( --wb-gam-weight-semibold, 600 );
 }
 

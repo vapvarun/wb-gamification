@@ -398,12 +398,15 @@ if ( $wb_gam_active_count > 0 ) {
 
 // The reward store, once the owner has a reward to offer. Its Redeem buttons are Interactivity
 // directives, which do nothing in cloned markup, so this panel is moved into the dialog ('live').
-$wb_gam_rewards = ModuleToggles::enabled( 'redemption' ) ? count( RedemptionEngine::get_items() ) : 0;
-if ( $wb_gam_rewards > 0 ) {
+$wb_gam_stocks = ModuleToggles::enabled( 'redemption' ) ? array_column( RedemptionEngine::get_items(), 'stock' ) : array();
+if ( $wb_gam_stocks ) {
+	// No stock number means unlimited, 0 means sold out.
+	$wb_gam_rewards = count( array_filter( $wb_gam_stocks, static fn ( $stock ) => null === $stock || (int) $stock > 0 ) );
+
 	$wb_gam_cards['store'] = array(
 		'icon'        => 'shopping-cart',
 		'title'       => __( 'Redemption store', 'wb-gamification' ),
-		'desc'        => sprintf(
+		'desc'        => 0 === $wb_gam_rewards ? __( 'All rewards are sold out right now', 'wb-gamification' ) : sprintf(
 			/* translators: 1: number of rewards, 2: the site's name for points, mid-sentence (e.g. "points", or a name the owner chose) */
 			_n( '%1$d reward to get with your %2$s', '%1$d rewards to get with your %2$s', $wb_gam_rewards, 'wb-gamification' ),
 			$wb_gam_rewards,
@@ -629,10 +632,13 @@ BlockHooks::before( 'hub', $wb_gam_attrs );
 			<div id="gam-tpl-<?php echo esc_attr( (string) $wb_gam_key ); ?>" hidden>
 				<div>
 					<?php echo $wb_gam_block_markup; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Block output is already escaped by each block's render callback. ?>
+					<?php // Always there: the store's view.js fills it after the member's first redeem. ?>
+					<div data-wb-gam-past-rewards>
 					<?php if ( '' !== $wb_gam_past ) : ?>
 						<h3 class="gam-panel__subtitle"><?php esc_html_e( 'Your rewards', 'wb-gamification' ); ?></h3>
 						<?php echo $wb_gam_past; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped in render_my_rewards(). ?>
 					<?php endif; ?>
+					</div>
 				</div>
 			</div>
 			<?php

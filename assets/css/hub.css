@@ -430,6 +430,11 @@
   font-weight: 600;
 }
 
+/* The panel's own title already names the store. */
+.gam-panel__body .wb-gam-redemption__title {
+	display: none;
+}
+
 .gam-panel__body .gam-panel__subtitle {
   margin-block: 24px 12px;
   font-size: 16px;

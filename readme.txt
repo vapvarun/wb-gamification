@@ -158,6 +158,7 @@ Since 1.6.4 a badge is private until the member shares it, so links published be
 * Improve  - A visitor who opens a link to the leaderboard sees the top ten members; the page showed three.
 * Improve  - The level message names the new level: "You reached a new level: Member".
 * Fix      - The suggestion "Try a challenge" appears only when a challenge is running; otherwise it leads to the ways to earn.
+* Fix      - The reward store shows the right stock and the new reward straight after redeeming, and sold-out rewards are not counted as rewards to get.
 * Fix      - "No kudos given yet" disappears once a member has sent kudos.
 * Fix      - The documentation names the right shortcodes for the store and the community challenges.
 * Fix      - Points history says what happened when points are taken back, such as "Registration cancelled" or "Bookmark removed", in place of "(content removed)" where no content was removed.

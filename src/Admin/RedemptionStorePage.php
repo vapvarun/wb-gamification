@@ -379,7 +379,7 @@ final class RedemptionStorePage {
 											<?php esc_html_e( 'Inactive', 'wb-gamification' ); ?>
 										</option>
 									</select>
-									<p class="description"><?php esc_html_e( 'Inactive rewards are hidden from the store but preserved in the database.', 'wb-gamification' ); ?></p>
+									<p class="description"><?php esc_html_e( 'Members do not see inactive rewards. You can switch them on again.', 'wb-gamification' ); ?></p>
 								</td>
 							</tr>
 						</table>

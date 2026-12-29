@@ -256,6 +256,7 @@ BlockHooks::before(
 						'confirming'     => false,
 						'loading'        => false,
 						'redeemed'       => false,
+						'soldOut'        => false,
 						'errorMessage'   => '',
 						'successMessage' => '',
 						'couponCode'     => '',
@@ -315,7 +316,7 @@ BlockHooks::before(
 								class="wb-gam-btn wb-gam-btn--primary wb-gam-redemption__btn"
 								data-wp-on--click="actions.requestRedeem"
 								data-wp-bind--hidden="context.confirming"
-								data-wp-bind--disabled="context.loading"
+								data-wp-bind--disabled="state.isBlocked"
 								data-wp-class--is-loading="context.loading"
 								aria-label="<?php
 									/* translators: 1: reward name, 2: its cost, e.g. "50 Points". */
