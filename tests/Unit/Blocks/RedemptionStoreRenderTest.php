@@ -162,6 +162,9 @@ class RedemptionStoreRenderTest extends TestCase {
 		$this->assertStringContainsString( 'data-wp-interactive="wb-gamification/redemption"', $output );
 		$this->assertStringNotContainsString( '<script', $output );
 		$this->assertStringNotContainsString( '<style', $output );
+		// The last piece redeemed: view.js sets soldOut, and the button has to follow it.
+		$this->assertStringContainsString( '"soldOut":false', $output );
+		$this->assertStringContainsString( 'data-wp-bind--disabled="state.isBlocked"', $output );
 	}
 
 	public function test_render_exposes_endpoint_nonce_and_i18n_via_data_attributes(): void {

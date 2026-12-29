@@ -110,8 +110,7 @@
 /* Headline */
 .wb-gam-recap__headline {
 	background: color-mix(in srgb, var(--wb-gam-recap-veil) 8%, transparent);
-	border-left: 4px solid var(--wb-gam-recap-accent, #6f42c1);
-	border-radius: 0 0.5rem 0.5rem 0;
+	border-radius: 0.5rem;
 	padding: 0.875rem 1.25rem;
 	margin-bottom: 1.75rem;
 	position: relative;

@@ -321,13 +321,13 @@ final class SettingsService {
 			),
 			SSEController::TRANSPORT_OPTION           => array(
 				'section' => 'realtime',
-				'label'   => __( 'How live updates reach members', 'wb-gamification' ),
+				'label'   => __( 'How fast rewards appear', 'wb-gamification' ),
 				'type'    => 'choice',
 				'default' => SSEController::TRANSPORT_HEARTBEAT,
 				'choices' => array(
-					SSEController::TRANSPORT_HEARTBEAT => __( 'Heartbeat, works on every host', 'wb-gamification' ),
-					SSEController::TRANSPORT_SSE       => __( 'Live connection (SSE)', 'wb-gamification' ),
-					SSEController::TRANSPORT_AUTO      => __( 'Live connection, with Heartbeat when it fails', 'wb-gamification' ),
+					SSEController::TRANSPORT_HEARTBEAT => __( 'Normal (recommended)', 'wb-gamification' ),
+					SSEController::TRANSPORT_SSE       => __( 'Instant (SSE)', 'wb-gamification' ),
+					SSEController::TRANSPORT_AUTO      => __( 'Instant when the server allows it', 'wb-gamification' ),
 				),
 			),
 			NotificationBridge::TOAST_POSITION_OPTION => array(

@@ -256,7 +256,7 @@ final class KudosModerationPage {
 							<div data-wb-gam-user-picker>
 								<input type="search" class="regular-text" autocomplete="off" data-picker-search
 									placeholder="<?php esc_attr_e( 'Search by name, username or email...', 'wb-gamification' ); ?>" />
-								<select name="giver_id" data-picker-select>
+								<select name="giver_id" data-picker-select aria-label="<?php esc_attr_e( 'From member', 'wb-gamification' ); ?>">
 									<?php if ( $filters['giver_id'] ) : ?>
 										<option value="<?php echo esc_attr( (string) $filters['giver_id'] ); ?>" selected>
 											<?php echo esc_html( self::member_name( $filters['giver_id'] ) ); ?>
@@ -274,7 +274,7 @@ final class KudosModerationPage {
 							<div data-wb-gam-user-picker>
 								<input type="search" class="regular-text" autocomplete="off" data-picker-search
 									placeholder="<?php esc_attr_e( 'Search by name, username or email...', 'wb-gamification' ); ?>" />
-								<select name="receiver_id" data-picker-select>
+								<select name="receiver_id" data-picker-select aria-label="<?php esc_attr_e( 'To member', 'wb-gamification' ); ?>">
 									<?php if ( $filters['receiver_id'] ) : ?>
 										<option value="<?php echo esc_attr( (string) $filters['receiver_id'] ); ?>" selected>
 											<?php echo esc_html( self::member_name( $filters['receiver_id'] ) ); ?>

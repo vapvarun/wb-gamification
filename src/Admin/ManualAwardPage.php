@@ -153,7 +153,7 @@ final class ManualAwardPage {
 			<header class="wbgam-page-header">
 				<div class="wbgam-page-header__main">
 					<h1 class="wbgam-page-header__title"><?php esc_html_e( 'Award points', 'wb-gamification' ); ?></h1>
-					<p class="wbgam-page-header__desc"><?php esc_html_e( 'Manually grant or deduct points from any user. All awards go through the standard engine so hooks, badges, and streaks fire normally.', 'wb-gamification' ); ?></p>
+					<p class="wbgam-page-header__desc"><?php esc_html_e( 'Give points to a member, or take them away. Badges and levels follow as if the member had earned the points.', 'wb-gamification' ); ?></p>
 				</div>
 			</header>
 
@@ -232,6 +232,7 @@ final class ManualAwardPage {
 										<input
 											type="search"
 											id="wb_gam_award_user_search"
+											aria-label="<?php esc_attr_e( 'Search members', 'wb-gamification' ); ?>"
 											class="regular-text"
 											autocomplete="off"
 											data-picker-search
@@ -351,7 +352,7 @@ final class ManualAwardPage {
 			<div class="wbgam-card wbgam-stack-block">
 				<div class="wbgam-card-header">
 					<h3 class="wbgam-card-title"><?php esc_html_e( 'Bulk Award', 'wb-gamification' ); ?></h3>
-					<p class="wbgam-card-desc"><?php esc_html_e( 'Award the same points to every member of a role, or to all members at once. Accounts excluded in Settings > Access are skipped automatically. For very large communities, prefer WP-CLI.', 'wb-gamification' ); ?></p>
+					<p class="wbgam-card-desc"><?php esc_html_e( 'Award the same points to every member of a role, or to all members at once. Accounts excluded in Settings > Access are skipped automatically. On a very large community, ask your developer to do this from the command line.', 'wb-gamification' ); ?></p>
 				</div>
 				<div class="wbgam-card-body">
 					<form

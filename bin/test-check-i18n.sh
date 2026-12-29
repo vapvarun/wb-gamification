@@ -14,7 +14,7 @@ work="$(mktemp -d)"
 trap 'rm -rf "$work"' EXIT
 
 BASE="${I18N_TEST_BASE:-languages}"   # the languages dir to break copies of
-run_gate() { I18N_LANG_DIR="$1" I18N_ENFORCE_COVERAGE="${ENFORCE:-0}" bash bin/check-i18n.sh 2>&1; }
+run_gate() { I18N_LANG_DIR="$1" I18N_ENFORCE_COVERAGE="${ENFORCE:-0}" I18N_MIN_COVERAGE="${MIN:-95}" bash bin/check-i18n.sh 2>&1; }
 
 failures=0
 expect_fail() {
@@ -68,12 +68,27 @@ else
   printf '  \033[31mFAIL\033[0m coverage below 95%% should warn and pass (exit %s)\n' "$rc"; failures=$((failures + 1))
 fi
 
+# 2b. The strict setting (I18N_ENFORCE_COVERAGE=1): one empty text, or one long fuzzy one, is enough.
+for kind in empty fuzzy; do
+  fresh_copy c2
+  python3 - "$work/c2/$PO" "$kind" <<'EOF'
+import re, sys
+p, kind = sys.argv[1:]; s = open(p, encoding='utf-8').read()
+if kind == 'empty':
+    s = re.sub(r'(msgid "Daily limit reached"\nmsgstr )"[^"\n]*"', r'\1""', s, count=1)
+else:
+    i = s.index('msgid ""\n"', s.index('\n\n')); s = s[:i] + '#, fuzzy\n' + s[i:]
+open(p, 'w', encoding='utf-8').write(s)
+EOF
+  MIN=100 ENFORCE=1 expect_fail "one $kind text, strict" "$work/c2" "below the 100% aim"
+done
+
 # 3. A placeholder that does not match the msgid.
 fresh_copy c3
 python3 - "$work/c3/$PO" <<'EOF'
 import re, sys
 p = sys.argv[1]; s = open(p, encoding='utf-8').read()
-s = re.sub(r'(msgid "You reached %s!"\nmsgstr )"[^"\n]*"', r'\1"Du hast es geschafft!"', s, count=1)
+s = re.sub(r'(msgid "You reached a new level: %s"\nmsgstr )"[^"\n]*"', r'\1"Neue Stufe erreicht"', s, count=1)
 open(p, 'w', encoding='utf-8').write(s)
 EOF
 expect_fail "placeholder dropped" "$work/c3" "placeholder"
@@ -88,7 +103,7 @@ open(p, 'w', encoding='utf-8').write(s[:i] + s[j + 2:])
 EOF
 expect_fail "string missing from the .pot" "$work/c4" "POT drift"
 
-# 5. A string in the .pot that a .po lacks.
+# 5. A string in the .pot that a .po lacks: a warning, new texts ship in English first.
 fresh_copy c5
 python3 - "$work/c5/$PO" <<'EOF'
 import sys
@@ -96,7 +111,12 @@ p = sys.argv[1]; s = open(p, encoding='utf-8').read()
 i = s.index('msgid "Daily limit reached"'); j = s.index('\n\n', i)
 open(p, 'w', encoding='utf-8').write(s[:i] + s[j + 2:])
 EOF
-expect_fail "string missing from a .po" "$work/c5" "missing from the .po"
+out="$(run_gate "$work/c5" || true)" # Its built files are stale too, so only the line is judged.
+if grep -q "warn.*new string(s) show in English" <<<"$out"; then
+  printf '  \033[32mok\033[0m   string missing from a .po warns\n'
+else
+  printf '  \033[31mFAIL\033[0m string missing from a .po: expected a warning\n'; failures=$((failures + 1))
+fi
 
 # 6. A stale .mo (another locale's file under this name).
 fresh_copy c6

@@ -213,7 +213,7 @@ BlockHooks::before(
 ?>
 <div <?php echo $wb_gam_wrapper_attrs; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- get_block_wrapper_attributes returns escaped output. ?>>
 	<div class="wb-gam-redemption__header">
-		<h3 class="wb-gam-redemption__title"><?php esc_html_e( 'Redemption Store', 'wb-gamification' ); ?></h3>
+		<h3 class="wb-gam-redemption__title"><?php esc_html_e( 'Redemption store', 'wb-gamification' ); ?></h3>
 		<?php if ( $wb_gam_balance && $wb_gam_user_id ) : ?>
 			<?php foreach ( array_keys( $wb_gam_balances ) as $wb_gam_type ) : ?>
 			<span class="wb-gam-redemption__balance">
@@ -256,6 +256,7 @@ BlockHooks::before(
 						'confirming'     => false,
 						'loading'        => false,
 						'redeemed'       => false,
+						'soldOut'        => false,
 						'errorMessage'   => '',
 						'successMessage' => '',
 						'couponCode'     => '',
@@ -315,7 +316,7 @@ BlockHooks::before(
 								class="wb-gam-btn wb-gam-btn--primary wb-gam-redemption__btn"
 								data-wp-on--click="actions.requestRedeem"
 								data-wp-bind--hidden="context.confirming"
-								data-wp-bind--disabled="context.loading"
+								data-wp-bind--disabled="state.isBlocked"
 								data-wp-class--is-loading="context.loading"
 								aria-label="<?php
 									/* translators: 1: reward name, 2: its cost, e.g. "50 Points". */

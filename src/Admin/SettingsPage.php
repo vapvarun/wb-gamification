@@ -127,7 +127,7 @@ final class SettingsPage {
 		} elseif ( 'automation' === $tab ) {
 			self::save_automation_settings();
 		} elseif ( 'realtime' === $tab ) {
-			self::save_section( 'realtime', __( 'Realtime settings saved.', 'wb-gamification' ), __( 'Not saved: choose a transport and a toast position from the lists. The previous settings are kept.', 'wb-gamification' ) );
+			self::save_section( 'realtime', __( 'Settings saved.', 'wb-gamification' ), __( 'Not saved: choose both settings from the lists. The previous settings are kept.', 'wb-gamification' ) );
 		} elseif ( 'access' === $tab ) {
 			self::save_access_settings();
 		} elseif ( 'modules' === $tab ) {
@@ -224,7 +224,7 @@ final class SettingsPage {
 			),
 			array(
 				'title'        => __( 'See a toast as a member', 'wb-gamification' ),
-				'desc'         => __( 'Give yourself 10 points, then open the site to see what members see.', 'wb-gamification' ),
+				'desc'         => __( 'Send yourself a sample message, then open the site to see it. No points are added.', 'wb-gamification' ),
 				// Set the first time this account earns (NotificationBridge), i.e. when it has seen a toast.
 				'done'         => (bool) get_user_meta( get_current_user_id(), 'wb_gam_seen_first_earn_toast', true ),
 				'action'       => 'test_event',
@@ -1288,7 +1288,7 @@ final class SettingsPage {
 									>
 									<?php esc_html_e( 'months', 'wb-gamification' ); ?>
 									<p class="description">
-										<?php esc_html_e( 'The immutable event log is the source of truth points, badges, and levels are derived from. Events older than this horizon are pruned daily so the table cannot grow without bound; current balances are unaffected (they are materialised separately). Events created by an import are kept until you undo that import, so a re-run cannot add the same history twice. Default 12 months.', 'wb-gamification' ); ?>
+										<?php esc_html_e( 'How long the record of what each member did is kept. Older entries are deleted every day to save space; members keep their points, badges and levels. Imported entries stay until you undo that import. Default 12 months.', 'wb-gamification' ); ?>
 									</p>
 								</td>
 							</tr>
@@ -1299,7 +1299,7 @@ final class SettingsPage {
 				<div class="wbgam-card wbgam-stack-block">
 					<div class="wbgam-card-header">
 						<h3 class="wbgam-card-title"><?php esc_html_e( 'Point expiry', 'wb-gamification' ); ?></h3>
-						<p class="wbgam-card-desc"><?php esc_html_e( 'Optionally decay the balance of members who stop earning, to nudge re-engagement. Off by default. When on, a daily job reduces the primary-currency balance of any member with no points activity for the chosen number of days - applied once per inactive streak, then they must earn again.', 'wb-gamification' ); ?></p>
+						<p class="wbgam-card-desc"><?php esc_html_e( 'Take points away from members who stop taking part. Off by default. When on, a member who earns nothing for the number of days below loses the share you choose, from your default point type only. It happens once, and can happen again only after they have earned and stopped again.', 'wb-gamification' ); ?></p>
 					</div>
 					<div class="wbgam-card-body">
 						<label class="wbgam-checkbox-option wbgam-stack-block">
@@ -1315,7 +1315,7 @@ final class SettingsPage {
 								</td>
 							</tr>
 							<tr>
-								<th scope="row"><label for="wb_gam_points_decay_percent"><?php esc_html_e( 'Decay amount', 'wb-gamification' ); ?></label></th>
+								<th scope="row"><label for="wb_gam_points_decay_percent"><?php esc_html_e( 'Points to take away', 'wb-gamification' ); ?></label></th>
 								<td>
 									<input type="number" name="wb_gam_points_decay_percent" id="wb_gam_points_decay_percent" class="wb-gam-input-narrow" min="1" max="100" value="<?php echo esc_attr( (string) (int) get_option( 'wb_gam_points_decay_percent', 100 ) ); ?>" />
 									<?php esc_html_e( '% of balance (100 = expire fully)', 'wb-gamification' ); ?>
@@ -2384,16 +2384,16 @@ final class SettingsPage {
 
 		$choices = array(
 			\WBGam\API\SSEController::TRANSPORT_HEARTBEAT => array(
-				'label'       => __( 'Heartbeat (recommended)', 'wb-gamification' ),
-				'description' => __( 'Shared WP Heartbeat polling. Polls every 15 seconds at rest and briefly speeds up to ~5 seconds right after the member does something, then eases back. Backgrounded tabs nearly suspend. Works everywhere and scales to large communities - no held server connections.', 'wb-gamification' ),
+				'label'       => __( 'Normal (recommended)', 'wb-gamification' ),
+				'description' => __( 'Rewards appear within a few seconds of what the member did, and news from others within about 15 seconds. Works on every site, large ones included.', 'wb-gamification' ),
 			),
 			\WBGam\API\SSEController::TRANSPORT_AUTO      => array(
-				'label'       => __( 'Auto (SSE where allowed)', 'wb-gamification' ),
-				'description' => __( 'Use Server-Sent Events if SSE is permitted on this host, otherwise Heartbeat. SSE stays OFF until you enable it (see SSE below) because it holds a PHP worker per connection.', 'wb-gamification' ),
+				'label'       => __( 'Instant when the server allows it', 'wb-gamification' ),
+				'description' => __( 'For developers. Works like Normal until a developer allows instant messages (SSE) on this server.', 'wb-gamification' ),
 			),
 			\WBGam\API\SSEController::TRANSPORT_SSE       => array(
-				'label'       => __( 'Server-Sent Events', 'wb-gamification' ),
-				'description' => __( 'Sub-second streaming, but each connection pins a PHP worker for its lifetime - this does NOT scale on a standard PHP-FPM pool. Off by default: SSE only activates when a developer returns true from the wb_gam_sse_allowed filter on infrastructure built for long-lived streaming. Without that filter this falls back to Heartbeat.', 'wb-gamification' ),
+				'label'       => __( 'Instant (SSE)', 'wb-gamification' ),
+				'description' => __( 'For developers. Needs a server built for it and code that allows it; without both it works like Normal. The guide below explains how.', 'wb-gamification' ),
 			),
 		);
 		?>
@@ -2403,10 +2403,10 @@ final class SettingsPage {
 			<div class="wbgam-card wbgam-stack-block">
 				<div class="wbgam-card-header">
 					<h2 class="wbgam-card-title">
-						<?php esc_html_e( 'Realtime Transport', 'wb-gamification' ); ?>
+						<?php esc_html_e( 'How fast rewards appear', 'wb-gamification' ); ?>
 					</h2>
 					<p class="wbgam-card-desc">
-						<?php esc_html_e( 'Choose how members receive realtime notifications (kudos toasts, badge celebrations, leaderboard updates).', 'wb-gamification' ); ?>
+						<?php esc_html_e( 'How quickly members see their points, badges and kudos on the page. Normal is right for almost every site.', 'wb-gamification' ); ?>
 					</p>
 				</div>
 				<div class="wbgam-card-body">
@@ -2428,8 +2428,8 @@ final class SettingsPage {
 						<?php
 						printf(
 							/* translators: %s: link to the realtime-transport doc */
-							esc_html__( 'Host requirements + verification tips: %s', 'wb-gamification' ),
-							'<a href="https://docs.wbcomdesigns.com/products/wb-gamification/developer-guide/80-realtime-transport/" target="_blank" rel="noopener">' . esc_html__( 'Realtime Transport guide', 'wb-gamification' ) . '</a>'
+							esc_html__( 'For developers: %s', 'wb-gamification' ),
+							'<a href="https://docs.wbcomdesigns.com/products/wb-gamification/developer-guide/80-realtime-transport/" target="_blank" rel="noopener">' . esc_html__( 'instant messages guide', 'wb-gamification' ) . '</a>'
 						);
 						?>
 					</p>
@@ -2460,7 +2460,7 @@ final class SettingsPage {
 			</div>
 
 			<div class="wbgam-settings-section__footer">
-				<button type="submit" name="submit" class="wbgam-btn wbgam-btn--primary"><?php esc_html_e( 'Save Realtime Settings', 'wb-gamification' ); ?></button>
+				<button type="submit" name="submit" class="wbgam-btn wbgam-btn--primary"><?php esc_html_e( 'Save Changes', 'wb-gamification' ); ?></button>
 			</div>
 		</form>
 		<?php

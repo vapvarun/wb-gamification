@@ -85,7 +85,8 @@
 }
 
 /* Two classes, and no background: Reign styles `q` in dark mode with its own panel, which on an owner's
- * light card put dark text on a dark quote panel (1.20:1). The left rule below is this quote's styling. */
+ * light card put dark text on a dark quote panel (1.20:1). Reign also
+ * gives every quote a side stripe; italics mark this one. */
 .wb-gam-kudos-feed .wb-gam-kudos-feed__message {
 	background: none;
 	flex-basis: 100%;
@@ -93,8 +94,8 @@
 	font-style: italic;
 	color: var(--wb-gam-color-text-muted);
 	margin: 0;
-	padding-inline-start: 0.25rem;
-	border-inline-start: 2px solid var(--wb-gam-primary-light);
+	border: 0;
+	padding: 0;
 }
 
 .wb-gam-kudos-feed__time {

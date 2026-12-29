@@ -58,9 +58,6 @@ class TranslationReadinessTest extends TestCase {
 	 * @return void
 	 */
 	public function test_hub_nudges_are_translated(): void {
-		$none = $this->call( NudgeEngine::class, 'check_no_challenges', array( array() ) );
-		$this->assertSame( 'T:Try a challenge to earn bonus points', $none['message'] );
-
 		$done = $this->call( NudgeEngine::class, 'check_unclaimed_reward', array( array( array( 'completed' => true, 'title' => 'Ten posts', 'bonus_points' => 5 ) ) ) );
 		$this->assertSame( 'T:You completed Ten posts! +5 bonus points earned', $done['message'] );
 

@@ -87,7 +87,7 @@ class ActionLabelTest extends TestCase {
 		// Card 10519284489: points from actions removed in 1.6.8 read "Bn Dm Sent" in history.
 		$this->assertSame( 'Send a direct message', Registry::label_for( 'bn_dm_sent' ) );
 		$this->assertSame( 'Start a Jetonomy conversation', Registry::label_for( 'jetonomy_pro_conversation_created' ) );
-		$this->assertSame( 'Follow another member (content removed)', Registry::label_for( 'mvs_give_follow_removed' ) );
+		$this->assertSame( 'Upload media (content removed)', Registry::label_for( 'bp_media_upload_removed' ) );
 	}
 
 	/**
@@ -105,9 +105,20 @@ class ActionLabelTest extends TestCase {
 	#[Test]
 	public function history_reads_in_the_past_tense(): void {
 		$this->assertSame( 'Created a post', Registry::label_for( 'bn_post_created', true ) );
-		$this->assertSame( 'Followed another member (content removed)', Registry::label_for( 'mvs_give_follow_removed', true ) );
+		$this->assertSame( 'Created a post (content removed)', Registry::label_for( 'bn_post_created_removed', true ) );
 		$this->assertSame( 'Daily login bonus', Registry::label_for( 'login_bonus', true ), 'Ids already named as events keep their label.' );
 		$this->assertSame( 'Replied in the forum', Registry::label_for( 'jetonomy_reply_created', true ) );
+	}
+
+	/**
+	 * A cancelled registration removed no content, so the row may not say it did.
+	 */
+	#[Test]
+	public function a_reversal_without_content_says_what_happened(): void {
+		$this->assertSame( 'Registration cancelled', Registry::label_for( 'evnm_rsvp_going_removed', true ) );
+		$this->assertSame( 'Unfollowed an event or organizer', Registry::label_for( 'evnm_follow_removed', true ) );
+		$this->assertSame( 'Bookmark removed', Registry::label_for( 'bn_post_bookmarked_removed', true ) );
+		$this->assertSame( 'Enrollment ended', Registry::label_for( 'learnomy_student_enrolled_removed' ) );
 	}
 
 	/**

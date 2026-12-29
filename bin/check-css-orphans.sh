@@ -48,7 +48,7 @@ php_classes() {
 #    share-page.css, give-kudos.css, plus every per-block style.css
 #    under src/Blocks/<slug>/.
 css_selectors() {
-  find assets/css src/Blocks \
+  find assets/css assets/admin src/Blocks \
     -name '*.css' \
     -not -name '*.min.css' \
     -not -name '*-rtl.css' \

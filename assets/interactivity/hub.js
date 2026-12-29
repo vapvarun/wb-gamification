@@ -33,6 +33,7 @@ const PANEL_TITLES = {
 	earning:     'How to Earn Points',
 	kudos:       'Kudos Feed',
 	history:     'Points History',
+	store:       'Redemption store',
 };
 
 const VALID_PANELS = Object.keys( PANEL_TITLES );
@@ -85,19 +86,29 @@ function panelDialog() {
 }
 
 /**
+ * Empty the panel body. A live panel (the reward store) goes back to its place on the page, because
+ * its buttons only work on the elements the page started with; cloned panels are thrown away.
+ */
+function emptyBody() {
+	const body = document.getElementById( 'gam-panel-body' );
+	const home = document.getElementById( `gam-tpl-${ state._activePanel }` );
+	while ( body?.firstChild ) {
+		if ( home && ! home.content ) {
+			home.appendChild( body.firstChild );
+		} else {
+			body.removeChild( body.firstChild );
+		}
+	}
+}
+
+/**
  * Put the panel back to its closed state. Runs on EVERY way of closing (back button, Escape, backdrop
  * click), because it is the dialog's onClose callback rather than something the back button does.
  */
 function resetPanel() {
+	emptyBody();
 	state.panelOpen    = false;
 	state._activePanel = '';
-
-	const body = document.getElementById( 'gam-panel-body' );
-	if ( body ) {
-		while ( body.firstChild ) {
-			body.removeChild( body.firstChild );
-		}
-	}
 
 	document.body.style.overflow = '';
 }
@@ -116,11 +127,8 @@ function showPanel( key, opener ) {
 		return;
 	}
 
-	// Clear previous content, clone template into panel body.
-	while ( body.firstChild ) {
-		body.removeChild( body.firstChild );
-	}
-	body.appendChild( tpl.content.cloneNode( true ) );
+	emptyBody();
+	body.append( ...( tpl.content ? tpl.content.cloneNode( true ) : tpl ).childNodes );
 
 	state.panelTitle   = panelTitleFor( key );
 	state._activePanel = key;

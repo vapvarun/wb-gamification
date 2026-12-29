@@ -4,7 +4,7 @@ Tags: gamification, points, badges, leaderboard, buddypress
 Requires at least: 6.5
 Tested up to: 7.2
 Requires PHP: 8.1
-Stable tag: 1.7.3
+Stable tag: 1.7.4
 License: GPL-2.0+
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -146,6 +146,32 @@ Daily caps, weekly caps and per-action cooldowns are enforced silently. A member
 Since 1.6.4 a badge is private until the member shares it, so links published before the upgrade stop resolving until the member presses Share on their badge board. That is what stops strangers enumerating badge pages by guessing IDs. If you deliberately run an open community and want the old links working again, `wp wb-gamification share grandfather` publishes every existing badge in one pass, and `wp wb-gamification share reset` makes them private again.
 
 == Changelog ==
+
+= 1.7.4 - December 2026 =
+
+* New      - The Gamification page shows a Redemption store card as soon as one reward is active, with the member's balance and past rewards. "Your reward is ready" opens it.
+* Improve  - New BuddyNext sites: the ready-made badges count BuddyNext posts, connections, spaces, reactions and comments; 11 of them could not be earned.
+* Improve  - New sites: badges for blog posts say "blog post", and Blog Publisher is earned with 5 blog posts.
+* Improve  - Notifications, points, rewards and point type screens use plain words in place of technical terms.
+* Improve  - Setup shows an arrow on each plugin that opens, and leaves out the weekly recap where BuddyNext sends its own.
+* Improve  - Grey text and status labels are darker, and every field has a name for screen readers.
+* Improve  - A visitor who opens a link to the leaderboard sees the top ten members; the page showed three.
+* Improve  - The level message names the new level: "You reached a new level: Member".
+* Improve  - German, Spanish, French, Italian and Brazilian Portuguese: texts that showed in English, such as the names of earning actions and the reward messages, are translated.
+* Fix      - The suggestion "Try a challenge" appears only when a challenge is running; otherwise it leads to the ways to earn.
+* Fix      - The reward store shows the right stock and the new reward straight after redeeming, and sold-out rewards are not counted as rewards to get.
+* Fix      - After redeeming, the points and the number of rewards on the Gamification page behind the store are right too, and a lost connection is said in plain words.
+* Fix      - With Kudos or Streaks switched off, they are gone from the Gamification page, the status bar, the year recap, the weekly email and the BuddyPress profile too. They still showed.
+* Fix      - A member without points is invited to a running challenge; the message said "0 points so far".
+* Fix      - "No kudos given yet" disappears once a member has sent kudos.
+* Fix      - The documentation names the right shortcodes for the store and the community challenges.
+* Fix      - Points history says what happened when points are taken back, such as "Registration cancelled" or "Bookmark removed", in place of "(content removed)" where no content was removed.
+* Fix      - The rank arrows BuddyNext and apps show on the weekly and monthly leaderboard stay until the end of the day; they disappeared within five minutes.
+* Fix      - The suggestion on the member page follows the member's language at once; it could stay in another language for five minutes.
+* Fix      - German: the link on the member page's cards reads "Ansehen", and badges are called "Abzeichen" everywhere.
+* Fix      - A new week or month starts without rank arrows, so nobody is compared with the week or month before.
+* Fix      - The names of the actions offered to AI assistants, and the note on credits bought with points, can be translated.
+* Security - The license library no longer stores the license holder's name and email, and removes them where an older version stored them.
 
 = 1.7.3 - December 2026 =
 

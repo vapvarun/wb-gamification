@@ -11,6 +11,8 @@ use Brain\Monkey;
 use Brain\Monkey\Functions;
 use Mockery;
 use Mockery\Adapter\Phpunit\MockeryPHPUnitIntegration;
+use PHPUnit\Framework\Attributes\PreserveGlobalState;
+use PHPUnit\Framework\Attributes\RunTestsInSeparateProcesses;
 use PHPUnit\Framework\TestCase;
 use WBGam\Engine\BadgeEngine;
 use WBGam\Engine\ChallengeEngine;
@@ -20,20 +22,10 @@ use WBGam\Engine\PointsEngine;
 use WBGam\Engine\StreakEngine;
 
 /**
- * NudgeEngineTest uses `Mockery::mock( 'alias:Class' )` to stub the
- * static methods of LevelEngine / PointsEngine / StreakEngine /
- * BadgeEngine / ChallengeEngine. Alias mocks only succeed when the
- * target class is not yet autoloaded — but the broader Blocks suite
- * (RedemptionStoreRenderTest, StandardBlockContractTest) sandbox-loads
- * each block's render.php, which transitively autoloads those engines.
- *
- * The tests pass cleanly when run in isolation
- * (`composer test:unit -- --filter NudgeEngineTest`); they fail only
- * inside the combined suite. Refactoring the alias mocks into
- * dependency-injection fixtures is tracked for v1.1 — for 1.0.0 we
- * skip the tests automatically when the engine classes are already
- * loaded so the suite reports green.
+ * Alias mocks only work while the engine classes are not loaded yet, so each test runs in its own process.
  */
+#[RunTestsInSeparateProcesses]
+#[PreserveGlobalState( false )]
 class NudgeEngineTest extends TestCase {
 
 	use MockeryPHPUnitIntegration;
@@ -41,26 +33,14 @@ class NudgeEngineTest extends TestCase {
 	protected function setUp(): void {
 		parent::setUp();
 
-		foreach (
-			array(
-				LevelEngine::class,
-				PointsEngine::class,
-				StreakEngine::class,
-				BadgeEngine::class,
-				ChallengeEngine::class,
-			) as $class
-		) {
-			if ( class_exists( $class, false ) ) {
-				$this->markTestSkipped(
-					sprintf(
-						'%s already autoloaded by an earlier test in this run; alias mocks unavailable. Run NudgeEngineTest in isolation. (Tracked: refactor to constructor-injected mocks for v1.1.)',
-						$class
-					)
-				);
-			}
-		}
-
 		Monkey\setUp();
+		Functions\stubTranslationFunctions();
+		Functions\when( 'determine_locale' )->justReturn( 'de_DE' );
+		Functions\when( 'number_format_i18n' )->returnArg();
+		Functions\when( 'wp_parse_args' )->alias( static fn( $args, $defaults ) => array_merge( $defaults, (array) $args ) );
+		Functions\when( 'get_option' )->alias( static fn( $name, $fallback = false ) => $fallback );
+		Functions\when( 'current_time' )->alias( static fn( $f ) => gmdate( 'mysql' === $f ? 'Y-m-d H:i:s' : $f ) );
+		Functions\when( 'wp_timezone' )->justReturn( new \DateTimeZone( 'UTC' ) );
 	}
 
 	protected function tearDown(): void {
@@ -114,7 +94,7 @@ class NudgeEngineTest extends TestCase {
 
 		Functions\expect( 'get_transient' )
 			->once()
-			->with( 'wb_gam_nudge_42' )
+			->with( 'wb_gam_nudge_42_de_DE' ) // Per language: the saved message is a finished text.
 			->andReturn( $cached_nudge );
 
 		// set_transient should NOT be called when cache hit.
@@ -197,6 +177,23 @@ class NudgeEngineTest extends TestCase {
 		$this->assertSame( 'earning', $nudge['panel'] );
 		$this->assertSame( 'flame', $nudge['icon'] );
 		$this->assertStringContainsString( '5-day streak', $nudge['message'] );
+	}
+
+	public function test_no_streak_nudge_with_streaks_switched_off(): void {
+		Functions\expect( 'get_transient' )->once()->andReturn( false );
+		Functions\expect( 'set_transient' )->once()->andReturnTrue();
+		Functions\when( 'get_option' )->alias( static fn( $name, $fallback = false ) => 'wb_gam_modules' === $name ? array( 'streaks' => 0 ) : $fallback );
+		$this->stub_engines_for_fallback( 250, 5 );
+
+		$this->assertStringContainsString( '250', NudgeEngine::get_nudge( 1 )['message'] );
+	}
+
+	public function test_member_without_points_is_invited_to_the_challenge(): void {
+		Functions\expect( 'get_transient' )->once()->andReturn( false );
+		Functions\expect( 'set_transient' )->once()->andReturnTrue();
+		$this->stub_engines_for_fallback( 0 );
+
+		$this->assertSame( 'challenges', NudgeEngine::get_nudge( 1 )['panel'] );
 	}
 
 	// ── Priority 4: New badges ───────────────────────────────────────────────
@@ -289,11 +286,19 @@ class NudgeEngineTest extends TestCase {
 			->once()
 			->andReturn( array() );
 
+		$community = Mockery::mock( 'alias:' . \WBGam\Engine\CommunityChallengeEngine::class );
+		$community->shouldReceive( 'get_visible' )->andReturn( array(), array( array( 'id' => 3 ) ) );
+		Mockery::mock( 'overload:' . \WBGam\Services\PointTypeService::class )
+			->shouldReceive( 'name_in_sentence' )->andReturn( 'coins' );
+
 		$nudge = NudgeEngine::get_nudge( 1 );
 
-		$this->assertSame( 'challenges', $nudge['panel'] );
-		$this->assertSame( 'target', $nudge['icon'] );
-		$this->assertStringContainsString( 'Try a challenge', $nudge['message'] );
+		// No challenge of any kind: the Challenges card is not on the page, so never suggest it.
+		$this->assertSame( 'earning', $nudge['panel'] );
+		$this->assertStringContainsString( 'coins', $nudge['message'] );
+
+		$check = new \ReflectionMethod( NudgeEngine::class, 'check_no_challenges' );
+		$this->assertSame( 'challenges', $check->invoke( null, array() )['panel'], 'A community challenge is running.' );
 	}
 
 	// ── Helpers ──────────────────────────────────────────────────────────────
@@ -303,8 +308,9 @@ class NudgeEngineTest extends TestCase {
 	 * landing on the fallback nudge.
 	 *
 	 * @param int $total_points Total points to report for the user.
+	 * @param int $streak       Current streak, last active long ago when above 3.
 	 */
-	private function stub_engines_for_fallback( int $total_points ): void {
+	private function stub_engines_for_fallback( int $total_points, int $streak = 1 ): void {
 		// ChallengeEngine: return one active, non-completed, low-progress challenge
 		// (enough to skip P1, P5, P6 — but not enough to trigger P5).
 		Mockery::mock( 'alias:' . ChallengeEngine::class )
@@ -335,9 +341,9 @@ class NudgeEngineTest extends TestCase {
 		Mockery::mock( 'alias:' . StreakEngine::class )
 			->shouldReceive( 'get_streak' )
 			->andReturn( array(
-				'current_streak' => 1,
-				'longest_streak' => 1,
-				'last_active'    => null,
+				'current_streak' => $streak,
+				'longest_streak' => $streak,
+				'last_active'    => $streak > 3 ? '2020-01-01' : null,
 				'timezone'       => 'UTC',
 				'grace_used'     => false,
 			) );

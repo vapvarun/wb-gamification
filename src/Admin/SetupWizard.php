@@ -533,9 +533,12 @@ final class SetupWizard {
 			$out['wb_gam_profile_public_enabled'] = empty( $post['profile_public'] ) ? '0' : '1';
 		}
 		// The engine's storage shape for these switches: '1' or '0' (see EmailSettingsController).
-		$out['wb_gam_email_level_up']       = empty( $post['email_level_up'] ) ? '0' : '1';
-		$out['wb_gam_email_badge_earned']   = empty( $post['email_badge_earned'] ) ? '0' : '1';
-		$out['wb_gam_weekly_email_enabled'] = empty( $post['email_weekly'] ) ? 0 : 1;
+		$out['wb_gam_email_level_up']     = empty( $post['email_level_up'] ) ? '0' : '1';
+		$out['wb_gam_email_badge_earned'] = empty( $post['email_badge_earned'] ) ? '0' : '1';
+		// Not asked where the community plugin sends its own digest, so the saved answer stays.
+		if ( empty( $site['host_emails'] ) ) {
+			$out['wb_gam_weekly_email_enabled'] = empty( $post['email_weekly'] ) ? 0 : 1;
+		}
 
 		return $out;
 	}
@@ -799,6 +802,7 @@ final class SetupWizard {
 					<?php foreach ( $groups as $plugin => $actions ) : ?>
 						<details class="wbgam-setup__group" data-wbgam-plugin="<?php echo esc_attr( $plugin ); ?>">
 							<summary>
+								<span class="wbgam-accordion__chevron icon-chevron-right" aria-hidden="true"></span>
 								<strong><?php echo esc_html( 'WordPress' === $plugin ? __( 'WordPress basics', 'wb-gamification' ) : $plugin ); ?></strong>
 								<span class="wbgam-setup__plugin-meta" data-wbgam-group-count></span>
 							</summary>
@@ -918,6 +922,10 @@ final class SetupWizard {
 							'email_badge_earned' => array( __( 'Badge email', 'wb-gamification' ), __( 'Members already see a toast.', 'wb-gamification' ), $is_re_run ? (bool) get_option( 'wb_gam_email_badge_earned', false ) : false ),
 							'email_weekly'       => array( __( 'Weekly recap', 'wb-gamification' ), __( 'One email a week with their points and rank.', 'wb-gamification' ), $is_re_run ? (bool) (int) get_option( 'wb_gam_weekly_email_enabled', 1 ) : true ),
 						);
+						// BuddyNext sends the member emails on its sites, so this one would never go out.
+						if ( \WBGam\Engine\WeeklyEmailEngine::defers_to_host() ) {
+							unset( $emails['email_weekly'] );
+						}
 						foreach ( $emails as $name => $email ) :
 							?>
 							<label class="wbgam-setup__choice"><input type="checkbox" name="<?php echo esc_attr( $name ); ?>" value="1" <?php checked( $checked( $name, $email[2] ) ); ?>> <strong><?php echo esc_html( $email[0] ); ?></strong> <span><?php echo esc_html( $email[1] ); ?></span></label>

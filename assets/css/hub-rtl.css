@@ -75,7 +75,6 @@
   gap: 14px;
   background: var(--gam-surface);
   border: 1px solid var(--gam-accent-light);
-  border-right: 4px solid var(--gam-accent);
   border-radius: var(--gam-radius);
   padding: 14px 18px;
   margin-bottom: 20px;
@@ -427,6 +426,17 @@
 }
 
 .gam-panel__title {
+  font-size: 16px;
+  font-weight: 600;
+}
+
+/* The panel's own title already names the store. */
+.gam-panel__body .wb-gam-redemption__title {
+	display: none;
+}
+
+.gam-panel__body .gam-panel__subtitle {
+  margin-block: 24px 12px;
   font-size: 16px;
   font-weight: 600;
 }

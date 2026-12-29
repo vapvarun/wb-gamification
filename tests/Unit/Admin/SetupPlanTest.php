@@ -128,6 +128,9 @@ class SetupPlanTest extends TestCase {
 		$this->assertSame( 1, $out['wb_gam_weekly_email_enabled'] );
 		$this->assertArrayNotHasKey( 'wb_gam_leaderboard_authority', $out, 'Only offered when Jetonomy is active.' );
 
+		$hosted = SetupWizard::plan( Registry::get_actions(), array( 'plugins' => array() ), array(), array( 'jetonomy' => false, 'host_privacy' => false, 'host_emails' => true ) );
+		$this->assertArrayNotHasKey( 'wb_gam_weekly_email_enabled', $hosted, 'Not asked on a BuddyNext site, so the saved answer stays.' );
+
 		$with_jt = $this->plan( array( 'plugins' => array(), 'leaderboard' => 'jetonomy' ), array(), true );
 		$this->assertSame( 'jetonomy', $with_jt['wb_gam_leaderboard_authority'] );
 	}

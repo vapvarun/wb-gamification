@@ -23,7 +23,7 @@ class ToastTitleLengthTest extends TestCase {
 	 * Titles of the full-screen celebration card (level up, league promotion, community goal), not
 	 * a toast: that card has room and wraps. Named here so a toast cannot borrow the exception.
 	 */
-	private const POPUP_TITLES = array( 'You reached %s!', 'You moved up to %s League', 'Goal reached: %s' );
+	private const POPUP_TITLES = array( 'You reached a new level: %s', 'You moved up to %s League', 'Goal reached: %s' );
 
 	/**
 	 * Title templates: the string literals inside __()/_n() on the right of a `'message' =>` or

@@ -39,6 +39,7 @@ defined( 'ABSPATH' ) || exit;
 use WBGam\Blocks\CSS as WB_Gam_Block_CSS;
 use WBGam\Blocks\EmptyState;
 use WBGam\Engine\BlockHooks;
+use WBGam\Engine\ModuleToggles;
 use WBGam\Engine\Privacy;
 use WBGam\Engine\RecapEngine;
 
@@ -96,7 +97,7 @@ if ( ! $wb_gam_user_id ) {
 $wb_gam_year         = (int) ( $wb_gam_attrs['year'] ?? 0 );
 $wb_gam_show_share   = ! isset( $wb_gam_attrs['show_share_button'] ) || ! empty( $wb_gam_attrs['show_share_button'] );
 $wb_gam_show_badges  = ! isset( $wb_gam_attrs['show_badges'] ) || ! empty( $wb_gam_attrs['show_badges'] );
-$wb_gam_show_kudos   = ! isset( $wb_gam_attrs['show_kudos'] ) || ! empty( $wb_gam_attrs['show_kudos'] );
+$wb_gam_show_kudos   = ( ! isset( $wb_gam_attrs['show_kudos'] ) || ! empty( $wb_gam_attrs['show_kudos'] ) ) && ModuleToggles::enabled( 'kudos' );
 
 $wb_gam_recap = RecapEngine::get_recap( $wb_gam_user_id, $wb_gam_year );
 // The default is last year. On a site in its first year (or for a member who joined this year) that

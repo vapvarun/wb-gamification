@@ -50,7 +50,7 @@ final class NudgeEngine {
 	 * @return array{ message: string, panel: string, icon: string }
 	 */
 	public static function get_nudge( int $user_id ): array {
-		$transient_key = 'wb_gam_nudge_' . $user_id;
+		$transient_key = 'wb_gam_nudge_' . $user_id . '_' . determine_locale(); // The saved message is a finished text.
 		$cached        = get_transient( $transient_key );
 
 		if ( false !== $cached && is_array( $cached ) ) {
@@ -74,7 +74,7 @@ final class NudgeEngine {
 	 */
 	private static function calculate( int $user_id ): array {
 		// Fetch shared data up-front to avoid redundant calls across rules.
-		$challenges = ChallengeEngine::get_active_challenges( $user_id );
+		$challenges = ModuleToggles::enabled( 'challenges' ) ? ChallengeEngine::get_active_challenges( $user_id ) : array();
 
 		// Priority 1: Unclaimed challenge reward.
 		$nudge = self::check_unclaimed_reward( $challenges );
@@ -191,6 +191,10 @@ final class NudgeEngine {
 	 * @return array{ message: string, panel: string, icon: string }|null
 	 */
 	private static function check_streak_at_risk( int $user_id ): ?array {
+		if ( ! ModuleToggles::enabled( 'streaks' ) ) {
+			return null;
+		}
+
 		$streak = StreakEngine::get_streak( $user_id );
 
 		if ( (int) $streak['current_streak'] <= 3 ) {
@@ -303,9 +307,10 @@ final class NudgeEngine {
 	}
 
 	/**
-	 * Priority 6: No challenges joined at all.
+	 * Priority 6: no personal challenge is running.
 	 *
-	 * Fires when the challenges list is empty, suggesting the user join one.
+	 * Suggests a community challenge when there is one, else the ways to earn: never a panel that
+	 * is not on the page.
 	 *
 	 * @since 1.0.0
 	 *
@@ -313,15 +318,22 @@ final class NudgeEngine {
 	 * @return array{ message: string, panel: string, icon: string }|null
 	 */
 	private static function check_no_challenges( array $challenges ): ?array {
-		if ( empty( $challenges ) ) {
+		if ( $challenges ) {
+			return null;
+		}
+		if ( ModuleToggles::enabled( 'community_challenges' ) && CommunityChallengeEngine::get_visible() ) {
 			return array(
 				'message' => __( 'Try a challenge to earn bonus points', 'wb-gamification' ),
 				'panel'   => 'challenges',
 				'icon'    => 'target',
 			);
 		}
-
-		return null;
+		return array(
+			/* translators: %s: the site's name for points, mid-sentence (e.g. "points", or a name the owner chose) */
+			'message' => sprintf( __( 'See how to earn %s', 'wb-gamification' ), ( new \WBGam\Services\PointTypeService() )->name_in_sentence( 2 ) ),
+			'panel'   => 'earning',
+			'icon'    => 'lightbulb',
+		);
 	}
 
 	/**
@@ -334,6 +346,15 @@ final class NudgeEngine {
 	 */
 	private static function fallback_nudge( int $user_id ): array {
 		$total = PointsEngine::get_total( $user_id );
+
+		// This rule runs only while a challenge is open (see check_no_challenges()).
+		if ( $total <= 0 ) {
+			return array(
+				'message' => __( 'Try a challenge to earn bonus points', 'wb-gamification' ),
+				'panel'   => 'challenges',
+				'icon'    => 'target',
+			);
+		}
 
 		return array(
 			'message' => sprintf(

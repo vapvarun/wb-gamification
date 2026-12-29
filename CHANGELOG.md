@@ -4,6 +4,26 @@ All notable changes to **WB Gamification** are documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.7.4] - Unreleased
+
+### Added
+
+- Hub `store` panel (redemption store and my rewards) while an active reward exists. It is moved into the dialog, not cloned, so its Interactivity directives keep working.
+
+### Changed
+
+- The starter badges seeded on a BuddyNext site count `bn_*` actions. Existing badge rules are not touched.
+- A shared leaderboard link shows visitors ten members, and the level message names the new level.
+- A release stops when a shipped language has a missing or unconfirmed text.
+
+### Fixed
+
+- The hub never shows a suggestion whose panel is not on the page.
+- Setup no longer writes `wb_gam_weekly_email_enabled` where BuddyNext sends the digest.
+- `rank_change` and `is_new` on the weekly and monthly boards compare with the end of the previous site day, not with the rebuild five minutes earlier. A new week or month starts without a comparison.
+- German, Spanish, French, Italian and Brazilian Portuguese are complete. Ability labels and the credits note of a reward can be translated.
+- Points history says what happened when points are taken back.
+
 ## [1.7.3] - 2026-12-23
 
 ### Added

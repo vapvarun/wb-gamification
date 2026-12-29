@@ -45,7 +45,7 @@
 
 .wbgam-badge--success {
 	background: var(--wbgam-success-bg);
-	color: var(--wbgam-success);
+	color: var(--wbgam-success-darker);
 }
 
 /* ==========================================================================

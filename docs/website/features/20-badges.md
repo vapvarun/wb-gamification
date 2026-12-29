@@ -15,13 +15,15 @@ A fresh install includes these 37 badges. You can edit, delete or add to them.
 | Group | Badges | How they are earned |
 |---|---|---|
 | Points (5) | Century Club, Five Hundred Strong, Thousand Points Club, Five Thousand Strong, Ten Thousand Club | Reaching 100, 500, 1,000, 5,000 and 10,000 total points |
-| WordPress (6) | Welcome Aboard, First Post, Prolific Writer, Content Creator, First Comment, Engaged Reader | Joining, publishing 1, 10 and 25 posts, leaving 1 and 10 comments |
-| BuddyPress (12) | First Update, Active Member, Community Voice, First Connection, Social Connector, Group Creator, Team Player, Profile Pro, Reaction Magnet, Comment Champion, Poll Pioneer, Blog Publisher | Activity updates, friendships, groups, profile, reactions, activity comments, polls and member blog posts |
+| WordPress (6) | Welcome Aboard, First Blog Post, Prolific Writer, Content Creator, First Comment, Engaged Reader | Joining, publishing 1, 10 and 25 blog posts, leaving 1 and 10 comments on them |
+| BuddyPress (12) | First Update, Active Member, Community Voice, First Connection, Social Connector, Group Creator, Team Player, Profile Pro, Reaction Magnet, Comment Champion, Poll Pioneer, Blog Publisher | Activity updates, friendships, groups, profile, reactions, activity comments, polls, and 5 blog posts for Blog Publisher |
 | Special (7) | Early Adopter, Founding Member, Top Contributor, Mentor, Kudos Champion, Event Host, Community Veteran | Granted by an admin |
 | Tenure (4) | 1-Year Member, 2-Year Member, 5-Year Member, 10-Year Member | Being a member for 1, 2, 5 and 10 years |
 | Site-first (3) | First Champion, First to 10,000, Century Streak Pioneer | Going to the one member who gets there first |
 
-The BuddyPress badges can only be earned while BuddyPress is active, because the actions they count come from BuddyPress. On a site without BuddyPress, members do not see those badges at all, unless they already earned one. In **Gamification > Rewards > Badges** the badge shows a **Not earnable here** label instead of **Auto-award**. The same applies to any badge that needs a plugin the site does not run. For tenure and site-first badges, see [Tenure and First-Time Badges](../usage/160-tenure-and-first-time-badges.md).
+On a site that starts with BuddyNext, the BuddyPress group counts BuddyNext actions instead: posts, connections, spaces, profile, reactions, comments and poll votes. First Update is then called First Post, and Group Creator is called Space Creator. Badges a site already has are not changed.
+
+On other sites the BuddyPress badges can only be earned while BuddyPress is active, because the actions they count come from BuddyPress. On a site without BuddyPress, members do not see those badges at all, unless they already earned one. In **Gamification > Rewards > Badges** the badge shows a **Not earnable here** label instead of **Auto-award**. The same applies to any badge that needs a plugin the site does not run. For tenure and site-first badges, see [Tenure and First-Time Badges](../usage/160-tenure-and-first-time-badges.md).
 
 ## How Badges Are Awarded
 

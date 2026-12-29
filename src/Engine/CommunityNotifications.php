@@ -101,7 +101,7 @@ final class CommunityNotifications {
 			$level_id,
 			'' !== $level_name
 				/* translators: %s: new level name, e.g. "Contributor". */
-				? sprintf( __( 'You reached %s.', 'wb-gamification' ), $level_name )
+				? sprintf( __( 'You reached a new level: %s.', 'wb-gamification' ), $level_name )
 				: __( 'You levelled up.', 'wb-gamification' ),
 			self::notification_url( $user_id ),
 			'level_up_' . $level_id
@@ -180,7 +180,7 @@ final class CommunityNotifications {
 	 * @param int $user_id       Member the reward belongs to.
 	 */
 	public static function on_redemption_fulfilled( int $redemption_id, int $user_id ): void {
-		$hub_url = MemberUrl::hub_url();
+		$hub_url = MemberUrl::hub_url( 'store' );
 		self::notify(
 			$user_id,
 			'reward_fulfilled',

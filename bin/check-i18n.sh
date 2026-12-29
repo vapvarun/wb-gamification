@@ -7,12 +7,13 @@
 #   translated (95 by default), and the .mo, .json and .l10n.php files WordPress actually loads are
 #   the ones built from those .po files. We are not language experts: 95% or more is the aim, not a
 #   hard rule, so a locale below it WARNS and does not stop the build. Anything that is broken, not
-#   merely incomplete, does stop it.
+#   merely incomplete, does stop it. The same holds for a release: a new text ships in the .pot and
+#   shows in English until somebody translates it (owner, 2026-12-29).
 #
 # WHAT IT CHECKS (each one fails the build)
 #
 #   1. POT drift     a string in the code that is missing from the committed .pot, or the reverse.
-#   2. PO drift      a string in the .pot that is missing from a shipped .po.
+#   2. PO drift      WARN only: a string in the .pot that a shipped .po does not hold yet.
 #   3. Coverage      WARN only: translated share of the .pot (empty and fuzzy entries count as
 #                    untranslated, because both ship as English). I18N_ENFORCE_COVERAGE=1 makes it fail.
 #   5. Placeholders  msgfmt -c: a translation whose %s / %d / %1$s do not match the msgid.
@@ -107,16 +108,16 @@ for po in "${pos[@]}"; do
   # 2. PO drift: msgcmp po pot lists every pot msgid the po lacks.
   drift="$(msgcmp --use-untranslated "$po" "$POT" 2>&1 | grep -c 'used but not defined' || true)"
   if [ "${drift:-0}" -gt 0 ]; then
-    fail "${loc}: ${drift} string(s) in the .pot are missing from the .po"
-    continue
+    warn "${loc}: ${drift} new string(s) show in English until the .po is translated (not blocking)"
   fi
 
   # 3. Coverage. msgattrib lists the (empty-msgid) header too when it is untranslated or fuzzy, so
-  #    count real entries only and take the header off.
+  #    count every entry and take the header off (a long msgid also starts with an empty first line).
   total="$(grep -c '^msgid ' "$POT" || true)"; total=$(( total > 0 ? total - 1 : 0 ))
   untr="$(msgattrib --untranslated --no-obsolete "$po" 2>/dev/null | grep -c '^msgid ' || true)"
   untr=$(( untr > 0 ? untr - 1 : 0 ))
-  fuzzy="$(msgattrib --only-fuzzy --no-obsolete "$po" 2>/dev/null | grep '^msgid ' | grep -vc '^msgid ""$' || true)"
+  fuzzy="$(msgattrib --only-fuzzy --no-obsolete "$po" 2>/dev/null | grep -c '^msgid ' || true)"
+  fuzzy=$(( fuzzy > 0 ? fuzzy - 1 : 0 ))
   gap=$(( untr + fuzzy ))
   pct10=$(( total > 0 ? (total - gap) * 1000 / total : 1000 ))   # tenths of a percent, no floats in bash
   pct="$(( pct10 / 10 )).$(( pct10 % 10 ))"

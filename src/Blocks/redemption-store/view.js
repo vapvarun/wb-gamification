@@ -61,8 +61,60 @@ function dialogFor( el ) {
 	return card ? card.querySelector( 'dialog[data-wb-gam-dialog]' ) : null;
 }
 
+/**
+ * Show the stock and the member's rewards as the server has them now, read from this same page.
+ *
+ * @param {Object} ctx The redeemed card's context.
+ */
+async function refreshAfterRedeem( ctx ) {
+	try {
+		const response = await window.fetch( window.location.href, {
+			cache: 'no-store',
+			signal: AbortSignal.timeout?.( 15000 ),
+		} );
+		if ( ! response.ok ) {
+			return;
+		}
+		const fresh = new window.DOMParser().parseFromString( await response.text(), 'text/html' );
+
+		const stock = `.wb-gam-redemption__card[data-item-id="${ ctx.itemId }"] .wb-gam-redemption__stock`;
+		const now = fresh.querySelector( stock );
+		if ( now ) {
+			document.querySelectorAll( stock ).forEach( ( el ) => {
+				el.className = now.className;
+				el.textContent = now.textContent.trim();
+			} );
+			ctx.soldOut = now.classList.contains( 'is-out' );
+		}
+
+		// The points and card texts on the Gamification page behind the store.
+		document.querySelectorAll( '[data-wb-gam-fresh]' ).forEach( ( el ) => {
+			const next = fresh.querySelector( `[data-wb-gam-fresh="${ el.dataset.wbGamFresh }"]` );
+			if ( next ) {
+				el.textContent = next.textContent.trim();
+			}
+		} );
+
+		// The Gamification page's "Your rewards", then the [wb_gam_my_rewards] shortcode.
+		[ '[data-wb-gam-past-rewards]', '.wb-gam-my-rewards' ].forEach( ( selector ) => {
+			const next = fresh.querySelectorAll( selector );
+			document.querySelectorAll( selector ).forEach( ( el, index ) => {
+				if ( next[ index ] ) {
+					el.replaceWith( document.importNode( next[ index ], true ) );
+				}
+			} );
+		} );
+	} catch ( error ) {
+		// The reward is redeemed all the same; the next page load shows the new numbers.
+	}
+}
+
 store( NS, {
 	state: {
+		get isBlocked() {
+			const ctx = getContext();
+			return ctx.loading || ctx.soldOut;
+		},
 		get hasError() {
 			return getContext().errorMessage !== '';
 		},
@@ -192,10 +244,12 @@ store( NS, {
 				if ( window.wbGamRealtime && typeof window.wbGamRealtime.ping === 'function' ) {
 					window.wbGamRealtime.ping();
 				}
+
+				yield refreshAfterRedeem( ctx );
 			} catch ( error ) {
 				ctx.loading = false;
+				// Only a lost connection or a timeout lands here; the browser's own words for it are not for members.
 				ctx.errorMessage =
-					( error && error.message ) ||
 					root?.dataset?.i18nNetwork ||
 					'Network error. Please try again.';
 			}

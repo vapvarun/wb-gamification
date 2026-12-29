@@ -46,8 +46,10 @@ use WBGam\Engine\CommunityChallengeEngine;
 use WBGam\Engine\KudosEngine;
 use WBGam\Engine\LeaderboardEngine;
 use WBGam\Engine\LevelEngine;
+use WBGam\Engine\ModuleToggles;
 use WBGam\Engine\NudgeEngine;
 use WBGam\Engine\PointsEngine;
+use WBGam\Engine\RedemptionEngine;
 use WBGam\Engine\Registry;
 use WBGam\Engine\StreakEngine;
 
@@ -90,7 +92,7 @@ if ( 0 === $wb_gam_user_id ) {
 		)
 	);
 
-	// A top-3 leaderboard preview for anonymous visitors -- social proof that turns "log in to climb
+	// A top-3 leaderboard preview for anonymous visitors (top 10 when the link asks for the leaderboard) -- social proof that turns "log in to climb
 	// the leaderboard" from a claim into something they can see. get_leaderboard() already applies the
 	// eligibility rules (existence, opt-out, owner-excluded, positive balance), so a member who opted
 	// out never appears here; the preview cannot leak anyone who chose to be hidden.
@@ -109,7 +111,7 @@ if ( 0 === $wb_gam_user_id ) {
 	 */
 	$wb_gam_show_anon_board = (bool) apply_filters( 'wb_gam_hub_anon_leaderboard', $wb_gam_show_anon_board );
 
-	$wb_gam_anon_top = $wb_gam_show_anon_board ? LeaderboardEngine::get_leaderboard( 'all', 3 ) : array();
+	$wb_gam_anon_top = $wb_gam_show_anon_board ? LeaderboardEngine::get_leaderboard( 'all', 'leaderboard' === $wb_gam_pre_open ? 10 : 3 ) : array();
 	?>
 	<div <?php echo $wb_gam_wrapper; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>>
 		<div class="gam-nudge">
@@ -227,8 +229,8 @@ $wb_gam_next_lvl   = LevelEngine::get_next_level( $wb_gam_user_id );
 $wb_gam_progress   = (int) LevelEngine::get_progress_percent( $wb_gam_user_id );
 $wb_gam_badges     = BadgeEngine::get_user_badges( $wb_gam_user_id );
 $wb_gam_streak     = StreakEngine::get_streak( $wb_gam_user_id );
-$wb_gam_challenges           = ChallengeEngine::get_active_challenges( $wb_gam_user_id );
-$wb_gam_community_challenges = CommunityChallengeEngine::get_visible();
+$wb_gam_challenges           = ModuleToggles::enabled( 'challenges' ) ? ChallengeEngine::get_active_challenges( $wb_gam_user_id ) : array();
+$wb_gam_community_challenges = ModuleToggles::enabled( 'community_challenges' ) ? CommunityChallengeEngine::get_visible() : array();
 $wb_gam_rank_data  = LeaderboardEngine::get_user_rank( $wb_gam_user_id, 'week' );
 $wb_gam_rank       = $wb_gam_can_earn ? (int) ( $wb_gam_rank_data['rank'] ?? 0 ) : 0;
 $wb_gam_kudos_recv = (int) KudosEngine::get_received_count( $wb_gam_user_id );
@@ -394,6 +396,41 @@ if ( $wb_gam_active_count > 0 ) {
 	);
 }
 
+// The reward store, once the owner has a reward to offer. Its Redeem buttons are Interactivity
+// directives, which do nothing in cloned markup, so this panel is moved into the dialog ('live').
+$wb_gam_stocks = ModuleToggles::enabled( 'redemption' ) ? array_column( RedemptionEngine::get_items(), 'stock' ) : array();
+if ( $wb_gam_stocks ) {
+	// No stock number means unlimited, 0 means sold out.
+	$wb_gam_rewards = count( array_filter( $wb_gam_stocks, static fn ( $stock ) => null === $stock || (int) $stock > 0 ) );
+
+	$wb_gam_cards['store'] = array(
+		'icon'        => 'shopping-cart',
+		'title'       => __( 'Redemption store', 'wb-gamification' ),
+		'desc'        => 0 === $wb_gam_rewards ? __( 'All rewards are sold out right now', 'wb-gamification' ) : sprintf(
+			/* translators: 1: number of rewards, 2: the site's name for points, mid-sentence (e.g. "points", or a name the owner chose) */
+			_n( '%1$d reward to get with your %2$s', '%1$d rewards to get with your %2$s', $wb_gam_rewards, 'wb-gamification' ),
+			$wb_gam_rewards,
+			$wb_gam_pt_service->name_in_sentence( 2 )
+		),
+		'pill'        => null,
+		'block_slug'  => 'redemption-store',
+		'block_attrs' => array(
+			'columns'     => 1,
+			'showBalance' => true,
+		),
+		'live'        => true,
+	);
+}
+
+if ( ! ModuleToggles::enabled( 'kudos' ) ) {
+	unset( $wb_gam_cards['kudos'] );
+}
+
+// A suggestion is only useful when the panel it opens is on this page.
+if ( ! empty( $wb_gam_nudge['panel'] ) && ! isset( $wb_gam_cards[ $wb_gam_nudge['panel'] ] ) ) {
+	$wb_gam_nudge = array();
+}
+
 $wb_gam_context = wp_json_encode( array( 'preOpen' => $wb_gam_pre_open ) );
 
 // Translated panel headings, keyed by panel key, delivered to the Interactivity
@@ -476,7 +513,7 @@ BlockHooks::before( 'hub', $wb_gam_attrs );
 		<?php foreach ( $wb_gam_currencies as $wb_gam_currency ) : ?>
 			<div class="gam-stat gam-stat--currency" data-point-type="<?php echo esc_attr( $wb_gam_currency['slug'] ); ?>">
 				<span class="gam-stat__icon"><i class="icon-<?php echo esc_attr( $wb_gam_currency['icon'] ); ?>"></i></span>
-				<span class="gam-stat__value"><?php echo esc_html( number_format_i18n( $wb_gam_currency['balance'] ) ); ?></span>
+				<span class="gam-stat__value" data-wb-gam-fresh="<?php echo esc_attr( $wb_gam_currency['slug'] ); ?>"><?php echo esc_html( number_format_i18n( $wb_gam_currency['balance'] ) ); ?></span>
 				<span class="gam-stat__label">
 					<?php echo esc_html( $wb_gam_currency['label'] ); ?>
 				</span>
@@ -522,6 +559,7 @@ BlockHooks::before( 'hub', $wb_gam_attrs );
 			<span class="gam-stat__label"><?php esc_html_e( 'Badges Earned', 'wb-gamification' ); ?></span>
 		</div>
 
+		<?php if ( ModuleToggles::enabled( 'streaks' ) ) : ?>
 		<div class="gam-stat">
 			<span class="gam-stat__icon"><i class="icon-flame"></i></span>
 			<span class="gam-stat__value"><?php echo esc_html( number_format_i18n( $wb_gam_current_streak ) ); ?></span>
@@ -533,6 +571,7 @@ BlockHooks::before( 'hub', $wb_gam_attrs );
 				?>
 			</span>
 		</div>
+		<?php endif; ?>
 	</div>
 
 	<div class="gam-cards">
@@ -553,7 +592,7 @@ BlockHooks::before( 'hub', $wb_gam_attrs );
 						</span>
 					<?php endif; ?>
 				</div>
-				<p class="gam-card__desc"><?php echo esc_html( (string) $wb_gam_card['desc'] ); ?></p>
+				<p class="gam-card__desc" data-wb-gam-fresh="card-<?php echo esc_attr( (string) $wb_gam_key ); ?>"><?php echo esc_html( (string) $wb_gam_card['desc'] ); ?></p>
 				<span class="gam-card__link">
 					<?php
 					echo wp_kses_post(
@@ -592,6 +631,25 @@ BlockHooks::before( 'hub', $wb_gam_attrs );
 				)
 			);
 		}
+		if ( ! empty( $wb_gam_card['live'] ) ) :
+			// What the member already redeemed, so "Your reward is ready" opens on it.
+			$wb_gam_past = RedemptionEngine::get_user_redemptions( $wb_gam_user_id, 1 ) ? \WBGam\Engine\ShortcodeHandler::render_my_rewards() : '';
+			?>
+			<div id="gam-tpl-<?php echo esc_attr( (string) $wb_gam_key ); ?>" hidden>
+				<div>
+					<?php echo $wb_gam_block_markup; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Block output is already escaped by each block's render callback. ?>
+					<?php // Always there: the store's view.js fills it after the member's first redeem. ?>
+					<div data-wb-gam-past-rewards>
+					<?php if ( '' !== $wb_gam_past ) : ?>
+						<h3 class="gam-panel__subtitle"><?php esc_html_e( 'Your rewards', 'wb-gamification' ); ?></h3>
+						<?php echo $wb_gam_past; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped in render_my_rewards(). ?>
+					<?php endif; ?>
+					</div>
+				</div>
+			</div>
+			<?php
+			continue;
+		endif;
 		?>
 		<template id="gam-tpl-<?php echo esc_attr( (string) $wb_gam_key ); ?>">
 			<?php echo $wb_gam_block_markup; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Block output is already escaped by each block's render callback. ?>

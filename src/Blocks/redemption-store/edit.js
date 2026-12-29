@@ -314,7 +314,7 @@ const Edit = ( { attributes, setAttributes, clientId } ) => {
 			<div { ...blockProps }>
 				<BlockPreviewCard
 					icon={ store }
-					title={ __( 'Redemption Store', 'wb-gamification' ) }
+					title={ __( 'Redemption store', 'wb-gamification' ) }
 					description={ __(
 						'Member-facing rewards catalog - active redemption items with point cost and a Redeem button.',
 						'wb-gamification'
