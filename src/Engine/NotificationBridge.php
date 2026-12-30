@@ -376,6 +376,11 @@ final class NotificationBridge {
 	 * @param int   $points  Points awarded.
 	 */
 	public static function on_points_awarded( int $user_id, Event $event, int $points ): void {
+		// A refund gives a member's own points back; "+60 Points" would announce them as earned.
+		if ( 'redemption_refund' === $event->action_id ) {
+			return;
+		}
+
 		// Challenge and streak bonuses are queued like any award: the member's summary toast adds
 		// them to the total (toast.js names the challenge or streak once, not the bonus line), so
 		// the toast agrees with the ledger.

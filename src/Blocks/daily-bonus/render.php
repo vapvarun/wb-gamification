@@ -116,9 +116,9 @@ BlockHooks::before( 'daily-bonus', $wb_gam_attrs );
 				<span class="wb-gam-daily-bonus__max">
 					<?php
 					printf(
-						/* translators: %d: longest streak */
-						esc_html__( 'Best: %d days', 'wb-gamification' ),
-						(int) $wb_gam_data['max']
+						/* translators: %s: longest streak number */
+						esc_html( _n( 'Best: %s day', 'Best: %s days', (int) $wb_gam_data['max'], 'wb-gamification' ) ),
+						esc_html( number_format_i18n( (int) $wb_gam_data['max'] ) )
 					);
 					?>
 				</span>

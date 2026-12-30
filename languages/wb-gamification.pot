@@ -9,7 +9,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-29T10:57:23+00:00\n"
+"POT-Creation-Date: 2026-12-30T16:54:52+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: wb-gamification\n"
@@ -1302,7 +1302,7 @@ msgid "Experience"
 msgstr ""
 
 #: src/Admin/AdminNav.php:196
-#: src/Engine/NotificationBridge.php:1458
+#: src/Engine/NotificationBridge.php:1463
 #: assets/js/toast-core.js:135
 msgid "Notifications"
 msgstr ""
@@ -1619,7 +1619,7 @@ msgstr ""
 #. translators: %s: human-readable time difference.
 #: src/Admin/AnalyticsDashboard.php:827
 #: src/Admin/AnalyticsDashboard.php:936
-#: src/Blocks/badge-showcase/render.php:212
+#: src/Blocks/badge-showcase/render.php:210
 #: src/Blocks/kudos-feed/render.php:152
 #: src/Blocks/points-history/render.php:238
 #: src/Engine/ShortcodeHandler.php:701
@@ -1905,7 +1905,7 @@ msgstr ""
 #: src/Admin/SettingsPage.php:1458
 #: src/Admin/WebhooksAdminPage.php:189
 #: src/Blocks/redemption-store/render.php:405
-#: src/Engine/NotificationBridge.php:1459
+#: src/Engine/NotificationBridge.php:1464
 #: assets/js/toast-core.js:604
 msgid "Dismiss"
 msgstr ""
@@ -2070,7 +2070,7 @@ msgid "month"
 msgstr ""
 
 #: src/Admin/BadgeAdminPage.php:215
-#: src/Engine/NotificationBridge.php:1460
+#: src/Engine/NotificationBridge.php:1465
 msgid "points"
 msgstr ""
 
@@ -3194,7 +3194,7 @@ msgstr ""
 
 #: src/Admin/KudosModerationPage.php:226
 #: src/Admin/SettingsPage.php:1112
-#: src/Blocks/badge-showcase/render.php:264
+#: src/Blocks/badge-showcase/render.php:262
 #: src/shared/components/SpacingControl.js:51
 msgid "All"
 msgstr ""
@@ -5649,7 +5649,7 @@ msgstr ""
 
 #: src/Admin/SettingsPage.php:2481
 #: src/BuddyPress/Stream/ActivityCard.php:219
-#: src/Engine/NotificationBridge.php:578
+#: src/Engine/NotificationBridge.php:583
 msgid "Level up"
 msgstr ""
 
@@ -7206,7 +7206,7 @@ msgstr ""
 
 #. translators: %d: streak day count.
 #: src/API/MembersController.php:1513
-#: src/Engine/NotificationBridge.php:595
+#: src/Engine/NotificationBridge.php:600
 #, php-format
 msgid "%d-day streak!"
 msgid_plural "%d-day streak!"
@@ -7729,71 +7729,71 @@ msgid "This address points at this server or a private network, so it cannot rec
 msgstr ""
 
 #. translators: short date format for a badge's earned date, see https://www.php.net/manual/datetime.format.php
-#: src/Blocks/badge-showcase/render.php:217
+#: src/Blocks/badge-showcase/render.php:215
 msgctxt "badge earned date format"
 msgid "M j, Y"
 msgstr ""
 
-#: src/Blocks/badge-showcase/render.php:231
+#: src/Blocks/badge-showcase/render.php:229
 msgid "No badges to show yet - keep going!"
 msgstr ""
 
 #. translators: 1: current count, 2: total count.
-#: src/Blocks/badge-showcase/render.php:243
+#: src/Blocks/badge-showcase/render.php:241
 #: src/Blocks/challenges/render.php:225
 #, php-format
 msgid "%1$d / %2$d"
 msgstr ""
 
-#: src/Blocks/badge-showcase/render.php:249
+#: src/Blocks/badge-showcase/render.php:247
 msgid "badges earned"
 msgstr ""
 
-#: src/Blocks/badge-showcase/render.php:261
+#: src/Blocks/badge-showcase/render.php:259
 msgid "Filter badges"
 msgstr ""
 
-#: src/Blocks/badge-showcase/render.php:269
+#: src/Blocks/badge-showcase/render.php:267
 msgid "Earned"
 msgstr ""
 
-#: src/Blocks/badge-showcase/render.php:274
+#: src/Blocks/badge-showcase/render.php:272
 msgid "Locked"
 msgstr ""
 
-#: src/Blocks/badge-showcase/render.php:330
+#: src/Blocks/badge-showcase/render.php:328
 msgid "Keep earning to unlock"
 msgstr ""
 
-#: src/Blocks/badge-showcase/render.php:355
-#: src/Blocks/badge-showcase/render.php:362
+#: src/Blocks/badge-showcase/render.php:353
+#: src/Blocks/badge-showcase/render.php:360
 msgid "Share"
 msgstr ""
 
-#: src/Blocks/badge-showcase/render.php:356
-#: src/Blocks/badge-showcase/render.php:361
+#: src/Blocks/badge-showcase/render.php:354
+#: src/Blocks/badge-showcase/render.php:359
 msgid "Shared - click to make private"
 msgstr ""
 
-#: src/Blocks/badge-showcase/render.php:372
+#: src/Blocks/badge-showcase/render.php:370
 msgid "Open share page"
 msgstr ""
 
-#: src/Blocks/badge-showcase/render.php:375
+#: src/Blocks/badge-showcase/render.php:373
 msgid "Copied"
 msgstr ""
 
-#: src/Blocks/badge-showcase/render.php:376
+#: src/Blocks/badge-showcase/render.php:374
 msgid "Copy failed - open the link instead"
 msgstr ""
 
-#: src/Blocks/badge-showcase/render.php:376
+#: src/Blocks/badge-showcase/render.php:374
 #: src/Engine/BadgeSharePage.php:323
 msgid "Copy link"
 msgstr ""
 
 #. translators: %d: number of badges in the current tab.
-#: src/Blocks/badge-showcase/render.php:385
+#: src/Blocks/badge-showcase/render.php:383
 #, php-format
 msgid "Show all %d badges"
 msgstr ""
@@ -7903,11 +7903,14 @@ msgid_plural "%d-day login streak"
 msgstr[0] ""
 msgstr[1] ""
 
-#. translators: %d: longest streak
+#. translators: %s: longest streak number
 #: src/Blocks/daily-bonus/render.php:120
+#: src/Blocks/hub/render.php:570
 #, php-format
-msgid "Best: %d days"
-msgstr ""
+msgid "Best: %s day"
+msgid_plural "Best: %s days"
+msgstr[0] ""
+msgstr[1] ""
 
 #. translators: %s: an amount with the site's name for points, e.g. "5 Points".
 #: src/Blocks/daily-bonus/render.php:136
@@ -8144,14 +8147,6 @@ msgstr ""
 #: src/Blocks/hub/render.php:566
 msgid "Day Streak"
 msgstr ""
-
-#. translators: %s: longest streak number
-#: src/Blocks/hub/render.php:570
-#, php-format
-msgid "Best: %s day"
-msgid_plural "Best: %s days"
-msgstr[0] ""
-msgstr[1] ""
 
 #. translators: %s: HTML right-arrow entity displayed inline as the "view" affordance
 #: src/Blocks/hub/render.php:601
@@ -8451,7 +8446,7 @@ msgstr ""
 
 #. translators: 1: a label (an action, or a short date), 2: its detail (a moderator's reason, or an amount with the site's name for points).
 #: src/Blocks/streak/render.php:239
-#: src/Engine/NotificationBridge.php:729
+#: src/Engine/NotificationBridge.php:734
 #, php-format
 msgid "%1$s: %2$s"
 msgstr ""
@@ -9729,173 +9724,173 @@ msgstr ""
 msgid "Resets next week."
 msgstr ""
 
-#: src/Engine/NotificationBridge.php:394
+#: src/Engine/NotificationBridge.php:399
 msgid "Your first points."
 msgstr ""
 
-#: src/Engine/NotificationBridge.php:400
-#: src/Engine/NotificationBridge.php:1461
+#: src/Engine/NotificationBridge.php:405
+#: src/Engine/NotificationBridge.php:1466
 msgid "Welcome aboard!"
 msgstr ""
 
-#: src/Engine/NotificationBridge.php:403
-#: src/Engine/NotificationBridge.php:1382
+#: src/Engine/NotificationBridge.php:408
+#: src/Engine/NotificationBridge.php:1387
 msgid "See progress"
 msgstr ""
 
-#: src/Engine/NotificationBridge.php:486
+#: src/Engine/NotificationBridge.php:491
 msgid "Preview: no points were added."
 msgstr ""
 
-#: src/Engine/NotificationBridge.php:506
+#: src/Engine/NotificationBridge.php:511
 msgid "New badge"
 msgstr ""
 
 #. translators: %s: new level name.
-#: src/Engine/NotificationBridge.php:554
+#: src/Engine/NotificationBridge.php:559
 #: src/Engine/TransactionalEmailEngine.php:205
 #, php-format
 msgid "You reached a new level: %s"
 msgstr ""
 
-#: src/Engine/NotificationBridge.php:555
-#: src/Engine/NotificationBridge.php:579
+#: src/Engine/NotificationBridge.php:560
+#: src/Engine/NotificationBridge.php:584
 msgid "You leveled up!"
 msgstr ""
 
-#: src/Engine/NotificationBridge.php:582
-#: src/Engine/NotificationBridge.php:639
-#: src/Engine/NotificationBridge.php:679
+#: src/Engine/NotificationBridge.php:587
+#: src/Engine/NotificationBridge.php:644
+#: src/Engine/NotificationBridge.php:684
 msgid "Awesome!"
 msgstr ""
 
-#: src/Engine/NotificationBridge.php:603
+#: src/Engine/NotificationBridge.php:608
 #: src/Engine/Registry.php:856
 msgid "Streak milestone"
 msgstr ""
 
-#: src/Engine/NotificationBridge.php:605
+#: src/Engine/NotificationBridge.php:610
 msgid "Keep showing up - you're on fire!"
 msgstr ""
 
-#: src/Engine/NotificationBridge.php:607
+#: src/Engine/NotificationBridge.php:612
 msgid "Keep it up!"
 msgstr ""
 
 #. translators: %s: league name.
-#: src/Engine/NotificationBridge.php:633
+#: src/Engine/NotificationBridge.php:638
 #, php-format
 msgid "You moved up to %s League"
 msgstr ""
 
-#: src/Engine/NotificationBridge.php:634
+#: src/Engine/NotificationBridge.php:639
 msgid "League up"
 msgstr ""
 
 #. translators: %s: league name.
-#: src/Engine/NotificationBridge.php:636
+#: src/Engine/NotificationBridge.php:641
 #, php-format
 msgid "%s League"
 msgstr ""
 
-#: src/Engine/NotificationBridge.php:637
+#: src/Engine/NotificationBridge.php:642
 msgid "You moved up this week."
 msgstr ""
 
 #. translators: %s: community challenge title.
-#: src/Engine/NotificationBridge.php:671
+#: src/Engine/NotificationBridge.php:676
 #, php-format
 msgid "Goal reached: %s"
 msgstr ""
 
-#: src/Engine/NotificationBridge.php:672
+#: src/Engine/NotificationBridge.php:677
 msgid "Goal reached"
 msgstr ""
 
-#: src/Engine/NotificationBridge.php:673
+#: src/Engine/NotificationBridge.php:678
 msgid "Your community did it"
 msgstr ""
 
 #. translators: %s: formatted points, e.g. "50 Points".
-#: src/Engine/NotificationBridge.php:676
+#: src/Engine/NotificationBridge.php:681
 #, php-format
 msgid "You helped, and earned %s."
 msgstr ""
 
-#: src/Engine/NotificationBridge.php:677
+#: src/Engine/NotificationBridge.php:682
 msgid "Thank you for helping."
 msgstr ""
 
-#: src/Engine/NotificationBridge.php:701
+#: src/Engine/NotificationBridge.php:706
 msgid "Submission approved"
 msgstr ""
 
-#: src/Engine/NotificationBridge.php:726
+#: src/Engine/NotificationBridge.php:731
 msgid "Submission not approved"
 msgstr ""
 
-#: src/Engine/NotificationBridge.php:747
+#: src/Engine/NotificationBridge.php:752
 msgid "Challenge complete"
 msgstr ""
 
 #. translators: 1: display name of the member who gave the kudos, 2: their message.
-#: src/Engine/NotificationBridge.php:771
+#: src/Engine/NotificationBridge.php:776
 #, php-format
 msgid "From %1$s: %2$s"
 msgstr ""
 
 #. translators: %s: display name of the member who gave the kudos.
-#: src/Engine/NotificationBridge.php:773
+#: src/Engine/NotificationBridge.php:778
 #, php-format
 msgid "From %s"
 msgstr ""
 
-#: src/Engine/NotificationBridge.php:783
+#: src/Engine/NotificationBridge.php:788
 msgid "Kudos received"
 msgstr ""
 
-#: src/Engine/NotificationBridge.php:900
+#: src/Engine/NotificationBridge.php:905
 msgid "Level up!"
 msgstr ""
 
-#: src/Engine/NotificationBridge.php:1374
+#: src/Engine/NotificationBridge.php:1379
 msgid "Since your last visit"
 msgstr ""
 
-#: src/Engine/NotificationBridge.php:1380
+#: src/Engine/NotificationBridge.php:1385
 msgid "You earned points and rewards."
 msgstr ""
 
-#: src/Engine/NotificationBridge.php:1466
+#: src/Engine/NotificationBridge.php:1471
 msgid "and a new badge"
 msgstr ""
 
 #. translators: %d: number of badges earned together with the points.
-#: src/Engine/NotificationBridge.php:1469
+#: src/Engine/NotificationBridge.php:1474
 #, php-format
 msgid "and %d new badge"
 msgid_plural "and %d new badges"
 msgstr[0] ""
 msgstr[1] ""
 
-#: src/Engine/NotificationBridge.php:1475
+#: src/Engine/NotificationBridge.php:1480
 msgid "and a challenge done"
 msgstr ""
 
 #. translators: %d: number of challenges finished together with the points.
-#: src/Engine/NotificationBridge.php:1478
+#: src/Engine/NotificationBridge.php:1483
 #, php-format
 msgid "and %d challenge done"
 msgid_plural "and %d challenges done"
 msgstr[0] ""
 msgstr[1] ""
 
-#: src/Engine/NotificationBridge.php:1482
+#: src/Engine/NotificationBridge.php:1487
 msgid "and kudos"
 msgstr ""
 
 #. translators: %d: number of rewards (2 or more) earned together with the points.
-#: src/Engine/NotificationBridge.php:1486
+#: src/Engine/NotificationBridge.php:1491
 #, php-format
 msgid "and %d reward"
 msgid_plural "and %d rewards"
@@ -9903,7 +9898,7 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %d: number of rewards earned together, with no points among them.
-#: src/Engine/NotificationBridge.php:1493
+#: src/Engine/NotificationBridge.php:1498
 #, php-format
 msgid "%d new reward"
 msgid_plural "%d new rewards"
@@ -9911,12 +9906,12 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %s: name of the member who gave kudos.
-#: src/Engine/NotificationBridge.php:1498
+#: src/Engine/NotificationBridge.php:1503
 #, php-format
 msgid "Kudos from %s"
 msgstr ""
 
-#: src/Engine/NotificationBridge.php:1645
+#: src/Engine/NotificationBridge.php:1650
 msgid "Points awarded"
 msgstr ""
 
