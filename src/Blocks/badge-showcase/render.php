@@ -88,20 +88,18 @@ $wb_gam_classes = array_filter( array( 'wb-gam-badge-showcase', 'wb-gam-block-' 
 
 wp_enqueue_style( 'wb-gam-tokens' );
 
-$wb_gam_badges = $wb_gam_show_locked
-	? BadgeEngine::get_all_badges_for_user( $wb_gam_user_id )
-	: array_map(
-		static function ( array $b ): array {
-			$b['earned'] = true;
-			return $b;
-		},
-		BadgeEngine::get_user_badges( $wb_gam_user_id )
-	);
+$wb_gam_badges = BadgeEngine::get_all_badges_for_user( $wb_gam_user_id );
 
 if ( '' !== $wb_gam_category ) {
 	$wb_gam_badges = array_values(
 		array_filter( $wb_gam_badges, fn( $b ) => $b['category'] === $wb_gam_category )
 	);
+}
+
+// "2 / 26" is out of every badge there is, also when the locked ones are not listed.
+$wb_gam_collection_count = count( $wb_gam_badges );
+if ( ! $wb_gam_show_locked ) {
+	$wb_gam_badges = array_values( array_filter( $wb_gam_badges, static fn( array $b ): bool => $b['earned'] ) );
 }
 
 /**
@@ -155,7 +153,7 @@ usort(
 );
 
 // Totals for the header chip + filter pill counts.
-$wb_gam_total_count  = count( $wb_gam_badges );
+$wb_gam_total_count  = $wb_gam_show_locked ? count( $wb_gam_badges ) : max( $wb_gam_collection_count, count( $wb_gam_badges ) );
 $wb_gam_earned_count = count(
 	array_filter(
 		$wb_gam_badges,

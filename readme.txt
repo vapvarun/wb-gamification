@@ -164,6 +164,9 @@ Since 1.6.4 a badge is private until the member shares it, so links published be
 * Fix      - With Kudos or Streaks switched off, they are gone from the Gamification page, the status bar, the year recap, the weekly email and the BuddyPress profile too. They still showed.
 * Fix      - A member without points is invited to a running challenge; the message said "0 points so far".
 * Fix      - "No kudos given yet" disappears once a member has sent kudos.
+* Fix      - The Badge Showcase block counts out of all badges when the locked ones are hidden; a member with 2 badges read "2 / 2".
+* Fix      - A refunded reward no longer shows the returned points as newly earned.
+* Fix      - The Daily Bonus block says "Best: 1 day".
 * Fix      - The documentation names the right shortcodes for the store and the community challenges.
 * Fix      - Points history says what happened when points are taken back, such as "Registration cancelled" or "Bookmark removed", in place of "(content removed)" where no content was removed.
 * Fix      - The rank arrows BuddyNext and apps show on the weekly and monthly leaderboard stay until the end of the day; they disappeared within five minutes.

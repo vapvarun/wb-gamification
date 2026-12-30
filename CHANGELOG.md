@@ -23,6 +23,9 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) 
 - `rank_change` and `is_new` on the weekly and monthly boards compare with the end of the previous site day, not with the rebuild five minutes earlier. A new week or month starts without a comparison.
 - German, Spanish, French, Italian and Brazilian Portuguese are complete. Ability labels and the credits note of a reward can be translated.
 - Points history says what happened when points are taken back.
+- `badge-showcase` takes its total from the whole collection when `show_locked` is off.
+- `redemption_refund` queues no points toast.
+- `daily-bonus` uses the plural form for the best streak.
 
 ## [1.7.3] - 2026-12-23
 

@@ -26,7 +26,10 @@ class BadgeShowcaseRenderTest extends TestCase {
 	private const RENDER_TEMPLATE = __DIR__ . '/../../../src/Blocks/badge-showcase/render.php';
 
 	/** @var array<int, mixed> Records the fixture filter hands back. */
-	private array $fixture = array();
+	private ?array $fixture = array();
+
+	/** @var array<string, array<int, array<string, mixed>>> Rows the database hands back, by table. */
+	private array $rows = array();
 
 	protected function setUp(): void {
 		parent::setUp();
@@ -78,15 +81,21 @@ class BadgeShowcaseRenderTest extends TestCase {
 
 		Functions\when( 'apply_filters' )->alias(
 			function ( string $hook, $value ) {
-				return 'wb_gam_block_badge_showcase_data' === $hook ? $this->fixture : $value;
+				return 'wb_gam_block_badge_showcase_data' === $hook ? ( $this->fixture ?? $value ) : $value;
 			}
 		);
 
 		// The engine reads no definitions: the fixture filter supplies the whole collection.
 		global $wpdb;
-		$wpdb = new class {
+		$wpdb = new class( $this->rows ) {
 			public string $prefix = 'wp_';
+			public function __construct( private array &$rows ) {}
 			public function get_results( $sql = '', $type = null ): array {
+				foreach ( $this->rows as $table => $rows ) {
+					if ( str_contains( (string) $sql, $table ) ) {
+						return $rows;
+					}
+				}
 				return array();
 			}
 			public function get_row( $sql = '', $type = null ) {
@@ -110,15 +119,16 @@ class BadgeShowcaseRenderTest extends TestCase {
 	/**
 	 * Render the block and fail on any PHP notice or warning.
 	 *
-	 * @param array<int, mixed> $fixture Records the filter returns.
+	 * @param array<int, mixed>|null $fixture     Records the filter returns; null leaves the engine's list alone.
+	 * @param bool                   $show_locked Block setting.
 	 * @return string
 	 */
-	private function render( array $fixture ): string {
+	private function render( ?array $fixture, bool $show_locked = true ): string {
 		$this->fixture = $fixture;
 		$attributes    = array(
 			'uniqueId'    => 'unit',
 			'user_id'     => 7,
-			'show_locked' => true,
+			'show_locked' => $show_locked,
 		);
 
 		set_error_handler(
@@ -216,5 +226,33 @@ class BadgeShowcaseRenderTest extends TestCase {
 
 		$this->assertStringContainsString( 'role="tablist"', $out );
 		$this->assertDoesNotMatchRegularExpression( '/data-wb-gam-filter="[a-z]+"[^>]*disabled/', $out );
+	}
+
+	/** Without the locked badges the block said "2 / 2" to a member who has 2 of 4. */
+	public function test_the_total_is_every_badge_also_when_locked_ones_are_hidden(): void {
+		$def        = static fn( string $id ): array => array(
+			'id'            => $id,
+			'name'          => 'Badge ' . $id,
+			'description'   => '',
+			'image_url'     => null,
+			'is_credential' => 0,
+			'category'      => 'general',
+		);
+		$own        = static fn( string $id ): array => $def( $id ) + array(
+			'badge_id'   => $id,
+			'earned_at'  => '2026-01-01 00:00:00',
+			'expires_at' => null,
+		);
+		$this->rows = array(
+			'wb_gam_user_badges' => array( $own( 'a' ), $own( 'b' ) ),
+			'wb_gam_badge_defs'  => array( $def( 'a' ), $def( 'b' ), $def( 'c' ), $def( 'd' ) ),
+		);
+
+		$out = $this->render( null, false );
+
+		$this->assertStringContainsString( 'aria-valuemax="4"', $out );
+		$this->assertStringContainsString( 'aria-valuenow="2"', $out );
+		$this->assertStringContainsString( 'width: 50%', $out );
+		$this->assertStringNotContainsString( 'data-state="locked"', $out );
 	}
 }

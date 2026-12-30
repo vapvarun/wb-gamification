@@ -22,6 +22,7 @@ use PHPUnit\Framework\TestCase;
 use WBGam\Engine\NotificationBridge;
 
 #[CoversMethod( \WBGam\Engine\NotificationBridge::class, 'render' )]
+#[CoversMethod( \WBGam\Engine\NotificationBridge::class, 'on_points_awarded' )]
 class HoldToastsTest extends TestCase {
 
 	use MockeryPHPUnitIntegration;
@@ -48,5 +49,22 @@ class HoldToastsTest extends TestCase {
 		ob_start();
 		NotificationBridge::render();
 		$this->assertSame( '', ob_get_clean() );
+	}
+
+	/** A member whose reward was refunded read "+60 Points": their own points, announced as earned. */
+	#[Test]
+	public function a_refund_is_not_announced_as_earned_points(): void {
+		Functions\expect( 'get_user_meta' )->never();
+		Functions\expect( 'update_user_meta' )->never();
+
+		$event = new \WBGam\Engine\Event(
+			array(
+				'action_id' => 'redemption_refund',
+				'user_id'   => 5,
+				'object_id' => 1,
+			)
+		);
+		NotificationBridge::on_points_awarded( 5, $event, 60 );
+		$this->assertSame( 'redemption_refund', $event->action_id );
 	}
 }
