@@ -43,7 +43,7 @@
  */
 
 @media (max-width: 1024px) {
-	.wb-gam-earning-guide__grid {
+	.wb-gam-earning-guide__grid:where(:not([data-cols="1"])) {
 		grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
 	}
 }

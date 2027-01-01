@@ -34,18 +34,18 @@
 	grid-template-columns: repeat( auto-fill, minmax( 200px, 1fr ) );
 }
 
-/* Honour the admin's data-cols=N preference when the host is wide
- * enough for it. Falls through to the auto-fill above when narrower. */
+/* The admin's data-cols=N is the most columns shown: a track is at least 1/N of the row (less the
+ * gaps), so there are never more, and fewer when the host is narrow. */
 .wb-gam-earning-guide__grid[data-cols="1"] { grid-template-columns: 1fr; }
 .wb-gam-earning-guide__grid[data-cols="2"] { grid-template-columns: repeat( 2, minmax( 0, 1fr ) ); }
-.wb-gam-earning-guide__grid[data-cols="3"] { grid-template-columns: repeat( auto-fill, minmax( 200px, 1fr ) ); }
-.wb-gam-earning-guide__grid[data-cols="4"] { grid-template-columns: repeat( auto-fill, minmax( 180px, 1fr ) ); }
+.wb-gam-earning-guide__grid[data-cols="3"] { grid-template-columns: repeat( auto-fill, minmax( max( 200px, ( 100% - 24px ) / 3 ), 1fr ) ); }
+.wb-gam-earning-guide__grid[data-cols="4"] { grid-template-columns: repeat( auto-fill, minmax( max( 180px, ( 100% - 36px ) / 4 ), 1fr ) ); }
 
 /* Narrow host (hub flyout ~465px) - drop to 2 cols regardless of the
  * admin's preferred count. The card needs ~200px to read the label
  * without wrapping awkwardly. */
 @container (max-width: 540px) {
-	.wb-gam-earning-guide__grid {
+	.wb-gam-earning-guide__grid:where(:not([data-cols="1"])) {
 		grid-template-columns: repeat( 2, minmax( 0, 1fr ) ) !important;
 	}
 }

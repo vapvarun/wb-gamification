@@ -158,6 +158,8 @@ Since 1.6.4 a badge is private until the member shares it, so links published be
 * Improve  - A visitor who opens a link to the leaderboard sees the top ten members; the page showed three.
 * Improve  - The level message names the new level: "You reached a new level: Member".
 * Improve  - German, Spanish, French, Italian and Brazilian Portuguese: texts that showed in English, such as the names of earning actions and the reward messages, are translated.
+* Fix      - Badge pictures are visible in dark mode. Inside dark pages they turned white on a white circle.
+* Fix      - Earning Guide shows the number of columns you choose. 3 showed five columns and 4 showed six on a wide page, and 1 showed two on a tablet.
 * Fix      - The suggestion "Try a challenge" appears only when a challenge is running; otherwise it leads to the ways to earn.
 * Fix      - The reward store shows the right stock and the new reward straight after redeeming, and sold-out rewards are not counted as rewards to get.
 * Fix      - After redeeming, the points and the number of rewards on the Gamification page behind the store are right too, and a lost connection is said in plain words.

@@ -255,4 +255,13 @@ class BadgeShowcaseRenderTest extends TestCase {
 		$this->assertStringContainsString( 'width: 50%', $out );
 		$this->assertStringNotContainsString( 'data-state="locked"', $out );
 	}
+
+	/** The files load through <img>, where currentColor turns white on a dark page, on the white plate. */
+	public function test_shipped_badge_art_has_its_own_colour(): void {
+		$files = glob( dirname( __DIR__, 3 ) . '/assets/badges/*.svg' );
+		$this->assertNotEmpty( $files );
+		foreach ( $files as $file ) {
+			$this->assertStringNotContainsStringIgnoringCase( 'currentcolor', (string) file_get_contents( $file ), basename( $file ) );
+		}
+	}
 }
