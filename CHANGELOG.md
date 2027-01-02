@@ -18,6 +18,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) 
 
 ### Fixed
 
+- Comments created through the REST API earn like website comments (`wb_gam_comment_posted`, fired from `comment_post` and `rest_after_insert_comment`); `wp_leave_comment` listens to it.
+- Level Progress block and weekly recap show points earned, not the balance. Analytics groups hand awards. Conversion form starts with two types. "best: 1 day".
 - The hub never shows a suggestion whose panel is not on the page.
 - Setup no longer writes `wb_gam_weekly_email_enabled` where BuddyNext sends the digest.
 - `rank_change` and `is_new` on the weekly and monthly boards compare with the end of the previous site day, not with the rebuild five minutes earlier. A new week or month starts without a comparison.

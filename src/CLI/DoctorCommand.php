@@ -538,7 +538,7 @@ class DoctorCommand {
 				'mepr-event-signup-completed'        => 'first-time bonus',
 				'give_complete_purchase'             => 'first-time bonus',
 				'publish_post'                       => 'BP Member Blog publish (superseded by core wp_publish_post when both present)',
-				'comment_post'                       => 'author/commenter split or product review',
+				'wb_gam_comment_approved'            => 'author/commenter split or product review',
 				'mvs_comment_created'                => 'give/receive pattern (different users)',
 				'mvs_user_followed'                  => 'give/receive pattern (different users)',
 				'mvs_favorite_toggled'               => 'give/receive pattern (different users)',

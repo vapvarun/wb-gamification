@@ -258,8 +258,8 @@ final class PointTypeConversionsPage {
 								<td>
 									<input type="number" id="wb-gam-conv-to-amount" name="to_amount" class="wbgam-input wbgam-input--xs" required min="1" max="999999" value="1" aria-label="<?php esc_attr_e( 'Amount to convert to', 'wb-gamification' ); ?>">
 									<select name="to_type" id="wb-gam-conv-to" class="wbgam-select" required aria-label="<?php esc_attr_e( 'Destination currency', 'wb-gamification' ); ?>">
-										<?php foreach ( $types as $t ) : ?>
-											<option value="<?php echo esc_attr( (string) $t['slug'] ); ?>"><?php echo esc_html( (string) $t['label'] ); ?></option>
+										<?php foreach ( array_values( $types ) as $i => $t ) : ?>
+											<option value="<?php echo esc_attr( (string) $t['slug'] ); ?>" <?php selected( $i, 1 ); // Not the type in From: nobody converts points to points. ?>><?php echo esc_html( (string) $t['label'] ); ?></option>
 										<?php endforeach; ?>
 									</select>
 									<p class="description"><?php esc_html_e( 'Destination amount + currency the member receives.', 'wb-gamification' ); ?></p>

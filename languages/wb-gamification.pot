@@ -9,7 +9,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2027-01-02T03:15:03+00:00\n"
+"POT-Creation-Date: 2027-01-02T03:57:15+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: wb-gamification\n"
@@ -901,67 +901,67 @@ msgstr ""
 msgid "Awarded when a logged-in member adds a product to their cart."
 msgstr ""
 
-#: integrations/wordpress.php:65
+#: integrations/wordpress.php:84
 msgid "Join the site"
 msgstr ""
 
-#: integrations/wordpress.php:66
+#: integrations/wordpress.php:85
 msgid "Awarded once when a user registers."
 msgstr ""
 
-#: integrations/wordpress.php:79
+#: integrations/wordpress.php:98
 msgid "Log in for the first time"
 msgstr ""
 
-#: integrations/wordpress.php:80
+#: integrations/wordpress.php:99
 msgid "Awarded once on the very first login."
 msgstr ""
 
-#: integrations/wordpress.php:93
+#: integrations/wordpress.php:112
 msgid "Complete WordPress profile"
 msgstr ""
 
-#: integrations/wordpress.php:94
+#: integrations/wordpress.php:113
 msgid "Awarded once when a member adds a bio to their WordPress profile."
 msgstr ""
 
-#: integrations/wordpress.php:110
+#: integrations/wordpress.php:129
 msgid "Receive a comment on a post"
 msgstr ""
 
-#: integrations/wordpress.php:111
+#: integrations/wordpress.php:130
 msgid "Post author earns points when a comment on their content is approved."
 msgstr ""
 
-#: integrations/wordpress.php:167
+#: integrations/wordpress.php:186
 msgid "Publish a blog post"
 msgstr ""
 
-#: integrations/wordpress.php:168
+#: integrations/wordpress.php:187
 msgid "Awarded when the author publishes a post. Editing a published post earns nothing."
 msgstr ""
 
-#: integrations/wordpress.php:203
+#: integrations/wordpress.php:222
 msgid "Publish your first post"
 msgstr ""
 
-#: integrations/wordpress.php:204
+#: integrations/wordpress.php:223
 msgid "Awarded once, when the author publishes their first post."
 msgstr ""
 
-#: integrations/wordpress.php:237
+#: integrations/wordpress.php:256
 msgid "Leave a comment"
 msgstr ""
 
-#: integrations/wordpress.php:238
+#: integrations/wordpress.php:257
 msgid "Commenter earns points when their approved comment is posted."
 msgstr ""
 
-#: integrations/wordpress.php:270
+#: integrations/wordpress.php:289
 msgid "Get a comment approved from moderation"
 msgstr ""
 
-#: integrations/wordpress.php:271
+#: integrations/wordpress.php:290
 msgid "Awarded when a previously pending comment gets approved."
 msgstr ""
 
@@ -1492,7 +1492,7 @@ msgid "Action"
 msgstr ""
 
 #: src/Admin/AnalyticsDashboard.php:290
-#: src/Admin/AnalyticsDashboard.php:811
+#: src/Admin/AnalyticsDashboard.php:812
 #: src/Admin/WebhooksAdminPage.php:239
 #: src/Admin/WebhooksAdminPage.php:278
 #: src/Engine/Registry.php:508
@@ -1527,9 +1527,9 @@ msgid "Points"
 msgstr ""
 
 #: src/Admin/AnalyticsDashboard.php:336
-#: src/Admin/AnalyticsDashboard.php:700
-#: src/Admin/AnalyticsDashboard.php:747
-#: src/Admin/AnalyticsDashboard.php:904
+#: src/Admin/AnalyticsDashboard.php:701
+#: src/Admin/AnalyticsDashboard.php:748
+#: src/Admin/AnalyticsDashboard.php:905
 #: src/Admin/MembersPage.php:92
 #: src/Admin/RedemptionStorePage.php:546
 #: src/Admin/StreaksPage.php:192
@@ -1543,85 +1543,85 @@ msgstr ""
 msgid "Daily Points Trend"
 msgstr ""
 
-#: src/Admin/AnalyticsDashboard.php:689
+#: src/Admin/AnalyticsDashboard.php:690
 msgid "Members at churn risk"
 msgstr ""
 
-#: src/Admin/AnalyticsDashboard.php:692
+#: src/Admin/AnalyticsDashboard.php:693
 msgid "Members whose engagement score has fallen far enough that they're likely to drift away. Re-engage with a personalised nudge."
 msgstr ""
 
-#: src/Admin/AnalyticsDashboard.php:695
+#: src/Admin/AnalyticsDashboard.php:696
 msgid "No members above the high-risk threshold (0.7). Either your community is exceptionally engaged or the projection cron hasn't finished its first pass - check back tomorrow."
 msgstr ""
 
-#: src/Admin/AnalyticsDashboard.php:701
+#: src/Admin/AnalyticsDashboard.php:702
 msgid "Risk"
 msgstr ""
 
-#: src/Admin/AnalyticsDashboard.php:702
-#: src/Admin/AnalyticsDashboard.php:812
+#: src/Admin/AnalyticsDashboard.php:703
+#: src/Admin/AnalyticsDashboard.php:813
 msgid "Last seen"
 msgstr ""
 
-#: src/Admin/AnalyticsDashboard.php:703
-#: src/Admin/AnalyticsDashboard.php:748
+#: src/Admin/AnalyticsDashboard.php:704
+#: src/Admin/AnalyticsDashboard.php:749
 msgid "30d events"
 msgstr ""
 
-#: src/Admin/AnalyticsDashboard.php:716
+#: src/Admin/AnalyticsDashboard.php:717
 msgid "never"
 msgstr ""
 
 #. translators: %d: days
-#: src/Admin/AnalyticsDashboard.php:719
+#: src/Admin/AnalyticsDashboard.php:720
 #, php-format
 msgid "%d day ago"
 msgid_plural "%d days ago"
 msgstr[0] ""
 msgstr[1] ""
 
-#: src/Admin/AnalyticsDashboard.php:736
+#: src/Admin/AnalyticsDashboard.php:737
 msgid "Possible gaming activity"
 msgstr ""
 
-#: src/Admin/AnalyticsDashboard.php:739
+#: src/Admin/AnalyticsDashboard.php:740
 msgid "High event volume with very low action diversity - the \"bot grinding one action\" pattern. Review before assuming abuse: some legitimate members really do only do one thing."
 msgstr ""
 
-#: src/Admin/AnalyticsDashboard.php:742
+#: src/Admin/AnalyticsDashboard.php:743
 msgid "No members flagged. Anomaly detection requires >500 events in 30 days AND <3 distinct actions; communities below those volumes simply won't trip the heuristic."
 msgstr ""
 
-#: src/Admin/AnalyticsDashboard.php:749
+#: src/Admin/AnalyticsDashboard.php:750
 msgid "Actions used"
 msgstr ""
 
 #. translators: %s: timestamp
-#: src/Admin/AnalyticsDashboard.php:771
+#: src/Admin/AnalyticsDashboard.php:772
 #, php-format
 msgid "Intelligence signals last computed: %s. Cron runs daily; force a refresh per-user via the REST endpoint or `wp eval` if you need fresher data."
 msgstr ""
 
-#: src/Admin/AnalyticsDashboard.php:802
+#: src/Admin/AnalyticsDashboard.php:803
 msgid "Unknown action IDs fired (last 24h)"
 msgstr ""
 
-#: src/Admin/AnalyticsDashboard.php:805
+#: src/Admin/AnalyticsDashboard.php:806
 msgid "These events were rejected because the action_id was not registered with the engine. Usually means a typo in custom code, a deactivated integration plugin, or a manifest that did not load. Each row aggregates all firings of that ID."
 msgstr ""
 
-#: src/Admin/AnalyticsDashboard.php:810
+#: src/Admin/AnalyticsDashboard.php:811
 msgid "Action ID"
 msgstr ""
 
-#: src/Admin/AnalyticsDashboard.php:813
+#: src/Admin/AnalyticsDashboard.php:814
 msgid "Did you mean?"
 msgstr ""
 
 #. translators: %s: human-readable time difference.
-#: src/Admin/AnalyticsDashboard.php:828
-#: src/Admin/AnalyticsDashboard.php:937
+#: src/Admin/AnalyticsDashboard.php:829
+#: src/Admin/AnalyticsDashboard.php:938
 #: src/Blocks/badge-showcase/render.php:219
 #: src/Blocks/kudos-feed/render.php:152
 #: src/Blocks/points-history/render.php:238
@@ -1630,41 +1630,41 @@ msgstr ""
 msgid "%s ago"
 msgstr ""
 
-#: src/Admin/AnalyticsDashboard.php:831
+#: src/Admin/AnalyticsDashboard.php:832
 msgid "unknown"
 msgstr ""
 
-#: src/Admin/AnalyticsDashboard.php:841
+#: src/Admin/AnalyticsDashboard.php:842
 msgid "No close match in registered actions."
 msgstr ""
 
-#: src/Admin/AnalyticsDashboard.php:856
+#: src/Admin/AnalyticsDashboard.php:857
 msgid "Rows auto-expire after 24 hours. If a suggestion looks right, update the calling code to use that exact ID. If there is no suggestion, the owning integration plugin is probably not active or its manifest did not load."
 msgstr ""
 
-#: src/Admin/AnalyticsDashboard.php:886
+#: src/Admin/AnalyticsDashboard.php:887
 msgid "Side effects that failed to run"
 msgstr ""
 
 #. translators: 1: count still retrying, 2: count exhausted.
-#: src/Admin/AnalyticsDashboard.php:893
+#: src/Admin/AnalyticsDashboard.php:894
 #, php-format
 msgid "A badge award, notification, or webhook could not be delivered. Still retrying automatically: %1$d. Given up and need attention: %2$d. Fix the cause, then Retry."
 msgstr ""
 
-#: src/Admin/AnalyticsDashboard.php:903
+#: src/Admin/AnalyticsDashboard.php:904
 msgid "Side effect"
 msgstr ""
 
-#: src/Admin/AnalyticsDashboard.php:905
+#: src/Admin/AnalyticsDashboard.php:906
 msgid "Error"
 msgstr ""
 
-#: src/Admin/AnalyticsDashboard.php:906
+#: src/Admin/AnalyticsDashboard.php:907
 msgid "Tries"
 msgstr ""
 
-#: src/Admin/AnalyticsDashboard.php:907
+#: src/Admin/AnalyticsDashboard.php:908
 #: src/Admin/ApiKeysPage.php:225
 #: src/Admin/ChallengeManagerPage.php:293
 #: src/Admin/CommunityChallengesPage.php:337
@@ -1679,11 +1679,11 @@ msgstr ""
 msgid "Status"
 msgstr ""
 
-#: src/Admin/AnalyticsDashboard.php:908
+#: src/Admin/AnalyticsDashboard.php:909
 msgid "Last attempt"
 msgstr ""
 
-#: src/Admin/AnalyticsDashboard.php:909
+#: src/Admin/AnalyticsDashboard.php:910
 #: src/Admin/ApiKeysPage.php:226
 #: src/Admin/ChallengeManagerPage.php:295
 #: src/Admin/CommunityChallengesPage.php:339
@@ -1700,54 +1700,54 @@ msgstr ""
 msgid "Actions"
 msgstr ""
 
-#: src/Admin/AnalyticsDashboard.php:928
+#: src/Admin/AnalyticsDashboard.php:929
 msgid "Needs attention"
 msgstr ""
 
-#: src/Admin/AnalyticsDashboard.php:928
+#: src/Admin/AnalyticsDashboard.php:929
 msgid "Retrying"
 msgstr ""
 
-#: src/Admin/AnalyticsDashboard.php:952
+#: src/Admin/AnalyticsDashboard.php:953
 msgid "Side effect re-ran successfully."
 msgstr ""
 
-#: src/Admin/AnalyticsDashboard.php:953
+#: src/Admin/AnalyticsDashboard.php:954
 msgid "Still failing. Check the cause and try again."
 msgstr ""
 
-#: src/Admin/AnalyticsDashboard.php:954
+#: src/Admin/AnalyticsDashboard.php:955
 msgid "Retry"
 msgstr ""
 
 #. translators: 1: link to the Points settings, 2: link to the Award Points page
-#: src/Admin/AnalyticsDashboard.php:974
+#: src/Admin/AnalyticsDashboard.php:975
 #, php-format
 msgid "Nothing earned in this period yet. Members earn points from the actions switched on under %1$s, or you can %2$s by hand."
 msgstr ""
 
-#: src/Admin/AnalyticsDashboard.php:975
+#: src/Admin/AnalyticsDashboard.php:976
 msgid "Points settings"
 msgstr ""
 
-#: src/Admin/AnalyticsDashboard.php:976
+#: src/Admin/AnalyticsDashboard.php:977
 msgid "award points"
 msgstr ""
 
 #. translators: 1: number of points on the busiest day, 2: total points, 3: start date, 4: end date.
-#: src/Admin/AnalyticsDashboard.php:1015
+#: src/Admin/AnalyticsDashboard.php:1016
 #, php-format
 msgid "Daily points. Busiest day: %1$s points. Total: %2$s points, %3$s to %4$s."
 msgstr ""
 
 #. translators: 1: date, 2: points earned that day (a number).
-#: src/Admin/AnalyticsDashboard.php:1038
+#: src/Admin/AnalyticsDashboard.php:1039
 #, php-format
 msgid "%1$s: %2$s pts"
 msgstr ""
 
 #. translators: %s: highest daily points total.
-#: src/Admin/AnalyticsDashboard.php:1053
+#: src/Admin/AnalyticsDashboard.php:1054
 #, php-format
 msgid "peak %s"
 msgstr ""
@@ -5183,7 +5183,7 @@ msgstr ""
 
 #: src/Admin/SettingsPage.php:1510
 #: src/Engine/CommunityNotifications.php:526
-#: templates/emails/weekly-recap.php:162
+#: templates/emails/weekly-recap.php:165
 msgid "Challenges completed"
 msgstr ""
 
@@ -8158,7 +8158,7 @@ msgid "Convert"
 msgstr ""
 
 #: src/Blocks/hub/render.php:545
-#: src/Blocks/level-progress/render.php:176
+#: src/Blocks/level-progress/render.php:177
 msgid "Current Level"
 msgstr ""
 
@@ -8291,18 +8291,24 @@ msgid "Log in to see your level progress."
 msgstr ""
 
 #. translators: %s: the site's name for points, mid-sentence (e.g. "points", or a name the owner chose)
-#: src/Blocks/level-progress/render.php:149
+#: src/Blocks/level-progress/render.php:150
 #, php-format
 msgid "Keep earning %s to unlock your first level!"
 msgstr ""
 
+#. translators: %s: an amount with its name, such as "87 Points"
+#: src/Blocks/level-progress/render.php:182
+#, php-format
+msgid "%s earned in total"
+msgstr ""
+
 #. translators: 1: formatted points needed to reach next level, 2: name of the next level
-#: src/Blocks/level-progress/render.php:204
+#: src/Blocks/level-progress/render.php:206
 #, php-format
 msgid "%1$s pts to %2$s"
 msgstr ""
 
-#: src/Blocks/level-progress/render.php:212
+#: src/Blocks/level-progress/render.php:214
 msgid "Max level reached!"
 msgstr ""
 
@@ -12149,31 +12155,37 @@ msgstr ""
 msgid "Activity streak"
 msgstr ""
 
+#. translators: 1 = current streak, 2 = longest streak, always 1 here
+#: templates/emails/weekly-recap.php:120
+#, php-format
+msgid "%1$d-day streak (best: %2$d day)"
+msgstr ""
+
 #. translators: 1 = current streak, 2 = longest streak
-#: templates/emails/weekly-recap.php:119
+#: templates/emails/weekly-recap.php:122
 #, php-format
 msgid "%1$d-day streak (best: %2$d days)"
 msgstr ""
 
-#: templates/emails/weekly-recap.php:132
+#: templates/emails/weekly-recap.php:135
 msgid "Your leaderboard rank"
 msgstr ""
 
 #. translators: %d = rank number
-#: templates/emails/weekly-recap.php:138
+#: templates/emails/weekly-recap.php:141
 #, php-format
 msgid "#%d overall"
 msgstr ""
 
-#: templates/emails/weekly-recap.php:150
+#: templates/emails/weekly-recap.php:153
 msgid "Badges earned this week"
 msgstr ""
 
-#: templates/emails/weekly-recap.php:172
+#: templates/emails/weekly-recap.php:175
 msgid "Keep the momentum going →"
 msgstr ""
 
-#: templates/emails/weekly-recap.php:180
+#: templates/emails/weekly-recap.php:183
 msgid "Unsubscribe from weekly emails"
 msgstr ""
 

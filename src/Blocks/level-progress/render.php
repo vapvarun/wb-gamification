@@ -103,7 +103,8 @@ $wb_gam_show_next = ! isset( $wb_gam_attrs['show_next_level'] ) || ! empty( $wb_
 $wb_gam_show_icon  = ! isset( $wb_gam_attrs['show_icon'] ) || ! empty( $wb_gam_attrs['show_icon'] );
 $wb_gam_point_type = (string) ( $wb_gam_attrs['pointType'] ?? '' );
 
-$wb_gam_points = (int) PointsEngine::get_total( $wb_gam_user_id, $wb_gam_point_type );
+// Beside a level stands what the level is set by: everything earned, not what is left to spend.
+$wb_gam_points = PointsEngine::get_earned( $wb_gam_user_id, $wb_gam_point_type );
 $wb_gam_level  = LevelEngine::get_level_for_user( $wb_gam_user_id );
 $wb_gam_next   = LevelEngine::get_next_level( $wb_gam_user_id );
 $wb_gam_pct    = (float) LevelEngine::get_progress_percent( $wb_gam_user_id );
@@ -177,7 +178,8 @@ BlockHooks::before( 'level-progress', $wb_gam_attrs );
 			<span class="wb-gam-level-progress__name"><?php echo esc_html( (string) ( $wb_gam_level['name'] ?? '' ) ); ?></span>
 			<span class="wb-gam-level-progress__points">
 				<?php
-				echo esc_html( ( new \WBGam\Services\PointTypeService() )->format( $wb_gam_points, $wb_gam_point_type ) );
+				/* translators: %s: an amount with its name, such as "87 Points" */
+				echo esc_html( sprintf( __( '%s earned in total', 'wb-gamification' ), ( new \WBGam\Services\PointTypeService() )->format( $wb_gam_points, $wb_gam_point_type ) ) );
 				?>
 			</span>
 		</div>
