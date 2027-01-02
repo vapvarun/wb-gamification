@@ -109,7 +109,7 @@ final class PointTypeConversionsPage {
 				<header class="wbgam-page-header">
 					<div class="wbgam-page-header__main">
 						<h1 class="wbgam-page-header__title"><?php esc_html_e( 'Conversions', 'wb-gamification' ); ?></h1>
-						<p class="wbgam-page-header__desc"><?php esc_html_e( 'Define exchange rates between point currencies - e.g. 100 Points → 1 Coin. Members convert their balance via the Hub block or REST API.', 'wb-gamification' ); ?></p>
+						<p class="wbgam-page-header__desc"><?php esc_html_e( 'Define exchange rates between point currencies - e.g. 100 Points → 1 Coin. Members convert their balance on the Gamification page. Set a waiting time or a daily limit only if you need one.', 'wb-gamification' ); ?></p>
 					</div>
 				</header>
 				<div class="wbgam-banner wbgam-banner--info wbgam-stack-block">
@@ -140,7 +140,7 @@ final class PointTypeConversionsPage {
 			<header class="wbgam-page-header">
 				<div class="wbgam-page-header__main">
 					<h1 class="wbgam-page-header__title"><?php esc_html_e( 'Conversions', 'wb-gamification' ); ?></h1>
-					<p class="wbgam-page-header__desc"><?php esc_html_e( 'Define exchange rates between point currencies - e.g. 100 Points → 1 Coin. Members convert their balance via the Hub block or REST API. Defaults are permissive - only set cooldown / daily cap if your economy needs it.', 'wb-gamification' ); ?></p>
+					<p class="wbgam-page-header__desc"><?php esc_html_e( 'Define exchange rates between point currencies - e.g. 100 Points → 1 Coin. Members convert their balance on the Gamification page. Set a waiting time or a daily limit only if you need one.', 'wb-gamification' ); ?></p>
 				</div>
 			</header>
 
@@ -159,7 +159,7 @@ final class PointTypeConversionsPage {
 									<tr>
 										<th scope="col"><?php esc_html_e( 'Rate', 'wb-gamification' ); ?></th>
 										<th scope="col"><?php esc_html_e( 'Min', 'wb-gamification' ); ?></th>
-										<th scope="col"><?php esc_html_e( 'Cooldown', 'wb-gamification' ); ?></th>
+										<th scope="col"><?php esc_html_e( 'Waiting time', 'wb-gamification' ); ?></th>
 										<th scope="col"><?php esc_html_e( 'Daily cap', 'wb-gamification' ); ?></th>
 										<th scope="col"><?php esc_html_e( 'Actions', 'wb-gamification' ); ?></th>
 									</tr>
@@ -273,10 +273,10 @@ final class PointTypeConversionsPage {
 								</td>
 							</tr>
 							<tr>
-								<th><label for="wb-gam-conv-cooldown"><?php esc_html_e( 'Cooldown (seconds)', 'wb-gamification' ); ?></label></th>
+								<th><label for="wb-gam-conv-cooldown"><?php esc_html_e( 'Waiting time (seconds)', 'wb-gamification' ); ?></label></th>
 								<td>
 									<input type="number" id="wb-gam-conv-cooldown" name="cooldown_seconds" class="wbgam-input wbgam-input--xs" value="0" min="0" max="604800">
-									<p class="description"><?php esc_html_e( 'Time between conversions per user. 0 = no cooldown (recommended unless you see abuse).', 'wb-gamification' ); ?></p>
+									<p class="description"><?php esc_html_e( 'Time a member waits between two conversions. 0 means no waiting time.', 'wb-gamification' ); ?></p>
 								</td>
 							</tr>
 							<tr>

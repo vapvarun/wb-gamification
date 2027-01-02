@@ -77,16 +77,25 @@ if ( $wb_gam_user_id > 0 && ! Privacy::can_view_public_profile( $wb_gam_user_id 
 // viewer was not allowed to see in the first place.
 $wb_gam_is_own_board = $wb_gam_user_id > 0 && get_current_user_id() === $wb_gam_user_id;
 
-if ( $wb_gam_user_id <= 0 && ! $wb_gam_show_locked ) {
-	return '';
-}
-
 WB_Gam_Block_CSS::add( $wb_gam_unique, $wb_gam_attrs );
 $wb_gam_visibility = WB_Gam_Block_CSS::get_visibility_classes( $wb_gam_attrs );
 
 $wb_gam_classes = array_filter( array( 'wb-gam-badge-showcase', 'wb-gam-block-' . $wb_gam_unique, $wb_gam_visibility ) );
 
 wp_enqueue_style( 'wb-gam-tokens' );
+
+if ( $wb_gam_user_id <= 0 && ! $wb_gam_show_locked ) {
+	echo \WBGam\Blocks\EmptyState::render( // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- EmptyState escapes its message and CTA; the wrapper is get_block_wrapper_attributes() output.
+		'badge-showcase',
+		get_block_wrapper_attributes( array( 'class' => implode( ' ', $wb_gam_classes ) ) ),
+		__( 'Log in to see your badges.', 'wb-gamification' ),
+		array(
+			'url'   => wp_login_url( get_permalink() ),
+			'label' => __( 'Log in', 'wb-gamification' ),
+		)
+	);
+	return;
+}
 
 $wb_gam_badges = BadgeEngine::get_all_badges_for_user( $wb_gam_user_id );
 

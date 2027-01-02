@@ -214,8 +214,8 @@ final class Registry {
 	/**
 	 * `reverse_on` / `restore_on` for a trigger whose object is a WordPress comment.
 	 *
-	 * A trashed, spammed or deleted comment takes its award back. An untrashed or unspammed one that
-	 * is approved again gives it back, unless its award hook already paid again on the way back in.
+	 * A trashed, spammed, deleted or unapproved comment takes its award back. One that comes back
+	 * approved gives it back, unless its award hook already paid again on the way back in.
 	 * Shared by every comment-based manifest (WordPress, WooCommerce reviews, MediaVerse comments).
 	 *
 	 * @since 1.6.8
@@ -224,22 +224,27 @@ final class Registry {
 	 * @return array{object_date: callable, reverse_on: array<string, callable>, restore_on: array<string, callable>}
 	 */
 	public static function comment_object_hooks( string $comment_type = '' ): array {
-		$ours     = static fn( $comment ): bool => $comment instanceof \WP_Comment && ( '' === $comment_type || $comment_type === $comment->comment_type );
-		$removed  = static fn( $comment_id ): int => $ours( get_comment( (int) $comment_id ) ) ? (int) $comment_id : 0;
-		$returned = static function ( $comment_id ) use ( $ours ): int {
-			$comment = get_comment( (int) $comment_id );
-			return $ours( $comment ) && '1' === (string) $comment->comment_approved ? (int) $comment_id : 0;
+		$ours = static fn( $comment ): bool => $comment instanceof \WP_Comment && ( '' === $comment_type || $comment_type === $comment->comment_type );
+		// Most of these hooks pass the comment's id, the status hooks pass the comment.
+		$id_of    = static fn( $comment ): int => (int) ( $comment instanceof \WP_Comment ? $comment->comment_ID : $comment );
+		$removed  = static fn( $comment ): int => $ours( get_comment( $id_of( $comment ) ) ) ? $id_of( $comment ) : 0;
+		$returned = static function ( $comment ) use ( $ours, $id_of ): int {
+			$comment_id = $id_of( $comment );
+			$comment    = get_comment( $comment_id );
+			return $ours( $comment ) && '1' === (string) $comment->comment_approved ? $comment_id : 0;
 		};
 		return array(
 			'object_date' => static fn( $comment_id ): string => (string) get_comment( (int) $comment_id )?->comment_date_gmt,
 			'reverse_on'  => array(
-				'trashed_comment' => $removed,
-				'spammed_comment' => $removed,
-				'delete_comment'  => $removed,
+				'trashed_comment'                => $removed,
+				'spammed_comment'                => $removed,
+				'delete_comment'                 => $removed,
+				'comment_approved_to_unapproved' => $removed,
 			),
 			'restore_on'  => array(
-				'untrashed_comment' => $returned,
-				'unspammed_comment' => $returned,
+				'untrashed_comment'              => $returned,
+				'unspammed_comment'              => $returned,
+				'comment_unapproved_to_approved' => $returned,
 			),
 		);
 	}

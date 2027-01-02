@@ -535,7 +535,7 @@ class BadgesController extends WP_REST_Controller {
 		if ( null !== BadgeEngine::get_badge_def( $badge_id ) ) {
 			return new WP_Error(
 				'rest_badge_exists',
-				__( 'A badge with this id already exists. Use PATCH /badges/{id} to update.', 'wb-gamification' ),
+				__( 'A badge with this ID already exists. Choose another ID.', 'wb-gamification' ),
 				array( 'status' => 409 )
 			);
 		}

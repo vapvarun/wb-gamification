@@ -12,6 +12,27 @@ if ( ! class_exists( 'WP_Comment' ) ) {
 	final class WP_Comment {
 
 		/**
+		 * Comment id, a string as core keeps it.
+		 *
+		 * @var string
+		 */
+		public $comment_ID = '0';
+
+		/**
+		 * Post the comment is on.
+		 *
+		 * @var string
+		 */
+		public $comment_post_ID = '0';
+
+		/**
+		 * Author's user id.
+		 *
+		 * @var string
+		 */
+		public $user_id = '0';
+
+		/**
 		 * Comment type.
 		 *
 		 * @var string

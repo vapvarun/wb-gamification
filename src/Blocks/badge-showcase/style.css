@@ -412,9 +412,9 @@
 }
 
 /* ── Dark mode ─────────────────────────────────────────────────────────
- * Badge artwork loads via <img>: the bundled assets/badges/*.svg use
- * stroke="currentColor", which resolves to BLACK inside an <img> (the page's
- * colour context does not cross the <img> boundary), and custom-uploaded
+ * Badge artwork loads via <img>: the bundled assets/badges/*.svg are
+ * black line-art (never currentColor: inside an <img> that turns white when
+ * the page's color-scheme is dark), and custom-uploaded
  * badges keep their own colours. On the dark card that dark line-art became
  * invisible, so give the medallion a light plate in dark mode - any artwork
  * (mono line-art, colour SVG, uploaded image) stays legible against it.

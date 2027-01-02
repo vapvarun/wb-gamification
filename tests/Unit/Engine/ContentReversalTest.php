@@ -358,6 +358,24 @@ class ContentReversalTest extends TestCase {
 	}
 
 	#[Test]
+	public function unapproving_a_comment_takes_its_award_back_and_approving_it_returns_it(): void {
+		require_once __DIR__ . '/Stubs/WPCommentStub.php';
+		$comment                   = new \WP_Comment();
+		$comment->comment_ID       = '300';
+		$comment->comment_type     = 'comment';
+		$comment->comment_approved = '0';
+		Functions\when( 'get_comment' )->justReturn( $comment );
+		$hooks = Registry::comment_object_hooks();
+
+		// These hooks hand over the comment, not its id.
+		$this->assertSame( 300, $hooks['reverse_on']['comment_approved_to_unapproved']( $comment ) );
+		$this->assertSame( 0, $hooks['restore_on']['comment_unapproved_to_approved']( $comment ), 'Still pending.' );
+
+		$comment->comment_approved = '1';
+		$this->assertSame( 300, $hooks['restore_on']['comment_unapproved_to_approved']( $comment ) );
+	}
+
+	#[Test]
 	public function a_buddynext_share_unshare_loop_ends_holding_one_share_award(): void {
 		$t = $this->bn_trigger( 'bn_post_shared' );
 

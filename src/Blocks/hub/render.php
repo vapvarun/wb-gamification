@@ -268,8 +268,11 @@ $wb_gam_cards = array(
 		'title'       => __( 'Leaderboard', 'wb-gamification' ),
 		'desc'        => $wb_gam_rank
 			? sprintf(
-				/* translators: %s: rank position (e.g. "#3") */
-				__( "You're ranked %s this week", 'wb-gamification' ),
+				\WBGam\Engine\MemberPrefs::get( $wb_gam_user_id )['leaderboard_opt_out']
+					/* translators: %s: rank position (e.g. "#3"). Shown to a member who is not on the leaderboard by choice. */
+					? __( "You're ranked %s this week (only you see this)", 'wb-gamification' )
+					/* translators: %s: rank position (e.g. "#3") */
+					: __( "You're ranked %s this week", 'wb-gamification' ),
 				'#' . number_format_i18n( $wb_gam_rank )
 			)
 			: ( $wb_gam_can_earn ? __( 'Not ranked yet this week', 'wb-gamification' ) : __( 'Not on the leaderboard', 'wb-gamification' ) ),

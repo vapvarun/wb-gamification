@@ -321,7 +321,8 @@ final class NudgeEngine {
 		if ( $challenges ) {
 			return null;
 		}
-		if ( ModuleToggles::enabled( 'community_challenges' ) && CommunityChallengeEngine::get_visible() ) {
+		// get_visible() lists a completed challenge until its end date; only an active one can be joined.
+		if ( ModuleToggles::enabled( 'community_challenges' ) && in_array( 'active', array_column( CommunityChallengeEngine::get_visible(), 'status' ), true ) ) {
 			return array(
 				'message' => __( 'Try a challenge to earn bonus points', 'wb-gamification' ),
 				'panel'   => 'challenges',

@@ -485,10 +485,11 @@ final class AnalyticsDashboard {
 			)
 		);
 
-		// Challenge completion rate (completed / total started).
+		// Completion rate over the challenges that were started or finished in the period, so it never passes 100%.
 		$challenges_started       = (int) $wpdb->get_var(
 			$wpdb->prepare(
-				"SELECT COUNT(*) FROM {$wpdb->prefix}wb_gam_challenge_log WHERE created_at >= %s",
+				"SELECT COUNT(*) FROM {$wpdb->prefix}wb_gam_challenge_log WHERE created_at >= %s OR completed_at >= %s",
+				$since,
 				$since
 			)
 		);

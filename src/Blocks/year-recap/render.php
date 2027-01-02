@@ -149,7 +149,15 @@ $wb_gam_share_title = sprintf(
 $wb_gam_root_ctx = wp_json_encode(
 	array(
 		'shareTitle' => $wb_gam_share_title,
-		'shareText'  => (string) ( $wb_gam_recap['headline'] ?? '' ),
+		'shareText'  => sprintf(
+			/* translators: a member shares this. 1: amount, e.g. "120 Points". 2: year. 3: site name. */
+			__( 'I earned %1$s in %2$d at %3$s.', 'wb-gamification' ),
+			( new \WBGam\Services\PointTypeService() )->format( (int) $wb_gam_recap['points_this_year'] ),
+			$wb_gam_display_year,
+			wp_specialchars_decode( get_bloginfo( 'name' ), ENT_QUOTES )
+		),
+		// This page shows each reader their own year, so the link leads to the site.
+		'shareUrl'   => home_url( '/' ),
 		'copied'     => false,
 	)
 );

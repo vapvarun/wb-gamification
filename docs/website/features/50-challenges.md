@@ -53,6 +53,8 @@ When a member reaches the target count for a challenge, the system:
 
 A member who has completed a challenge will not earn the bonus points again for the same challenge, even if they continue performing the action.
 
+A completed challenge stays completed. If the member later deletes the content that counted toward it, the points for that content are taken back, but the bonus and the "Completed" badge stay.
+
 ## Challenge Display
 
 **Gutenberg block:** Add the **WB Gamification Challenges** block to any page. The sidebar lets you set how many challenges to show and whether to include completed ones.

@@ -7,7 +7,7 @@ covers: [block-registration, shortcode-dispatch, render.php-contract, page-build
 prerequisites:
   - "Site reachable at $SITE_URL"
   - "Logged in as administrator (autologin via ?autologin=1)"
-  - "QA pages seeded: wp wb-gamification qa seed_pages"
+  - "QA pages seeded: wp wb-gamification qa seed_pages --yes"
   - "Plugin activated, DB schema current"
 estimated_runtime_minutes: 3
 ---
@@ -16,13 +16,13 @@ estimated_runtime_minutes: 3
 
 The single regression check that proves page-builder compatibility: every Wbcom Block Quality Standard unit is reachable at a known URL, and both its Gutenberg block and matching `[wb_gam_*]` shortcode render without a PHP fatal. Catches the class of bug we shipped (and fixed) in `[wb_gam_earning_guide]` — a shortcode handler calling a non-existent helper that PHP-fatalled the moment a customer dropped it into a page.
 
-The journey walks `/wb-gamification-qa/` (the index seeded by `wp wb-gamification qa seed_pages`), follows every link, and asserts each unit page returns 200 OK with no fatal HTML markers (`Fatal error`, `Call to undefined`, `does not exist`).
+The journey walks `/wb-gamification-qa/` (the index seeded by `wp wb-gamification qa seed_pages --yes`), follows every link, and asserts each unit page returns 200 OK with no fatal HTML markers (`Fatal error`, `Call to undefined`, `does not exist`).
 
 ## Setup
 
 - Site: `$SITE_URL`
 - Admin login: `?autologin=1` (admin user_id=1)
-- Seed once: `wp wb-gamification qa seed_pages` (idempotent — re-run is safe)
+- Seed once: `wp wb-gamification qa seed_pages --yes` (idempotent — re-run is safe)
 
 ## Steps
 
@@ -31,7 +31,7 @@ The journey walks `/wb-gamification-qa/` (the index seeded by `wp wb-gamificatio
 - **Expect**: 200 OK, page title `WB Gamification QA`, body contains 15 `<a href>` entries pointing to per-unit children.
 - **Capture**: `UNIT_URLS` ← every `<li><a href="...">` from the body.
 - **On fail**:
-  - 404 → QA pages not seeded; run `wp wb-gamification qa seed_pages`.
+  - 404 → QA pages not seeded; run `wp wb-gamification qa seed_pages --yes`.
   - < 15 links → `src/CLI/QAPages.php` MAP regression.
   - 500 → check the PHP error log for the failing render, then triage to the engine of the missing block.
 

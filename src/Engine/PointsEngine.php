@@ -1493,6 +1493,29 @@ final class PointsEngine {
 	}
 
 	/**
+	 * Has this member ever been paid by this action for this object, also when it was taken back since?
+	 *
+	 * @since 1.7.4
+	 *
+	 * @param int    $user_id   Member.
+	 * @param string $action_id Action id.
+	 * @param int    $object_id Object id.
+	 * @return bool
+	 */
+	public static function was_paid_for_object( int $user_id, string $action_id, int $object_id ): bool {
+		global $wpdb;
+		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- decides an award, must read the live ledger.
+		return (bool) $wpdb->get_var(
+			$wpdb->prepare(
+				"SELECT 1 FROM {$wpdb->prefix}wb_gam_points WHERE user_id = %d AND action_id = %s AND object_id = %d AND points > 0 LIMIT 1",
+				$user_id,
+				$action_id,
+				$object_id
+			)
+		);
+	}
+
+	/**
 	 * Take back the points awarded for content that was removed (trashed, marked spam, deleted).
 	 *
 	 * For every member and point type still holding an award for one of these objects, one

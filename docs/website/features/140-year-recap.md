@@ -32,7 +32,7 @@ Over REST, viewing your **own** recap always works while logged in; viewing anot
 
 ## Sharing
 
-The block's own "Share Your Year" button (shown only to the member viewing their own recap) uses the device's native share sheet when available, or copies the current page's URL to the clipboard otherwise. It shares the page the block is on, not a dedicated public recap link - there is no separate shareable URL, QR code, or auto-generated share image.
+The block's own "Share Your Year" button (shown only to the member viewing their own recap) uses the device's native share sheet when available, or copies the text to the clipboard otherwise. It shares one sentence, such as "I earned 120 Points in 2026 at My Community.", with a link to your home page. The recap page itself shows each reader their own year, so it is not what gets shared. There is no public recap link, QR code or share image.
 
 ## Getting a Recap Outside the Block
 

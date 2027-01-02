@@ -249,8 +249,8 @@ class PointTypesController extends WP_REST_Controller {
 	 */
 	private function error_response( string $code ): WP_Error {
 		$map = array(
-			'invalid_slug'          => array( 400, __( 'Invalid slug. Use lowercase letters, numbers, dashes, underscores only.', 'wb-gamification' ) ),
-			'slug_taken'            => array( 409, __( 'A point type with that slug already exists.', 'wb-gamification' ) ),
+			'invalid_slug'          => array( 400, __( 'Use only small letters, numbers, dashes and underscores in the short name.', 'wb-gamification' ) ),
+			'slug_taken'            => array( 409, __( 'A point type with that short name already exists.', 'wb-gamification' ) ),
 			'invalid_label'         => array( 400, __( 'Label cannot be empty.', 'wb-gamification' ) ),
 			'not_found'             => array( 404, __( 'Point type not found.', 'wb-gamification' ) ),
 			'cannot_delete_default' => array( 409, __( 'Cannot delete the default point type. Promote a different type first.', 'wb-gamification' ) ),

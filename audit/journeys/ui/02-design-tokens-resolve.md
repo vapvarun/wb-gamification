@@ -7,7 +7,7 @@ covers: [design-tokens, block-css-architecture, theme-override-compat, dark-mode
 prerequisites:
   - "Site reachable at $SITE_URL"
   - "Logged in as administrator (autologin via ?autologin=1)"
-  - "QA pages seeded: wp wb-gamification qa seed_pages"
+  - "QA pages seeded: wp wb-gamification qa seed_pages --yes"
 estimated_runtime_minutes: 4
 ---
 
@@ -21,7 +21,7 @@ The check walks every member-facing block, samples key styled elements, and asse
 
 - Site: `$SITE_URL`
 - Admin login: `?autologin=1`
-- Seed once: `wp wb-gamification qa seed_pages`
+- Seed once: `wp wb-gamification qa seed_pages --yes`
 
 ## Steps
 

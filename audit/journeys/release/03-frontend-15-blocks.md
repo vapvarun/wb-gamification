@@ -6,7 +6,7 @@ roles: [visitor, member]
 covers: [block-rendering, mobile-responsive, theme-conflict-baseline]
 prerequisites:
   - "Site reachable at $SITE_URL"
-  - "QA pages seeded via `wp wb-gamification qa seed_pages`"
+  - "QA pages seeded via `wp wb-gamification qa seed_pages --yes`"
 estimated_runtime_minutes: 15
 ---
 

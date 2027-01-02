@@ -134,6 +134,11 @@
 	margin-left: 8px;
 }
 
+/* A member without badges: the hidden attribute wins over the display above. */
+.wb-gam-leaderboard__badges[hidden] {
+	display: none;
+}
+
 /* Inline-SVG sizing - points + badges glyphs render as currentColor SVGs.
  * vertical-align:-2px brings the icon onto the text baseline. */
 .wb-gam-leaderboard__points-icon,

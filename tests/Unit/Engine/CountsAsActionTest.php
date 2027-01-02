@@ -55,6 +55,24 @@ class CountsAsActionTest extends TestCase {
 		$this->assertSame( 'wp_leave_comment', Registry::get_action( 'wp_comment_approved' )['counts_as'] ?? null );
 	}
 
+	public function test_approving_again_does_not_pay_a_comment_already_paid_when_posted(): void {
+		require_once __DIR__ . '/Stubs/WPCommentStub.php';
+		Functions\when( 'get_post' )->justReturn( null );
+		$comment                  = new \WP_Comment();
+		$comment->comment_ID      = '300';
+		$comment->comment_post_ID = '9';
+		$comment->user_id         = '7';
+		global $wpdb;
+		$wpdb         = \Mockery::mock( 'wpdb' );
+		$wpdb->prefix = 'wp_';
+		$wpdb->shouldReceive( 'prepare' )->andReturnUsing( static fn( $sql ) => $sql );
+		$wpdb->shouldReceive( 'get_var' )->andReturn( '1', null );
+		$who = Registry::get_action( 'wp_comment_approved' )['user_callback'];
+
+		$this->assertSame( 0, $who( 'approved', 'unapproved', $comment ), 'Its first award is given back instead.' );
+		$this->assertSame( 7, $who( 'approved', 'unapproved', $comment ), 'Never paid: approval pays.' );
+	}
+
 	public function test_comment_count_reads_both_actions_each_comment_once(): void {
 		global $wpdb;
 		$wpdb         = \Mockery::mock( 'wpdb' );

@@ -7,7 +7,7 @@ covers: [leaderboard-block, top-members-block, cohort-rank-block, earning-guide-
 prerequisites:
   - "Site reachable at $SITE_URL"
   - "Logged in as administrator (autologin via ?autologin=1)"
-  - "QA pages seeded: wp wb-gamification qa seed_pages"
+  - "QA pages seeded: wp wb-gamification qa seed_pages --yes"
   - "At least 5 users with display names of varied lengths (including one ≥18 chars) and nonzero points"
 estimated_runtime_minutes: 6
 ---
@@ -22,7 +22,7 @@ The check is browser-level (computed style + DOM measurement) because pure-CSS l
 
 - Site: `$SITE_URL`
 - Admin login: `?autologin=1` (admin user_id=1)
-- Seed once: `wp wb-gamification qa seed_pages`
+- Seed once: `wp wb-gamification qa seed_pages --yes`
 - Verify there's a user with a long display name. If not, create one via DB:
   `mysql_query "UPDATE wp_users SET display_name = 'Christopher Alexander Williamson' WHERE ID = 2 LIMIT 1"`
 

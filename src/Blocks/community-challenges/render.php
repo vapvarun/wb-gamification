@@ -152,10 +152,8 @@ BlockHooks::before( 'community-challenges', $wb_gam_attrs, array( 'count' => cou
 						</span>
 						<span class="wb-gam-community-challenges__time-left">
 							<?php
-							if ( $wb_gam_is_completed ) {
-								/* translators: %s = human-readable time until the window closes (members keep seeing the win until then). */
-								printf( esc_html__( 'Celebrating for %s', 'wb-gamification' ), esc_html( (string) $wb_gam_time_left ) );
-							} else {
+							// A completed challenge says so beside its title.
+							if ( ! $wb_gam_is_completed ) {
 								/* translators: %s = human-readable time remaining */
 								printf( esc_html__( '%s left', 'wb-gamification' ), esc_html( (string) $wb_gam_time_left ) );
 							}

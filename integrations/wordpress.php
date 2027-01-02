@@ -283,6 +283,10 @@ return [
 				if ( $post && 'product' === $post->post_type ) {
 					return 0;
 				}
+				// Paid when it was posted, then unapproved: that award comes back (restore_on), not a second one.
+				if ( \WBGam\Engine\PointsEngine::was_paid_for_object( (int) $comment->user_id, 'wp_leave_comment', (int) $comment->comment_ID ) ) {
+					return 0;
+				}
 				return (int) $comment->user_id;
 			},
 			'once_per_object' => static fn( string $new_status, string $old_status, \WP_Comment $comment ): int => (int) $comment->comment_ID,

@@ -322,4 +322,4 @@ wp wb-gamification scale benchmark           # Time the hot queries against thei
 wp wb-gamification scale teardown            # Remove the seeded data.
 ```
 
-`qa` and `scale` write test data. Never run them on a live site.
+`qa` and `scale` write test data. Never run them on a live site. `qa seed_pages` and `scale seed` ask before they start; add `--yes` in a script.

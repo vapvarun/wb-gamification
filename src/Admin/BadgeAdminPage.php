@@ -200,7 +200,7 @@ final class BadgeAdminPage {
 		ob_start();
 		?>
 		<div class="wb-gam-condition-row" data-index="<?php echo esc_attr( $i ); ?>">
-			<select name="<?php echo esc_attr( $name . '[type]' ); ?>" class="wbgam-select wb-gam-condition-type">
+			<select aria-label="<?php esc_attr_e( 'Condition', 'wb-gamification' ); ?>" name="<?php echo esc_attr( $name . '[type]' ); ?>" class="wbgam-select wb-gam-condition-type">
 				<?php foreach ( $types as $wb_gam_value => $wb_gam_label ) : ?>
 					<option value="<?php echo esc_attr( $wb_gam_value ); ?>" <?php selected( $type, $wb_gam_value ); ?>>
 						<?php echo esc_html( $wb_gam_label ); ?>
@@ -209,28 +209,28 @@ final class BadgeAdminPage {
 			</select>
 
 			<span class="wb-gam-condition-fields" data-for="point_milestone">
-				<input type="number" min="1" class="small-text wbgam-input"
+				<input type="number" aria-label="<?php esc_attr_e( 'Points', 'wb-gamification' ); ?>" min="1" class="small-text wbgam-input"
 					name="<?php echo esc_attr( $name . '[points]' ); ?>"
 					value="<?php echo esc_attr( (string) ( $condition['points'] ?? 100 ) ); ?>">
 				<span class="wb-gam-condition-unit"><?php esc_html_e( 'points', 'wb-gamification' ); ?></span>
 			</span>
 
 			<span class="wb-gam-condition-fields" data-for="action_count">
-				<select name="<?php echo esc_attr( $name . '[action_id]' ); ?>" class="wbgam-select">
+				<select aria-label="<?php esc_attr_e( 'Action', 'wb-gamification' ); ?>" name="<?php echo esc_attr( $name . '[action_id]' ); ?>" class="wbgam-select">
 					<?php foreach ( $actions as $wb_gam_action ) : ?>
 						<option value="<?php echo esc_attr( (string) $wb_gam_action['id'] ); ?>" <?php selected( (string) ( $condition['action_id'] ?? '' ), (string) $wb_gam_action['id'] ); ?>>
 							<?php echo esc_html( (string) ( $wb_gam_action['label'] ?? $wb_gam_action['id'] ) ); ?>
 						</option>
 					<?php endforeach; ?>
 				</select>
-				<input type="number" min="1" class="small-text wbgam-input"
+				<input type="number" aria-label="<?php esc_attr_e( 'Times', 'wb-gamification' ); ?>" min="1" class="small-text wbgam-input"
 					name="<?php echo esc_attr( $name . '[count]' ); ?>"
 					value="<?php echo esc_attr( (string) ( $condition['count'] ?? 1 ) ); ?>">
 				<span class="wb-gam-condition-unit"><?php esc_html_e( 'times', 'wb-gamification' ); ?></span>
 			</span>
 
 			<span class="wb-gam-condition-fields" data-for="level_reached">
-				<select name="<?php echo esc_attr( $name . '[level_id]' ); ?>" class="wbgam-select">
+				<select aria-label="<?php esc_attr_e( 'Level', 'wb-gamification' ); ?>" name="<?php echo esc_attr( $name . '[level_id]' ); ?>" class="wbgam-select">
 					<?php foreach ( $levels as $wb_gam_level ) : ?>
 						<option value="<?php echo esc_attr( (string) $wb_gam_level['id'] ); ?>" <?php selected( (int) ( $condition['level_id'] ?? 0 ), (int) $wb_gam_level['id'] ); ?>>
 							<?php echo esc_html( (string) $wb_gam_level['name'] ); ?>
@@ -240,7 +240,7 @@ final class BadgeAdminPage {
 			</span>
 
 			<span class="wb-gam-condition-fields" data-for="badge_earned">
-				<select name="<?php echo esc_attr( $name . '[badge_id]' ); ?>" class="wbgam-select">
+				<select aria-label="<?php esc_attr_e( 'Badge', 'wb-gamification' ); ?>" name="<?php echo esc_attr( $name . '[badge_id]' ); ?>" class="wbgam-select">
 					<?php foreach ( $badges as $wb_gam_badge ) : ?>
 						<option value="<?php echo esc_attr( (string) $wb_gam_badge['id'] ); ?>" <?php selected( (string) ( $condition['badge_id'] ?? '' ), (string) $wb_gam_badge['id'] ); ?>>
 							<?php echo esc_html( (string) $wb_gam_badge['name'] ); ?>
@@ -250,25 +250,25 @@ final class BadgeAdminPage {
 			</span>
 
 			<span class="wb-gam-condition-fields" data-for="streak_days">
-				<input type="number" min="1" class="small-text wbgam-input"
+				<input type="number" aria-label="<?php esc_attr_e( 'Days in a row', 'wb-gamification' ); ?>" min="1" class="small-text wbgam-input"
 					name="<?php echo esc_attr( $name . '[days]' ); ?>"
 					value="<?php echo esc_attr( (string) ( $condition['days'] ?? 7 ) ); ?>">
 				<span class="wb-gam-condition-unit"><?php esc_html_e( 'days in a row', 'wb-gamification' ); ?></span>
 			</span>
 
 			<span class="wb-gam-condition-fields" data-for="tenure_days">
-				<input type="number" min="1" class="small-text wbgam-input"
+				<input type="number" aria-label="<?php esc_attr_e( 'Days since joining', 'wb-gamification' ); ?>" min="1" class="small-text wbgam-input"
 					name="<?php echo esc_attr( $name . '[days]' ); ?>"
 					value="<?php echo esc_attr( (string) ( $condition['days'] ?? 365 ) ); ?>">
 				<span class="wb-gam-condition-unit"><?php esc_html_e( 'days since joining', 'wb-gamification' ); ?></span>
 			</span>
 
 			<span class="wb-gam-condition-fields" data-for="points_in_period">
-				<input type="number" min="1" class="small-text wbgam-input"
+				<input type="number" aria-label="<?php esc_attr_e( 'Points', 'wb-gamification' ); ?>" min="1" class="small-text wbgam-input"
 					name="<?php echo esc_attr( $name . '[points]' ); ?>"
 					value="<?php echo esc_attr( (string) ( $condition['points'] ?? 50 ) ); ?>">
 				<span class="wb-gam-condition-unit"><?php esc_html_e( 'points in a', 'wb-gamification' ); ?></span>
-				<select name="<?php echo esc_attr( $name . '[period]' ); ?>" class="wbgam-select">
+				<select aria-label="<?php esc_attr_e( 'Period', 'wb-gamification' ); ?>" name="<?php echo esc_attr( $name . '[period]' ); ?>" class="wbgam-select">
 					<?php foreach ( $periods as $wb_gam_p => $wb_gam_plabel ) : ?>
 						<option value="<?php echo esc_attr( $wb_gam_p ); ?>" <?php selected( (string) ( $condition['period'] ?? 'week' ), $wb_gam_p ); ?>>
 							<?php echo esc_html( $wb_gam_plabel ); ?>
@@ -430,7 +430,7 @@ final class BadgeAdminPage {
 									<td>
 										<input type="text" name="id" id="wb-gam-badge-id" class="regular-text wbgam-input"
 											value="" placeholder="<?php echo esc_attr__( 'e.g. first_post', 'wb-gamification' ); ?>" required>
-										<p class="description"><?php esc_html_e( 'Lowercase letters, numbers, underscores only.', 'wb-gamification' ); ?></p>
+										<p class="description"><?php esc_html_e( 'Small letters, numbers, dashes and underscores. You cannot change it later.', 'wb-gamification' ); ?></p>
 									</td>
 								</tr>
 								<?php else : ?>
@@ -731,6 +731,7 @@ final class BadgeAdminPage {
 														<input
 															type="search"
 															id="wb-gam-badge-award-user-search"
+															aria-label="<?php esc_attr_e( 'Search members', 'wb-gamification' ); ?>"
 															class="regular-text"
 															autocomplete="off"
 															data-picker-search
@@ -740,8 +741,8 @@ final class BadgeAdminPage {
 														<label for="wb-gam-badge-award-user" class="screen-reader-text">
 															<?php esc_html_e( 'Matching members', 'wb-gamification' ); ?>
 														</label>
-														<select name="user_id" id="wb-gam-badge-award-user" data-picker-select>
-															<option value="0"><?php esc_html_e( 'Type at least 2 characters to search', 'wb-gamification' ); ?></option>
+														<select name="user_id" id="wb-gam-badge-award-user" data-picker-select required>
+															<option value=""><?php esc_html_e( 'Type at least 2 characters to search', 'wb-gamification' ); ?></option>
 														</select>
 														<p id="wb-gam-badge-award-user-status" class="description" aria-live="polite" data-picker-status></p>
 													</div>
