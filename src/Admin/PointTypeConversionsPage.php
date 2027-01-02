@@ -109,7 +109,7 @@ final class PointTypeConversionsPage {
 				<header class="wbgam-page-header">
 					<div class="wbgam-page-header__main">
 						<h1 class="wbgam-page-header__title"><?php esc_html_e( 'Conversions', 'wb-gamification' ); ?></h1>
-						<p class="wbgam-page-header__desc"><?php esc_html_e( 'Define exchange rates between point currencies - e.g. 100 Points → 1 Coin. Members convert their balance via the Hub block or REST API.', 'wb-gamification' ); ?></p>
+						<p class="wbgam-page-header__desc"><?php esc_html_e( 'Define exchange rates between point currencies - e.g. 100 Points → 1 Coin. Members convert their balance on the Gamification page. Set a waiting time or a daily limit only if you need one.', 'wb-gamification' ); ?></p>
 					</div>
 				</header>
 				<div class="wbgam-banner wbgam-banner--info wbgam-stack-block">

@@ -115,9 +115,9 @@ return array(
 			'hook'              => 'buddynext_comment_created',
 			'user_callback'     => function ( int $comment_id, string $object_type, int $object_id, int $user_id ): int {
 				// BuddyNext mirrors a WordPress blog comment onto the post's feed card from inside
-				// wp_insert_comment. The commenter was already paid for that comment
-				// (wp_leave_comment), so the mirror earns nothing.
-				if ( doing_action( 'wp_insert_comment' ) ) {
+				// wp_insert_comment, or when a held comment is approved. The commenter is already paid
+				// for that comment (wp_leave_comment, wp_comment_approved), so the mirror earns nothing.
+				if ( doing_action( 'wp_insert_comment' ) || doing_action( 'transition_comment_status' ) ) {
 					return 0;
 				}
 				// A MediaVerse lightbox comment or a Jetonomy reply copied onto a feed card was

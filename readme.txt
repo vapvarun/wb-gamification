@@ -163,6 +163,7 @@ Since 1.6.4 a badge is private until the member shares it, so links published be
 * Improve  - A member who left the leaderboards is told that only they see their own rank.
 * Improve  - The WP-CLI commands that add test members or test pages ask before they start; add --yes in a script.
 * Fix      - A comment an admin unapproves loses the points it earned, and gets them once when it is approved again.
+* Fix      - With BuddyNext active, a blog comment approved from moderation is paid once; it was paid again for its copy in the feed.
 * Fix      - After redeeming, every other reward in the store shows at once whether the remaining points are enough.
 * Fix      - A sold-out reward shows "Out of stock" to visitors too, in place of "Log in to redeem".
 * Fix      - The message about too few points for a reward uses your own name for points.

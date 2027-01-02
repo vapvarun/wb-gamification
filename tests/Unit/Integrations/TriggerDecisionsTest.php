@@ -78,8 +78,11 @@ class TriggerDecisionsTest extends TestCase {
 		$cb = $this->trigger( 'buddynext.php', 'bn_comment_created' );
 		$this->assertSame( 17, $cb( 1, 'post', 5, 17 ) );
 
-		Functions\when( 'doing_action' )->alias( fn( $h ) => 'wp_insert_comment' === $h );
-		$this->assertSame( 0, $cb( 2, 'post', 5, 17 ) );
+		// Published at once, or approved from moderation.
+		foreach ( array( 'wp_insert_comment', 'transition_comment_status' ) as $running ) {
+			Functions\when( 'doing_action' )->alias( fn( $h ) => $running === $h );
+			$this->assertSame( 0, $cb( 2, 'post', 5, 17 ), $running );
+		}
 	}
 
 	#[Test]

@@ -27,6 +27,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) 
 - `redemption_refund` queues no points toast.
 - `daily-bonus` uses the plural form for the best streak.
 - `Registry::comment_object_hooks()` reverses on `comment_approved_to_unapproved` and restores on `comment_unapproved_to_approved`. A comment already paid by `wp_leave_comment` is not paid again by `wp_comment_approved` (`PointsEngine::was_paid_for_object()`).
+- `bn_comment_created` skips BuddyNext's copy of a blog comment on `transition_comment_status` too.
 - `NudgeEngine` and the analytics completion rate no longer count finished or earlier-started challenges wrongly.
 - `scale seed` and `qa seed_pages` ask for confirmation unless `--yes` is given.
 
