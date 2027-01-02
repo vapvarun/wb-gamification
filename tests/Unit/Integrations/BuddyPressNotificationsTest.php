@@ -16,6 +16,7 @@ use Brain\Monkey\Functions;
 use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\Attributes\Test;
 use PHPUnit\Framework\TestCase;
+use WBGam\Engine\CommunityNotifications;
 use WBGam\Integrations\BuddyPressNotifications;
 
 #[CoversClass( BuddyPressNotifications::class )]
@@ -123,6 +124,36 @@ class BuddyPressNotificationsTest extends TestCase {
 			'<a href="https://example.test/members/seven/">You earned a new badge: Newcomer.</a>',
 			BuddyPressNotifications::format( 'badge_awarded', 123, 0, 1, 'string', 'badge_awarded', 'wb_gamification', 1 )
 		);
+	}
+
+	#[Test]
+	public function a_revoked_kudos_takes_its_own_row_and_nobody_elses(): void {
+		Functions\when( 'bp_notifications_delete_all_notifications_by_type' )->alias(
+			function ( $item, $component, $action ) {
+				$this->rows = array_filter( $this->rows, static fn( $row ) => $row['item_id'] !== $item || $row['component_action'] !== $action );
+			}
+		);
+		Functions\stubTranslationFunctions();
+		Functions\when( 'get_userdata' )->justReturn( false );
+		Functions\when( 'home_url' )->justReturn( 'https://example.test/' );
+		Functions\when( 'bp_members_get_user_url' )->justReturn( 'https://example.test/' );
+		Functions\when( 'do_action' )->alias(
+			static function ( $hook, ...$args ) {
+				if ( 'wb_gam_notification_created' === $hook ) {
+					BuddyPressNotifications::on_created( ...$args );
+				} elseif ( 'wb_gam_community_notification_removed' === $hook ) {
+					BuddyPressNotifications::on_removed( ...$args );
+				}
+			}
+		);
+
+		// Kudos 9 goes to member 7, kudos 10 to member 9: the id of the first is the other member's id.
+		CommunityNotifications::on_kudos_given( 3, 7, '', 9 );
+		CommunityNotifications::on_kudos_given( 3, 9, '', 10 );
+		$this->assertCount( 2, $this->rows );
+		CommunityNotifications::on_kudos_revoked( 9 );
+
+		$this->assertSame( array( 9 ), array_column( $this->rows, 'user_id' ) );
 	}
 
 	#[Test]

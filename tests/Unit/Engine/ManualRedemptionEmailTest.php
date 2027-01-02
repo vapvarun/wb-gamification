@@ -26,10 +26,12 @@ class ManualRedemptionEmailTest extends TestCase {
 		parent::tearDown();
 	}
 
-	public function test_only_the_admin_email_starts_switched_on(): void {
+	public function test_only_emails_somebody_waits_for_start_switched_on(): void {
 		Functions\when( 'get_option' )->alias( static fn( $name, $fallback = false ) => $fallback );
 
-		$this->assertTrue( TransactionalEmailEngine::is_switched_on( TransactionalEmailEngine::ADMIN_SLUG ) );
+		foreach ( array( TransactionalEmailEngine::ADMIN_SLUG, 'reward_ready', 'credential_expired' ) as $slug ) {
+			$this->assertTrue( TransactionalEmailEngine::is_switched_on( $slug ), $slug );
+		}
 		foreach ( array( 'level_up', 'badge_earned', 'challenge_completed', 'redemption' ) as $slug ) {
 			$this->assertFalse( TransactionalEmailEngine::is_switched_on( $slug ), $slug );
 		}

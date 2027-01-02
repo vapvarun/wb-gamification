@@ -113,6 +113,7 @@ Part of the same contract as `wb_gam_notification_created` (see the [Actions ref
 | Filter | What it filters | Parameters | Return |
 |--------|-----------------|------------|--------|
 | `wb_gam_community_notification_types` | The notification types this plugin offers a settings switch for (`badge_awarded`, `level_up`, `kudos_received`, `challenge_completed`, `reward_fulfilled`, `credential_expired`, `personal_record`, `streak_milestone`, `cohort_promotion`, `community_goal`, `submission_result`). Declaring on this filter is what tells a host to start reading `wb_gam_notification_created`'s payload instead of any older, undifferentiated route. Added in 1.6.5. | `array $types` (`slug => array{label, description, default_on}`) | `array` types |
+| `wb_gam_community_notification_visible` | Which rows, and which kudos inside a collected row, the viewer may still see. A revoked kudos answers `false`. Added in 1.7.4. | `array $visible` (`key => true`), `int $viewer_id`, `array $targets` | `array` `key => bool` |
 
 ## Access and modules
 

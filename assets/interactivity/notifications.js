@@ -43,7 +43,7 @@ const EMPTY_MOMENT = {
 	title: '',
 	sub: '',
 	ring: '',
-	iconUrl: '',
+	iconUrl: null, // Not '': an empty src makes the browser ask for the page itself.
 	cta: '',
 	id: 0,
 };
@@ -183,7 +183,7 @@ function toMoment( event ) {
 		title: event.title || event.levelName || event.message || '',
 		sub: event.sub || '',
 		ring: event.ring || ( event.days != null ? String( event.days ) : '' ),
-		iconUrl: event.icon_url || '',
+		iconUrl: event.icon_url || null,
 		cta: event.cta || '',
 		id: parseInt( event._id, 10 ) || 0, // The queue row; reported once the card is on screen.
 	};

@@ -45,6 +45,8 @@ CRITICAL_EVENTS=(
   "wb_gam_badge_awarded"               # triggers badge-earned email + OG share image
   "wb_gam_challenge_completed"         # triggers challenge-completed email
   "wb_gam_points_redeemed"             # triggers redemption-confirmed email - was the bug
+  "wb_gam_redemption_fulfilled"        # triggers reward-ready email
+  "wb_gam_credential_expired"          # triggers credential-expired email
   "wb_gam_streak_milestone"            # triggers streak milestone notice
   "wb_gam_kudos_given"                 # cooldown enforcement + notification
   "wb_gam_points_awarded"              # triggers leaderboard cache invalidation

@@ -8,16 +8,21 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) 
 
 ### Added
 
+- `reward_ready` (on `wb_gam_redemption_fulfilled`) and `credential_expired` (on `wb_gam_credential_expired`) emails, on by default. Not sent when an extension hands the reward over inside `wb_gam_points_redeemed`, nor during an import.
+- Demo data card in Tools > Export and maintenance, on the existing `/admin/demo` routes.
 - Hub `store` panel (redemption store and my rewards) while an active reward exists. It is moved into the dialog, not cloned, so its Interactivity directives keep working.
 
 ### Changed
 
+- `kudos_received` community notifications are about the member (`object_type` `member`, one `group_key` per member); each kudos is an item (`item_type` `kudos`). `wb_gam_community_notification_visible` answers for those items.
 - The starter badges seeded on a BuddyNext site count `bn_*` actions. Existing badge rules are not touched.
 - A shared leaderboard link shows visitors ten members, and the level message names the new level.
 - A release stops when a shipped language has a missing or unconfirmed text.
 
 ### Fixed
 
+- The Hub's How to Earn card and the earning guide read one list, `Registry::ways_to_earn()`; the card also counted switched-off actions, penalties and duplicates.
+- The celebration popup has no `src` until there is a picture.
 - Comments created through the REST API earn like website comments (`wb_gam_comment_posted`, fired from `comment_post` and `rest_after_insert_comment`); `wp_leave_comment` listens to it.
 - Level Progress block and weekly recap show points earned, not the balance. Analytics groups hand awards. Conversion form starts with two types. "best: 1 day".
 - The hub never shows a suggestion whose panel is not on the page.

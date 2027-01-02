@@ -64,62 +64,36 @@ $wb_gam_classes = array_filter(
 wp_enqueue_style( 'wb-gam-tokens' );
 wp_enqueue_style( 'lucide-icons' );
 
-$wb_gam_actions = Registry::get_actions();
-
 $wb_gam_grouped    = array();
-$wb_gam_seen       = array();
 $wb_gam_pt_service = new \WBGam\Services\PointTypeService();
-if ( ! empty( $wb_gam_actions ) ) {
-	foreach ( $wb_gam_actions as $wb_gam_id => $wb_gam_action ) {
-		if ( ! \WBGam\Engine\Engine::is_action_enabled( (string) $wb_gam_id ) ) {
-			continue;
-		}
+foreach ( Registry::ways_to_earn() as $wb_gam_id => $wb_gam_action ) {
+	$wb_gam_category = (string) ( $wb_gam_action['category'] ?? 'general' );
+	$wb_gam_pts      = Registry::action_points( (string) $wb_gam_id );
+	$wb_gam_label    = (string) ( $wb_gam_action['label'] ?? $wb_gam_id );
 
-		// A penalty takes points away; the guide lists ways to earn.
-		if ( ! empty( $wb_gam_action['penalty'] ) ) {
-			continue;
-		}
+	// The owner's name for the currency this action pays ("1 Coin", "5 Coins"), not a fixed "pts".
+	$wb_gam_pt = Registry::resolve_action_point_type( $wb_gam_action + array( 'id' => (string) $wb_gam_id ) );
 
-		$wb_gam_category = (string) ( $wb_gam_action['category'] ?? 'general' );
-		$wb_gam_pts      = Registry::action_points( (string) $wb_gam_id );
-		$wb_gam_label    = (string) ( $wb_gam_action['label'] ?? $wb_gam_id );
-
-		if ( $wb_gam_pts <= 0 ) {
-			continue;
-		}
-
-		// One member action, listed once. Some actions are registered twice so one thing is rewarded
-		// once whichever way it happens (an Eventonomy ticket order paid at once, or later through a
-		// card gateway in Pro); members see the action, not the plumbing.
-		if ( isset( $wb_gam_seen[ $wb_gam_category ][ $wb_gam_label ] ) ) {
-			continue;
-		}
-		$wb_gam_seen[ $wb_gam_category ][ $wb_gam_label ] = true;
-
-		// The owner's name for the currency this action pays ("1 Coin", "5 Coins"), not a fixed "pts".
-		$wb_gam_pt = Registry::resolve_action_point_type( $wb_gam_action + array( 'id' => (string) $wb_gam_id ) );
-
-		// Manifest icons are Lucide (icon-*). A third-party manifest may still send a Dashicons
-		// class; the frontend never loads that font and the class needs its `dashicons` base,
-		// so load it and add the base only for those cards.
-		$wb_gam_icon = (string) ( $wb_gam_action['icon'] ?? 'icon-star' );
-		if ( str_starts_with( $wb_gam_icon, 'dashicons-' ) ) {
-			wp_enqueue_style( 'dashicons' );
-			$wb_gam_icon = 'dashicons ' . $wb_gam_icon;
-		}
-
-		$wb_gam_grouped[ $wb_gam_category ][] = array(
-			'label'        => $wb_gam_label,
-			'icon'         => $wb_gam_icon,
-			'points'       => $wb_gam_pts,
-			'points_label' => $wb_gam_pt_service->name_for( $wb_gam_pts, $wb_gam_pt ),
-			// Registry::get_actions() resolves admin overrides; manifest
-			// defaults to 0 ("unlimited") for both keys. Surface them in
-			// the guide so members aren't surprised by silent caps.
-			'cooldown'  => (int) ( $wb_gam_action['cooldown'] ?? 0 ),
-			'daily_cap' => (int) ( $wb_gam_action['daily_cap'] ?? 0 ),
-		);
+	// Manifest icons are Lucide (icon-*). A third-party manifest may still send a Dashicons
+	// class; the frontend never loads that font and the class needs its `dashicons` base,
+	// so load it and add the base only for those cards.
+	$wb_gam_icon = (string) ( $wb_gam_action['icon'] ?? 'icon-star' );
+	if ( str_starts_with( $wb_gam_icon, 'dashicons-' ) ) {
+		wp_enqueue_style( 'dashicons' );
+		$wb_gam_icon = 'dashicons ' . $wb_gam_icon;
 	}
+
+	$wb_gam_grouped[ $wb_gam_category ][] = array(
+		'label'        => $wb_gam_label,
+		'icon'         => $wb_gam_icon,
+		'points'       => $wb_gam_pts,
+		'points_label' => $wb_gam_pt_service->name_for( $wb_gam_pts, $wb_gam_pt ),
+		// Registry::get_actions() resolves admin overrides; manifest
+		// defaults to 0 ("unlimited") for both keys. Surface them in
+		// the guide so members aren't surprised by silent caps.
+		'cooldown'  => (int) ( $wb_gam_action['cooldown'] ?? 0 ),
+		'daily_cap' => (int) ( $wb_gam_action['daily_cap'] ?? 0 ),
+	);
 }
 
 /**

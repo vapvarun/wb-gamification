@@ -672,6 +672,13 @@ final class SettingsPage {
 					/* translators: %d: number of data tables cleared */
 					'resetDone'      => __( 'Member progress reset (%d tables cleared). Reloading...', 'wb-gamification' ),
 					'resetError'     => __( 'Could not reset member progress.', 'wb-gamification' ),
+					'demoLoad'       => __( 'Load the demo data? Sample members appear on your leaderboard and member lists until you remove them.', 'wb-gamification' ),
+					'demoLoading'    => __( 'Loading the demo data...', 'wb-gamification' ),
+					'demoLoaded'     => __( 'Demo data loaded. Reloading...', 'wb-gamification' ),
+					'demoRemove'     => __( 'Remove the demo data? Sample members and everything they earned are deleted. Your own members and settings stay.', 'wb-gamification' ),
+					'demoRemoving'   => __( 'Removing the demo data...', 'wb-gamification' ),
+					'demoRemoved'    => __( 'Demo data removed. Reloading...', 'wb-gamification' ),
+					'demoError'      => __( 'That did not work. Please try again.', 'wb-gamification' ),
 				),
 			)
 		);
@@ -2204,6 +2211,8 @@ final class SettingsPage {
 	 * Render the Tools section: settings import / export (config portability).
 	 */
 	private static function render_tools_section(): void {
+		$demo   = \WBGam\Services\DemoService::state();
+		$labels = array_column( \WBGam\Services\DemoService::kinds(), 'label', 'id' );
 		?>
 		<div class="wbgam-card wbgam-stack-block">
 			<div class="wbgam-card-header">
@@ -2248,6 +2257,29 @@ final class SettingsPage {
 			</div>
 			<div class="wbgam-card-body">
 				<button type="button" id="wb-gam-recompute-leaderboard" class="wbgam-btn"><?php esc_html_e( 'Rebuild leaderboard', 'wb-gamification' ); ?></button>
+			</div>
+		</div>
+
+		<div class="wbgam-card wbgam-stack-block">
+			<div class="wbgam-card-header">
+				<h2 class="wbgam-card-title">
+					<?php esc_html_e( 'Demo data', 'wb-gamification' ); ?>
+				</h2>
+				<p class="wbgam-card-desc">
+					<?php esc_html_e( 'See how your site looks with active members: sample members with points, badges, kudos and challenges. Removing the demo data takes out only what it added.', 'wb-gamification' ); ?>
+				</p>
+			</div>
+			<div class="wbgam-card-body">
+				<?php if ( $demo['present'] ) : ?>
+					<ul>
+						<?php foreach ( array_filter( $demo['counts'] ) as $kind => $many ) : ?>
+							<li><?php echo esc_html( sprintf( '%1$s: %2$s', $labels[ $kind ] ?? $kind, number_format_i18n( $many ) ) ); ?></li>
+						<?php endforeach; ?>
+					</ul>
+					<button type="button" id="wb-gam-remove-demo" class="wbgam-btn wb-gam-btn-danger"><?php esc_html_e( 'Remove demo data', 'wb-gamification' ); ?></button>
+				<?php else : ?>
+					<button type="button" id="wb-gam-load-demo" class="wbgam-btn"><?php esc_html_e( 'Load demo data', 'wb-gamification' ); ?></button>
+				<?php endif; ?>
 			</div>
 		</div>
 
@@ -2492,6 +2524,14 @@ final class SettingsPage {
 			'redemption'          => array(
 				'label'       => __( 'Redemption confirmation', 'wb-gamification' ),
 				'description' => __( 'Sent when a member redeems a reward - includes the points spent, remaining balance, and the generated coupon code (if any).', 'wb-gamification' ),
+			),
+			'reward_ready'        => array(
+				'label'       => __( 'Reward ready', 'wb-gamification' ),
+				'description' => __( 'Sent when you mark a member\'s reward as handed over.', 'wb-gamification' ),
+			),
+			'credential_expired'  => array(
+				'label'       => __( 'Credential expired', 'wb-gamification' ),
+				'description' => __( 'Sent when a badge with an end date runs out.', 'wb-gamification' ),
 			),
 			'redemption_admin'    => array(
 				'label'       => __( 'Reward to hand over (to you)', 'wb-gamification' ),

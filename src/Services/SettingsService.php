@@ -284,6 +284,8 @@ final class SettingsService {
 			'badge_earned'        => __( 'Email a member who earns a badge', 'wb-gamification' ),
 			'challenge_completed' => __( 'Email a member who completes a challenge', 'wb-gamification' ),
 			'redemption'          => __( 'Email a member who redeems a reward', 'wb-gamification' ),
+			'reward_ready'        => __( 'Email a member whose reward is ready', 'wb-gamification' ),
+			'credential_expired'  => __( 'Email a member whose credential has expired', 'wb-gamification' ),
 			'redemption_admin'    => __( 'Email the site admin about a reward to hand over', 'wb-gamification' ),
 		);
 		foreach ( $emails as $slug => $label ) {
@@ -291,7 +293,7 @@ final class SettingsService {
 				'section' => 'emails',
 				'label'   => $label,
 				'type'    => 'boolean',
-				'default' => \WBGam\Engine\TransactionalEmailEngine::ADMIN_SLUG === $slug,
+				'default' => \WBGam\Engine\TransactionalEmailEngine::starts_on( $slug ),
 				'set'     => static function ( $value ) use ( $slug ): void {
 					update_option( 'wb_gam_email_' . $slug, $value ? '1' : '0' );
 				},

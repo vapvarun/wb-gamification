@@ -39,7 +39,7 @@ final class EmailSettingsController extends WP_REST_Controller {
 	 * redeemed a reward got the coupon on-screen but no email receipt
 	 * (Basecamp #9927383947). Adding it here restores the full pipeline.
 	 */
-	private const EVENTS = array( 'level_up', 'badge_earned', 'challenge_completed', 'redemption', TransactionalEmailEngine::ADMIN_SLUG );
+	private const EVENTS = array( 'level_up', 'badge_earned', 'challenge_completed', 'redemption', 'reward_ready', 'credential_expired', TransactionalEmailEngine::ADMIN_SLUG );
 
 	/**
 	 * REST namespace.

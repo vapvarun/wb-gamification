@@ -154,6 +154,33 @@ class CommunityNotificationsTest extends TestCase {
 	}
 
 	#[Test]
+	public function kudos_to_one_member_share_a_row_and_a_revoked_one_stops_counting(): void {
+		foreach ( array( 3 => 55, 4 => 56, 5 => 57 ) as $giver => $kudos ) {
+			CommunityNotifications::on_kudos_given( $giver, 7, '', $kudos );
+			$payload = $this->lastPayload();
+			$this->assertSame( 'kudos_received_7', $payload['group_key'] );
+			$this->assertSame( array( 'kudos', $kudos ), array( $payload['item_type'], $payload['item_id'] ) );
+		}
+		$this->assertStringContainsString( '{actor} and {others}', $payload['message_grouped'] );
+
+		$old             = $GLOBALS['wpdb'] ?? null;
+		$GLOBALS['wpdb'] = new class() {
+			public string $prefix = 'wp_';
+			public function prepare( string $sql, array $ids ): string {
+				return vsprintf( $sql, $ids );
+			}
+			public function get_col( string $sql ): array {
+				return str_contains( $sql, 'IN (55,56,57)' ) && str_contains( $sql, 'revoked_at IS NULL' ) ? array( '55', '57' ) : array();
+			}
+		};
+		$item    = static fn( int $id ): array => array( 'object_type' => 'kudos', 'object_id' => $id, 'item' => true );
+		$targets = array( 0 => array( 'object_type' => 'member', 'object_id' => 7 ), '0:0' => $item( 55 ), '0:1' => $item( 56 ), '0:2' => $item( 57 ) );
+		$visible = CommunityNotifications::filter_visible( array_fill_keys( array_keys( $targets ), true ), 7, $targets );
+		$GLOBALS['wpdb'] = $old;
+		$this->assertSame( array( 0 => true, '0:0' => true, '0:1' => false, '0:2' => true ), $visible );
+	}
+
+	#[Test]
 	public function kudos_is_attributed_to_the_giver_and_removable(): void {
 		CommunityNotifications::on_kudos_given( 3, 7, 'Nice work', 55 );
 
@@ -161,8 +188,8 @@ class CommunityNotificationsTest extends TestCase {
 		$this->assertSame( 7, $payload['recipient_id'] );
 		$this->assertSame( 3, $payload['actor_id'] );
 		$this->assertSame( 'kudos_received', $payload['type'] );
-		$this->assertSame( 'kudos', $payload['object_type'] );
-		$this->assertSame( 55, $payload['object_id'] );
+		$this->assertSame( 'member', $payload['object_type'] );
+		$this->assertSame( 7, $payload['object_id'] );
 		$this->assertStringContainsString( 'Member 3', $payload['message'] );
 
 		$this->fired = array();

@@ -404,6 +404,19 @@ final class RedemptionEngine {
 	}
 
 	/**
+	 * The name of the reward behind a redemption, '' when the reward was deleted.
+	 *
+	 * @since 1.7.4
+	 *
+	 * @param int $redemption_id Redemption ID.
+	 * @return string
+	 */
+	public static function reward_title( int $redemption_id ): string {
+		global $wpdb;
+		return (string) $wpdb->get_var( $wpdb->prepare( "SELECT i.title FROM {$wpdb->prefix}wb_gam_redemptions r JOIN {$wpdb->prefix}wb_gam_redemption_items i ON i.id = r.item_id WHERE r.id = %d", $redemption_id ) );
+	}
+
+	/**
 	 * Refund a redemption: credit the points back, restore stock, mark it
 	 * 'refunded'. Idempotent - a redemption already refunded is a no-op success.
 	 *

@@ -556,6 +556,32 @@ final class Registry {
 	}
 
 	/**
+	 * The actions a member can earn points with now, each listed once: switched on, worth points, no penalties.
+	 *
+	 * Some actions are registered twice so one thing is rewarded once whichever way it happens (an Eventonomy
+	 * ticket order paid at once, or later through a card gateway in Pro); members see the action, not the plumbing.
+	 *
+	 * @since 1.7.4
+	 *
+	 * @return array<string, array>
+	 */
+	public static function ways_to_earn(): array {
+		$ways = array();
+		$seen = array();
+		foreach ( self::get_actions() as $id => $action ) {
+			if ( ! empty( $action['penalty'] ) || ! Engine::is_action_enabled( (string) $id ) || self::action_points( (string) $id ) <= 0 ) {
+				continue;
+			}
+			$same = ( $action['category'] ?? 'general' ) . '|' . ( $action['label'] ?? $id );
+			if ( ! isset( $seen[ $same ] ) ) {
+				$seen[ $same ] = true;
+				$ways[ $id ]   = $action;
+			}
+		}
+		return $ways;
+	}
+
+	/**
 	 * Turn a manifest's lazy `label` / `description` / `done_label` into text.
 	 *
 	 * Manifests load before `init`, when a translation call would load the plugin's text domain too

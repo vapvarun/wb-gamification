@@ -150,6 +150,9 @@ Since 1.6.4 a badge is private until the member shares it, so links published be
 = 1.7.4 - December 2026 =
 
 * New      - The Gamification page shows a Redemption store card as soon as one reward is active, with the member's balance and past rewards. "Your reward is ready" opens it.
+* New      - Members get an email when a reward you hand over yourself is ready.
+* New      - Members get an email when a badge with an end date has expired. Both emails start on, each has its own switch in Gamification > Experience > Emails, and a member who turned reward emails off gets neither.
+* New      - Gamification > Tools > Export and maintenance has buttons to load demo data and to remove it again.
 * Improve  - New BuddyNext sites: the ready-made badges count BuddyNext posts, connections, spaces, reactions and comments; 11 of them could not be earned.
 * Improve  - New sites: badges for blog posts say "blog post", and Blog Publisher is earned with 5 blog posts.
 * Improve  - Notifications, points, rewards and point type screens use plain words in place of technical terms.
@@ -162,6 +165,7 @@ Since 1.6.4 a badge is private until the member shares it, so links published be
 * Improve  - Every badge condition field and the member search have a name for screen readers.
 * Improve  - A member who left the leaderboards is told that only they see their own rank.
 * Improve  - The WP-CLI commands that add test members or test pages ask before they start; add --yes in a script.
+* Improve  - With BuddyNext, kudos from several members show as one notification: "Maya and 2 others gave you kudos". A kudos you take back no longer counts in it.
 * Fix      - A comment an admin unapproves loses the points it earned, and gets them once when it is approved again.
 * Fix      - With BuddyNext active, a blog comment approved from moderation is paid once; it was paid again for its copy in the feed.
 * Fix      - After redeeming, every other reward in the store shows at once whether the remaining points are enough.
@@ -195,11 +199,14 @@ Since 1.6.4 a badge is private until the member shares it, so links published be
 * Fix      - German: the link on the member page's cards reads "Ansehen", and badges are called "Abzeichen" in more places.
 * Fix      - A new week or month starts without rank arrows, so nobody is compared with the week or month before.
 * Fix      - The names of the actions offered to AI assistants, and the note on credits bought with points, can be translated.
+* Fix      - The How to Earn card on the Gamification page counts the same ways to earn as the list behind it. It also counted switched-off actions and penalties.
 * Fix      - A comment sent through the WordPress REST API, as apps do, earns the same points as a comment on the website.
 * Fix      - The Level Progress block and the weekly email show all points earned, the number a level is set by. They showed what was left after spending.
 * Fix      - Analytics lists awards given by hand on one line instead of two or three.
 * Fix      - Adding a conversion starts with two different point types, and the weekly email says "1 day" for a best streak of one day.
+* Fix      - The celebration for a level or streak no longer asks the server for an empty picture.
 * Security - The license library no longer stores the license holder's name and email, and removes them where an older version stored them.
+* Dev      - New email slugs `reward_ready` and `credential_expired`, with the templates `emails/reward-ready.php` and `emails/credential-expired.php`.
 
 = 1.7.3 - December 2026 =
 
@@ -822,7 +829,7 @@ Distribution pipeline and admin polish ahead of the integration release.
 == Upgrade Notice ==
 
 = 1.7.4 =
-The license library no longer stores the license holder's name and email. Fixes for the reward store, leaderboard, challenges and points after a comment is unapproved. No database changes.
+Two new emails to members start switched on: reward ready and credential expired. Switch them off in Gamification > Experience > Emails. The license library no longer stores the license holder's name and email. Fixes for the reward store, leaderboard, challenges and points after a comment is unapproved. No database changes.
 
 = 1.6.6 =
 Calmer toasts, membership points paid once per plan, and moderated WP Sell Services reviews now pay on approval. No database changes. Update BuddyNext and BuddyNext Pro to 1.2.4 alongside it if you run them.

@@ -50,6 +50,7 @@ final class CommunityNotifications {
 		// (object_type, object_id) only, not per recipient.
 		add_action( 'wb_gam_badge_deleted', array( __CLASS__, 'on_badge_deleted' ), 20, 1 );
 
+		add_filter( 'wb_gam_community_notification_visible', array( __CLASS__, 'filter_visible' ), 10, 3 );
 		add_filter( 'wb_gam_community_notification_types', array( __CLASS__, 'filter_types' ) );
 	}
 
@@ -111,9 +112,12 @@ final class CommunityNotifications {
 	/**
 	 * KudosEngine.php fires: do_action( 'wb_gam_kudos_given', $giver_id, $receiver_id, $message, $kudos_id ).
 	 *
+	 * Kudos to one member share one bell row: the row is about the member, each
+	 * kudos is an item in it, so the host can say "Maya and 2 others".
+	 *
 	 * @param int    $giver_id    Member who gave kudos.
 	 * @param int    $receiver_id Member who received kudos.
-	 * @param string $message     Kudos message (unused here; the toast shows it, not the bell row).
+	 * @param string $message     Kudos message (unused in the notification text).
 	 * @param int    $kudos_id    Kudos row id.
 	 */
 	public static function on_kudos_given( int $giver_id, int $receiver_id, string $message = '', int $kudos_id = 0 ): void {
@@ -122,15 +126,24 @@ final class CommunityNotifications {
 		self::notify(
 			$receiver_id,
 			'kudos_received',
-			'kudos',
-			$kudos_id,
+			'member',
+			$receiver_id,
 			$giver
 				/* translators: %s: display name of the member who gave the kudos. */
 				? sprintf( __( '%s gave you kudos.', 'wb-gamification' ), $giver->display_name )
 				: __( 'Someone gave you kudos.', 'wb-gamification' ),
 			self::notification_url( $receiver_id ),
-			'kudos_received_' . $kudos_id,
-			$giver_id
+			'kudos_received_' . $receiver_id,
+			$giver_id,
+			true,
+			array(
+				'item_type'       => 'kudos',
+				'item_id'         => $kudos_id,
+				/* translators: {actor} is a placeholder filled by the host; keep it. */
+				'message_single'  => __( '{actor} gave you kudos.', 'wb-gamification' ),
+				/* translators: {actor} and {others} are placeholders filled by the host; keep them. */
+				'message_grouped' => __( '{actor} and {others} gave you kudos.', 'wb-gamification' ),
+			)
 		);
 	}
 
@@ -173,8 +186,7 @@ final class CommunityNotifications {
 	/**
 	 * RedemptionEngine.php fires: do_action( 'wb_gam_redemption_fulfilled', $redemption_id, $user_id ).
 	 * WB Gamification's own email (TransactionalEmailEngine) fires on the
-	 * REDEMPTION REQUEST (`wb_gam_points_redeemed`), not on fulfilment - there
-	 * is no existing "your reward is ready" email to preserve or duplicate.
+	 * same event with its own template (`reward_ready`); this is the bell row only.
 	 *
 	 * @param int $redemption_id Redemption row id.
 	 * @param int $user_id       Member the reward belongs to.
@@ -434,8 +446,9 @@ final class CommunityNotifications {
 	 * @param int    $actor_id    Acting member, or 0 for a system/engine event.
 	 * @param bool   $renotify    False for a running notice: a repeat with the same
 	 *                            group_key refreshes the member's row without alerting.
+	 * @param array  $group       For a row that collects events: item_type, item_id, message_single, message_grouped.
 	 */
-	private static function notify( int $user_id, string $type, string $object_type, int $object_id, string $message, string $url, string $group_key, int $actor_id = 0, bool $renotify = true ): void {
+	private static function notify( int $user_id, string $type, string $object_type, int $object_id, string $message, string $url, string $group_key, int $actor_id = 0, bool $renotify = true, array $group = array() ): void {
 		if ( $user_id <= 0 || '' === $message || '' === $url || ImportMode::is_active() || ( $actor_id > 0 && $actor_id === $user_id ) ) {
 			return;
 		}
@@ -452,7 +465,7 @@ final class CommunityNotifications {
 				'url'          => $url,
 				'group_key'    => $group_key,
 				'renotify'     => $renotify,
-			)
+			) + $group
 		);
 	}
 
@@ -501,6 +514,41 @@ final class CommunityNotifications {
 	}
 
 	// ── Types + visibility ──────────────────────────────────────────────────────
+
+	/**
+	 * Tell the host which kudos in a collected row still count: a revoked or deleted one does not.
+	 *
+	 * @since 1.7.4
+	 *
+	 * @param array<int|string,bool>                                                 $visible   Every key starts true.
+	 * @param int                                                                    $viewer_id Member viewing their bell.
+	 * @param array<int|string,array{object_type?:string,object_id?:int,item?:bool}> $targets   Rows on this page; `item` = one event of a collected row.
+	 * @return array<int|string,bool>
+	 */
+	public static function filter_visible( array $visible, int $viewer_id, array $targets ): array {
+		global $wpdb;
+		unset( $viewer_id );
+
+		$ids = array();
+		foreach ( $targets as $key => $target ) {
+			if ( ! empty( $target['item'] ) && 'kudos' === ( $target['object_type'] ?? '' ) ) {
+				$ids[ $key ] = (int) ( $target['object_id'] ?? 0 );
+			}
+		}
+		if ( ! $ids ) {
+			return $visible;
+		}
+
+		$marks = implode( ',', array_fill( 0, count( $ids ), '%d' ) );
+		// phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared, WordPress.DB.PreparedSQLPlaceholders.UnfinishedPrepare, WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- $marks is only %d placeholders; our own table, read live so a kudos taken back is gone at once.
+		$given = array_map( 'intval', $wpdb->get_col( $wpdb->prepare( "SELECT id FROM {$wpdb->prefix}wb_gam_kudos WHERE id IN ($marks) AND revoked_at IS NULL", array_values( $ids ) ) ) );
+		foreach ( $ids as $key => $id ) {
+			if ( ! in_array( $id, $given, true ) ) {
+				$visible[ $key ] = false;
+			}
+		}
+		return $visible;
+	}
 
 	/**
 	 * Declare every type this plugin fires through the contract.

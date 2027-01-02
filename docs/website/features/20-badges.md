@@ -6,7 +6,7 @@ Badges are achievements members earn for milestones and actions. A fresh install
 
 A badge has a name, a description, an icon and a rule. The rule is one or more conditions. When a member meets the rule, the badge is theirs. A badge whose only condition is **Admin awarded only (manual)** is never given out on its own: you grant it by hand.
 
-Members keep a badge for good unless you set **Valid for (days)** on it. Then it expires that many days after they earn it.
+Members keep a badge for good unless you set **Valid for (days)** on it. Then it expires that many days after they earn it, and the member gets an email about it (checked once a week).
 
 ## Default Badges
 
