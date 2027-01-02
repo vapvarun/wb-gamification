@@ -540,7 +540,7 @@ final class CommunityNotifications {
 		}
 
 		$marks = implode( ',', array_fill( 0, count( $ids ), '%d' ) );
-		// phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared, WordPress.DB.PreparedSQLPlaceholders.UnfinishedPrepare -- $marks is only %d placeholders.
+		// phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared, WordPress.DB.PreparedSQLPlaceholders.UnfinishedPrepare, WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- $marks is only %d placeholders; our own table, read live so a kudos taken back is gone at once.
 		$given = array_map( 'intval', $wpdb->get_col( $wpdb->prepare( "SELECT id FROM {$wpdb->prefix}wb_gam_kudos WHERE id IN ($marks) AND revoked_at IS NULL", array_values( $ids ) ) ) );
 		foreach ( $ids as $key => $id ) {
 			if ( ! in_array( $id, $given, true ) ) {
