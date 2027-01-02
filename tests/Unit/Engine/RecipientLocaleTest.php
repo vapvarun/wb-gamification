@@ -250,6 +250,8 @@ class RecipientLocaleTest extends TestCase {
 
 		$this->assertSame( 11, $this->switched_to( $hooks['wb_gam_level_changed'][0], array( 11, array(), array() ) ) );
 		$this->assertSame( 11, $this->switched_to( $hooks['wb_gam_points_redeemed'][0], array( 8, 11, array(), null ) ) );
+		$this->assertSame( 11, $this->switched_to( $hooks['wb_gam_redemption_fulfilled'][0], array( 8, 11 ) ) );
+		$this->assertSame( 11, $this->switched_to( $hooks['wb_gam_credential_expired'][0], array( 11, 'gold' ) ) );
 	}
 
 	/**

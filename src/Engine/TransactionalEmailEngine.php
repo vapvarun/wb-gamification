@@ -2,17 +2,20 @@
 /**
  * WB Gamification - Transactional Email Engine
  *
- * Wires three event hooks to themed email templates:
+ * Wires event hooks to themed email templates:
  *
  *   wb_gam_level_changed       → templates/emails/level-up.php
  *   wb_gam_badge_awarded       → templates/emails/badge-earned.php
  *   wb_gam_challenge_completed → templates/emails/challenge-completed.php
  *   wb_gam_points_redeemed     → templates/emails/redemption-confirmed.php
  *                              → templates/emails/redemption-admin.php (site admin, reward handed over by hand)
+ *   wb_gam_redemption_fulfilled → templates/emails/reward-ready.php
+ *   wb_gam_credential_expired  → templates/emails/credential-expired.php
  *
  * Each event:
- *   1. Checks the matching enable option (`wb_gam_email_<event>` - member emails
- *      default off so existing sites don't get a flood of email after upgrade).
+ *   1. Checks the matching enable option (`wb_gam_email_<event>` - emails about
+ *      earning default off so existing sites don't get a flood after upgrade;
+ *      see ON_BY_DEFAULT for the ones that start on).
  *   2. Renders the template via `Email::render()` (theme override path).
  *   3. Sends via wp_mail with HTML headers + From header from settings.
  *
@@ -78,6 +81,11 @@ final class TransactionalEmailEngine {
 	public const ADMIN_SLUG = 'redemption_admin';
 
 	/**
+	 * Emails that start switched on: someone waits for this news, and nothing else tells them while they are away.
+	 */
+	private const ON_BY_DEFAULT = array( self::ADMIN_SLUG, 'reward_ready', 'credential_expired' );
+
+	/**
 	 * Boot - bind one listener per event hook. Each listener is gated on
 	 * an admin option so site owners can disable individual email types
 	 * without touching code.
@@ -89,6 +97,8 @@ final class TransactionalEmailEngine {
 		add_action( 'wb_gam_points_redeemed', \WBGam\Engine\RecipientLocale::user( array( __CLASS__, 'on_redemption' ), 1 ), 10, 4 );
 		// After 10, so an extension that hands the reward over by itself has already marked it fulfilled.
 		add_action( 'wb_gam_points_redeemed', \WBGam\Engine\RecipientLocale::site( array( __CLASS__, 'on_manual_redemption' ) ), 20, 3 );
+		add_action( 'wb_gam_redemption_fulfilled', \WBGam\Engine\RecipientLocale::user( array( __CLASS__, 'on_reward_ready' ), 1 ), 10, 2 );
+		add_action( 'wb_gam_credential_expired', \WBGam\Engine\RecipientLocale::user( array( __CLASS__, 'on_credential_expired' ) ), 10, 2 );
 		add_action( self::AS_HOOK, array( __CLASS__, 'send_async' ), 10, 1 );
 	}
 
@@ -425,16 +435,119 @@ final class TransactionalEmailEngine {
 	}
 
 	/**
+	 * Tell a member that the reward they redeemed has been handed over.
+	 *
+	 * @param int $redemption_id Row id in `wb_gam_redemptions`.
+	 * @param int $user_id       Member who redeemed.
+	 */
+	public static function on_reward_ready( int $redemption_id, int $user_id ): void {
+		// Handed over by an extension while the member is still redeeming: the page already says so.
+		if ( doing_action( 'wb_gam_points_redeemed' ) || ImportMode::is_active() || ! self::is_enabled( 'reward_ready', $user_id ) ) {
+			return;
+		}
+
+		$user = get_userdata( $user_id );
+		if ( ! $user ) {
+			return;
+		}
+
+		$reward_title = RedemptionEngine::reward_title( $redemption_id );
+		$body         = Email::render(
+			'reward-ready',
+			array(
+				'user'          => $user,
+				'name'          => (string) $user->display_name,
+				'site_name'     => (string) get_bloginfo( 'name' ),
+				'site_url'      => home_url( '/' ),
+				'hub_url'       => MemberUrl::hub_url( 'store' ),
+				'redemption_id' => $redemption_id,
+				'reward_title'  => $reward_title,
+			)
+		);
+
+		if ( '' === $body ) {
+			return;
+		}
+
+		self::send(
+			$user->user_email,
+			'' === $reward_title
+				? __( 'Your reward is ready.', 'wb-gamification' )
+				/* translators: %s: reward title. */
+				: sprintf( __( 'Your reward is ready: %s', 'wb-gamification' ), $reward_title ),
+			$body,
+			'reward_ready',
+			$user_id
+		);
+	}
+
+	/**
+	 * Tell a member that a badge with an end date has expired.
+	 *
+	 * @param int    $user_id  Member.
+	 * @param string $badge_id Badge slug.
+	 */
+	public static function on_credential_expired( int $user_id, string $badge_id ): void {
+		if ( ImportMode::is_active() || ! self::is_enabled( 'credential_expired', $user_id ) ) {
+			return;
+		}
+
+		$user = get_userdata( $user_id );
+		$def  = BadgeEngine::get_badge_def( $badge_id );
+		if ( ! $user || ! $def ) {
+			return;
+		}
+
+		$badge_name = (string) $def['name'];
+		$body       = Email::render(
+			'credential-expired',
+			array(
+				'user'       => $user,
+				'name'       => (string) $user->display_name,
+				'site_name'  => (string) get_bloginfo( 'name' ),
+				'site_url'   => home_url( '/' ),
+				'hub_url'    => MemberUrl::hub_url( 'badges' ),
+				'badge_id'   => $badge_id,
+				'badge_name' => $badge_name,
+			)
+		);
+
+		if ( '' === $body ) {
+			return;
+		}
+
+		self::send(
+			$user->user_email,
+			/* translators: %s: badge name. */
+			sprintf( __( 'Your %s credential has expired.', 'wb-gamification' ), $badge_name ),
+			$body,
+			'credential_expired',
+			$user_id
+		);
+	}
+
+	/**
 	 * Whether the site owner has an email type switched on.
 	 *
-	 * Member emails start off. The admin email starts on: without it nobody
-	 * learns that a member is waiting for a reward.
+	 * Emails about earning start off. The ones in ON_BY_DEFAULT start on.
 	 *
 	 * @param string $slug Email slug.
 	 * @return bool
 	 */
 	public static function is_switched_on( string $slug ): bool {
-		return (bool) get_option( 'wb_gam_email_' . $slug, self::ADMIN_SLUG === $slug );
+		return (bool) get_option( 'wb_gam_email_' . $slug, self::starts_on( $slug ) );
+	}
+
+	/**
+	 * Whether an email type is on until the site owner chooses.
+	 *
+	 * @since 1.7.5
+	 *
+	 * @param string $slug Email slug.
+	 * @return bool
+	 */
+	public static function starts_on( string $slug ): bool {
+		return in_array( $slug, self::ON_BY_DEFAULT, true );
 	}
 
 	/**
@@ -454,7 +567,7 @@ final class TransactionalEmailEngine {
 	 * @since 1.0.0
 	 * @since 1.4.1 Second `$user_id` parameter added + member-pref gate.
 	 *
-	 * @param string $slug    'level_up' | 'badge_earned' | 'challenge_completed' | 'redemption' | 'redemption_admin'.
+	 * @param string $slug    'level_up' | 'badge_earned' | 'challenge_completed' | 'redemption' | 'reward_ready' | 'credential_expired' | 'redemption_admin'.
 	 * @param int    $user_id Member the email is about. `<= 0` always returns false.
 	 * @return bool
 	 */
@@ -501,7 +614,8 @@ final class TransactionalEmailEngine {
 	 * @param string $subject Subject line.
 	 * @param string $body    HTML body.
 	 * @param string $slug    Email-type slug (`level_up` | `badge_earned` |
-	 *                        `challenge_completed` | `redemption`) - used by the
+	 *                        `challenge_completed` | `redemption` | `reward_ready` |
+	 *                        `credential_expired`) - used by the
 	 *                        worker to re-check is_enabled at delivery time.
 	 * @param int    $user_id Recipient user ID - used for the same re-check.
 	 * @as-fire-once Per-event delivery. Caller is the listener on

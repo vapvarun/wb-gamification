@@ -4,6 +4,21 @@ All notable changes to **WB Gamification** are documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.7.5] - Unreleased
+
+### Added
+
+- `reward_ready` (on `wb_gam_redemption_fulfilled`) and `credential_expired` (on `wb_gam_credential_expired`) emails, on by default. Not sent when an extension hands the reward over inside `wb_gam_points_redeemed`, nor during an import.
+- Demo data card in Tools > Export and maintenance, on the existing `/admin/demo` routes.
+
+### Changed
+
+- `kudos_received` community notifications are about the member (`object_type` `member`, one `group_key` per member); each kudos is an item (`item_type` `kudos`). `wb_gam_community_notification_visible` answers for those items.
+
+### Fixed
+
+- The celebration popup has no `src` until there is a picture.
+
 ## [1.7.4] - Unreleased
 
 ### Added

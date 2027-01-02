@@ -89,6 +89,32 @@
 		} );
 	}
 
+	function demoButton( id, method, ask, busy, done ) {
+		var btn = document.getElementById( id );
+		if ( ! btn ) {
+			return;
+		}
+		btn.addEventListener( 'click', async function () {
+			if ( ! rest.confirmAction || ! ( await rest.confirmAction( ask ) ) ) {
+				return;
+			}
+			btn.disabled = true;
+			toast( busy, 'info' );
+			var res = await rest.apiFetch( method, '/admin/demo', 'POST' === method ? {} : null, cfg );
+			if ( res && res.ok ) {
+				toast( done, 'success' );
+				window.setTimeout( function () {
+					window.location.reload();
+				}, 1200 );
+				return;
+			}
+			btn.disabled = false;
+			toast( ( res && res.data && res.data.message ) || i18n.demoError, 'error' );
+		} );
+	}
+	demoButton( 'wb-gam-load-demo', 'POST', i18n.demoLoad, i18n.demoLoading, i18n.demoLoaded );
+	demoButton( 'wb-gam-remove-demo', 'DELETE', i18n.demoRemove, i18n.demoRemoving, i18n.demoRemoved );
+
 	if ( importBtn && fileInput ) {
 		importBtn.addEventListener( 'click', async function () {
 			var file = fileInput.files && fileInput.files[ 0 ];

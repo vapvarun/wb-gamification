@@ -551,7 +551,7 @@ A real undo returns 202 and is tracked through `/progress` like an import.
 
 ## Email settings
 
-Which transactional emails are sent. `redemption_admin` goes to the site admin and is on by default; the others go to members. Requires `wb_gam_manage_email_settings` (administrators by default).
+Which transactional emails are sent. `redemption_admin` goes to the site admin; the others go to members. `reward_ready`, `credential_expired` and `redemption_admin` are on by default. Requires `wb_gam_manage_email_settings` (administrators by default).
 
 | Method | Endpoint | Permission |
 |--------|----------|------------|
@@ -560,7 +560,7 @@ Which transactional emails are sent. `redemption_admin` goes to the site admin a
 
 ### GET /settings/emails
 
-Returns one boolean per email: `{ "level_up": true, "badge_earned": true, "challenge_completed": false, "redemption": true, "redemption_admin": true }`.
+Returns one boolean per email: `{ "level_up": true, "badge_earned": true, "challenge_completed": false, "redemption": true, "reward_ready": true, "credential_expired": true, "redemption_admin": true }`.
 
 ### POST /settings/emails
 

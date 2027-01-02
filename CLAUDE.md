@@ -30,7 +30,7 @@ The plan, backlog, release flow and test environments for the next release live 
 | Field | Value |
 |---|---|
 | **Name** | WB Gamification |
-| **Version** | 1.7.4 (in development, branch `1.7.4`) |
+| **Version** | 1.7.5 (in development, branch `1.7.5`) |
 | **Path** | `wp-content/plugins/wb-gamification/` |
 | **Namespace** | `WBGam\` (PSR-4, maps to `src/`) |
 | **PHP** | 8.1+ (matches the `Requires PHP` header and composer.json) |

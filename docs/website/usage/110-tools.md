@@ -2,7 +2,7 @@
 
 Go to **Gamification > Tools > Export and maintenance** in your admin sidebar.
 
-Tools are the maintenance and portability controls a site owner reaches for occasionally: move your configuration between sites, rebuild the leaderboard snapshot, and (in the danger zone) wipe all member progress. Added in 1.5.3.
+Tools are the maintenance and portability controls a site owner reaches for occasionally: move your configuration between sites, rebuild the leaderboard snapshot, load or remove demo data, and (in the danger zone) wipe all member progress. Added in 1.5.3.
 
 ## Settings Import / Export
 
@@ -33,6 +33,24 @@ wp wb-gamification doctor --recompute-leaderboard
 | Action | REST endpoint |
 |---|---|
 | Rebuild leaderboard | `POST wb-gamification/v1/tools/recompute-leaderboard` |
+
+Admin-only (`manage_options`).
+
+## Demo Data
+
+See how your site looks with active members before you have any.
+
+1. Click **Load demo data** and confirm. Sample members appear with points, badges, kudos and challenges.
+2. Look at your leaderboard, badges and Gamification page.
+3. Click **Remove demo data** and confirm. The sample members and everything they earned are deleted. Your own members, settings, badges and challenges stay.
+
+Load it on a test site or before you launch: visitors see the sample members until you remove them.
+
+| Action | REST endpoint |
+|---|---|
+| See what is loaded | `GET wb-gamification/v1/admin/demo` |
+| Load | `POST wb-gamification/v1/admin/demo` |
+| Remove | `DELETE wb-gamification/v1/admin/demo` |
 
 Admin-only (`manage_options`).
 

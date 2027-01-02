@@ -2,7 +2,7 @@
 
 Go to **Gamification > Experience > Emails** in your admin menu.
 
-WB Gamification can email members when they earn something, and once a week with a recap. This page lists every email, shows where you switch each one on or off, and explains how a member opts out. Reward emails to members are off until you turn them on, so an update never floods them. One email goes to you: a member redeemed a reward that you hand over yourself.
+WB Gamification can email members when they earn something, and once a week with a recap. This page lists every email, shows where you switch each one on or off, and explains how a member opts out. Emails about earning are off until you turn them on, so an update never floods your members. Two member emails start on, because the member waits for that news: a reward is ready, and a credential has expired. One email goes to you: a member redeemed a reward that you hand over yourself.
 
 For how toasts and BuddyPress notifications work, see [Notifications](../features/160-notifications.md). For the recap in detail, see [Weekly Recap Emails](../features/170-weekly-emails.md).
 
@@ -14,6 +14,8 @@ For how toasts and BuddyPress notifications work, see [Notifications](../feature
 | Badge earned | You earned the *badge name* badge! | A member earns a badge. | Off | **Emails** |
 | Challenge completed | Challenge completed: *title* | A member finishes a challenge. | Off | **Emails** |
 | Redemption confirmation | Your redemption: *reward* | A member redeems a reward. | Off | **Emails** |
+| Reward ready | Your reward is ready: *reward* | You mark a reward as handed over with **Mark fulfilled**. | On | **Emails** |
+| Credential expired | Your *badge name* credential has expired. | A badge with **Valid for (days)** runs out. Checked once a week. | On | **Emails** |
 | Reward to hand over (to you) | *member* redeemed *reward* | A member redeems a reward without a coupon or credits, so you hand it over yourself. | On | **Emails** |
 | Weekly recap | Your week in *site name* | Every Monday at 08:30, site time. | On | **Profiles and habits** |
 | Leaderboard nudge | Your weekly community ranking at *site name* | Once a week, when a member is close to overtaking someone. | Off | **Profiles and habits** |
@@ -25,7 +27,7 @@ A level drop (for example after points expire) never sends an email. Only a clim
 The reward emails are called transactional emails: each one answers one thing a member just did.
 
 1. Go to **WB Gamification** and click **Emails** in the left menu, under **Experience**.
-2. Under **Transactional emails**, switch on the emails you want: **Level up**, **Badge earned**, **Challenge completed**, **Redemption confirmation** and **Reward to hand over (to you)**.
+2. Under **Transactional emails**, switch on the emails you want: **Level up**, **Badge earned**, **Challenge completed**, **Redemption confirmation**, **Reward ready**, **Credential expired** and **Reward to hand over (to you)**.
 3. Click **Save email settings**.
 
 The change applies at once. The **Redemption confirmation** email includes the points spent, the remaining balance and the coupon code, if the reward made one.
@@ -86,7 +88,7 @@ What the choice stops:
 
 | Email | Stopped by the opt out |
 |---|---|
-| Level up, Badge earned, Challenge completed, Redemption confirmation | Yes |
+| Level up, Badge earned, Challenge completed, Redemption confirmation, Reward ready, Credential expired | Yes |
 | Reward to hand over (to you) | No, it goes to you |
 | Weekly recap | Yes |
 | Leaderboard nudge | Yes |

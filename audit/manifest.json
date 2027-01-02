@@ -5430,6 +5430,46 @@
         "argsConfidence": "low"
       },
       {
+        "file": "templates/emails/credential-expired.php",
+        "overridePath": "theme/wb-gamification/emails/credential-expired.php",
+        "hooksInTemplate": [
+          "wb_gam_email_footer"
+        ],
+        "varsUsed": [
+          "user",
+          "name",
+          "site_name",
+          "site_url",
+          "hub_url",
+          "badge_id",
+          "badge_name",
+          "wb_gam_email_slug",
+          "wb_gam_email_vars"
+        ],
+        "loaderArgs": [],
+        "argsConfidence": "low"
+      },
+      {
+        "file": "templates/emails/reward-ready.php",
+        "overridePath": "theme/wb-gamification/emails/reward-ready.php",
+        "hooksInTemplate": [
+          "wb_gam_email_footer"
+        ],
+        "varsUsed": [
+          "user",
+          "name",
+          "site_name",
+          "site_url",
+          "hub_url",
+          "redemption_id",
+          "reward_title",
+          "wb_gam_email_slug",
+          "wb_gam_email_vars"
+        ],
+        "loaderArgs": [],
+        "argsConfidence": "low"
+      },
+      {
         "file": "templates/emails/redemption-admin.php",
         "overridePath": "theme/wb-gamification/emails/redemption-admin.php",
         "hooksInTemplate": [

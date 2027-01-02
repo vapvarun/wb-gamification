@@ -4,7 +4,7 @@ Tags: gamification, points, badges, leaderboard, buddypress
 Requires at least: 6.5
 Tested up to: 7.2
 Requires PHP: 8.1
-Stable tag: 1.7.4
+Stable tag: 1.7.5
 License: GPL-2.0+
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -146,6 +146,15 @@ Daily caps, weekly caps and per-action cooldowns are enforced silently. A member
 Since 1.6.4 a badge is private until the member shares it, so links published before the upgrade stop resolving until the member presses Share on their badge board. That is what stops strangers enumerating badge pages by guessing IDs. If you deliberately run an open community and want the old links working again, `wp wb-gamification share grandfather` publishes every existing badge in one pass, and `wp wb-gamification share reset` makes them private again.
 
 == Changelog ==
+
+= 1.7.5 - January 2027 =
+
+* New      - Members get an email when a reward you hand over yourself is ready.
+* New      - Members get an email when a badge with an end date has expired. Both emails start on, each has its own switch in Gamification > Experience > Emails, and a member who turned reward emails off gets neither.
+* New      - Gamification > Tools > Export and maintenance has buttons to load demo data and to remove it again.
+* Improve  - With BuddyNext, kudos from several members show as one notification: "Maya and 2 others gave you kudos". A kudos you take back no longer counts in it.
+* Fix      - The celebration for a level or streak no longer asks the server for an empty picture.
+* Dev      - New email slugs `reward_ready` and `credential_expired`, with the templates `emails/reward-ready.php` and `emails/credential-expired.php`.
 
 = 1.7.4 - December 2026 =
 
@@ -820,6 +829,9 @@ Distribution pipeline and admin polish ahead of the integration release.
 10. **Redemption Store** - Admin catalog UI to define rewards (custom or WooCommerce-backed) with point cost, stock, and active/inactive status.
 
 == Upgrade Notice ==
+
+= 1.7.5 =
+Two new emails to members start switched on: reward ready and credential expired. Switch them off in Gamification > Experience > Emails. No database changes.
 
 = 1.7.4 =
 The license library no longer stores the license holder's name and email. Fixes for the reward store, leaderboard, challenges and points after a comment is unapproved. No database changes.

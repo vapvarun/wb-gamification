@@ -8,7 +8,7 @@ You can rebrand and extend them three ways, from lightest to fullest control.
 
 Applied once for every transactional email, so one hook covers all events.
 Each passes the email `$slug` (e.g. `level_up`, `badge_earned`,
-`challenge_completed`, `redemption`, `redemption_admin`) and the `$user_id` the email is about.
+`challenge_completed`, `redemption`, `reward_ready`, `credential_expired`, `redemption_admin`) and the `$user_id` the email is about.
 The `redemption_admin` email goes to the site admin; `$user_id` is the member who redeemed.
 
 ```php
