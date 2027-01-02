@@ -158,6 +158,7 @@ Since 1.6.4 a badge is private until the member shares it, so links published be
 * Improve  - A visitor who opens a link to the leaderboard sees the top ten members; the page showed three.
 * Improve  - The level message names the new level: "You reached a new level: Member".
 * Improve  - German, Spanish, French, Italian and Brazilian Portuguese: texts that showed in English, such as the names of earning actions and the reward messages, are translated.
+* Fix      - Small grey text is easier to read on Reign with its stock colors.
 * Fix      - Badge pictures are visible in dark mode. Inside dark pages they turned white on a white circle.
 * Fix      - Earning Guide shows the number of columns you choose. 3 showed five columns and 4 showed six on a wide page, and 1 showed two on a tablet.
 * Fix      - The suggestion "Try a challenge" appears only when a challenge is running; otherwise it leads to the ways to earn.
