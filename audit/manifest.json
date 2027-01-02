@@ -10191,8 +10191,19 @@
       "type": "action",
       "purpose": "",
       "fired_at": [
-        "integrations/wordpress.php:39",
-        "integrations/wordpress.php:49"
+        "integrations/wordpress.php:40",
+        "integrations/wordpress.php:59",
+        "integrations/wordpress.php:68"
+      ],
+      "consumed_by": []
+    },
+    {
+      "name": "wb_gam_comment_posted",
+      "type": "action",
+      "purpose": "A comment sent on the website or through the REST API by its own writer; wp_leave_comment listens here.",
+      "fired_at": [
+        "integrations/wordpress.php:38",
+        "integrations/wordpress.php:57"
       ],
       "consumed_by": []
     },

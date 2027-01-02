@@ -276,7 +276,7 @@ class EligibilityAndOverviewKpiTest extends TestCase {
 
 		$sql = '';
 		foreach ( $this->db->queries as $q ) {
-			if ( false !== strpos( $q, 'action_id IN' ) ) {
+			if ( false !== strpos( $q, 'WHERE action_id IN' ) ) {
 				$sql = $q;
 			}
 		}

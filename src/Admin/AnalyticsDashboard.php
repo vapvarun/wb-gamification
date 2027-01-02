@@ -538,10 +538,11 @@ final class AnalyticsDashboard {
 		// Top 10 actions by total points.
 		$top_actions = $wpdb->get_results(
 			$wpdb->prepare(
-				"SELECT action_id, COUNT(*) AS events, SUM(points) AS pts
+				// Awards by hand are stored under three names and read as one.
+				"SELECT CASE WHEN action_id IN ( 'manual', 'manual_admin' ) THEN 'manual_award' ELSE action_id END AS action_id, COUNT(*) AS events, SUM(points) AS pts
 				   FROM {$wpdb->prefix}wb_gam_points
 				  WHERE created_at >= %s AND is_spend = 0
-				  GROUP BY action_id
+				  GROUP BY 1
 				  ORDER BY pts DESC
 				  LIMIT 10",
 				$since
