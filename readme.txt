@@ -195,6 +195,10 @@ Since 1.6.4 a badge is private until the member shares it, so links published be
 * Fix      - German: the link on the member page's cards reads "Ansehen", and badges are called "Abzeichen" in more places.
 * Fix      - A new week or month starts without rank arrows, so nobody is compared with the week or month before.
 * Fix      - The names of the actions offered to AI assistants, and the note on credits bought with points, can be translated.
+* Fix      - A comment sent through the WordPress REST API, as apps do, earns the same points as a comment on the website.
+* Fix      - The Level Progress block and the weekly email show all points earned, the number a level is set by. They showed what was left after spending.
+* Fix      - Analytics lists awards given by hand on one line instead of two or three.
+* Fix      - Adding a conversion starts with two different point types, and the weekly email says "1 day" for a best streak of one day.
 * Security - The license library no longer stores the license holder's name and email, and removes them where an older version stored them.
 
 = 1.7.3 - December 2026 =

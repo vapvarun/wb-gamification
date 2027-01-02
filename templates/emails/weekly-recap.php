@@ -115,8 +115,11 @@ hr { border:none; border-top:1px solid #f3f4f6; margin:1rem 0; }
 				<?php
 				echo esc_html(
 					sprintf(
-						/* translators: 1 = current streak, 2 = longest streak */
-						__( '%1$d-day streak (best: %2$d days)', 'wb-gamification' ),
+						1 === (int) $streak['longest_streak']
+							/* translators: 1 = current streak, 2 = longest streak, always 1 here */
+							? __( '%1$d-day streak (best: %2$d day)', 'wb-gamification' )
+							/* translators: 1 = current streak, 2 = longest streak */
+							: __( '%1$d-day streak (best: %2$d days)', 'wb-gamification' ),
 						$streak['current_streak'],
 						$streak['longest_streak']
 					)

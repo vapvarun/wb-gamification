@@ -506,8 +506,8 @@ final class WeeklyEmailEngine {
 			$rank = $rank > 0 ? $rank : null; // Unranked (no points yet): no rank line.
 		}
 
-		// Total points.
-		$total_points = PointsEngine::get_total( $user_id );
+		// Total earned, spending included: the sentence is about earning, and the level counts the same number.
+		$total_points = PointsEngine::get_earned( $user_id );
 
 		// Resolve the configured currency label so the email reads
 		// "You earned 240 Coins this week" on coins-default sites.

@@ -85,7 +85,7 @@ $wb_gam_classes = array_filter( array( 'wb-gam-badge-showcase', 'wb-gam-block-' 
 wp_enqueue_style( 'wb-gam-tokens' );
 
 if ( $wb_gam_user_id <= 0 && ! $wb_gam_show_locked ) {
-	echo \WBGam\Blocks\EmptyState::render( // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- EmptyState escapes its message and CTA; the wrapper is get_block_wrapper_attributes() output.
+	$wb_gam_empty = \WBGam\Blocks\EmptyState::render(
 		'badge-showcase',
 		get_block_wrapper_attributes( array( 'class' => implode( ' ', $wb_gam_classes ) ) ),
 		__( 'Log in to see your badges.', 'wb-gamification' ),
@@ -94,6 +94,7 @@ if ( $wb_gam_user_id <= 0 && ! $wb_gam_show_locked ) {
 			'label' => __( 'Log in', 'wb-gamification' ),
 		)
 	);
+	echo $wb_gam_empty; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- EmptyState escapes its message and CTA; the wrapper is get_block_wrapper_attributes() output.
 	return;
 }
 

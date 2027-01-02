@@ -35,12 +35,31 @@ defined( 'ABSPATH' ) || exit;
 add_action(
 	'comment_post',
 	static function ( $comment_id, $approved ): void {
+		do_action( 'wb_gam_comment_posted', (int) $comment_id, $approved );
 		if ( 1 === (int) $approved ) {
 			do_action( 'wb_gam_comment_approved', (int) $comment_id );
 		}
 	},
 	10,
 	2
+);
+// A comment sent through the REST API (an app, a headless site) never fires comment_post.
+// Only the writer's own comment counts: an import or an admin writing for someone else earns nothing.
+add_action(
+	'rest_after_insert_comment',
+	static function ( $comment, $request, $creating ): void {
+		$comment = $creating && $comment instanceof \WP_Comment ? get_comment( (int) $comment->comment_ID ) : null;
+		if ( ! $comment || (int) $comment->user_id !== get_current_user_id() || 1 !== (int) $comment->comment_approved ) {
+			return;
+		}
+		// Approved by the request itself: paid as approved from moderation, not a second time.
+		if ( ! \WBGam\Engine\PointsEngine::was_paid_for_object( (int) $comment->user_id, 'wp_comment_approved', (int) $comment->comment_ID ) ) {
+			do_action( 'wb_gam_comment_posted', (int) $comment->comment_ID, 1 );
+		}
+		do_action( 'wb_gam_comment_approved', (int) $comment->comment_ID );
+	},
+	10,
+	3
 );
 add_action(
 	'transition_comment_status',
@@ -236,7 +255,7 @@ return [
 			'id'              => 'wp_leave_comment',
 			'label'           => static fn(): string => __( 'Leave a comment', 'wb-gamification' ),
 			'description'     => static fn(): string => __( 'Commenter earns points when their approved comment is posted.', 'wb-gamification' ),
-			'hook'            => 'comment_post',
+			'hook'            => 'wb_gam_comment_posted',
 			'user_callback'   => function ( int $comment_id, int|string $approved ): int {
 				if ( 1 !== (int) $approved ) {
 					return 0;

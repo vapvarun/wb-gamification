@@ -130,6 +130,13 @@ shipped() {
   ' "$RAW_CSV"
 }
 
+# A site whose plugin folder links to another copy reports files outside this one: every count
+# below would read 0 and pass (2027-01-02). The custom tables always give some warnings.
+if [ -z "$(shipped WARNING)" ]; then
+  printf '%s\n' "${RED}✗${RESET}  Plugin Check saw none of this folder's shipped files. $WP_ROOT runs another copy of $PLUGIN_SLUG."
+  exit 1
+fi
+
 errors_shipped()   { shipped ERROR;   }
 warnings_shipped() { shipped WARNING; }
 

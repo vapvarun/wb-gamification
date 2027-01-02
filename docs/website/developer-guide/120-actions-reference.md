@@ -109,7 +109,8 @@ Some plugins fire several hooks for one member action, or none at a useful momen
 
 | Hook | Member action | Parameters |
 |------|---------------|------------|
-| `wb_gam_comment_approved` | A comment is published (on posting or from moderation). | `int $comment_id` |
+| `wb_gam_comment_posted` | A comment is sent, on the website or through the REST API by its own writer. | `int $comment_id`, `int\|string $approved` |
+| `wb_gam_comment_approved` | A comment is published (on posting, through the REST API or from moderation). | `int $comment_id` |
 | `wb_gam_bp_poll_created` | A BuddyPress poll is created. | `int $user_id`, `int|string $object_id` |
 | `wb_gam_wc_order_paid` | A WooCommerce order with a total above zero is paid or completed. | `int $order_id` |
 | `wb_gam_tutor_enrolled` | A Tutor LMS enrolment is created or changes status. | `int $enrol_id` |
