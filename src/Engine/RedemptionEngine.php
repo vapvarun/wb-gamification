@@ -406,7 +406,7 @@ final class RedemptionEngine {
 	/**
 	 * The name of the reward behind a redemption, '' when the reward was deleted.
 	 *
-	 * @since 1.7.5
+	 * @since 1.7.4
 	 *
 	 * @param int $redemption_id Redemption ID.
 	 * @return string

@@ -518,7 +518,7 @@ final class CommunityNotifications {
 	/**
 	 * Tell the host which kudos in a collected row still count: a revoked or deleted one does not.
 	 *
-	 * @since 1.7.5
+	 * @since 1.7.4
 	 *
 	 * @param array<int|string,bool>                                                 $visible   Every key starts true.
 	 * @param int                                                                    $viewer_id Member viewing their bell.

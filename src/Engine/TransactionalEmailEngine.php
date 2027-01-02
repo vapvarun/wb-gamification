@@ -541,7 +541,7 @@ final class TransactionalEmailEngine {
 	/**
 	 * Whether an email type is on until the site owner chooses.
 	 *
-	 * @since 1.7.5
+	 * @since 1.7.4
 	 *
 	 * @param string $slug Email slug.
 	 * @return bool
