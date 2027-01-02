@@ -21,6 +21,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) 
 
 ### Fixed
 
+- The Hub's How to Earn card and the earning guide read one list, `Registry::ways_to_earn()`; the card also counted switched-off actions, penalties and duplicates.
 - The celebration popup has no `src` until there is a picture.
 - Comments created through the REST API earn like website comments (`wb_gam_comment_posted`, fired from `comment_post` and `rest_after_insert_comment`); `wp_leave_comment` listens to it.
 - Level Progress block and weekly recap show points earned, not the balance. Analytics groups hand awards. Conversion form starts with two types. "best: 1 day".

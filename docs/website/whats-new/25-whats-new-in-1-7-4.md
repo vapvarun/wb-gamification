@@ -25,6 +25,7 @@ Members find your reward store on the Gamification page, and the ready-made badg
 - The level message names the new level.
 - After redeeming, every other reward shows at once whether the remaining points are enough.
 - Kudos show in the list right after sending.
+- The **How to Earn** card counts the same ways to earn as the list behind it.
 - A member who left the leaderboards still sees their own rank, marked "only you see this".
 - **Share Your Year** shares what the member earned, with a link to your site.
 - "Try a challenge" appears only while a challenge is running.

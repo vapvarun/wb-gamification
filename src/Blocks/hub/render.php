@@ -288,7 +288,7 @@ $wb_gam_cards = array(
 		'desc'        => sprintf(
 			/* translators: 1: number of available actions, 2: the site's name for points, mid-sentence (e.g. "points", or a name the owner chose) */
 			__( '%1$d ways to earn %2$s', 'wb-gamification' ),
-			count( Registry::get_actions() ),
+			count( Registry::ways_to_earn() ),
 			( new \WBGam\Services\PointTypeService() )->name_in_sentence( 2 )
 		),
 		'pill'        => null,

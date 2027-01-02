@@ -199,6 +199,7 @@ Since 1.6.4 a badge is private until the member shares it, so links published be
 * Fix      - German: the link on the member page's cards reads "Ansehen", and badges are called "Abzeichen" in more places.
 * Fix      - A new week or month starts without rank arrows, so nobody is compared with the week or month before.
 * Fix      - The names of the actions offered to AI assistants, and the note on credits bought with points, can be translated.
+* Fix      - The How to Earn card on the Gamification page counts the same ways to earn as the list behind it. It also counted switched-off actions and penalties.
 * Fix      - A comment sent through the WordPress REST API, as apps do, earns the same points as a comment on the website.
 * Fix      - The Level Progress block and the weekly email show all points earned, the number a level is set by. They showed what was left after spending.
 * Fix      - Analytics lists awards given by hand on one line instead of two or three.
