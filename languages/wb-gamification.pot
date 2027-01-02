@@ -9,7 +9,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2027-01-02T14:54:12+00:00\n"
+"POT-Creation-Date: 2027-01-02T14:58:27+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: wb-gamification\n"
@@ -8731,7 +8731,7 @@ msgid "Completed a challenge"
 msgstr ""
 
 #: src/BuddyPress/ProfileIntegration.php:66
-#: src/Integrations/BuddyPressNotifications.php:247
+#: src/Integrations/BuddyPressNotifications.php:248
 #: src/Integrations/WooCommerce/AccountIntegration.php:147
 msgid "Achievements"
 msgstr ""
@@ -11477,13 +11477,13 @@ msgid "Close to the next level"
 msgstr ""
 
 #. translators: %s: the member's rank this week.
-#: src/Integrations/BuddyPressNotifications.php:238
+#: src/Integrations/BuddyPressNotifications.php:239
 #, php-format
 msgid "You are #%s on this week's leaderboard."
 msgstr ""
 
 #. translators: 1: number of updates, 2: kind of update, e.g. "Badges earned".
-#: src/Integrations/BuddyPressNotifications.php:252
+#: src/Integrations/BuddyPressNotifications.php:253
 #, php-format
 msgid "%1$s new update: %2$s"
 msgid_plural "%1$s new updates: %2$s"
@@ -11491,7 +11491,7 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %s: kind of update, e.g. "Badges earned".
-#: src/Integrations/BuddyPressNotifications.php:254
+#: src/Integrations/BuddyPressNotifications.php:255
 #, php-format
 msgid "New update: %s"
 msgstr ""

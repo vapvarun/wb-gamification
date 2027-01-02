@@ -120,7 +120,8 @@ final class BuddyPressNotifications {
 		self::add(
 			(int) ( $payload['recipient_id'] ?? 0 ),
 			(string) ( $payload['type'] ?? '' ),
-			(int) ( $payload['object_id'] ?? 0 ),
+			// One BuddyPress row is one event, so a collected notice is stored under its item: on_removed() looks for that id.
+			(int) ( $payload['item_id'] ?? $payload['object_id'] ?? 0 ),
 			(int) ( $payload['actor_id'] ?? 0 ),
 			(string) ( $payload['message'] ?? '' ),
 			(string) ( $payload['url'] ?? '' ),
