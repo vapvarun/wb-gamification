@@ -287,7 +287,7 @@ class NudgeEngineTest extends TestCase {
 			->andReturn( array() );
 
 		$community = Mockery::mock( 'alias:' . \WBGam\Engine\CommunityChallengeEngine::class );
-		$community->shouldReceive( 'get_visible' )->andReturn( array(), array( array( 'id' => 3 ) ) );
+		$community->shouldReceive( 'get_visible' )->andReturn( array(), array( array( 'id' => 3, 'status' => 'completed' ) ), array( array( 'id' => 3, 'status' => 'active' ) ) );
 		Mockery::mock( 'overload:' . \WBGam\Services\PointTypeService::class )
 			->shouldReceive( 'name_in_sentence' )->andReturn( 'coins' );
 
@@ -298,6 +298,7 @@ class NudgeEngineTest extends TestCase {
 		$this->assertStringContainsString( 'coins', $nudge['message'] );
 
 		$check = new \ReflectionMethod( NudgeEngine::class, 'check_no_challenges' );
+		$this->assertSame( 'earning', $check->invoke( null, array() )['panel'], 'The only community challenge is completed.' );
 		$this->assertSame( 'challenges', $check->invoke( null, array() )['panel'], 'A community challenge is running.' );
 	}
 

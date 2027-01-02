@@ -34,12 +34,12 @@ The engine awards points automatically when members perform actions on your site
 * **Streaks** - Daily activity tracking with grace periods, milestone detection (7, 30, 100, 365 days), and bonus rewards.
 * **Peer Kudos** - Members recognize each other with kudos. Configurable daily limits and point awards for both sender and receiver.
 * **19 Gutenberg Blocks** - Leaderboard, member points, badge showcase, level progress, challenges, streak, top members, kudos feed, year recap, points history, earning guide, hub, redemption store, community challenges, cohort rank, daily bonus, give kudos, submit achievement, user status bar. Every block follows the Wbcom Block Quality Standard (apiVersion 3, per-side spacing × 3 breakpoints, hover/focus states, design tokens, per-instance scoped CSS).
-* **18 Shortcodes** - Every customer-facing block is also available as a shortcode for classic editor and page builders (Elementor, Beaver Builder, Bricks).
+* **18 Shortcodes** - Every block except Submit Achievement and User Status Bar is also available as a shortcode for classic editor and page builders (Elementor, Beaver Builder, Bricks).
 * **REST API** - 88 endpoints across 29 controllers. Full CRUD for all resources. API key authentication for cross-site setups. Admin UI consumes the same REST API as 3rd-party integrations.
 * **BuddyPress Integration** - Profile rank display, activity feed events, member directory badges, notification bridge.
 * **Toast Notifications** - Real-time popups (bottom-center by default, placement set in Settings > Realtime) when members earn points, badges, or level up. 6 notification types with auto-dismiss. Promise-based confirm modals replace native browser dialogs (a11y-friendly).
 * **Analytics Dashboard** - 6 KPI cards, top actions, top earners, daily points sparkline. Period selector (7/30/90 days).
-* **WP-CLI Commands** - `points award`, `member status`, `actions list`, `logs prune`, `export user`, `qa seed_pages`, `doctor` readiness check, plus a release-zip builder.
+* **WP-CLI Commands** - `points award`, `member status`, `actions list`, `logs prune`, `export user`, `qa seed_pages`, and the `doctor` readiness check.
 * **Developer Hooks** - 98 action hooks and 105 filter hooks for extending every write path. Every REST endpoint fires `before_*` filters (return WP_Error to abort) and `after_*` actions.
 * **Cohort Leagues** - Duolingo-style weekly competitions with promotion/demotion percentages and per-cohort leaderboards.
 * **Community Challenges** - Team goals with global progress (Pokemon GO model). Members contribute to a shared counter; everyone earns when the target is hit.
@@ -90,7 +90,7 @@ The free plugin ships every gamification mechanic out of the box. Future add-ons
 
 = Minimum Requirements =
 
-* WordPress 6.4 or higher
+* WordPress 6.5 or higher
 * PHP 8.1 or higher
 * MySQL 5.7 / MariaDB 10.3 or higher
 
@@ -119,7 +119,7 @@ No. The engine uses an async award pipeline (via Action Scheduler), object cachi
 
 = Can other plugins register gamification actions? =
 
-Yes. Any plugin can drop a `wb-gamification.php` manifest file in its directory. The file returns a PHP array of triggers - WB Gamification auto-discovers it at boot time. No registration call needed. See the [developer guide](https://github.com/vapvarun/wb-gamification/blob/main/docs/website/developer-guide/manifest-files.md) for the manifest format.
+Yes. Any plugin can drop a `wb-gamification.php` manifest file in its directory. The file returns a PHP array of triggers - WB Gamification auto-discovers it at boot time. No registration call needed. See the [developer guide](https://github.com/vapvarun/wb-gamification/blob/main/docs/website/developer-guide/30-manifest-files.md) for the manifest format.
 
 = How do I check if everything is working? =
 
@@ -158,6 +158,23 @@ Since 1.6.4 a badge is private until the member shares it, so links published be
 * Improve  - A visitor who opens a link to the leaderboard sees the top ten members; the page showed three.
 * Improve  - The level message names the new level: "You reached a new level: Member".
 * Improve  - German, Spanish, French, Italian and Brazilian Portuguese: texts that showed in English, such as the names of earning actions and the reward messages, are translated.
+* Improve  - Point type and conversion screens say "Short name" and "Waiting time", and a duplicate badge or point type is refused in plain words.
+* Improve  - Every badge condition field and the member search have a name for screen readers.
+* Improve  - A member who left the leaderboards is told that only they see their own rank.
+* Improve  - The WP-CLI commands that add test members or test pages ask before they start; add --yes in a script.
+* Fix      - A comment an admin unapproves loses the points it earned, and gets them once when it is approved again.
+* Fix      - After redeeming, every other reward in the store shows at once whether the remaining points are enough.
+* Fix      - A sold-out reward shows "Out of stock" to visitors too, in place of "Log in to redeem".
+* Fix      - The message about too few points for a reward uses your own name for points.
+* Fix      - Kudos just sent show in the list without a reload.
+* Fix      - "Share Your Year" shares what the member earned with a link to the site; it shared a page where others only saw a login prompt.
+* Fix      - The challenge completion rate in Analytics no longer passes 100%.
+* Fix      - The suggestion "Try a challenge" ignores a community challenge that is already completed, and a completed one no longer says "Celebrating for 5 months".
+* Fix      - The leaderboard no longer shows "Badges: 0" for members without badges.
+* Fix      - The Badge Showcase block invites visitors to log in; it showed nothing.
+* Fix      - A points multiplier such as 1.25 is accepted.
+* Fix      - Awarding points or a badge without choosing a member points to the member field.
+* Fix      - The point type short name field checks what you type.
 * Fix      - Small grey text is easier to read on Reign with its stock colors.
 * Fix      - Badge pictures are visible in dark mode. Inside dark pages they turned white on a white circle.
 * Fix      - Earning Guide shows the number of columns you choose. 3 showed five columns and 4 showed six on a wide page, and 1 showed two on a tablet.
@@ -174,7 +191,7 @@ Since 1.6.4 a badge is private until the member shares it, so links published be
 * Fix      - Points history says what happened when points are taken back, such as "Registration cancelled" or "Bookmark removed", in place of "(content removed)" where no content was removed.
 * Fix      - The rank arrows BuddyNext and apps show on the weekly and monthly leaderboard stay until the end of the day; they disappeared within five minutes.
 * Fix      - The suggestion on the member page follows the member's language at once; it could stay in another language for five minutes.
-* Fix      - German: the link on the member page's cards reads "Ansehen", and badges are called "Abzeichen" everywhere.
+* Fix      - German: the link on the member page's cards reads "Ansehen", and badges are called "Abzeichen" in more places.
 * Fix      - A new week or month starts without rank arrows, so nobody is compared with the week or month before.
 * Fix      - The names of the actions offered to AI assistants, and the note on credits bought with points, can be translated.
 * Security - The license library no longer stores the license holder's name and email, and removes them where an older version stored them.
@@ -798,6 +815,9 @@ Distribution pipeline and admin polish ahead of the integration release.
 10. **Redemption Store** - Admin catalog UI to define rewards (custom or WooCommerce-backed) with point cost, stock, and active/inactive status.
 
 == Upgrade Notice ==
+
+= 1.7.4 =
+The license library no longer stores the license holder's name and email. Fixes for the reward store, leaderboard, challenges and points after a comment is unapproved. No database changes.
 
 = 1.6.6 =
 Calmer toasts, membership points paid once per plan, and moderated WP Sell Services reviews now pay on approval. No database changes. Update BuddyNext and BuddyNext Pro to 1.2.4 alongside it if you run them.

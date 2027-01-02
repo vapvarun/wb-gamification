@@ -124,7 +124,7 @@ final class PointTypesPage {
 						<table class="wbgam-table">
 							<thead>
 								<tr>
-									<th scope="col"><?php esc_html_e( 'Slug', 'wb-gamification' ); ?></th>
+									<th scope="col"><?php esc_html_e( 'Short name', 'wb-gamification' ); ?></th>
 									<th scope="col"><?php esc_html_e( 'Label', 'wb-gamification' ); ?></th>
 									<th scope="col"><?php esc_html_e( 'Description', 'wb-gamification' ); ?></th>
 									<th scope="col"><?php esc_html_e( 'Default', 'wb-gamification' ); ?></th>
@@ -204,7 +204,7 @@ final class PointTypesPage {
 													data-wb-gam-rest-action="wbGamPointTypesSettings"
 													data-wb-gam-rest-method="DELETE"
 													data-wb-gam-rest-path="<?php echo esc_attr( $delete_path ); ?>"
-													data-wb-gam-rest-confirm="<?php esc_attr_e( 'Delete this point type? Existing rows in the ledger will keep this slug.', 'wb-gamification' ); ?>"
+													data-wb-gam-rest-confirm="<?php esc_attr_e( 'Delete this point type? Amounts members already earned stay in the history under this short name.', 'wb-gamification' ); ?>"
 													data-wb-gam-rest-success-toast="<?php esc_attr_e( 'Point type deleted.', 'wb-gamification' ); ?>"
 													data-wb-gam-rest-after="remove-row">
 													<?php esc_html_e( 'Delete', 'wb-gamification' ); ?>
@@ -237,10 +237,10 @@ final class PointTypesPage {
 
 						<table class="form-table">
 							<tr>
-								<th><label for="wb-gam-pt-slug"><?php esc_html_e( 'Slug', 'wb-gamification' ); ?> <span class="required">*</span></label></th>
+								<th><label for="wb-gam-pt-slug"><?php esc_html_e( 'Short name', 'wb-gamification' ); ?> <span class="required">*</span></label></th>
 								<td>
-									<input type="text" id="wb-gam-pt-slug" name="slug" class="wbgam-input regular-text" required pattern="[a-z0-9_-]+" maxlength="60" placeholder="xp">
-									<p class="description"><?php esc_html_e( 'A short name for the system: small letters, numbers, dashes and underscores. You cannot change it later.', 'wb-gamification' ); ?></p>
+									<input type="text" id="wb-gam-pt-slug" name="slug" class="wbgam-input regular-text" required pattern="[a-z0-9_\-]+" maxlength="60" placeholder="xp">
+									<p class="description"><?php esc_html_e( 'Small letters, numbers, dashes and underscores. You cannot change it later.', 'wb-gamification' ); ?></p>
 								</td>
 							</tr>
 							<tr>

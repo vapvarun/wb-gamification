@@ -148,6 +148,9 @@ final class ScaleCommand {
 	 * [--batch=<n>]
 	 * : Insert batch size. Default: 5000.
 	 *
+	 * [--yes]
+	 * : Skip the confirmation. For test sites only: this adds test members to the site.
+	 *
 	 * ## EXAMPLES
 	 *
 	 *   wp wb-gamification scale seed --users=10000 --events-per-user=10
@@ -161,6 +164,8 @@ final class ScaleCommand {
 		$per_user     = max( 1, (int) ( $assoc_args['events-per-user'] ?? 10 ) );
 		$batch_size   = max( 100, (int) ( $assoc_args['batch'] ?? 5000 ) );
 		$total_events = $user_count * $per_user;
+
+		\WP_CLI::confirm( "This adds {$user_count} test members to this site. Use it on a test site only. Continue?", $assoc_args );
 
 		\WP_CLI::line( "Seeding {$user_count} users × {$per_user} events = {$total_events} ledger rows…" );
 

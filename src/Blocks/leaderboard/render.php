@@ -252,7 +252,15 @@ BlockHooks::before( 'leaderboard', $wb_gam_attrs );
 			if ( ! empty( $wb_gam_my_rank ) && (int) ( $wb_gam_my_rank['points'] ?? 0 ) > 0 && (int) ( $wb_gam_my_rank['rank'] ?? 0 ) > 0 ) :
 				?>
 				<div class="wb-gam-leaderboard__my-rank">
-					<span class="wb-gam-leaderboard__my-rank-label"><?php esc_html_e( 'Your rank', 'wb-gamification' ); ?></span>
+					<span class="wb-gam-leaderboard__my-rank-label">
+						<?php
+						echo esc_html(
+							\WBGam\Engine\MemberPrefs::get( $wb_gam_current_uid )['leaderboard_opt_out']
+								? __( 'Your rank (only you see this)', 'wb-gamification' )
+								: __( 'Your rank', 'wb-gamification' )
+						);
+						?>
+					</span>
 					<span class="wb-gam-leaderboard__my-rank-position">
 						<?php
 						/* translators: %s = rank number */

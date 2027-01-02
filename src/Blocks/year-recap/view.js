@@ -19,7 +19,7 @@ store( NS, {
 	actions: {
 		* share() {
 			const ctx = getContext();
-			const url = window.location.href;
+			const url = ctx.shareUrl || window.location.href;
 			const title = ctx.shareTitle || document.title;
 			const text  = ctx.shareText || '';
 
@@ -34,7 +34,7 @@ store( NS, {
 
 			if ( navigator.clipboard ) {
 				try {
-					yield navigator.clipboard.writeText( url );
+					yield navigator.clipboard.writeText( `${ text } ${ url }`.trim() );
 					ctx.copied = true;
 					setTimeout( () => {
 						ctx.copied = false;

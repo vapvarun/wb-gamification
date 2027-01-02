@@ -28,9 +28,9 @@ defined( 'ABSPATH' ) || exit;
  * walker, the support team, and the visual regression baseline.
  *
  * Usage:
- *   wp wb-gamification qa seed-pages
- *   wp wb-gamification qa remove-pages
- *   wp wb-gamification qa list-pages
+ *   wp wb-gamification qa seed_pages
+ *   wp wb-gamification qa remove_pages
+ *   wp wb-gamification qa list_pages
  */
 class QASeedCommand {
 
@@ -46,10 +46,13 @@ class QASeedCommand {
 	 * [--dry-run]
 	 * : Print what would be created / updated without touching the DB.
 	 *
+	 * [--yes]
+	 * : Skip the confirmation. For test sites only: this publishes test pages.
+	 *
 	 * ## EXAMPLES
 	 *
-	 *     wp wb-gamification qa seed-pages
-	 *     wp wb-gamification qa seed-pages --dry-run
+	 *     wp wb-gamification qa seed_pages
+	 *     wp wb-gamification qa seed_pages --dry-run
 	 *
 	 * @when after_wp_load
 	 *
@@ -58,6 +61,9 @@ class QASeedCommand {
 	 */
 	public function seed_pages( array $args, array $assoc_args ): void {
 		$dry_run = ! empty( $assoc_args['dry-run'] );
+		if ( ! $dry_run ) {
+			\WP_CLI::confirm( 'This publishes test pages on this site. Use it on a test site only. Continue?', $assoc_args );
+		}
 		$created = 0;
 		$updated = 0;
 		$ids     = array();
@@ -146,8 +152,8 @@ class QASeedCommand {
 	 *
 	 * ## EXAMPLES
 	 *
-	 *     wp wb-gamification qa remove-pages
-	 *     wp wb-gamification qa remove-pages --force
+	 *     wp wb-gamification qa remove_pages
+	 *     wp wb-gamification qa remove_pages --force
 	 *
 	 * @when after_wp_load
 	 *
@@ -199,7 +205,7 @@ class QASeedCommand {
 	 *
 	 * ## EXAMPLES
 	 *
-	 *     wp wb-gamification qa list-pages
+	 *     wp wb-gamification qa list_pages
 	 *
 	 * @when after_wp_load
 	 */

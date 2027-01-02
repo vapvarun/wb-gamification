@@ -26,6 +26,9 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) 
 - `badge-showcase` takes its total from the whole collection when `show_locked` is off.
 - `redemption_refund` queues no points toast.
 - `daily-bonus` uses the plural form for the best streak.
+- `Registry::comment_object_hooks()` reverses on `comment_approved_to_unapproved` and restores on `comment_unapproved_to_approved`. A comment already paid by `wp_leave_comment` is not paid again by `wp_comment_approved` (`PointsEngine::was_paid_for_object()`).
+- `NudgeEngine` and the analytics completion rate no longer count finished or earlier-started challenges wrongly.
+- `scale seed` and `qa seed_pages` ask for confirmation unless `--yes` is given.
 
 ## [1.7.3] - 2026-12-23
 

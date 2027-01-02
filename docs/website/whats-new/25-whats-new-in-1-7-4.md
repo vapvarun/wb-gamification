@@ -10,12 +10,19 @@ Members find your reward store on the Gamification page, and the ready-made badg
 - The notifications, points, rewards and point type screens use plain words. "Realtime Transport" is now **How fast rewards appear**, and Heartbeat is called **Normal**. See [Realtime Notifications](../usage/80-realtime-notifications.md).
 - Points history says why points were taken back, such as "Registration cancelled".
 - Switch **Kudos** or **Streaks** off and they are gone everywhere: the Gamification page, the status bar, the year recap, the weekly email and the BuddyPress profile.
+- Unapprove a comment and the points it earned are taken back. Approve it again and they are given once.
+- **Award points** needs a member before it can be sent, and a multiplier such as 1.25 is accepted.
+- Point types have a **Short name**, and conversions a **Waiting time**.
 
 ## For members
 
 - The store shows the right stock and the new reward straight after redeeming, and the points on the Gamification page behind it are right too.
 - A visitor who opens a link to the leaderboard sees the top ten members.
 - The level message names the new level.
+- After redeeming, every other reward shows at once whether the remaining points are enough.
+- Kudos show in the list right after sending.
+- A member who left the leaderboards still sees their own rank, marked "only you see this".
+- **Share Your Year** shares what the member earned, with a link to your site.
 - "Try a challenge" appears only while a challenge is running.
 - The names of earning actions and the reward messages are translated in German, Spanish, French, Italian and Brazilian Portuguese.
 

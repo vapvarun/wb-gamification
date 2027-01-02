@@ -151,6 +151,7 @@ class RedemptionEngineTest extends TestCase {
 		$wpdb->shouldReceive( 'get_var' )->andReturn( 50 ); // 50 < cost 10,000 → insufficient.
 		$wpdb->shouldReceive( 'query' )->with( 'ROLLBACK' )->andReturn( true );
 
+		Functions\when( '_n' )->alias( static fn ( $one, $many, $n ) => 1 === (int) $n ? $one : $many );
 		Functions\when( '__' )->returnArg( 1 );
 		Functions\when( 'wp_cache_get' )->justReturn( false );
 		Functions\when( 'wp_cache_set' )->justReturn( true );
@@ -167,5 +168,8 @@ class RedemptionEngineTest extends TestCase {
 		$this->assertFalse( $result['success'] );
 		$this->assertNull( $result['redemption_id'] );
 		$this->assertSame( 'insufficient', $result['reason'] );
+		// Named the way the rest of the store names points, never a fixed "pts".
+		$this->assertStringContainsString( '10,000 Points', $result['error'] );
+		$this->assertStringContainsString( '50 Points', $result['error'] );
 	}
 }

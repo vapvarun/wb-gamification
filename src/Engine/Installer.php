@@ -1229,7 +1229,7 @@ final class Installer {
 				'points',
 				__( 'Points', 'wb-gamification' ),
 				__( 'Point', 'wb-gamification' ),
-				__( 'Primary points currency. Renamable; the slug stays as `points` for back-compat.', 'wb-gamification' ),
+				__( 'The main points of your site. You can rename them.', 'wb-gamification' ),
 				'star',
 				1,
 				0,

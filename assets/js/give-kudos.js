@@ -148,6 +148,35 @@
 		input.addEventListener( 'blur', close );
 	}
 
+	/**
+	 * Show the kudos lists as the server has them now, read from this same page. The Gamification page
+	 * keeps its panels in <template>s and copies them on open, so those are updated too.
+	 */
+	function refreshFeeds() {
+		const everywhere = function ( doc, selector ) {
+			const roots = [ doc ].concat( Array.from( doc.querySelectorAll( 'template' ), function ( t ) { return t.content; } ) );
+			return roots.flatMap( function ( root ) { return Array.from( root.querySelectorAll( selector ) ); } );
+		};
+		const list = '.wb-gam-kudos-feed__list, .wb-gam-kudos-feed__empty';
+		const feeds = everywhere( document, '.wb-gam-kudos-feed' );
+		if ( ! feeds.length ) {
+			return;
+		}
+		window.fetch( window.location.href, { cache: 'no-store', signal: window.AbortSignal?.timeout?.( 15000 ) } )
+			.then( function ( response ) { return response.ok ? response.text() : ''; } )
+			.then( function ( html ) {
+				const fresh = new window.DOMParser().parseFromString( html, 'text/html' );
+				feeds.forEach( function ( feed ) {
+					const block = Array.from( feed.classList ).find( function ( c ) { return c.indexOf( 'wb-gam-block-' ) === 0; } );
+					const next  = block && everywhere( fresh, '.' + block + ' .wb-gam-kudos-feed__list' )[ 0 ];
+					if ( next ) {
+						feed.querySelector( list )?.replaceWith( document.importNode( next, true ) );
+					}
+				} );
+			} )
+			.catch( function () { /* The kudos is sent all the same; the next page load shows it. */ } );
+	}
+
 	function bind( form ) {
 		suggestMembers( form );
 		form.addEventListener( 'submit', function ( e ) {
@@ -184,8 +213,7 @@
 				.then( function ( result ) {
 					if ( result && result.ok ) {
 						status.textContent = i18n.success || '';
-						// "No kudos given yet" stopped being true.
-						form.closest( '.wb-gam-kudos-feed' )?.querySelector( '.wb-gam-kudos-feed__empty' )?.remove();
+						refreshFeeds();
 						// That was the last kudos allowed today: keep the confirmation, drop the
 						// fields, so the next thing the member sees is not a refusal.
 						if ( result.data && false === result.data.can_send ) {

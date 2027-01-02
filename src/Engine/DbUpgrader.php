@@ -1543,8 +1543,8 @@ final class DbUpgrader {
 		$label      = $after_init ? __( 'Points', 'wb-gamification' ) : 'Points';
 		$singular   = $after_init ? __( 'Point', 'wb-gamification' ) : 'Point';
 		$desc       = $after_init
-			? __( 'Primary points currency. Renamable; the slug stays as `points` for back-compat.', 'wb-gamification' )
-			: 'Primary points currency. Renamable; the slug stays as `points` for back-compat.';
+			? __( 'The main points of your site. You can rename them.', 'wb-gamification' )
+			: 'The main points of your site. You can rename them.';
 		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- bootstrapped table name; INSERT IGNORE on PK.
 		$wpdb->query(
 			$wpdb->prepare(

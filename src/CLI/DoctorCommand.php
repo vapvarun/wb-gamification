@@ -128,7 +128,7 @@ class DoctorCommand {
 		}
 
 		WP_CLI::line( '' );
-		WP_CLI::line( WP_CLI::colorize( '%BWWB Gamification Doctor v' . WB_GAM_VERSION . '%n' ) );
+		WP_CLI::line( WP_CLI::colorize( '%BWB Gamification Doctor v' . WB_GAM_VERSION . '%n' ) );
 		WP_CLI::line( str_repeat( '─', 60 ) );
 
 		$this->check_database();

@@ -84,16 +84,18 @@ final class RedemptionEngine {
 	 *                               `redemption_failed`.
 	 * @param int      $cost         Reward cost in points (for the insufficient message).
 	 * @param int|null $balance_hint Current user balance (for the insufficient message).
+	 * @param string   $type         Point type the reward is priced in.
 	 * @return string                Translated error string for the API response.
 	 */
-	private static function error_message_for( string $reason, int $cost, ?int $balance_hint ): string {
+	private static function error_message_for( string $reason, int $cost, ?int $balance_hint, string $type ): string {
 		switch ( $reason ) {
 			case 'insufficient':
+				$point_types = new \WBGam\Services\PointTypeService();
 				return sprintf(
-					/* translators: 1: cost, 2: current balance */
-					__( 'Insufficient points. This reward costs %1$d pts; you have %2$d.', 'wb-gamification' ),
-					$cost,
-					(int) $balance_hint
+					/* translators: 1: the cost, e.g. "50 Points". 2: the member's balance, e.g. "25 Points". */
+					__( 'This reward costs %1$s and you have %2$s.', 'wb-gamification' ),
+					$point_types->format( $cost, $type ),
+					$point_types->format( (int) $balance_hint, $type )
 				);
 			case 'out_of_stock':
 				return __( 'This reward is out of stock.', 'wb-gamification' );
@@ -203,7 +205,7 @@ final class RedemptionEngine {
 			return array(
 				'success'       => false,
 				'reason'        => 'out_of_stock',
-				'error'         => self::error_message_for( 'out_of_stock', $cost, null ),
+				'error'         => self::error_message_for( 'out_of_stock', $cost, null, $type ),
 				'redemption_id' => null,
 				'coupon_code'   => null,
 			);
@@ -313,7 +315,7 @@ final class RedemptionEngine {
 			return array(
 				'success'       => false,
 				'reason'        => $reason,
-				'error'         => self::error_message_for( $reason, $cost, $balance_hint ),
+				'error'         => self::error_message_for( $reason, $cost, $balance_hint, $type ),
 				'redemption_id' => null,
 				'coupon_code'   => null,
 			);
@@ -363,7 +365,7 @@ final class RedemptionEngine {
 			return array(
 				'success'       => false,
 				'reason'        => 'fulfillment_failed',
-				'error'         => self::error_message_for( 'fulfillment_failed', $cost, null ),
+				'error'         => self::error_message_for( 'fulfillment_failed', $cost, null, $type ),
 				'redemption_id' => $redemption_id,
 				'coupon_code'   => null,
 			);

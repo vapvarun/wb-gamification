@@ -293,14 +293,14 @@ BlockHooks::before(
 					</div>
 
 					<div class="wb-gam-redemption__action">
-						<?php if ( ! $wb_gam_user_id ) : ?>
-							<a class="wb-gam-btn wb-gam-btn--secondary wb-gam-redemption__login" href="<?php echo esc_url( wp_login_url( get_permalink() ) ); ?>">
-								<?php esc_html_e( 'Log in to redeem', 'wb-gamification' ); ?>
-							</a>
-						<?php elseif ( $wb_gam_out_of_stock ) : ?>
+						<?php if ( $wb_gam_out_of_stock ) : ?>
 							<button type="button" class="wb-gam-btn wb-gam-btn--primary wb-gam-redemption__btn" disabled>
 								<?php esc_html_e( 'Out of stock', 'wb-gamification' ); ?>
 							</button>
+						<?php elseif ( ! $wb_gam_user_id ) : ?>
+							<a class="wb-gam-btn wb-gam-btn--secondary wb-gam-redemption__login" href="<?php echo esc_url( wp_login_url( get_permalink() ) ); ?>">
+								<?php esc_html_e( 'Log in to redeem', 'wb-gamification' ); ?>
+							</a>
 						<?php elseif ( $wb_gam_insufficient ) : ?>
 							<button type="button" class="wb-gam-btn wb-gam-btn--primary wb-gam-redemption__btn" disabled>
 								<?php

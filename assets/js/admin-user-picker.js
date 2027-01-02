@@ -77,7 +77,7 @@
 		function reset( placeholder ) {
 			clear( select );
 			var opt = document.createElement( 'option' );
-			opt.value = '0';
+			opt.value = ''; // Empty, so a required picker stops the form until a member is chosen.
 			opt.textContent = placeholder;
 			select.appendChild( opt );
 		}
@@ -119,7 +119,7 @@
 
 					clear( select );
 					var head = document.createElement( 'option' );
-					head.value = '0';
+					head.value = '';
 					head.textContent = window.wbGamUserPicker.i18n.selectUser;
 					select.appendChild( head );
 
@@ -164,7 +164,7 @@
 		} );
 
 		// Keep a member the server already chose (Members > Award opens ?user_id=).
-		if ( '0' === select.value || '' === select.value ) {
+		if ( ! Number( select.value ) ) {
 			reset( window.wbGamUserPicker.i18n.typeToSearch );
 		}
 	}

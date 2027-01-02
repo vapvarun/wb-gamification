@@ -11,7 +11,7 @@ run hits a query budget, the regression is real.
 ## Procedure to reproduce
 
 ```bash
-wp wb-gamification scale seed --users=10000 --events-per-user=10
+wp wb-gamification scale seed --users=10000 --events-per-user=10 --yes
 wp wb-gamification scale benchmark
 wp wb-gamification scale teardown
 ```

@@ -84,8 +84,23 @@ async function refreshAfterRedeem( ctx ) {
 				el.className = now.className;
 				el.textContent = now.textContent.trim();
 			} );
-			ctx.soldOut = now.classList.contains( 'is-out' );
 		}
+
+		// A reward the member cannot redeem any more (too few points, or sold out) says so at once.
+		document.querySelectorAll( '.wb-gam-redemption__card' ).forEach( ( card ) => {
+			const id = card.dataset.itemId;
+			const next = fresh.querySelector(
+				`.wb-gam-redemption__card[data-item-id="${ id }"] .wb-gam-redemption__btn[disabled]`
+			);
+			if ( ! next ) {
+				return;
+			}
+			if ( Number( id ) === ctx.itemId ) {
+				ctx.soldOut = true; // Keeps saying "Redeemed", without offering a second one.
+			} else {
+				card.querySelector( '.wb-gam-redemption__btn' )?.replaceWith( document.importNode( next, true ) );
+			}
+		} );
 
 		// The points and card texts on the Gamification page behind the store.
 		document.querySelectorAll( '[data-wb-gam-fresh]' ).forEach( ( el ) => {

@@ -247,11 +247,11 @@ final class ManualAwardPage {
 										// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- read-only preselect; the award itself is a nonce-gated REST call.
 										$wb_gam_preselect = isset( $_GET['user_id'] ) ? get_userdata( absint( wp_unslash( $_GET['user_id'] ) ) ) : false;
 										?>
-										<select name="user_id" id="wb_gam_award_user" data-picker-select>
+										<select name="user_id" id="wb_gam_award_user" data-picker-select required>
 											<?php if ( $wb_gam_preselect ) : ?>
 												<option value="<?php echo esc_attr( (string) $wb_gam_preselect->ID ); ?>" selected><?php echo esc_html( $wb_gam_preselect->display_name . ' (' . $wb_gam_preselect->user_login . ')' ); ?></option>
 											<?php else : ?>
-												<option value="0"><?php esc_html_e( 'Type at least 2 characters to search', 'wb-gamification' ); ?></option>
+												<option value=""><?php esc_html_e( 'Type at least 2 characters to search', 'wb-gamification' ); ?></option>
 											<?php endif; ?>
 										</select>
 										<p id="wb_gam_award_user_status" class="description" aria-live="polite" data-picker-status></p>

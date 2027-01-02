@@ -291,6 +291,8 @@ class RedemptionStoreRenderTest extends TestCase {
 
 		$this->assertStringContainsString( 'wb-gam-redemption__login', $output );
 		$this->assertStringNotContainsString( 'data-wp-on--click="actions.requestRedeem"', $output );
+		// Two rewards, one sold out: nobody is asked to log in for that one.
+		$this->assertSame( 1, substr_count( $output, 'wb-gam-redemption__login' ) );
 	}
 
 	public function test_render_passes_block_data_through_block_hooks_actions(): void {
